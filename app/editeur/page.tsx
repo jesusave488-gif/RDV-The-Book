@@ -1,13 +1,13 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect, Suspense } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useSearchParams, useRouter } from 'next/navigation'
 import {
   ChevronLeft,
   Copy,
   CheckCircle2,
-  UploadCloud,
   X,
 } from 'lucide-react'
 import { EditorTopBand } from '@/components/editor-top-band'
@@ -19,12 +19,30 @@ import {
   type BlockKind,
 } from '@/lib/meditation'
 
-export default function Page() {
-  const [title, setTitle] = useState('Choix radical')
-  const [teaser, setTeaser] = useState(
-    'Quel est le choix le plus radical que tu aies fait récemment ? Suivre Jésus, c’est parfois tout laisser…',
-  )
-  const [selectedDay, setSelectedDay] = useState(31)
+function EditorContent() {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const initialTitleParam = searchParams.get('title')
+  const isNewParam = searchParams.get('new') === 'true'
+  const initialDayParam = searchParams.get('day')
+
+  const [title, setTitle] = useState(() => {
+    if (isNewParam) return ''
+    return initialTitleParam || 'Choix radical'
+  })
+
+  const [teaser, setTeaser] = useState(() => {
+    if (isNewParam) return ''
+    return 'Quel est le choix le plus radical que tu aies fait récemment ? Suivre Jésus, c’est parfois tout laisser…'
+  })
+
+  const [selectedDay, setSelectedDay] = useState(() => {
+    if (initialDayParam && !isNaN(Number(initialDayParam))) {
+      return Number(initialDayParam)
+    }
+    return 31
+  })
+
   const [selectedMonth, setSelectedMonth] = useState('Août')
   const [selectedYear, setSelectedYear] = useState(2026)
   const [featuredImage, setFeaturedImage] = useState('/meditation-featured.png')
@@ -115,18 +133,18 @@ export default function Page() {
   }
 
   function handleSave() {
-    showToast('Méditation enregistrée avec succès.')
+    showToast(`Méditation « ${title || 'Sans titre'} » enregistrée avec succès.`)
   }
 
   function handleSaveAndClose() {
-    showToast('Enregistrement effectué. Redirection vers le tableau de bord…')
+    showToast('Enregistrement effectué. Retour au tableau de bord…')
     setTimeout(() => {
-      window.location.href = '/'
+      router.push('/dashboard')
     }, 600)
   }
 
   function handlePublish() {
-    showToast(`🎉 Méditation publiée avec succès pour le ${publishDate} !`)
+    showToast(`🎉 Méditation « ${title || 'Sans titre'} » publiée pour le ${publishDate} !`)
   }
 
   function handleDateChange(day: number, month: string, year: number) {
@@ -313,5 +331,19 @@ export default function Page() {
         </div>
       </main>
     </div>
+  )
+}
+
+export default function Page() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-dvh flex items-center justify-center bg-background text-sm font-semibold text-muted-foreground">
+          Chargement de l&apos;éditeur…
+        </div>
+      }
+    >
+      <EditorContent />
+    </Suspense>
   )
 }
