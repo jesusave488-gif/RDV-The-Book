@@ -20,6 +20,7 @@ import {
   X,
   FileText,
 } from 'lucide-react'
+import { EditorTopBand } from '@/components/editor-top-band'
 import { StepColumn } from '@/components/step-column'
 import { MeditationPreview } from '@/components/meditation-preview'
 import {
@@ -38,12 +39,15 @@ export default function Page() {
   const [teaser, setTeaser] = useState(
     'Quel est le choix le plus radical que tu aies fait récemment ? Suivre Jésus, c’est parfois tout laisser…',
   )
-  const [publishDate, setPublishDate] = useState('31 août 2026')
+  const [selectedDay, setSelectedDay] = useState(31)
+  const [selectedMonth, setSelectedMonth] = useState('Août')
+  const [selectedYear, setSelectedYear] = useState(2026)
   const [featuredImage, setFeaturedImage] = useState('/meditation-featured.png')
   const [steps, setSteps] = useState<Step[]>(() => createStandard4Steps())
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [showImageModal, setShowImageModal] = useState(false)
-  const [showDatePicker, setShowDatePicker] = useState(false)
+
+  const publishDate = `${selectedDay} ${selectedMonth.toLowerCase()} ${selectedYear}`
 
   function showToast(msg: string) {
     setToastMessage(msg)
@@ -129,8 +133,22 @@ export default function Page() {
     showToast('Méditation enregistrée avec succès.')
   }
 
+  function handleSaveAndClose() {
+    showToast('Enregistrement effectué. Redirection vers le tableau de bord…')
+    setTimeout(() => {
+      window.location.href = '/'
+    }, 600)
+  }
+
   function handlePublish() {
-    showToast('🎉 Méditation publiée avec succès pour le 31 août 2026 !')
+    showToast(`🎉 Méditation publiée avec succès pour le ${publishDate} !`)
+  }
+
+  function handleDateChange(day: number, month: string, year: number) {
+    setSelectedDay(day)
+    setSelectedMonth(month)
+    setSelectedYear(year)
+    showToast(`Date de publication définie au ${day} ${month.toLowerCase()} ${year}`)
   }
 
   return (
@@ -191,12 +209,11 @@ export default function Page() {
         </div>
       )}
 
-      {/* COMPACT HORIZONTAL TOP BAR (Sticky) */}
-      <header className="sticky top-0 z-20 border-b border-border/80 bg-background/95 backdrop-blur-md shadow-2xs">
+      {/* FIXED SLIM TOP BAR */}
+      <header className="sticky top-0 z-30 border-b border-border/80 bg-background/95 backdrop-blur-md shadow-2xs">
         <div className="w-full px-4 py-2.5 sm:px-6 lg:px-8">
-          {/* Row 1: Nav, Controls & Actions */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Left: Back + Brand + Progress */}
+            {/* Left: Back + Brand Title */}
             <div className="flex items-center gap-3">
               <Link
                 href="/"
@@ -210,75 +227,40 @@ export default function Page() {
                 <span className="grid size-7.5 place-items-center rounded-lg bg-rdv-green text-xs font-black text-white shadow-xs">
                   R
                 </span>
-                <div className="leading-none hidden sm:block">
+                <div className="leading-none">
                   <p className="text-xs font-bold text-foreground">RDV The App</p>
                   <p className="text-[10px] text-muted-foreground">Éditeur de méditation</p>
                 </div>
               </div>
-
-              {/* Progress Indicator */}
-              <div className="hidden items-center gap-2 rounded-full border border-border/80 bg-card px-3 py-1 shadow-2xs md:flex">
-                <span className="text-[11px] font-semibold text-foreground">
-                  {completedSectionsCount} / {totalSectionsCount} sections
-                </span>
-                <div className="h-1.5 w-18 overflow-hidden rounded-full bg-muted">
-                  <div
-                    className="h-full bg-rdv-green transition-all duration-300 rounded-full"
-                    style={{ width: `${progressPercent}%` }}
-                  />
-                </div>
-                <span className="text-[10px] font-bold text-rdv-green">
-                  {progressPercent}%
-                </span>
-              </div>
             </div>
 
-            {/* Right: Date, Image, Status, Toggle & Save/Publish Buttons */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-              {/* Date de publication */}
-              <div className="flex items-center gap-1 rounded-xl border border-border/80 bg-card px-2 py-1 shadow-2xs">
-                <Calendar className="size-3.5 text-rdv-green" />
-                <input
-                  type="text"
-                  value={publishDate}
-                  onChange={(e) => setPublishDate(e.target.value)}
-                  className="w-22 bg-transparent text-xs font-bold text-foreground outline-none"
+            {/* Center: Live Progress Bar */}
+            <div className="flex items-center gap-2.5 rounded-full border border-border/80 bg-card px-4 py-1 shadow-2xs">
+              <span className="text-[11px] font-semibold text-foreground">
+                {completedSectionsCount} / {totalSectionsCount} sections remplies
+              </span>
+              <div className="h-2 w-28 overflow-hidden rounded-full bg-muted">
+                <div
+                  className="h-full bg-rdv-green transition-all duration-300 rounded-full"
+                  style={{ width: `${progressPercent}%` }}
                 />
               </div>
-
-              {/* Image à la une thumbnail button */}
-              <button
-                type="button"
-                onClick={() => setShowImageModal(true)}
-                title="Modifier l'image à la une"
-                className="group flex items-center gap-1.5 rounded-xl border border-border/80 bg-card p-1 pr-2.5 text-xs font-semibold text-foreground shadow-2xs transition-colors hover:border-rdv-green/40 hover:bg-rdv-green-soft"
-              >
-                <div className="relative size-6 overflow-hidden rounded-lg border border-border">
-                  <Image
-                    src={featuredImage || '/meditation-featured.png'}
-                    alt="Miniature"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <span className="text-[11px] hidden sm:inline">Image à la une</span>
-              </button>
-
-              {/* Status pill */}
-              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-rdv-orange-soft px-2.5 py-1 text-[11px] font-bold text-rdv-orange">
-                <span className="size-1.5 rounded-full bg-rdv-orange animate-pulse" />
-                Brouillon
+              <span className="text-[10.5px] font-bold text-rdv-green">
+                ({progressPercent}%)
               </span>
+            </div>
 
-              {/* Duplicate template */}
+            {/* Right: Actions */}
+            <div className="flex items-center gap-2.5">
+              {/* Duplicate layout */}
               <button
                 type="button"
                 onClick={handleDuplicateLayout}
                 title="Réinitialiser au modèle standard 4 étapes"
-                className="hidden xl:inline-flex items-center gap-1 rounded-xl border border-border/80 bg-card px-2.5 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
+                className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
               >
                 <Copy className="size-3.5" />
-                <span>Gabarit</span>
+                <span>Gabarit 4 étapes</span>
               </button>
 
               {/* Edit / Preview segmented toggle */}
@@ -310,71 +292,12 @@ export default function Page() {
                   Aperçu
                 </button>
               </div>
-
-              {/* Action: Enregistrer (Green) */}
-              <button
-                type="button"
-                onClick={handleSave}
-                className="inline-flex h-8.5 items-center gap-1.5 rounded-xl bg-rdv-green px-3 text-xs font-semibold text-white shadow-xs transition-all hover:bg-rdv-green/90 active:scale-[0.98]"
-              >
-                <Save className="size-3.5" />
-                <span>Enregistrer</span>
-              </button>
-
-              {/* Action: Publier la méditation (Orange) */}
-              <button
-                type="button"
-                onClick={handlePublish}
-                className="inline-flex h-8.5 items-center gap-1.5 rounded-xl bg-rdv-orange px-3.5 text-xs font-bold text-white shadow-[0_3px_10px_rgba(232,99,26,0.3)] transition-all hover:bg-rdv-orange/90 active:scale-[0.98]"
-              >
-                <Send className="size-3.5" />
-                <span>Publier</span>
-              </button>
             </div>
           </div>
-
-          {/* Row 2: Compact Title & Teaser Inline Zone */}
-          {view === 'edit' && (
-            <div className="mt-2.5 pt-2.5 border-t border-border/60 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-              <div className="flex flex-1 flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0">
-                <input
-                  id="med-title"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Titre de la méditation…"
-                  aria-label="Titre de la méditation"
-                  className="rounded-lg bg-transparent text-lg font-black tracking-tight text-foreground outline-none transition-colors placeholder:text-muted-foreground/40 focus:bg-muted/40 focus:px-2 focus:ring-1 focus:ring-rdv-green/20 sm:text-xl w-full sm:w-auto sm:min-w-[200px]"
-                />
-
-                <span className="hidden sm:inline text-border">•</span>
-
-                <input
-                  id="med-teaser"
-                  value={teaser}
-                  onChange={(e) => setTeaser(e.target.value)}
-                  placeholder="Teaser / description d'accroche pour les jeunes chrétiens…"
-                  aria-label="Teaser de la méditation"
-                  className="flex-1 rounded-lg border border-transparent bg-background/80 px-2.5 py-1 text-xs text-foreground/90 outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-border focus:bg-card focus:ring-1 focus:ring-rdv-green/20"
-                />
-              </div>
-
-              <div className="flex items-center gap-3 shrink-0 text-[11px] text-muted-foreground">
-                <span className="flex items-center gap-1 font-medium">
-                  <FileText className="size-3 text-rdv-green" />
-                  {totalWords} mots (~2 min)
-                </span>
-                <span className="text-border">•</span>
-                <span className="flex items-center gap-1 font-medium text-rdv-green">
-                  <Check className="size-3" />
-                  Auto-sauvegardé
-                </span>
-              </div>
-            </div>
-          )}
         </div>
       </header>
 
-      {/* MAIN BODY AREA */}
+      {/* BODY CONTENT */}
       {view === 'preview' ? (
         <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-8 sm:px-6">
           <div className="mb-6 text-center">
@@ -382,7 +305,7 @@ export default function Page() {
               Aperçu Mobile de la méditation dans RDV The App
             </h2>
             <p className="text-xs text-muted-foreground mt-1">
-              Rendu final interactif visible par les jeunes utilisateurs.
+              Rendu final interactif visible par les jeunes chrétiens.
             </p>
           </div>
           <MeditationPreview
@@ -394,33 +317,65 @@ export default function Page() {
           />
         </main>
       ) : (
-        <main className="w-full flex-1 px-4 py-4 sm:px-6 lg:px-8">
-          {/* FOUR STEP COLUMNS SPANNING 100% FULL WIDTH */}
-          <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2 xl:grid-cols-4 items-stretch w-full">
-            {steps.map((step, i) => (
-              <StepColumn
-                key={step.id}
-                index={i + 1}
-                title={step.title}
-                subtitle={step.subtitle}
-                icon={step.icon}
-                headerBg={step.headerBg}
-                accentText={step.accentText}
-                accentBorder={step.accentBorder}
-                badgeBg={step.badgeBg}
-                blocks={step.blocks}
-                onTitleChange={(val) =>
-                  updateStep(step.id, (s) => ({ ...s, title: val }))
-                }
-                onAddBlock={(kind) => handleAddBlock(step.id, kind)}
-                onUpdateBlock={(blockId, val) =>
-                  handleUpdateBlock(step.id, blockId, val)
-                }
-                onDeleteBlock={(blockId) => handleDeleteBlock(step.id, blockId)}
-                onMoveBlockUp={(blockIdx) => handleMoveBlockUp(step.id, blockIdx)}
-                onMoveBlockDown={(blockIdx) => handleMoveBlockDown(step.id, blockIdx)}
-              />
-            ))}
+        <main className="w-full flex-1 px-4 py-5 sm:px-6 lg:px-8 space-y-6">
+          {/* ZONE 1 — TOP BAND (Full width, horizontal row with 3 areas) */}
+          <EditorTopBand
+            title={title}
+            teaser={teaser}
+            publishDate={publishDate}
+            selectedDay={selectedDay}
+            selectedMonth={selectedMonth}
+            selectedYear={selectedYear}
+            featuredImage={featuredImage}
+            totalWords={totalWords}
+            onTitleChange={setTitle}
+            onTeaserChange={setTeaser}
+            onSelectDate={handleDateChange}
+            onImageChange={setFeaturedImage}
+            onOpenImageModal={() => setShowImageModal(true)}
+            onOpenPreview={() => setView('preview')}
+            onSave={handleSave}
+            onSaveAndClose={handleSaveAndClose}
+            onPublish={handlePublish}
+          />
+
+          {/* ZONE 2 — THE 4 STEP COLUMNS (Full width, 4 equal columns spanning 100%) */}
+          <div>
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="text-sm font-bold text-foreground">
+                Les 4 étapes de la méditation quotidienne
+              </h2>
+              <span className="text-xs text-muted-foreground">
+                Gabarit interactif 4 étapes • Glisser pour réorganiser
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2 xl:grid-cols-4 items-stretch w-full">
+              {steps.map((step, i) => (
+                <StepColumn
+                  key={step.id}
+                  index={i + 1}
+                  title={step.title}
+                  subtitle={step.subtitle}
+                  icon={step.icon}
+                  headerBg={step.headerBg}
+                  accentText={step.accentText}
+                  accentBorder={step.accentBorder}
+                  badgeBg={step.badgeBg}
+                  blocks={step.blocks}
+                  onTitleChange={(val) =>
+                    updateStep(step.id, (s) => ({ ...s, title: val }))
+                  }
+                  onAddBlock={(kind) => handleAddBlock(step.id, kind)}
+                  onUpdateBlock={(blockId, val) =>
+                    handleUpdateBlock(step.id, blockId, val)
+                  }
+                  onDeleteBlock={(blockId) => handleDeleteBlock(step.id, blockId)}
+                  onMoveBlockUp={(blockIdx) => handleMoveBlockUp(step.id, blockIdx)}
+                  onMoveBlockDown={(blockIdx) => handleMoveBlockDown(step.id, blockIdx)}
+                />
+              ))}
+            </div>
           </div>
         </main>
       )}
