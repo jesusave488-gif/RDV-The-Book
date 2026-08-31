@@ -1,9 +1,7 @@
 'use client'
 
-import { useState } from 'react'
 import Image from 'next/image'
 import {
-  Calendar,
   UploadCloud,
   QrCode,
   Save,
@@ -12,10 +10,8 @@ import {
   Clock,
   FileText,
   Check,
-  Sparkles,
 } from 'lucide-react'
 import { MiniCalendar } from '@/components/mini-calendar'
-import { cn } from '@/lib/utils'
 
 interface EditorTopBandProps {
   title: string
@@ -38,7 +34,6 @@ interface EditorTopBandProps {
 }
 
 function QrMiniPreview() {
-  // 10x10 QR pixel mock
   const cells = [
     1, 1, 1, 1, 1, 0, 1, 1, 1, 1,
     1, 0, 0, 0, 1, 0, 1, 0, 0, 1,
@@ -85,15 +80,15 @@ export function EditorTopBand({
   onPublish,
 }: EditorTopBandProps) {
   return (
-    <div className="rounded-3xl border border-border/80 bg-card p-5 sm:p-6 shadow-[0_2px_8px_rgba(31,42,27,0.04)] transition-all">
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
-        {/* AREA 1: LEFT (~40% -> 5 cols on 12-grid) */}
-        <div className="flex flex-col justify-between lg:col-span-5 space-y-3.5">
+    <div className="rounded-3xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_2px_8px_rgba(31,42,27,0.04)]">
+      <div className="flex flex-col xl:flex-row items-stretch gap-5">
+        {/* AREA 1: LEFT (~40-45% - flexible space) */}
+        <div className="flex flex-1 min-w-[280px] flex-col justify-between space-y-3">
           {/* Title */}
           <div>
             <label
               htmlFor="med-title-input"
-              className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
+              className="mb-1 block text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground"
             >
               Titre de la méditation
             </label>
@@ -111,7 +106,7 @@ export function EditorTopBand({
           <div>
             <label
               htmlFor="med-teaser-input"
-              className="mb-1 block text-[11px] font-semibold text-muted-foreground"
+              className="mb-1 block text-[10.5px] font-semibold text-muted-foreground"
             >
               Teaser / Description d&apos;accroche
             </label>
@@ -122,7 +117,7 @@ export function EditorTopBand({
               rows={2}
               placeholder="Une phrase d'accroche percutante pour interpeller le jeune chrétien…"
               aria-label="Teaser de la méditation"
-              className="w-full resize-none rounded-2xl border border-border/80 bg-background/80 px-3.5 py-2.5 text-xs leading-relaxed text-foreground outline-none transition-all placeholder:text-muted-foreground/50 focus:border-rdv-green focus:bg-card focus:ring-2 focus:ring-rdv-green/20"
+              className="w-full resize-none rounded-xl border border-border/80 bg-background/80 px-3.5 py-2 text-xs leading-relaxed text-foreground outline-none transition-all placeholder:text-muted-foreground/50 focus:border-rdv-green focus:bg-card focus:ring-2 focus:ring-rdv-green/20"
             />
           </div>
 
@@ -145,8 +140,8 @@ export function EditorTopBand({
           </div>
         </div>
 
-        {/* AREA 2: CENTER (~30% -> 3.5 cols on 12-grid) */}
-        <div className="lg:col-span-3.5">
+        {/* AREA 2: CENTER (Calendar - fixed ~240px width) */}
+        <div className="w-full xl:w-[245px] shrink-0">
           <MiniCalendar
             selectedDay={selectedDay}
             selectedMonth={selectedMonth}
@@ -155,9 +150,9 @@ export function EditorTopBand({
           />
         </div>
 
-        {/* AREA 3: RIGHT (~30% -> 3.5 cols on 12-grid) */}
-        <div className="flex flex-col justify-between lg:col-span-3.5 gap-3.5">
-          {/* Top of right: Image + QR preview */}
+        {/* AREA 3: RIGHT (Media + Actions - fixed ~330px width) */}
+        <div className="flex w-full xl:w-[330px] shrink-0 flex-col justify-between gap-3">
+          {/* Top Row: Image thumbnail + QR box */}
           <div className="grid grid-cols-2 gap-2.5">
             {/* Image à la une */}
             <div
@@ -204,7 +199,7 @@ export function EditorTopBand({
             </div>
           </div>
 
-          {/* Action Buttons Grouped & Status */}
+          {/* Bottom Row: Actions Buttons + Status */}
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2">
               {/* Enregistrer (Green) */}
@@ -221,7 +216,7 @@ export function EditorTopBand({
               <button
                 type="button"
                 onClick={onSaveAndClose}
-                className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl border border-rdv-green/40 bg-rdv-green-soft px-3 text-xs font-semibold text-rdv-green transition-all hover:bg-rdv-green-soft/80 active:scale-[0.98]"
+                className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl border border-rdv-green/40 bg-rdv-green-soft px-2.5 text-[11.5px] font-semibold text-rdv-green transition-all hover:bg-rdv-green-soft/80 active:scale-[0.98]"
               >
                 <FileCheck className="size-3.5" />
                 <span>Enregistrer & fermer</span>
