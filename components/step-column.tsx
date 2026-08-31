@@ -7,7 +7,6 @@ import {
   BookText,
   HelpCircle,
   CheckCircle2,
-  Plus,
   MoreHorizontal,
   Check,
   type LucideIcon,
@@ -61,8 +60,8 @@ export function StepColumn({
   const hasContent = blocks.some((b) => b.value.trim().length > 0)
 
   return (
-    <div className="flex h-full min-h-[560px] flex-col rounded-3xl border border-border/80 bg-card shadow-[0_1px_4px_rgba(31,42,27,0.04)] transition-all hover:shadow-[0_4px_16px_rgba(31,42,27,0.06)]">
-      {/* Spacious Colored Step Header */}
+    <div className="flex h-full min-h-[580px] flex-col rounded-3xl border border-border/90 bg-card shadow-[0_1px_4px_rgba(31,42,27,0.04)] transition-all hover:shadow-[0_4px_16px_rgba(31,42,27,0.07)]">
+      {/* Header of Column */}
       <div
         className={cn(
           'flex items-center justify-between border-b px-4 py-3.5 rounded-t-3xl',
@@ -73,7 +72,7 @@ export function StepColumn({
         <div className="flex min-w-0 items-center gap-3">
           <span
             className={cn(
-              'grid size-9 shrink-0 place-items-center rounded-xl bg-card text-sm font-bold shadow-xs',
+              'grid size-8.5 shrink-0 place-items-center rounded-xl bg-card text-sm font-bold shadow-xs',
               accentText,
             )}
           >
@@ -111,13 +110,13 @@ export function StepColumn({
         </span>
       </div>
 
-      {/* Aerated Internal Scrollable Content List */}
-      <div className="flex-1 space-y-3.5 overflow-y-auto p-3.5 max-h-[calc(100vh-280px)] min-h-[300px] scrollbar-thin">
+      {/* Internal Scrollable Content List */}
+      <div className="flex-1 space-y-3 overflow-y-auto p-3.5 max-h-[calc(100vh-230px)] min-h-[320px] scrollbar-thin">
         {blocks.length === 0 ? (
-          <div className="flex h-48 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border/80 p-5 text-center">
+          <div className="flex h-44 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border/80 p-5 text-center">
             <p className="text-sm font-medium text-muted-foreground">Aucun bloc rédigé</p>
             <p className="mt-1 text-xs text-muted-foreground/70">
-              Utilisez les boutons ci-dessous pour ajouter du texte, un passage biblique ou un média.
+              Ajoutez du contenu ci-dessous pour cette étape.
             </p>
           </div>
         ) : (
@@ -146,7 +145,7 @@ export function StepColumn({
               type="button"
               onClick={() => onAddBlock(kind)}
               title={`Ajouter un bloc ${label}`}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-2 py-2 text-xs font-semibold text-foreground/85 transition-all hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-2.5 py-2 text-xs font-semibold text-foreground/85 transition-all hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
             >
               <BtnIcon className="size-3.5 text-muted-foreground" aria-hidden />
               <span>{label}</span>

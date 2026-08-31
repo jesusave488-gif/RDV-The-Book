@@ -12,7 +12,6 @@ import {
   CheckCircle2,
   Type,
   ExternalLink,
-  Sparkles,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { BlockKind } from '@/lib/meditation'
@@ -44,12 +43,12 @@ export function ContentBlock({
   const meta = BLOCK_META[kind] || BLOCK_META.text
   const IconComponent = meta.icon
 
-  // Auto-resize textarea smoothly according to content
+  // Auto-resize textarea according to content
   useEffect(() => {
     const el = textareaRef.current
     if (!el) return
     el.style.height = 'auto'
-    el.style.height = `${Math.max(el.scrollHeight, 60)}px`
+    el.style.height = `${Math.max(el.scrollHeight, 52)}px`
   }, [value])
 
   return (
@@ -58,14 +57,14 @@ export function ContentBlock({
         'group relative rounded-2xl border bg-card p-3.5 transition-all duration-200',
         isFocused
           ? 'border-rdv-green/60 shadow-[0_4px_16px_rgba(63,138,46,0.12)] ring-2 ring-rdv-green/20'
-          : 'border-border/80 shadow-[0_1px_3px_rgba(31,42,27,0.03)] hover:border-border hover:shadow-[0_3px_10px_rgba(31,42,27,0.06)]',
+          : 'border-border/80 shadow-[0_1px_3px_rgba(31,42,27,0.03)] hover:border-border hover:shadow-[0_2px_8px_rgba(31,42,27,0.06)]',
       )}
     >
       {/* Header of Block: Kind badge & controls */}
-      <div className="mb-2.5 flex items-center justify-between gap-2">
+      <div className="mb-2 flex items-center justify-between gap-2">
         <span
           className={cn(
-            'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] font-bold tracking-tight',
+            'inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 text-[11px] font-bold tracking-tight',
             kind === 'bible' && 'bg-step-bible-soft text-step-bible',
             kind === 'question' && 'bg-step-meditate-soft text-step-meditate',
             kind === 'exercice' && 'bg-step-live-soft text-step-live',
@@ -78,7 +77,7 @@ export function ContentBlock({
         </span>
 
         {/* Action icons (reorder, delete) */}
-        <div className="flex items-center gap-1 opacity-50 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+        <div className="flex items-center gap-0.5 opacity-40 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
           {onMoveUp && !isFirst && (
             <button
               type="button"
@@ -128,7 +127,7 @@ export function ContentBlock({
               <img
                 src={value}
                 alt="Illustration du bloc"
-                className="h-32 w-full object-cover"
+                className="h-36 w-full object-cover"
                 onError={(e) => {
                   ;(e.target as HTMLElement).style.display = 'none'
                 }}
@@ -138,7 +137,7 @@ export function ContentBlock({
             <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background/60 px-3 py-4 text-center">
               <ImageIcon className="mb-1 size-5 text-muted-foreground/60" aria-hidden />
               <p className="text-xs font-medium text-muted-foreground">
-                Illustration visuelle
+                Illustration visuelle / Média
               </p>
             </div>
           )}
@@ -200,7 +199,7 @@ export function ContentBlock({
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           placeholder={meta.placeholder}
-          rows={3}
+          rows={2}
           className="w-full resize-none bg-transparent text-[13px] leading-relaxed text-foreground/90 outline-none placeholder:text-muted-foreground/50"
         />
       )}
