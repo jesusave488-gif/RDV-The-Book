@@ -7,6 +7,7 @@ import {
   BookMarked,
   Image as ImageIcon,
   BookOpen,
+  MessageSquareHeart,
   BarChart3,
   Settings,
   LogOut,
@@ -22,6 +23,7 @@ const navItems: NavItem[] = [
   { label: 'Méditations', href: '/dashboard', icon: BookMarked },
   { label: 'Médias', href: '/medias', icon: ImageIcon },
   { label: 'Bibles', href: '/bibles', icon: BookOpen },
+  { label: 'Communauté', href: '/communaute', icon: MessageSquareHeart },
   { label: 'Statistiques', href: '/statistiques', icon: BarChart3 },
   { label: 'Paramètres', href: '/parametres', icon: Settings },
 ]
