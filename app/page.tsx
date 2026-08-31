@@ -124,14 +124,28 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* HERO SECTION — YOUVERSION STYLE */}
+      {/* HERO SECTION WITH SERENE DAWN BACKGROUND IMAGE (YOUVERSION STYLE) */}
       <section className="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32">
+        {/* Background painterly landscape image */}
+        <div className="absolute inset-0 -z-20">
+          <Image
+            src="/hero-dawn-bg.jpg"
+            alt="Paysage serein à l'aube"
+            fill
+            priority
+            className="object-cover object-center opacity-35"
+          />
+          {/* Gentle gradient overlay to guarantee perfect contrast and legibility */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F7F9F5] via-[#F7F9F5]/90 to-[#F7F9F5]/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#F7F9F5]" />
+        </div>
+
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             {/* Left Column: Typography & CTAs */}
             <div className="lg:col-span-7 space-y-6 text-left">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#D3E5CA] bg-[#E8F2E2] px-3.5 py-1 text-xs font-bold text-rdv-green shadow-2xs">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#D3E5CA] bg-white/90 px-3.5 py-1 text-xs font-bold text-rdv-green shadow-2xs backdrop-blur-xs">
                 <Sparkles className="size-3.5 text-rdv-green" />
                 <span>Plateforme d&apos;Administration & Édition</span>
               </div>
@@ -142,7 +156,7 @@ export default function LandingPage() {
               </h1>
 
               {/* Subtitle */}
-              <p className="text-base text-[#6B7A63] sm:text-lg leading-relaxed max-w-2xl font-normal">
+              <p className="text-base text-[#4A5742] sm:text-lg leading-relaxed max-w-2xl font-normal">
                 Préparez, rédigez et publiez les 365 méditations quotidiennes du <strong>RDV The App</strong> qui transforment la lecture biblique en une rencontre vivante avec Dieu.
               </p>
 
@@ -158,14 +172,14 @@ export default function LandingPage() {
 
                 <Link
                   href="/dashboard"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-[#D3E5CA] bg-white px-6 text-sm font-bold text-[#1F2A1B] transition-colors hover:border-rdv-green/50 hover:bg-[#E8F2E2] hover:text-rdv-green shadow-2xs"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-[#D3E5CA] bg-white/90 px-6 text-sm font-bold text-[#1F2A1B] transition-colors hover:border-rdv-green/50 hover:bg-[#E8F2E2] hover:text-rdv-green shadow-2xs backdrop-blur-xs"
                 >
                   Explorer les 365 méditations
                 </Link>
               </div>
 
               {/* 3 Metrics */}
-              <div className="grid grid-cols-3 gap-4 border-t border-[#E3EBDD] pt-6 max-w-lg">
+              <div className="grid grid-cols-3 gap-4 border-t border-[#E3EBDD]/80 pt-6 max-w-lg">
                 <div>
                   <p className="text-xl font-extrabold text-[#1F2A1B]">14 Pays</p>
                   <p className="text-[11.5px] text-[#6B7A63] font-medium">Afrique francophone</p>
@@ -184,8 +198,8 @@ export default function LandingPage() {
             {/* Right Column: Phone Mockup with Nature Backdrop (YouVersion Style) */}
             <div className="lg:col-span-5 relative flex items-center justify-center">
               <div className="relative w-full max-w-[360px]">
-                {/* Background artistic illustration halo */}
-                <div className="absolute inset-0 -m-6 rounded-[48px] bg-gradient-to-tr from-[#E8F2E2] via-[#FAF1E6] to-[#FDEADD] opacity-90 blur-sm shadow-xl" />
+                {/* Background artistic halo */}
+                <div className="absolute inset-0 -m-6 rounded-[48px] bg-gradient-to-tr from-[#E8F2E2]/90 via-[#FAF1E6]/80 to-[#FDEADD]/90 blur-sm shadow-xl" />
 
                 {/* Smartphone Device Frame */}
                 <div className="relative rounded-[44px] border-[6px] border-[#1F2A1B] bg-white p-3.5 shadow-2xl overflow-hidden">
