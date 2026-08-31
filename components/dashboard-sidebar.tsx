@@ -23,7 +23,7 @@ const navItems: NavItem[] = [
   { label: 'Médias', href: '/medias', icon: ImageIcon },
   { label: 'Bibles', href: '/bibles', icon: BookOpen },
   { label: 'Statistiques', href: '/statistiques', icon: BarChart3 },
-  { label: 'Paramètres', href: '#', icon: Settings },
+  { label: 'Paramètres', href: '/parametres', icon: Settings },
 ]
 
 export function DashboardSidebar() {
