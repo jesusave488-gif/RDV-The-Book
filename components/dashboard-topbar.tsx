@@ -36,13 +36,13 @@ export function DashboardTopbar() {
         </div>
 
         {/* Create button */}
-        <button
-          type="button"
+        <a
+          href="/editeur"
           className="ml-auto inline-flex items-center gap-2 rounded-xl bg-rdv-orange px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-rdv-orange/90 sm:ml-0"
         >
           <Plus className="size-4" aria-hidden />
           Créer une méditation
-        </button>
+        </a>
       </div>
     </header>
   )

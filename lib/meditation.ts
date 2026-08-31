@@ -6,8 +6,11 @@ import {
   Type,
   ImageIcon,
   BookText,
+  HelpCircle,
+  CheckCircle2,
   Sparkles,
   Heart,
+  Compass,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -17,33 +20,101 @@ export interface Block {
   id: string
   kind: BlockKind
   value: string
+  caption?: string
+  reference?: string
+}
+
+export interface StepPalette {
+  icon: LucideIcon
+  headerBg: string
+  accentText: string
+  accentBorder: string
+  badgeBg: string
 }
 
 export interface Step {
   id: string
   title: string
+  subtitle?: string
   icon: LucideIcon
   headerBg: string
   accentText: string
+  accentBorder: string
+  badgeBg: string
   blocks: Block[]
 }
 
-export const BLOCK_META: Record<BlockKind, { label: string; icon: LucideIcon }> = {
-  text: { label: 'Texte', icon: Type },
-  media: { label: 'Média', icon: ImageIcon },
-  bible: { label: 'Texte biblique', icon: BookText },
-  question: { label: 'Question', icon: Lightbulb },
-  exercice: { label: 'Exercice', icon: ArrowRight },
+export const BLOCK_META: Record<
+  BlockKind,
+  { label: string; icon: LucideIcon; placeholder: string; helper: string; badgeColor: string }
+> = {
+  text: {
+    label: 'Texte',
+    icon: Type,
+    placeholder: 'Rédigez le texte de réflexion ou d’introduction…',
+    helper: 'Paragraphe standard',
+    badgeColor: 'bg-muted text-foreground',
+  },
+  media: {
+    label: 'Média',
+    icon: ImageIcon,
+    placeholder: 'https://images.unsplash.com/... ou légende de l’image',
+    helper: 'Photo, illustration ou infographie',
+    badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+  },
+  bible: {
+    label: 'Texte biblique',
+    icon: BookText,
+    placeholder: '« Car Dieu a tant aimé le monde... » (Jean 3.16)',
+    helper: 'Passage biblique et référence',
+    badgeColor: 'bg-step-bible-soft text-step-bible border-emerald-200',
+  },
+  question: {
+    label: 'Question',
+    icon: HelpCircle,
+    placeholder: 'Posez une question d’auto-évaluation pour le lecteur…',
+    helper: 'Question pour stimuler la méditation',
+    badgeColor: 'bg-step-meditate-soft text-step-meditate border-blue-200',
+  },
+  exercice: {
+    label: 'Exercice',
+    icon: CheckCircle2,
+    placeholder: 'Décrivez une action concrète à appliquer dans la journée…',
+    helper: 'Défi ou action pratique du jour',
+    badgeColor: 'bg-step-live-soft text-step-live border-orange-200',
+  },
 }
 
-// Accent palettes reused for both the default and any custom steps.
-export const STEP_PALETTES: { icon: LucideIcon; headerBg: string; accentText: string }[] = [
-  { icon: Hand, headerBg: 'bg-step-pause-soft', accentText: 'text-step-pause' },
-  { icon: BookOpen, headerBg: 'bg-step-bible-soft', accentText: 'text-step-bible' },
-  { icon: Lightbulb, headerBg: 'bg-step-meditate-soft', accentText: 'text-step-meditate' },
-  { icon: ArrowRight, headerBg: 'bg-step-live-soft', accentText: 'text-step-live' },
-  { icon: Sparkles, headerBg: 'bg-rdv-green-soft', accentText: 'text-rdv-green' },
-  { icon: Heart, headerBg: 'bg-rdv-orange-soft', accentText: 'text-rdv-orange' },
+// 4 standard palettes for the 4 core columns of RDV The App
+export const STANDARD_STEP_PALETTES: StepPalette[] = [
+  {
+    icon: Hand,
+    headerBg: 'bg-[#FCE7EF]',
+    accentText: 'text-[#D1477A]',
+    accentBorder: 'border-[#F7D3E1]',
+    badgeBg: 'bg-[#D1477A]',
+  },
+  {
+    icon: BookOpen,
+    headerBg: 'bg-[#E8F2E2]',
+    accentText: 'text-[#3F8A2E]',
+    accentBorder: 'border-[#D3E5CA]',
+    badgeBg: 'bg-[#3F8A2E]',
+  },
+  {
+    icon: Lightbulb,
+    headerBg: 'bg-[#E4EEFB]',
+    accentText: 'text-[#2F74C0]',
+    accentBorder: 'border-[#CDE0F7]',
+    badgeBg: 'bg-[#2F74C0]',
+  },
+  {
+    icon: ArrowRight,
+    headerBg: 'bg-[#FDEADD]',
+    accentText: 'text-[#E8631A]',
+    accentBorder: 'border-[#F9D7C2]',
+    badgeBg: 'bg-[#E8631A]',
+  },
 ]
 
 let idCounter = 0
@@ -52,12 +123,13 @@ export function uid(prefix = 'id'): string {
   return `${prefix}-${Date.now().toString(36)}-${idCounter}`
 }
 
-export function createInitialSteps(): Step[] {
+export function createStandard4Steps(): Step[] {
   return [
     {
-      id: uid('step'),
+      id: uid('step-pause'),
       title: 'Fais une pause',
-      ...STEP_PALETTES[0],
+      subtitle: 'Calme et recueillement',
+      ...STANDARD_STEP_PALETTES[0],
       blocks: [
         {
           id: uid('block'),
@@ -68,55 +140,62 @@ export function createInitialSteps(): Step[] {
       ],
     },
     {
-      id: uid('step'),
+      id: uid('step-bible'),
       title: 'Lis la Bible',
-      ...STEP_PALETTES[1],
+      subtitle: 'Parole de Dieu',
+      ...STANDARD_STEP_PALETTES[1],
       blocks: [
         {
           id: uid('block'),
           kind: 'bible',
           value:
-            'Le texte du jour est Luc 14.25-35. Lis-le lentement, une première fois pour découvrir, une seconde fois pour écouter.',
+            'Luc 14.25-33 — « Si quelqu’un vient à moi et ne me préfère pas à son père, sa mère, sa femme, ses enfants, ses frères et ses sœurs, et même à sa propre vie, il ne peut être mon disciple. »',
         },
         {
           id: uid('block'),
           kind: 'text',
           value:
-            "« Si quelqu'un vient à moi et ne me préfère pas à son père, sa mère… il ne peut être mon disciple. »",
+            'Jésus ne cherche pas la quantité de disciples superficiels, mais la qualité de l’engagement de cœur.',
         },
       ],
     },
     {
-      id: uid('step'),
+      id: uid('step-meditate'),
       title: 'Médite',
-      ...STEP_PALETTES[2],
+      subtitle: 'Réflexion personnelle',
+      ...STANDARD_STEP_PALETTES[2],
       blocks: [
         {
           id: uid('block'),
           kind: 'question',
           value:
-            "Qu'est-ce que Jésus me demande de « laisser » aujourd'hui pour le suivre vraiment ?",
+            'Qu’est-ce que Jésus me demande de « laisser » aujourd’hui pour le suivre avec un cœur entier ?',
         },
         {
           id: uid('block'),
           kind: 'question',
           value:
-            "Y a-t-il un domaine de ma vie où je garde le contrôle au lieu de le confier à Dieu ?",
+            'Y a-t-il une situation où j’ai peur de renoncer à mon confort pour lui obéir ?',
         },
       ],
     },
     {
-      id: uid('step'),
+      id: uid('step-live'),
       title: 'Vis-le',
-      ...STEP_PALETTES[3],
+      subtitle: 'Mise en pratique',
+      ...STANDARD_STEP_PALETTES[3],
       blocks: [
         {
           id: uid('block'),
           kind: 'exercice',
           value:
-            'Aujourd’hui, choisis un geste concret qui montre que Jésus passe avant tout : un pardon, un service, un temps de prière.',
+            'Aujourd’hui, pose un acte concret : renonce à une heure de divertissement pour prier ou sers une personne sans rien attendre en retour.',
         },
       ],
     },
   ]
+}
+
+export function createInitialSteps(): Step[] {
+  return createStandard4Steps()
 }
