@@ -1,3 +1,7 @@
+'use client'
+
+import { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import {
   BookOpen,
@@ -6,34 +10,112 @@ import {
   Sparkles,
   ArrowRight,
   ShieldCheck,
-  HeartHandshake,
+  Heart,
   Compass,
   CheckCircle2,
   Users,
+  Smartphone,
+  ChevronRight,
+  Bookmark,
+  MessageSquareHeart,
+  Globe,
+  Music,
+  Share2,
+  Flame,
 } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 export default function LandingPage() {
+  const [activeFeature, setActiveFeature] = useState(0)
+
+  const features = [
+    {
+      id: 0,
+      title: 'Engagement biblique en 4 étapes',
+      icon: BookOpen,
+      iconColor: 'bg-emerald-500 text-white',
+      bullets: [
+        'Fais une pause avec un temps de silence et de recueillement guidé.',
+        'Lis les Écritures avec un texte confortable et les traductions de référence (Segond 21, Français Courant).',
+        'Vis-le chaque jour avec un défi pratique et un rappel bienveillant à 14h.',
+      ],
+      mockupStep: 'Étape 02 · Lis la Bible',
+      mockupVerse: 'Jean 15.1-8 (Segond 21)',
+      mockupText:
+        '« Moi, je suis le vrai cep, et mon Père est le vigneron. Tout sarment qui est en moi et qui ne porte pas de fruit, il le retranche ; et tout sarment qui porte du fruit, il l’émonde... »',
+      mockupBadge: 'Méditation du jour',
+    },
+    {
+      id: 1,
+      title: 'Passerelle avec le guide papier (RDV The Book)',
+      icon: Bookmark,
+      iconColor: 'bg-amber-500 text-white',
+      bullets: [
+        'L’application ne remplace pas le livre : elle invite le jeune à ouvrir son guide papier pour lire le commentaire approfondi.',
+        'Repère de page clair (ex : Page 248) et questions pour le journal spirituel personnel.',
+        'Alliance parfaite entre la profondeur du texte physique et le rythme de l’application.',
+      ],
+      mockupStep: 'Étape 03 · Médite & Livre',
+      mockupVerse: 'Guide RDV The Book · Page 248',
+      mockupText:
+        '« Ouvre maintenant ton guide RDV pour découvrir ce que le vigneron fait concrètement pour soigner chaque branche et faire grandir un fruit qui dure. »',
+      mockupBadge: 'Pont Livre Papier',
+    },
+    {
+      id: 2,
+      title: 'Communauté, Prière & Partage WhatsApp',
+      icon: MessageSquareHeart,
+      iconColor: 'bg-[#E8631A] text-white',
+      bullets: [
+        'Mur de prière interactif pour déposer ses besoins et prier les uns pour les autres.',
+        'Partage en un clic sur WhatsApp pour stimuler les groupes de jeunes dans 14 pays.',
+        'Modération bienveillante des réflexions et encouragements pastoraux.',
+      ],
+      mockupStep: 'Communauté & Prière',
+      mockupVerse: '14 850 jeunes connectés ce matin',
+      mockupText:
+        'Samuel A. (Cotonou 🇧🇯) : « J’ai décidé de rester fermement attaché à Jésus face aux pressions de mon quartier. » · 48 jeunes prient pour toi 🙏',
+      mockupBadge: '14 Pays Connectés',
+    },
+  ]
+
   return (
-    <div className="min-h-dvh flex flex-col bg-background text-foreground selection:bg-rdv-green-soft selection:text-rdv-green">
+    <div className="min-h-dvh flex flex-col bg-[#F7F9F5] text-[#1F2A1B] selection:bg-rdv-green-soft selection:text-rdv-green font-sans">
       {/* TOP NAVIGATION BAR */}
-      <header className="sticky top-0 z-30 border-b border-border/80 bg-background/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#E3EBDD] bg-[#F7F9F5]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
           {/* Logo & Brand */}
-          <Link href="/" className="flex items-center gap-3 group">
+          <Link href="/" className="flex items-center gap-2.5 group">
             <span className="grid size-9 place-items-center rounded-xl bg-rdv-green text-sm font-black text-white shadow-xs transition-transform duration-200 group-hover:scale-105">
               R
             </span>
             <div className="leading-none">
-              <p className="text-base font-bold tracking-tight text-foreground">RDV The App</p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground font-medium">Plateforme Éditoriale</p>
+              <p className="text-base font-extrabold tracking-tight text-[#1F2A1B]">RDV The App</p>
+              <p className="text-[10.5px] text-[#6B7A63] font-medium">Ligue pour la Lecture de la Bible</p>
             </div>
           </Link>
+
+          {/* Navigation links */}
+          <nav className="hidden md:flex items-center gap-8 text-xs font-bold text-[#6B7A63]">
+            <a href="#pedagogie" className="hover:text-[#1F2A1B] transition-colors">
+              Pédagogie 4 Étapes
+            </a>
+            <a href="#caracteristiques" className="hover:text-[#1F2A1B] transition-colors">
+              Fonctionnalités
+            </a>
+            <a href="#afrique" className="hover:text-[#1F2A1B] transition-colors">
+              14 Pays d&apos;Afrique
+            </a>
+            <Link href="/bibles" className="hover:text-[#1F2A1B] transition-colors">
+              Bibles
+            </Link>
+          </nav>
 
           {/* Right: Se connecter button */}
           <div className="flex items-center gap-3">
             <Link
               href="/connexion"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-rdv-green px-4 py-2 text-xs font-bold text-white shadow-xs transition-all hover:bg-rdv-green/90 active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-rdv-green px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-all hover:bg-rdv-green/90 active:scale-[0.98]"
             >
               <span>Se connecter</span>
               <ArrowRight className="size-3.5" />
@@ -42,138 +124,137 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 lg:pt-28 lg:pb-32">
-        {/* Subtle background glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -z-10 -translate-x-1/2 blur-3xl"
-        >
-          <div
-            className="aspect-[1155/678] w-[68rem] bg-gradient-to-tr from-rdv-green-soft via-[#FCE7EF]/60 to-rdv-orange-soft opacity-70"
-            style={{
-              clipPath:
-                'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
-            }}
-          />
-        </div>
-
+      {/* HERO SECTION — YOUVERSION STYLE */}
+      <section className="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            {/* Left Content */}
+            {/* Left Column: Typography & CTAs */}
             <div className="lg:col-span-7 space-y-6 text-left">
-              <div className="inline-flex items-center gap-2 rounded-full border border-rdv-green/30 bg-rdv-green-soft px-3.5 py-1 text-xs font-semibold text-rdv-green shadow-2xs">
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#D3E5CA] bg-[#E8F2E2] px-3.5 py-1 text-xs font-bold text-rdv-green shadow-2xs">
                 <Sparkles className="size-3.5 text-rdv-green" />
-                <span>Plateforme officielle pour les rédacteurs</span>
+                <span>Plateforme d&apos;Administration & Édition</span>
               </div>
 
-              <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl leading-[1.15]">
-                L&apos;espace d&apos;administration du <span className="text-rdv-green">RDV The App</span>
+              {/* Headline mixing bold sans & italic serif */}
+              <h1 className="text-3xl font-extrabold tracking-tight text-[#1F2A1B] sm:text-4xl lg:text-[46px] leading-[1.18]">
+                La méditation <span className="font-serif italic font-normal text-rdv-green">qui accompagne chaque jour</span> la jeunesse d&apos;Afrique francophone
               </h1>
 
-              <p className="text-base text-muted-foreground sm:text-lg leading-relaxed max-w-2xl">
-                Préparez et publiez chaque jour la méditation qui accompagne des milliers de jeunes à travers l&apos;Afrique francophone.
+              {/* Subtitle */}
+              <p className="text-base text-[#6B7A63] sm:text-lg leading-relaxed max-w-2xl font-normal">
+                Préparez, rédigez et publiez les 365 méditations quotidiennes du <strong>RDV The App</strong> qui transforment la lecture biblique en une rencontre vivante avec Dieu.
               </p>
 
-              {/* Call to actions */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              {/* Call to Actions Pills */}
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
                   href="/connexion"
-                  className="inline-flex h-12 items-center justify-center gap-2.5 rounded-2xl bg-rdv-green px-6 text-sm font-bold text-white shadow-sm transition-all hover:bg-rdv-green/90 active:scale-[0.98]"
+                  className="inline-flex h-12 items-center justify-center gap-3 rounded-full bg-rdv-green px-7 text-sm font-bold text-white shadow-sm transition-all hover:bg-rdv-green/90 active:scale-[0.98]"
                 >
-                  <span>Se connecter</span>
+                  <span>Accéder à l&apos;Espace Éditeur</span>
                   <ArrowRight className="size-4" />
                 </Link>
 
-                <a
-                  href="#fonctionnalites"
-                  className="inline-flex h-12 items-center justify-center rounded-2xl border border-border/90 bg-card px-5 text-sm font-semibold text-foreground/80 transition-colors hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green"
+                <Link
+                  href="/dashboard"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-[#D3E5CA] bg-white px-6 text-sm font-bold text-[#1F2A1B] transition-colors hover:border-rdv-green/50 hover:bg-[#E8F2E2] hover:text-rdv-green shadow-2xs"
                 >
-                  En savoir plus
-                </a>
+                  Explorer les 365 méditations
+                </Link>
               </div>
 
-              {/* Quick Trust Highlights */}
-              <div className="grid grid-cols-3 gap-3 border-t border-border/60 pt-6 max-w-xl">
+              {/* 3 Metrics */}
+              <div className="grid grid-cols-3 gap-4 border-t border-[#E3EBDD] pt-6 max-w-lg">
                 <div>
-                  <p className="text-lg font-black text-foreground">365 jours</p>
-                  <p className="text-xs text-muted-foreground">de méditations par an</p>
+                  <p className="text-xl font-extrabold text-[#1F2A1B]">14 Pays</p>
+                  <p className="text-[11.5px] text-[#6B7A63] font-medium">Afrique francophone</p>
                 </div>
                 <div>
-                  <p className="text-lg font-black text-rdv-green">4 étapes</p>
-                  <p className="text-xs text-muted-foreground">gabarit pédagogique</p>
+                  <p className="text-xl font-extrabold text-rdv-green">365 Jours</p>
+                  <p className="text-[11.5px] text-[#6B7A63] font-medium">parcours annuel</p>
                 </div>
                 <div>
-                  <p className="text-lg font-black text-rdv-orange">1 clic</p>
-                  <p className="text-xs text-muted-foreground">publication directe</p>
+                  <p className="text-xl font-extrabold text-rdv-orange">4 Étapes</p>
+                  <p className="text-[11.5px] text-[#6B7A63] font-medium">pédagogie de foi</p>
                 </div>
               </div>
             </div>
 
-            {/* Right Abstract Spiritual Illustration */}
+            {/* Right Column: Phone Mockup with Nature Backdrop (YouVersion Style) */}
             <div className="lg:col-span-5 relative flex items-center justify-center">
-              <div className="relative w-full max-w-[420px] aspect-square flex items-center justify-center">
-                {/* Organic Background Gradient Shapes */}
-                <div className="absolute inset-0 rounded-[3rem] bg-gradient-to-tr from-rdv-green-soft via-[#FAF1E6] to-[#FCE7EF] opacity-90 rotate-3 border border-border/80 shadow-lg" />
-                <div className="absolute inset-2 rounded-[2.5rem] bg-card/90 backdrop-blur-sm -rotate-2 border border-border shadow-xl p-6 flex flex-col justify-between" />
+              <div className="relative w-full max-w-[360px]">
+                {/* Background artistic illustration halo */}
+                <div className="absolute inset-0 -m-6 rounded-[48px] bg-gradient-to-tr from-[#E8F2E2] via-[#FAF1E6] to-[#FDEADD] opacity-90 blur-sm shadow-xl" />
 
-                {/* Main Abstract Composition */}
-                <div className="relative z-10 w-full p-7 flex flex-col justify-between h-full space-y-4">
-                  {/* Top card element */}
-                  <div className="flex items-center justify-between border-b border-border/50 pb-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="grid size-8 place-items-center rounded-xl bg-rdv-green text-white font-bold text-xs">
-                        R
+                {/* Smartphone Device Frame */}
+                <div className="relative rounded-[44px] border-[6px] border-[#1F2A1B] bg-white p-3.5 shadow-2xl overflow-hidden">
+                  {/* Dynamic Island / Camera cutout */}
+                  <div className="mx-auto mb-3 h-4 w-24 rounded-full bg-[#1F2A1B]" />
+
+                  {/* Phone Screen Content */}
+                  <div className="rounded-[30px] bg-[#F7F9F5] p-4 space-y-3.5 text-left border border-[#E3EBDD]/60">
+                    {/* Top status inside app */}
+                    <div className="flex items-center justify-between border-b border-[#E3EBDD] pb-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className="grid size-6 place-items-center rounded-lg bg-rdv-green text-[10px] font-black text-white">
+                          R
+                        </span>
+                        <span className="text-[11px] font-bold text-[#1F2A1B]">RDV The App</span>
+                      </div>
+                      <span className="rounded-full bg-[#E8F2E2] px-2 py-0.5 text-[9px] font-bold text-rdv-green">
+                        Aujourd&apos;hui
                       </span>
-                      <div>
-                        <p className="text-xs font-bold text-foreground">Méditation quotidienne</p>
-                        <p className="text-[10px] text-muted-foreground">Afrique francophone</p>
+                    </div>
+
+                    {/* Featured scripture quote in phone */}
+                    <div className="rounded-2xl border border-[#D3E5CA] bg-white p-4 shadow-2xs space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-rdv-green">
+                          Méditation du jour
+                        </span>
+                        <span className="text-[10px] text-[#6B7A63]">31 août</span>
+                      </div>
+                      <h3 className="text-base font-extrabold text-[#1F2A1B] leading-tight">
+                        Choix radical
+                      </h3>
+                      <p className="font-serif italic text-xs leading-relaxed text-[#1F2A1B]/90 bg-[#F7F9F5] p-2.5 rounded-xl border-l-2 border-rdv-green">
+                        « Moi, je suis le vrai cep, et mon Père est le vigneron. Tout sarment qui porte du fruit, il l’émonde... »
+                      </p>
+                      <p className="text-[10px] font-bold text-right text-rdv-green">
+                        Jean 15.1-8 (Segond 21)
+                      </p>
+                    </div>
+
+                    {/* 4 Steps progress preview */}
+                    <div className="space-y-1.5">
+                      <p className="text-[10px] font-bold text-[#6B7A63] uppercase">Les 4 étapes du jeune</p>
+                      <div className="grid grid-cols-4 gap-1.5 text-center">
+                        <div className="rounded-xl bg-[#FCE7EF] p-1.5 border border-[#F7D3E1]">
+                          <p className="text-[9px] font-bold text-[#D1477A]">1. Pause</p>
+                        </div>
+                        <div className="rounded-xl bg-[#E8F2E2] p-1.5 border border-[#D3E5CA]">
+                          <p className="text-[9px] font-bold text-[#3F8A2E]">2. Bible</p>
+                        </div>
+                        <div className="rounded-xl bg-[#E4EEFB] p-1.5 border border-[#CDE0F7]">
+                          <p className="text-[9px] font-bold text-[#2F74C0]">3. Médite</p>
+                        </div>
+                        <div className="rounded-xl bg-[#FDEADD] p-1.5 border border-[#F9D7C2]">
+                          <p className="text-[9px] font-bold text-[#E8631A]">4. Vis-le</p>
+                        </div>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-rdv-green-soft px-2.5 py-0.5 text-[10px] font-bold text-rdv-green">
-                      <CheckCircle2 className="size-3" />
-                      Actif
-                    </span>
-                  </div>
 
-                  {/* Sacred 4-step organic cards stack */}
-                  <div className="space-y-2.5 my-auto">
-                    <div className="flex items-center gap-3 rounded-xl border border-[#F7D3E1] bg-[#FCE7EF]/60 p-2.5 shadow-2xs">
-                      <span className="grid size-6 place-items-center rounded-md bg-[#D1477A] text-[10px] font-bold text-white">
-                        1
+                    {/* Quick WhatsApp Share Button inside phone */}
+                    <div className="rounded-xl bg-white p-2.5 border border-[#E3EBDD] flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-2">
+                        <Share2 className="size-3.5 text-emerald-600" />
+                        <span className="text-[11px] font-bold text-[#1F2A1B]">Partager avec mon groupe</span>
+                      </div>
+                      <span className="text-[9.5px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
+                        WhatsApp
                       </span>
-                      <p className="text-xs font-bold text-[#D1477A]">Fais une pause</p>
                     </div>
-
-                    <div className="flex items-center gap-3 rounded-xl border border-[#D3E5CA] bg-[#E8F2E2]/70 p-2.5 shadow-2xs">
-                      <span className="grid size-6 place-items-center rounded-md bg-[#3F8A2E] text-[10px] font-bold text-white">
-                        2
-                      </span>
-                      <p className="text-xs font-bold text-[#3F8A2E]">Lis la Bible</p>
-                    </div>
-
-                    <div className="flex items-center gap-3 rounded-xl border border-[#CDE0F7] bg-[#E4EEFB]/70 p-2.5 shadow-2xs">
-                      <span className="grid size-6 place-items-center rounded-md bg-[#2F74C0] text-[10px] font-bold text-white">
-                        3
-                      </span>
-                      <p className="text-xs font-bold text-[#2F74C0]">Médite</p>
-                    </div>
-
-                    <div className="flex items-center gap-3 rounded-xl border border-[#F9D7C2] bg-[#FDEADD]/70 p-2.5 shadow-2xs">
-                      <span className="grid size-6 place-items-center rounded-md bg-[#E8631A] text-[10px] font-bold text-white">
-                        4
-                      </span>
-                      <p className="text-xs font-bold text-[#E8631A]">Vis-le</p>
-                    </div>
-                  </div>
-
-                  {/* Bottom reassurance badge */}
-                  <div className="flex items-center justify-between pt-2 border-t border-border/50 text-[11px] text-muted-foreground">
-                    <span className="flex items-center gap-1 font-medium">
-                      <Users className="size-3.5 text-rdv-green" />
-                      Milliers de jeunes touchés
-                    </span>
-                    <span className="font-semibold text-rdv-orange">Édition 2026</span>
                   </div>
                 </div>
               </div>
@@ -182,96 +263,139 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* SECOND SECTION — CE QUE PERMET LA PLATEFORME */}
-      <section id="fonctionnalites" className="border-t border-border/80 bg-card py-16 sm:py-20">
+      {/* SECTION 2 — CARACTÉRISTIQUES (YOUVERSION ACCORDION STYLE) */}
+      <section id="caracteristiques" className="border-t border-[#E3EBDD] bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-rdv-green bg-rdv-green-soft px-3 py-1 rounded-full">
-              Fonctionnalités Clés
-            </span>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-              Ce que permet la plateforme
+          {/* Section Header */}
+          <div className="max-w-3xl mb-12 sm:mb-16">
+            <p className="font-serif italic text-base text-rdv-green font-medium mb-1">
+              Caractéristiques —
+            </p>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1F2A1B] leading-tight">
+              <span className="font-serif italic font-normal">La Parole de Dieu</span> pour tous les jours, partout en Afrique
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-              Un ensemble d&apos;outils pensé pour concevoir des parcours de méditations bibliques réguliers et inspirants.
+            <p className="mt-3 text-sm sm:text-base text-[#6B7A63] leading-relaxed">
+              Une plateforme éditoriale pensée pour nourrir la foi des jeunes au quotidien, en synergie avec le guide papier *RDV The Book*.
             </p>
           </div>
 
-          {/* Three Feature Cards in a row */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {/* Card 1: Créer les méditations */}
-            <div className="rounded-3xl border border-border/80 bg-background/60 p-6 sm:p-7 shadow-[0_1px_3px_rgba(31,42,27,0.03)] transition-all hover:border-rdv-green/40 hover:shadow-[0_4px_16px_rgba(63,138,46,0.08)] flex flex-col justify-between">
-              <div>
-                <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-rdv-green-soft text-rdv-green shadow-2xs">
-                  <BookOpen className="size-6" />
-                </div>
-                <h3 className="text-lg font-bold text-foreground">
-                  Créer les méditations
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  Composez les 4 étapes du jour : Fais une pause, Lis la Bible, Médite, Vis-le.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-border/60 flex items-center gap-1.5 text-xs font-semibold text-rdv-green">
-                <span>Structure standardisée</span>
-                <CheckCircle2 className="size-3.5" />
+          {/* Accordion + Live Screen Preview */}
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+            {/* Left: 3 Accordion Items */}
+            <div className="lg:col-span-6 space-y-4">
+              {features.map((feat) => {
+                const isActive = activeFeature === feat.id
+                const IconComp = feat.icon
+
+                return (
+                  <div
+                    key={feat.id}
+                    onClick={() => setActiveFeature(feat.id)}
+                    className={cn(
+                      'rounded-3xl border p-5 sm:p-6 transition-all cursor-pointer text-left',
+                      isActive
+                        ? 'border-rdv-green bg-[#F7F9F5] shadow-xs'
+                        : 'border-[#E3EBDD] bg-white hover:border-[#D3E5CA] hover:bg-[#F7F9F5]/40',
+                    )}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={cn(
+                            'grid size-10 place-items-center rounded-2xl shadow-2xs font-bold text-xs',
+                            isActive ? feat.iconColor : 'bg-[#EEF3EA] text-[#2F4726]',
+                          )}
+                        >
+                          <IconComp className="size-5" />
+                        </span>
+                        <h3 className="text-base sm:text-lg font-bold text-[#1F2A1B]">
+                          {feat.title}
+                        </h3>
+                      </div>
+                      <ChevronRight
+                        className={cn(
+                          'size-5 text-[#6B7A63] transition-transform duration-200',
+                          isActive && 'rotate-90 text-rdv-green',
+                        )}
+                      />
+                    </div>
+
+                    {/* Expanded bullet points */}
+                    {isActive && (
+                      <div className="mt-4 pt-4 border-t border-[#E3EBDD] space-y-2.5 animate-in fade-in duration-200">
+                        {feat.bullets.map((b, i) => (
+                          <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#6B7A63] leading-relaxed">
+                            <CheckCircle2 className="size-4 shrink-0 text-rdv-green mt-0.5" />
+                            <span>{b}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+
+              {/* Bottom CTA Button */}
+              <div className="pt-2">
+                <Link
+                  href="/connexion"
+                  className="inline-flex items-center justify-center gap-3 rounded-full bg-rdv-green px-7 py-3.5 text-sm font-bold text-white shadow-xs hover:bg-rdv-green/90 transition-all active:scale-[0.98]"
+                >
+                  <span>Accéder à l&apos;Espace Administration</span>
+                  <ArrowRight className="size-4" />
+                </Link>
               </div>
             </div>
 
-            {/* Card 2: Programmer par date */}
-            <div className="rounded-3xl border border-border/80 bg-background/60 p-6 sm:p-7 shadow-[0_1px_3px_rgba(31,42,27,0.03)] transition-all hover:border-rdv-green/40 hover:shadow-[0_4px_16px_rgba(63,138,46,0.08)] flex flex-col justify-between">
-              <div>
-                <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-blue-50 text-[#2F74C0] shadow-2xs">
-                  <Calendar className="size-6" />
-                </div>
-                <h3 className="text-lg font-bold text-foreground">
-                  Programmer par date
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  Préparez vos méditations à l&apos;avance, tout au long de l&apos;année.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-border/60 flex items-center gap-1.5 text-xs font-semibold text-[#2F74C0]">
-                <span>Calendrier interactif 365j</span>
-                <CheckCircle2 className="size-3.5" />
-              </div>
-            </div>
+            {/* Right: Phone Live Showcase matching active accordion */}
+            <div className="lg:col-span-6 flex justify-center">
+              <div className="relative w-full max-w-[380px] rounded-[42px] border-[6px] border-[#1F2A1B] bg-white p-4 shadow-2xl">
+                {/* Notch */}
+                <div className="mx-auto mb-3 h-4 w-24 rounded-full bg-[#1F2A1B]" />
 
-            {/* Card 3: Publier en un clic */}
-            <div className="rounded-3xl border border-border/80 bg-background/60 p-6 sm:p-7 shadow-[0_1px_3px_rgba(31,42,27,0.03)] transition-all hover:border-rdv-orange/40 hover:shadow-[0_4px_16px_rgba(232,99,26,0.08)] flex flex-col justify-between">
-              <div>
-                <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-rdv-orange-soft text-rdv-orange shadow-2xs">
-                  <Send className="size-6" />
+                <div className="rounded-[28px] bg-[#F7F9F5] p-5 space-y-4 text-left border border-[#E3EBDD]">
+                  <div className="flex items-center justify-between border-b border-[#E3EBDD] pb-2.5">
+                    <span className="text-xs font-black text-[#1F2A1B]">
+                      {features[activeFeature].mockupStep}
+                    </span>
+                    <span className="rounded-full bg-[#E8F2E2] px-2.5 py-0.5 text-[10px] font-bold text-rdv-green">
+                      {features[activeFeature].mockupBadge}
+                    </span>
+                  </div>
+
+                  <div className="rounded-2xl border border-[#D3E5CA] bg-white p-4 shadow-2xs space-y-2.5">
+                    <p className="text-xs font-bold text-rdv-green">
+                      {features[activeFeature].mockupVerse}
+                    </p>
+                    <p className="font-serif italic text-xs sm:text-sm leading-relaxed text-[#1F2A1B]">
+                      {features[activeFeature].mockupText}
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl bg-white p-3.5 border border-[#E3EBDD] flex items-center justify-between text-xs font-semibold text-[#6B7A63]">
+                    <span>Afrique francophone · 14 Ligues</span>
+                    <span className="font-bold text-rdv-orange">2026 / 2027</span>
+                  </div>
                 </div>
-                <h3 className="text-lg font-bold text-foreground">
-                  Publier en un clic
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  Envoyez la méditation du jour dans l&apos;application des jeunes.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-border/60 flex items-center gap-1.5 text-xs font-semibold text-rdv-orange">
-                <span>Distribution immédiate</span>
-                <CheckCircle2 className="size-3.5" />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FOOTER (Minimal) */}
-      <footer className="mt-auto border-t border-border/80 bg-background py-8">
+      {/* FOOTER */}
+      <footer className="mt-auto border-t border-[#E3EBDD] bg-[#F7F9F5] py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
           <div className="flex items-center gap-2">
             <span className="grid size-6 place-items-center rounded-md bg-rdv-green text-xs font-bold text-white">
               R
             </span>
-            <p className="text-xs text-muted-foreground">
-              <span className="font-semibold text-foreground">RDV The App</span> — une production de la Ligue pour la Lecture de la Bible
+            <p className="text-xs text-[#6B7A63]">
+              <span className="font-bold text-[#1F2A1B]">RDV The App</span> — une production officielle de la Ligue pour la Lecture de la Bible
             </p>
           </div>
 
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-[#6B7A63]">
             © 2026 RDV The App · Tous droits réservés.
           </p>
         </div>
