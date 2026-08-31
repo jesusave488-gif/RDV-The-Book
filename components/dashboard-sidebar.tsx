@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import type { LucideIcon } from 'lucide-react'
 import {
   BookMarked,
@@ -15,18 +16,19 @@ type NavItem = {
   label: string
   href: string
   icon: LucideIcon
-  active?: boolean
 }
 
 const navItems: NavItem[] = [
-  { label: 'Méditations', href: '/dashboard', icon: BookMarked, active: true },
-  { label: 'Médias', href: '#', icon: ImageIcon },
+  { label: 'Méditations', href: '/dashboard', icon: BookMarked },
+  { label: 'Médias', href: '/medias', icon: ImageIcon },
   { label: 'Bibles', href: '#', icon: BookOpen },
   { label: 'Statistiques', href: '#', icon: BarChart3 },
   { label: 'Paramètres', href: '#', icon: Settings },
 ]
 
 export function DashboardSidebar() {
+  const pathname = usePathname()
+
   return (
     <aside className="flex w-full shrink-0 flex-col border-b border-border bg-card lg:sticky lg:top-0 lg:h-dvh lg:w-64 lg:border-b-0 lg:border-r">
       {/* Logo */}
@@ -43,22 +45,28 @@ export function DashboardSidebar() {
       {/* Nav */}
       <nav className="flex-1 px-3 py-2" aria-label="Navigation principale">
         <ul className="flex flex-col gap-1">
-          {navItems.map(({ label, href, icon: Icon, active }) => (
-            <li key={label}>
-              <Link
-                href={href}
-                aria-current={active ? 'page' : undefined}
-                className={
-                  active
-                    ? 'flex items-center gap-3 rounded-xl bg-rdv-green-soft px-3 py-2.5 text-sm font-semibold text-rdv-green shadow-2xs'
-                    : 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground'
-                }
-              >
-                <Icon className="size-4.5 shrink-0" aria-hidden />
-                {label}
-              </Link>
-            </li>
-          ))}
+          {navItems.map(({ label, href, icon: Icon }) => {
+            const isActive =
+              href !== '#' &&
+              (pathname === href || (href === '/dashboard' && pathname === '/editeur'))
+
+            return (
+              <li key={label}>
+                <Link
+                  href={href}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={
+                    isActive
+                      ? 'flex items-center gap-3 rounded-xl bg-rdv-green-soft px-3 py-2.5 text-sm font-semibold text-rdv-green shadow-2xs'
+                      : 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground'
+                  }
+                >
+                  <Icon className="size-4.5 shrink-0" aria-hidden />
+                  <span>{label}</span>
+                </Link>
+              </li>
+            )
+          })}
         </ul>
       </nav>
 
@@ -77,8 +85,8 @@ export function DashboardSidebar() {
             </p>
           </div>
           <Link
-            href="/connexion"
-            title="Se déconnecter"
+            href="/"
+            title="Se déconnecter (Retour à l'accueil)"
             aria-label="Se déconnecter"
             className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
           >
