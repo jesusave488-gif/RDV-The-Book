@@ -12,6 +12,9 @@ import {
   CheckCircle2,
   Type,
   ExternalLink,
+  Bookmark,
+  Music,
+  BookOpen,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { BlockKind } from '@/lib/meditation'
@@ -20,9 +23,11 @@ import { BLOCK_META } from '@/lib/meditation'
 interface ContentBlockProps {
   kind: BlockKind
   value: string
+  pageNumber?: string
   isFirst?: boolean
   isLast?: boolean
   onChange: (value: string) => void
+  onPageNumberChange?: (page: string) => void
   onDelete: () => void
   onMoveUp?: () => void
   onMoveDown?: () => void
@@ -31,9 +36,11 @@ interface ContentBlockProps {
 export function ContentBlock({
   kind,
   value,
+  pageNumber = 'Page 248 · Méditation du 31 août',
   isFirst = false,
   isLast = false,
   onChange,
+  onPageNumberChange,
   onDelete,
   onMoveUp,
   onMoveDown,
@@ -48,7 +55,7 @@ export function ContentBlock({
     const el = textareaRef.current
     if (!el) return
     el.style.height = 'auto'
-    el.style.height = `${Math.max(el.scrollHeight, 52)}px`
+    el.style.height = `${Math.max(el.scrollHeight, 48)}px`
   }, [value])
 
   return (
@@ -58,6 +65,7 @@ export function ContentBlock({
         isFocused
           ? 'border-rdv-green/60 shadow-[0_4px_16px_rgba(63,138,46,0.12)] ring-2 ring-rdv-green/20'
           : 'border-border/80 shadow-[0_1px_3px_rgba(31,42,27,0.03)] hover:border-border hover:shadow-[0_2px_8px_rgba(31,42,27,0.06)]',
+        kind === 'book-bridge' && 'bg-amber-50/30 border-amber-200/80',
       )}
     >
       {/* Header of Block: Kind badge & controls */}
@@ -65,9 +73,11 @@ export function ContentBlock({
         <span
           className={cn(
             'inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 text-[11px] font-bold tracking-tight',
-            kind === 'bible' && 'bg-step-bible-soft text-step-bible',
-            kind === 'question' && 'bg-step-meditate-soft text-step-meditate',
-            kind === 'exercice' && 'bg-step-live-soft text-step-live',
+            kind === 'bible' && 'bg-[#E8F2E2] text-[#3F8A2E]',
+            kind === 'question' && 'bg-[#E4EEFB] text-[#2F74C0]',
+            kind === 'exercice' && 'bg-[#FDEADD] text-[#E8631A]',
+            kind === 'book-bridge' && 'bg-amber-100 text-amber-900 font-black',
+            kind === 'audio' && 'bg-rose-50 text-[#D1477A]',
             kind === 'media' && 'bg-purple-50 text-purple-700',
             kind === 'text' && 'bg-muted text-muted-foreground',
           )}
@@ -119,7 +129,61 @@ export function ContentBlock({
       </div>
 
       {/* Editor Content Area */}
-      {kind === 'media' ? (
+      {kind === 'book-bridge' ? (
+        /* SPECIAL BOOK BRIDGE BLOCK (Bridge to RDV The Book) */
+        <div className="space-y-2 rounded-xl border border-amber-300/80 bg-amber-50/60 p-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-900">
+              <BookOpen className="size-3.5 text-amber-700" />
+              <span>Repère Guide Papier :</span>
+            </div>
+            <input
+              type="text"
+              defaultValue={pageNumber}
+              onChange={(e) => onPageNumberChange?.(e.target.value)}
+              placeholder="Ex : Page 248 · Méditation du 31 août"
+              className="h-7 w-52 rounded-md border border-amber-300/80 bg-white/90 px-2 text-[11px] font-bold text-amber-900 outline-none focus:ring-1 focus:ring-amber-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-[10.5px] font-semibold text-amber-800 mb-1">
+              Phrase d&apos;amorce / invitation à lire le commentaire dans le livre :
+            </label>
+            <textarea
+              ref={textareaRef}
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setIsFocused(false)}
+              placeholder={meta.placeholder}
+              rows={2}
+              className="w-full resize-none rounded-lg border border-amber-200/80 bg-white/95 p-2 text-xs font-medium leading-relaxed text-amber-950 outline-none focus:ring-1 focus:ring-amber-500"
+            />
+          </div>
+          <p className="text-[10px] text-amber-700 italic">
+            💡 L&apos;application invite le jeune à ouvrir son guide pour lire le commentaire approfondi des auteurs.
+          </p>
+        </div>
+      ) : kind === 'audio' ? (
+        /* AUDIO / SILENCE BLOCK */
+        <div className="rounded-xl border-l-4 border-[#D1477A] bg-[#FCE7EF]/50 p-3 space-y-1.5">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#D1477A]">
+            <Music className="size-3.5" />
+            <span>Silence guidé ou Chant d&apos;adoration</span>
+          </div>
+          <textarea
+            ref={textareaRef}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+            placeholder={meta.placeholder}
+            rows={2}
+            className="w-full resize-none bg-transparent text-xs font-medium text-foreground outline-none placeholder:text-muted-foreground/50"
+          />
+        </div>
+      ) : kind === 'media' ? (
         <div className="space-y-2.5">
           {value && value.startsWith('http') ? (
             <div className="relative overflow-hidden rounded-xl border border-border bg-muted">

@@ -9,6 +9,10 @@ import {
   Copy,
   CheckCircle2,
   X,
+  BookOpen,
+  BookText,
+  Sparkles,
+  Download,
 } from 'lucide-react'
 import { EditorTopBand } from '@/components/editor-top-band'
 import { StepColumn } from '@/components/step-column'
@@ -49,6 +53,7 @@ function EditorContent() {
   const [steps, setSteps] = useState<Step[]>(() => createStandard4Steps())
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [showImageModal, setShowImageModal] = useState(false)
+  const [showBibleImportModal, setShowBibleImportModal] = useState(false)
 
   const publishDate = `${selectedDay} ${selectedMonth.toLowerCase()} ${selectedYear}`
 
@@ -87,7 +92,15 @@ function EditorContent() {
   function handleAddBlock(stepId: string, kind: BlockKind) {
     updateStep(stepId, (s) => ({
       ...s,
-      blocks: [...s.blocks, { id: uid('block'), kind, value: '' }],
+      blocks: [
+        ...s.blocks,
+        {
+          id: uid('block'),
+          kind,
+          value: '',
+          pageNumber: kind === 'book-bridge' ? `Page ${selectedDay * 8} · RDV The Book` : undefined,
+        },
+      ],
     }))
   }
 
@@ -95,6 +108,13 @@ function EditorContent() {
     updateStep(stepId, (s) => ({
       ...s,
       blocks: s.blocks.map((b) => (b.id === blockId ? { ...b, value } : b)),
+    }))
+  }
+
+  function handleUpdatePageNumber(stepId: string, blockId: string, pageNumber: string) {
+    updateStep(stepId, (s) => ({
+      ...s,
+      blocks: s.blocks.map((b) => (b.id === blockId ? { ...b, pageNumber } : b)),
     }))
   }
 
@@ -125,6 +145,27 @@ function EditorContent() {
       newBlocks[blockIndex + 1] = temp
       return { ...s, blocks: newBlocks }
     })
+  }
+
+  function handleImportBiblePassage(refText: string, content: string) {
+    // Insert into Step 2 (Lis la Bible)
+    const bibleStep = steps[1]
+    if (bibleStep) {
+      updateStep(bibleStep.id, (s) => ({
+        ...s,
+        blocks: [
+          ...s.blocks,
+          {
+            id: uid('block'),
+            kind: 'bible',
+            reference: refText,
+            value: `${refText} — « ${content} »`,
+          },
+        ],
+      }))
+      setShowBibleImportModal(false)
+      showToast(`Passage biblique « ${refText} » inséré dans l'étape 2 !`)
+    }
   }
 
   function handleDuplicateLayout() {
@@ -212,6 +253,71 @@ function EditorContent() {
         </div>
       )}
 
+      {/* Bible Import Modal */}
+      {showBibleImportModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-lg rounded-3xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95">
+            <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
+              <div className="flex items-center gap-2">
+                <span className="grid size-8 place-items-center rounded-xl bg-rdv-green-soft text-rdv-green">
+                  <BookOpen className="size-4" />
+                </span>
+                <div>
+                  <h3 className="text-base font-bold text-foreground">Importer depuis Bibles</h3>
+                  <p className="text-[11px] text-muted-foreground">Sélectionnez un passage clé pour l&apos;étape 2</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowBibleImportModal(false)}
+                className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+              {[
+                {
+                  ref: 'Jean 15:1-8 (Segond 21)',
+                  text: 'Moi, je suis le vrai cep, et mon Père est le vigneron. Tout sarment qui est en moi et qui ne porte pas de fruit, il le retranche ; et tout sarment qui porte du fruit, il l’émonde afin qu’il porte encore plus de fruit.',
+                },
+                {
+                  ref: 'Romains 8:31-39 (Segond 21)',
+                  text: 'Que dirons-nous donc de plus ? Si Dieu est pour nous, qui sera contre nous ? Rien ne pourra nous séparer de l’amour de Dieu manifesté en Jésus-Christ notre Seigneur.',
+                },
+                {
+                  ref: 'Psaumes 23:1-6 (Segond 21)',
+                  text: 'L’Éternel est mon berger : je ne manquerai de rien. Il me fait reposer dans de verts pâturages, il me dirige près des eaux paisibles.',
+                },
+                {
+                  ref: 'Matthieu 6:25-34 (Segond 21)',
+                  text: 'Ne vous inquiétez pas pour votre vie de ce que vous mangerez... Cherchez premièrement le royaume et la justice de Dieu, et toutes ces choses vous seront données par-dessus.',
+                },
+              ].map((p, i) => (
+                <div
+                  key={i}
+                  onClick={() => handleImportBiblePassage(p.ref, p.text)}
+                  className="rounded-2xl border border-border bg-background p-3 hover:border-rdv-green hover:bg-rdv-green-soft/40 transition-colors cursor-pointer space-y-1 group"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-foreground group-hover:text-rdv-green">
+                      {p.ref}
+                    </span>
+                    <span className="text-[10px] font-bold text-rdv-green bg-card px-2 py-0.5 rounded shadow-2xs">
+                      Insérer +
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground line-clamp-2 italic">
+                    « {p.text} »
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* FIXED SLIM TOP BAR */}
       <header className="sticky top-0 z-30 border-b border-border/80 bg-background/95 backdrop-blur-md shadow-2xs">
         <div className="w-full px-4 py-2.5 sm:px-6 lg:px-8">
@@ -253,8 +359,18 @@ function EditorContent() {
               </span>
             </div>
 
-            {/* Right: Gabarit standard button */}
+            {/* Right: Actions */}
             <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setShowBibleImportModal(true)}
+                title="Importer un passage depuis Bibles"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
+              >
+                <BookOpen className="size-3.5 text-rdv-green" />
+                <span>Bibles</span>
+              </button>
+
               <button
                 type="button"
                 onClick={handleDuplicateLayout}
@@ -298,7 +414,7 @@ function EditorContent() {
               Les 4 étapes de la méditation quotidienne
             </h2>
             <span className="text-xs text-muted-foreground">
-              Gabarit interactif 4 étapes • Glisser pour réorganiser
+              Gabarit interactif 4 étapes · Passerelle active vers le livre papier
             </span>
           </div>
 
@@ -322,9 +438,12 @@ function EditorContent() {
                 onUpdateBlock={(blockId, val) =>
                   handleUpdateBlock(step.id, blockId, val)
                 }
+                onUpdatePageNumber={(blockId, page) =>
+                  handleUpdatePageNumber(step.id, blockId, page)
+                }
                 onDeleteBlock={(blockId) => handleDeleteBlock(step.id, blockId)}
                 onMoveBlockUp={(blockIdx) => handleMoveBlockUp(step.id, blockIdx)}
-                onMoveBlockDown={(blockIdx) => handleMoveBlockDown(step.id, blockIdx)}
+                onMoveDown={(blockIdx) => handleMoveBlockDown(step.id, blockIdx)}
               />
             ))}
           </div>
