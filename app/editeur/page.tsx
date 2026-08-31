@@ -201,7 +201,7 @@ export default function Page() {
             {/* Left: Back + Brand Title */}
             <div className="flex items-center gap-3">
               <Link
-                href="/"
+                href="/dashboard"
                 aria-label="Retour aux méditations"
                 className="grid size-8.5 place-items-center rounded-xl border border-border/80 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
