@@ -3,7 +3,6 @@
 import Image from 'next/image'
 import {
   UploadCloud,
-  QrCode,
   Save,
   Send,
   FileCheck,
@@ -34,33 +33,6 @@ interface EditorTopBandProps {
   onPublish: () => void
 }
 
-function QrMiniPreview() {
-  const cells = [
-    1, 1, 1, 1, 1, 0, 1, 1, 1, 1,
-    1, 0, 0, 0, 1, 0, 1, 0, 0, 1,
-    1, 0, 1, 0, 1, 1, 0, 1, 0, 1,
-    1, 0, 1, 0, 1, 0, 1, 0, 0, 1,
-    1, 1, 1, 1, 1, 0, 1, 1, 1, 1,
-    0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
-    1, 0, 1, 1, 0, 1, 1, 0, 1, 1,
-    1, 1, 0, 1, 1, 0, 1, 1, 0, 1,
-    1, 0, 0, 0, 1, 1, 0, 1, 0, 0,
-    1, 1, 1, 1, 1, 0, 1, 1, 1, 1,
-  ]
-
-  return (
-    <div className="grid size-full grid-cols-10 gap-0.5 p-1">
-      {cells.map((c, i) => (
-        <span
-          key={i}
-          className={c ? 'rounded-[0.5px] bg-[#1F2A1B]' : 'bg-transparent'}
-          aria-hidden
-        />
-      ))}
-    </div>
-  )
-}
-
 export function EditorTopBand({
   title,
   teaser,
@@ -83,7 +55,7 @@ export function EditorTopBand({
   return (
     <div className="rounded-3xl border border-border/80 bg-card p-4 sm:p-5 shadow-[0_2px_8px_rgba(31,42,27,0.04)]">
       <div className="flex flex-col xl:flex-row items-stretch gap-4 xl:gap-5">
-        {/* AREA 1: LEFT (~28-30% - Compact title & shorter teaser) */}
+        {/* AREA 1: LEFT (~30% - Compact title & shorter teaser) */}
         <div className="flex w-full xl:w-[320px] xl:max-w-[340px] shrink-0 flex-col justify-between space-y-2.5">
           {/* Title */}
           <div>
@@ -146,57 +118,34 @@ export function EditorTopBand({
           />
         </div>
 
-        {/* AREA 3: RIGHT (Expanded Media space + Actions - takes remaining flex-1 space) */}
+        {/* AREA 3: RIGHT (Expanded Image à la une + Action buttons - Clean without QR) */}
         <div className="flex flex-1 min-w-[320px] flex-col justify-between gap-3">
-          {/* Top Row: Generous Image à la une + QR Preview */}
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-            {/* Image à la une (Larger & more prominent) */}
-            <div
-              onClick={onOpenImageModal}
-              title="Modifier l'image à la une"
-              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-muted/40 transition-all hover:border-rdv-green/50 hover:shadow-md sm:col-span-7"
-            >
-              <Image
-                src={featuredImage || '/meditation-featured.png'}
-                alt="Image à la une"
-                width={300}
-                height={150}
-                className="h-24 w-full object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-card/95 px-2.5 py-1.5 text-xs font-bold text-foreground shadow-xs">
-                  <UploadCloud className="size-3.5 text-rdv-green" />
-                  Remplacer l&apos;image
-                </span>
-              </div>
-              <div className="absolute bottom-1.5 left-2 flex items-center gap-1 rounded-md bg-black/60 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-xs">
-                <ImageIcon className="size-3" />
-                <span>Image à la une (16:9)</span>
-              </div>
+          {/* Top: Full Image à la une banner */}
+          <div
+            onClick={onOpenImageModal}
+            title="Modifier l'image à la une"
+            className="group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-muted/40 transition-all hover:border-rdv-green/50 hover:shadow-md h-24 sm:h-28 w-full"
+          >
+            <Image
+              src={featuredImage || '/meditation-featured.png'}
+              alt="Image à la une"
+              width={600}
+              height={200}
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-card/95 px-3 py-1.5 text-xs font-bold text-foreground shadow-xs">
+                <UploadCloud className="size-3.5 text-rdv-green" />
+                Remplacer l&apos;image à la une
+              </span>
             </div>
-
-            {/* QR Code Preview Box */}
-            <div
-              onClick={onOpenPreview}
-              title="Scanner ou cliquer pour prévisualiser sur smartphone"
-              className="group flex cursor-pointer items-center gap-3 rounded-2xl border border-border/80 bg-background/80 p-2.5 transition-all hover:border-rdv-green/40 hover:bg-rdv-green-soft/40 sm:col-span-5"
-            >
-              <div className="size-16 shrink-0 rounded-xl border border-border/80 bg-card shadow-2xs">
-                <QrMiniPreview />
-              </div>
-              <div className="min-w-0 leading-tight">
-                <p className="flex items-center gap-1 text-xs font-bold text-foreground group-hover:text-rdv-green">
-                  <QrCode className="size-3.5 text-rdv-green" />
-                  Prévisualiser
-                </p>
-                <p className="mt-1 text-[10px] leading-tight text-muted-foreground">
-                  Scanner pour voir sur l&apos;application mobile RDV
-                </p>
-              </div>
+            <div className="absolute bottom-2 left-2.5 flex items-center gap-1.5 rounded-lg bg-black/60 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
+              <ImageIcon className="size-3.5" />
+              <span>Image à la une (16:9)</span>
             </div>
           </div>
 
-          {/* Bottom Row: Actions Buttons + Status */}
+          {/* Bottom: Action Buttons + Status Pill */}
           <div className="flex flex-col sm:flex-row items-center gap-2 pt-1 border-t border-border/40">
             <div className="flex w-full sm:w-auto flex-1 items-center gap-2">
               {/* Enregistrer (Green) */}
