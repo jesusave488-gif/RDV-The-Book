@@ -11,10 +11,11 @@ import {
   HelpCircle,
   CheckCircle2,
   Type,
-  ExternalLink,
   Bookmark,
   Music,
   BookOpen,
+  Quote,
+  Sparkles,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { BlockKind } from '@/lib/meditation'
@@ -55,35 +56,44 @@ export function ContentBlock({
     const el = textareaRef.current
     if (!el) return
     el.style.height = 'auto'
-    el.style.height = `${Math.max(el.scrollHeight, 48)}px`
+    el.style.height = `${Math.max(el.scrollHeight, 46)}px`
   }, [value])
 
   return (
     <div
       className={cn(
-        'group relative rounded-2xl border bg-card p-3.5 transition-all duration-200',
+        'group relative rounded-2xl border transition-all duration-300',
         isFocused
-          ? 'border-rdv-green/60 shadow-[0_4px_16px_rgba(63,138,46,0.12)] ring-2 ring-rdv-green/20'
-          : 'border-border/80 shadow-[0_1px_3px_rgba(31,42,27,0.03)] hover:border-border hover:shadow-[0_2px_8px_rgba(31,42,27,0.06)]',
-        kind === 'book-bridge' && 'bg-amber-50/30 border-amber-200/80',
+          ? 'border-rdv-green/70 bg-card shadow-[0_8px_24px_rgba(63,138,46,0.14)] ring-2 ring-rdv-green/20'
+          : 'border-border/70 bg-card/90 shadow-[0_2px_8px_rgba(31,42,27,0.03)] hover:border-border hover:shadow-[0_4px_16px_rgba(31,42,27,0.06)] hover:bg-card',
+        kind === 'book-bridge' &&
+          'border-amber-300/80 bg-gradient-to-br from-amber-50/80 via-white to-amber-50/40 shadow-[0_4px_20px_rgba(245,158,11,0.08)]',
+        kind === 'bible' &&
+          'border-emerald-200/80 bg-gradient-to-br from-emerald-50/60 via-white to-emerald-50/30',
+        kind === 'audio' &&
+          'border-rose-200/80 bg-gradient-to-br from-rose-50/60 via-white to-rose-50/30',
+        kind === 'question' &&
+          'border-blue-200/80 bg-gradient-to-br from-blue-50/60 via-white to-blue-50/30',
+        kind === 'exercice' &&
+          'border-orange-200/80 bg-gradient-to-br from-orange-50/60 via-white to-orange-50/30',
       )}
     >
-      {/* Header of Block: Kind badge & controls */}
-      <div className="mb-2 flex items-center justify-between gap-2">
+      {/* Top Header of Block */}
+      <div className="flex items-center justify-between gap-2 px-3.5 pt-3 pb-1.5">
         <span
           className={cn(
-            'inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 text-[11px] font-bold tracking-tight',
-            kind === 'bible' && 'bg-[#E8F2E2] text-[#3F8A2E]',
-            kind === 'question' && 'bg-[#E4EEFB] text-[#2F74C0]',
-            kind === 'exercice' && 'bg-[#FDEADD] text-[#E8631A]',
-            kind === 'book-bridge' && 'bg-amber-100 text-amber-900 font-black',
-            kind === 'audio' && 'bg-rose-50 text-[#D1477A]',
-            kind === 'media' && 'bg-purple-50 text-purple-700',
+            'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-extrabold tracking-tight uppercase shadow-2xs',
+            kind === 'bible' && 'bg-emerald-100/90 text-emerald-800',
+            kind === 'question' && 'bg-blue-100/90 text-blue-800',
+            kind === 'exercice' && 'bg-orange-100/90 text-orange-800',
+            kind === 'book-bridge' && 'bg-amber-200/80 text-amber-950 font-black',
+            kind === 'audio' && 'bg-rose-100/90 text-[#D1477A]',
+            kind === 'media' && 'bg-purple-100/90 text-purple-800',
             kind === 'text' && 'bg-muted text-muted-foreground',
           )}
         >
-          <IconComponent className="size-3.5" aria-hidden />
-          {meta.label}
+          <IconComponent className="size-3" aria-hidden />
+          <span>{meta.label}</span>
         </span>
 
         {/* Action icons (reorder, delete) */}
@@ -92,8 +102,8 @@ export function ContentBlock({
             <button
               type="button"
               onClick={onMoveUp}
-              title="Monter le bloc"
-              className="grid size-6 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              title="Monter"
+              className="grid size-6 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <ChevronUp className="size-3.5" aria-hidden />
             </button>
@@ -103,8 +113,8 @@ export function ContentBlock({
             <button
               type="button"
               onClick={onMoveDown}
-              title="Descendre le bloc"
-              className="grid size-6 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              title="Descendre"
+              className="grid size-6 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <ChevronDown className="size-3.5" aria-hidden />
             </button>
@@ -112,7 +122,7 @@ export function ContentBlock({
 
           <span
             title="Glisser pour réorganiser"
-            className="grid size-6 cursor-grab place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted active:cursor-grabbing"
+            className="grid size-6 cursor-grab place-items-center rounded-lg text-muted-foreground hover:bg-muted active:cursor-grabbing"
           >
             <GripVertical className="size-3.5" aria-hidden />
           </span>
@@ -120,36 +130,75 @@ export function ContentBlock({
           <button
             type="button"
             onClick={onDelete}
-            title="Supprimer ce bloc"
-            className="grid size-6 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+            title="Supprimer"
+            className="grid size-6 place-items-center rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
           >
             <Trash2 className="size-3.5" aria-hidden />
           </button>
         </div>
       </div>
 
-      {/* Editor Content Area */}
-      {kind === 'book-bridge' ? (
-        /* SPECIAL BOOK BRIDGE BLOCK (Bridge to RDV The Book) */
-        <div className="space-y-2 rounded-xl border border-amber-300/80 bg-amber-50/60 p-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-900">
-              <BookOpen className="size-3.5 text-amber-700" />
-              <span>Repère Guide Papier :</span>
+      {/* Internal Content Area */}
+      <div className="p-3 pt-0">
+        {kind === 'book-bridge' ? (
+          /* PASSERELLE ÉDITORIALE VERS LE LIVRE (Format Marque-page d'Or) */
+          <div className="rounded-xl border border-amber-300/80 bg-white/95 p-3.5 shadow-2xs space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-2">
+              <div className="flex items-center gap-2">
+                <span className="grid size-6 place-items-center rounded-lg bg-amber-100 text-amber-800">
+                  <Bookmark className="size-3.5" />
+                </span>
+                <span className="text-xs font-black text-amber-950">
+                  Repère Guide Papier :
+                </span>
+              </div>
+              <input
+                type="text"
+                defaultValue={pageNumber}
+                onChange={(e) => onPageNumberChange?.(e.target.value)}
+                placeholder="Ex : Page 248 · Méditation du 31 août"
+                className="h-7 rounded-lg border border-amber-200 bg-amber-50/70 px-2.5 text-xs font-bold text-amber-950 outline-none focus:border-amber-500 focus:bg-white"
+              />
             </div>
-            <input
-              type="text"
-              defaultValue={pageNumber}
-              onChange={(e) => onPageNumberChange?.(e.target.value)}
-              placeholder="Ex : Page 248 · Méditation du 31 août"
-              className="h-7 w-52 rounded-md border border-amber-300/80 bg-white/90 px-2 text-[11px] font-bold text-amber-900 outline-none focus:ring-1 focus:ring-amber-500"
-            />
-          </div>
 
-          <div>
-            <label className="block text-[10.5px] font-semibold text-amber-800 mb-1">
-              Phrase d&apos;amorce / invitation à lire le commentaire dans le livre :
-            </label>
+            <div>
+              <label className="block text-[10.5px] font-bold text-amber-900 mb-1">
+                Amorce / Invitation à ouvrir le livre papier :
+              </label>
+              <textarea
+                ref={textareaRef}
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+                onFocus={() => setIsFocused(true)}
+                onBlur={() => setIsFocused(false)}
+                placeholder={meta.placeholder}
+                rows={2}
+                className="w-full resize-none rounded-lg border border-amber-200/80 bg-white p-2.5 text-xs font-medium leading-relaxed text-amber-950 outline-none focus:ring-2 focus:ring-amber-400/30"
+              />
+            </div>
+
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold text-amber-700">
+              <Sparkles className="size-3 shrink-0 text-amber-600" />
+              <span>
+                L&apos;application invite le jeune à lire le commentaire approfondi dans son livre.
+              </span>
+            </div>
+          </div>
+        ) : kind === 'audio' ? (
+          /* BLOC AUDIO & TEMPS DE SILENCE */
+          <div className="rounded-xl border border-rose-200/80 bg-white/95 p-3 shadow-2xs space-y-2">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#D1477A]">
+                <Music className="size-4" />
+                <span>Silence guidé & Chant d&apos;ambiance</span>
+              </div>
+              {/* Mini visualizer animation bars */}
+              <div className="flex items-end gap-1 h-3.5">
+                <span className="w-1 bg-[#D1477A] rounded-full h-2 animate-pulse" />
+                <span className="w-1 bg-[#D1477A] rounded-full h-3.5 animate-pulse delay-75" />
+                <span className="w-1 bg-[#D1477A] rounded-full h-2.5 animate-pulse delay-150" />
+              </div>
+            </div>
             <textarea
               ref={textareaRef}
               value={value}
@@ -158,66 +207,87 @@ export function ContentBlock({
               onBlur={() => setIsFocused(false)}
               placeholder={meta.placeholder}
               rows={2}
-              className="w-full resize-none rounded-lg border border-amber-200/80 bg-white/95 p-2 text-xs font-medium leading-relaxed text-amber-950 outline-none focus:ring-1 focus:ring-amber-500"
+              className="w-full resize-none rounded-lg border border-rose-100 bg-rose-50/40 p-2.5 text-xs font-medium text-foreground outline-none focus:border-[#D1477A]"
             />
           </div>
-          <p className="text-[10px] text-amber-700 italic">
-            💡 L&apos;application invite le jeune à ouvrir son guide pour lire le commentaire approfondi des auteurs.
-          </p>
-        </div>
-      ) : kind === 'audio' ? (
-        /* AUDIO / SILENCE BLOCK */
-        <div className="rounded-xl border-l-4 border-[#D1477A] bg-[#FCE7EF]/50 p-3 space-y-1.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#D1477A]">
-            <Music className="size-3.5" />
-            <span>Silence guidé ou Chant d&apos;adoration</span>
+        ) : kind === 'bible' ? (
+          /* BLOC CITATION BIBLIQUE */
+          <div className="relative rounded-xl border border-emerald-200/80 bg-white/95 p-3.5 shadow-2xs">
+            <Quote className="absolute right-3 top-3 size-5 text-emerald-200/60 pointer-events-none" />
+            <textarea
+              ref={textareaRef}
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setIsFocused(false)}
+              placeholder={meta.placeholder}
+              rows={2}
+              className="w-full resize-none bg-transparent text-xs sm:text-[13px] font-serif font-semibold italic leading-relaxed text-emerald-950 outline-none placeholder:font-sans placeholder:not-italic placeholder:text-muted-foreground/50"
+            />
           </div>
-          <textarea
-            ref={textareaRef}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
-            placeholder={meta.placeholder}
-            rows={2}
-            className="w-full resize-none bg-transparent text-xs font-medium text-foreground outline-none placeholder:text-muted-foreground/50"
-          />
-        </div>
-      ) : kind === 'media' ? (
-        <div className="space-y-2.5">
-          {value && value.startsWith('http') ? (
-            <div className="relative overflow-hidden rounded-xl border border-border bg-muted">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={value}
-                alt="Illustration du bloc"
-                className="h-36 w-full object-cover"
-                onError={(e) => {
-                  ;(e.target as HTMLElement).style.display = 'none'
-                }}
-              />
+        ) : kind === 'question' ? (
+          /* BLOC QUESTION JOURNAL */
+          <div className="rounded-xl border border-blue-200/80 bg-white/95 p-3.5 shadow-2xs">
+            <textarea
+              ref={textareaRef}
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setIsFocused(false)}
+              placeholder={meta.placeholder}
+              rows={2}
+              className="w-full resize-none bg-transparent text-xs sm:text-[13px] font-semibold leading-relaxed text-blue-950 outline-none placeholder:font-normal placeholder:text-muted-foreground/50"
+            />
+          </div>
+        ) : kind === 'exercice' ? (
+          /* BLOC DÉFI CONCRET DU JOUR */
+          <div className="rounded-xl border border-orange-200/80 bg-white/95 p-3.5 shadow-2xs space-y-1.5">
+            <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#E8631A]">
+              <CheckCircle2 className="size-3.5" />
+              <span>Action concrète (Rappel de 14h dans l&apos;app)</span>
             </div>
-          ) : (
-            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background/60 px-3 py-4 text-center">
-              <ImageIcon className="mb-1 size-5 text-muted-foreground/60" aria-hidden />
-              <p className="text-xs font-medium text-muted-foreground">
-                Illustration visuelle / Média
-              </p>
-            </div>
-          )}
-
-          <input
-            type="text"
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
-            placeholder="URL de l'image (ex: https://...)"
-            className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-rdv-green focus:ring-2 focus:ring-rdv-green/20"
-          />
-        </div>
-      ) : kind === 'bible' ? (
-        <div className="rounded-xl border-l-4 border-step-bible bg-[#F2F7EF] p-3">
+            <textarea
+              ref={textareaRef}
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setIsFocused(false)}
+              placeholder={meta.placeholder}
+              rows={2}
+              className="w-full resize-none bg-transparent text-xs sm:text-[13px] font-semibold leading-relaxed text-orange-950 outline-none placeholder:font-normal placeholder:text-muted-foreground/50"
+            />
+          </div>
+        ) : kind === 'media' ? (
+          <div className="space-y-2 rounded-xl border border-purple-200/80 bg-white/95 p-3 shadow-2xs">
+            {value && value.startsWith('http') ? (
+              <div className="relative overflow-hidden rounded-xl border border-border bg-muted">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={value}
+                  alt="Illustration du bloc"
+                  className="h-32 w-full object-cover"
+                  onError={(e) => {
+                    ;(e.target as HTMLElement).style.display = 'none'
+                  }}
+                />
+              </div>
+            ) : (
+              <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background/60 px-3 py-3 text-center">
+                <ImageIcon className="size-4 text-purple-600 mb-1" />
+                <p className="text-xs font-semibold text-purple-900">Illustration 16:9</p>
+              </div>
+            )}
+            <input
+              type="text"
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setIsFocused(false)}
+              placeholder="URL de l'image (ex: https://...)"
+              className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-foreground outline-none focus:border-rdv-green"
+            />
+          </div>
+        ) : (
           <textarea
             ref={textareaRef}
             value={value}
@@ -226,47 +296,10 @@ export function ContentBlock({
             onBlur={() => setIsFocused(false)}
             placeholder={meta.placeholder}
             rows={2}
-            className="w-full resize-none bg-transparent text-[13px] font-medium italic leading-relaxed text-foreground outline-none placeholder:font-normal placeholder:not-italic placeholder:text-muted-foreground/50"
+            className="w-full resize-none bg-transparent text-xs sm:text-[13px] leading-relaxed text-foreground/90 outline-none placeholder:text-muted-foreground/50"
           />
-        </div>
-      ) : kind === 'question' ? (
-        <div className="rounded-xl border-l-4 border-step-meditate bg-[#F3F7FD] p-3">
-          <textarea
-            ref={textareaRef}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
-            placeholder={meta.placeholder}
-            rows={2}
-            className="w-full resize-none bg-transparent text-[13px] font-medium leading-relaxed text-foreground outline-none placeholder:font-normal placeholder:text-muted-foreground/50"
-          />
-        </div>
-      ) : kind === 'exercice' ? (
-        <div className="rounded-xl border-l-4 border-step-live bg-[#FEF6F0] p-3">
-          <textarea
-            ref={textareaRef}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
-            placeholder={meta.placeholder}
-            rows={2}
-            className="w-full resize-none bg-transparent text-[13px] font-medium leading-relaxed text-foreground outline-none placeholder:font-normal placeholder:text-muted-foreground/50"
-          />
-        </div>
-      ) : (
-        <textarea
-          ref={textareaRef}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-          placeholder={meta.placeholder}
-          rows={2}
-          className="w-full resize-none bg-transparent text-[13px] leading-relaxed text-foreground/90 outline-none placeholder:text-muted-foreground/50"
-        />
-      )}
+        )}
+      </div>
     </div>
   )
 }

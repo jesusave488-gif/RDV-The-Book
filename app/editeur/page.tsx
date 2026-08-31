@@ -12,7 +12,9 @@ import {
   BookOpen,
   BookText,
   Sparkles,
-  Download,
+  Columns4,
+  Maximize2,
+  SlidersHorizontal,
 } from 'lucide-react'
 import { EditorTopBand } from '@/components/editor-top-band'
 import { StepColumn } from '@/components/step-column'
@@ -22,6 +24,9 @@ import {
   type Step,
   type BlockKind,
 } from '@/lib/meditation'
+import { cn } from '@/lib/utils'
+
+export type EditorViewMode = 'all' | 'focus'
 
 function EditorContent() {
   const router = useRouter()
@@ -54,6 +59,8 @@ function EditorContent() {
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [showImageModal, setShowImageModal] = useState(false)
   const [showBibleImportModal, setShowBibleImportModal] = useState(false)
+  const [viewMode, setViewMode] = useState<EditorViewMode>('all')
+  const [focusedStepIndex, setFocusedStepIndex] = useState(0)
 
   const publishDate = `${selectedDay} ${selectedMonth.toLowerCase()} ${selectedYear}`
 
@@ -148,7 +155,6 @@ function EditorContent() {
   }
 
   function handleImportBiblePassage(refText: string, content: string) {
-    // Insert into Step 2 (Lis la Bible)
     const bibleStep = steps[1]
     if (bibleStep) {
       updateStep(bibleStep.id, (s) => ({
@@ -196,7 +202,17 @@ function EditorContent() {
   }
 
   return (
-    <div className="min-h-dvh bg-background text-foreground flex flex-col">
+    <div className="relative min-h-dvh bg-background text-foreground flex flex-col overflow-x-hidden">
+      {/* AMBIENT GLOW BACKGROUND (Breathing spiritual atmosphere) */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        {/* Soft green glow top-left */}
+        <div className="absolute -left-[15%] top-[-10%] size-[600px] rounded-full bg-rdv-green/[0.04] blur-[120px]" />
+        {/* Soft warm orange glow top-right */}
+        <div className="absolute -right-[15%] top-[10%] size-[650px] rounded-full bg-rdv-orange/[0.04] blur-[130px]" />
+        {/* Soft blue-sky glow center-bottom */}
+        <div className="absolute left-[30%] bottom-[-10%] size-[700px] rounded-full bg-sky-500/[0.03] blur-[140px]" />
+      </div>
+
       {/* Toast Feedback */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-rdv-green/40 bg-card px-5 py-3.5 text-xs font-semibold text-foreground shadow-2xl animate-in fade-in slide-in-from-bottom-3">
@@ -319,7 +335,7 @@ function EditorContent() {
       )}
 
       {/* FIXED SLIM TOP BAR */}
-      <header className="sticky top-0 z-30 border-b border-border/80 bg-background/95 backdrop-blur-md shadow-2xs">
+      <header className="sticky top-0 z-30 border-b border-border/80 bg-background/90 backdrop-blur-xl shadow-2xs">
         <div className="w-full px-4 py-2.5 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Left: Back + Brand Title */}
@@ -333,39 +349,71 @@ function EditorContent() {
               </Link>
 
               <div className="flex items-center gap-2.5">
-                <span className="grid size-7.5 place-items-center rounded-lg bg-rdv-green text-xs font-black text-white shadow-xs">
+                <span className="grid size-7.5 place-items-center rounded-xl bg-rdv-green text-xs font-black text-white shadow-xs">
                   R
                 </span>
                 <div className="leading-none">
                   <p className="text-xs font-bold text-foreground">RDV The App</p>
-                  <p className="text-[10px] text-muted-foreground">Éditeur de méditation</p>
+                  <p className="text-[10px] text-muted-foreground font-medium">Studio d&apos;édition</p>
                 </div>
               </div>
             </div>
 
-            {/* Center: Live Progress Bar */}
-            <div className="flex items-center gap-2.5 rounded-full border border-border/80 bg-card px-4 py-1 shadow-2xs">
-              <span className="text-[11px] font-semibold text-foreground">
-                {completedSectionsCount} / {totalSectionsCount} sections remplies
+            {/* Center: Live Progress Pill */}
+            <div className="flex items-center gap-2.5 rounded-full border border-border/80 bg-card/90 px-4 py-1.5 shadow-2xs">
+              <span className="text-[11px] font-bold text-foreground">
+                {completedSectionsCount} / {totalSectionsCount} phases prêtes
               </span>
-              <div className="h-2 w-28 overflow-hidden rounded-full bg-muted">
+              <div className="h-2 w-24 overflow-hidden rounded-full bg-muted">
                 <div
                   className="h-full bg-rdv-green transition-all duration-300 rounded-full"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
-              <span className="text-[10.5px] font-bold text-rdv-green">
+              <span className="text-[10.5px] font-extrabold text-rdv-green">
                 ({progressPercent}%)
               </span>
             </div>
 
-            {/* Right: Actions */}
-            <div className="flex items-center gap-2.5">
+            {/* Right: Actions & View Switcher */}
+            <div className="flex items-center gap-2">
+              {/* View Switcher: All 4 vs Focus */}
+              <div className="flex items-center rounded-xl border border-border bg-card p-1 shadow-2xs">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('all')}
+                  title="Vue Panoramique (4 colonnes)"
+                  className={cn(
+                    'flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all',
+                    viewMode === 'all'
+                      ? 'bg-rdv-green text-white shadow-2xs'
+                      : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  <Columns4 className="size-3.5" />
+                  <span className="hidden sm:inline">4 Phases</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('focus')}
+                  title="Mode Focus (Une phase à la fois)"
+                  className={cn(
+                    'flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all',
+                    viewMode === 'focus'
+                      ? 'bg-rdv-green text-white shadow-2xs'
+                      : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  <Maximize2 className="size-3.5" />
+                  <span className="hidden sm:inline">Mode Focus</span>
+                </button>
+              </div>
+
               <button
                 type="button"
                 onClick={() => setShowBibleImportModal(true)}
                 title="Importer un passage depuis Bibles"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 py-1.5 text-xs font-bold text-foreground transition-colors hover:border-rdv-green hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
               >
                 <BookOpen className="size-3.5 text-rdv-green" />
                 <span>Bibles</span>
@@ -375,10 +423,10 @@ function EditorContent() {
                 type="button"
                 onClick={handleDuplicateLayout}
                 title="Réinitialiser au modèle standard 4 étapes"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground shadow-2xs"
               >
                 <Copy className="size-3.5" />
-                <span>Gabarit 4 étapes</span>
+                <span className="hidden md:inline">Gabarit</span>
               </button>
             </div>
           </div>
@@ -407,46 +455,111 @@ function EditorContent() {
           onPublish={handlePublish}
         />
 
-        {/* ZONE 2 — THE 4 STEP COLUMNS (Full width, 4 equal columns spanning 100%) */}
-        <div>
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-bold text-foreground">
-              Les 4 étapes de la méditation quotidienne
-            </h2>
-            <span className="text-xs text-muted-foreground">
-              Gabarit interactif 4 étapes · Passerelle active vers le livre papier
-            </span>
+        {/* ZONE 2 — THE 4 STEP PHASES */}
+        <div className="space-y-3.5">
+          {/* Header of zone with Mode switcher tabs if in Focus mode */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-sm font-extrabold text-foreground sm:text-base">
+                Les 4 phases de la méditation quotidienne
+              </h2>
+              <p className="text-xs text-muted-foreground font-medium">
+                Pédagogie de la Ligue · Accompagnement interactif & Passerelle vers le guide papier
+              </p>
+            </div>
+
+            {/* If focus mode: tabs to switch between phase 1, 2, 3, 4 */}
+            {viewMode === 'focus' && (
+              <div className="flex items-center gap-1.5 rounded-2xl border border-border bg-card p-1 shadow-2xs">
+                {steps.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setFocusedStepIndex(idx)}
+                    className={cn(
+                      'flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all',
+                      focusedStepIndex === idx
+                        ? 'bg-rdv-green text-white shadow-xs'
+                        : 'text-muted-foreground hover:text-foreground',
+                    )}
+                  >
+                    <span>0{idx + 1}</span>
+                    <span className="hidden sm:inline">{s.title}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2 xl:grid-cols-4 items-stretch w-full">
-            {steps.map((step, i) => (
+          {/* VIEW MODE 1: 4 FULL COLUMNS */}
+          {viewMode === 'all' && (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4 items-stretch w-full">
+              {steps.map((step, i) => (
+                <StepColumn
+                  key={step.id}
+                  index={i + 1}
+                  title={step.title}
+                  subtitle={step.subtitle}
+                  icon={step.icon}
+                  headerBg={step.headerBg}
+                  accentText={step.accentText}
+                  accentBorder={step.accentBorder}
+                  badgeBg={step.badgeBg}
+                  blocks={step.blocks}
+                  onTitleChange={(val) =>
+                    updateStep(step.id, (s) => ({ ...s, title: val }))
+                  }
+                  onAddBlock={(kind) => handleAddBlock(step.id, kind)}
+                  onUpdateBlock={(blockId, val) =>
+                    handleUpdateBlock(step.id, blockId, val)
+                  }
+                  onUpdatePageNumber={(blockId, page) =>
+                    handleUpdatePageNumber(step.id, blockId, page)
+                  }
+                  onDeleteBlock={(blockId) => handleDeleteBlock(step.id, blockId)}
+                  onMoveBlockUp={(blockIdx) => handleMoveBlockUp(step.id, blockIdx)}
+                  onMoveDown={(blockIdx) => handleMoveBlockDown(step.id, blockIdx)}
+                />
+              ))}
+            </div>
+          )}
+
+          {/* VIEW MODE 2: SINGLE FOCUS STEP (Expanded max-width canvas) */}
+          {viewMode === 'focus' && (
+            <div className="max-w-3xl mx-auto w-full">
               <StepColumn
-                key={step.id}
-                index={i + 1}
-                title={step.title}
-                subtitle={step.subtitle}
-                icon={step.icon}
-                headerBg={step.headerBg}
-                accentText={step.accentText}
-                accentBorder={step.accentBorder}
-                badgeBg={step.badgeBg}
-                blocks={step.blocks}
+                key={steps[focusedStepIndex].id}
+                index={focusedStepIndex + 1}
+                title={steps[focusedStepIndex].title}
+                subtitle={steps[focusedStepIndex].subtitle}
+                icon={steps[focusedStepIndex].icon}
+                headerBg={steps[focusedStepIndex].headerBg}
+                accentText={steps[focusedStepIndex].accentText}
+                accentBorder={steps[focusedStepIndex].accentBorder}
+                badgeBg={steps[focusedStepIndex].badgeBg}
+                blocks={steps[focusedStepIndex].blocks}
                 onTitleChange={(val) =>
-                  updateStep(step.id, (s) => ({ ...s, title: val }))
+                  updateStep(steps[focusedStepIndex].id, (s) => ({ ...s, title: val }))
                 }
-                onAddBlock={(kind) => handleAddBlock(step.id, kind)}
+                onAddBlock={(kind) => handleAddBlock(steps[focusedStepIndex].id, kind)}
                 onUpdateBlock={(blockId, val) =>
-                  handleUpdateBlock(step.id, blockId, val)
+                  handleUpdateBlock(steps[focusedStepIndex].id, blockId, val)
                 }
                 onUpdatePageNumber={(blockId, page) =>
-                  handleUpdatePageNumber(step.id, blockId, page)
+                  handleUpdatePageNumber(steps[focusedStepIndex].id, blockId, page)
                 }
-                onDeleteBlock={(blockId) => handleDeleteBlock(step.id, blockId)}
-                onMoveBlockUp={(blockIdx) => handleMoveBlockUp(step.id, blockIdx)}
-                onMoveDown={(blockIdx) => handleMoveBlockDown(step.id, blockIdx)}
+                onDeleteBlock={(blockId) =>
+                  handleDeleteBlock(steps[focusedStepIndex].id, blockId)
+                }
+                onMoveBlockUp={(blockIdx) =>
+                  handleMoveBlockUp(steps[focusedStepIndex].id, blockIdx)
+                }
+                onMoveDown={(blockIdx) =>
+                  handleMoveBlockDown(steps[focusedStepIndex].id, blockIdx)
+                }
               />
-            ))}
-          </div>
+            </div>
+          )}
         </div>
       </main>
     </div>
@@ -458,7 +571,7 @@ export default function Page() {
     <Suspense
       fallback={
         <div className="min-h-dvh flex items-center justify-center bg-background text-sm font-semibold text-muted-foreground">
-          Chargement de l&apos;éditeur…
+          Chargement du studio d&apos;édition…
         </div>
       }
     >
