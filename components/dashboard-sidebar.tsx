@@ -21,7 +21,7 @@ type NavItem = {
 const navItems: NavItem[] = [
   { label: 'Méditations', href: '/dashboard', icon: BookMarked },
   { label: 'Médias', href: '/medias', icon: ImageIcon },
-  { label: 'Bibles', href: '#', icon: BookOpen },
+  { label: 'Bibles', href: '/bibles', icon: BookOpen },
   { label: 'Statistiques', href: '#', icon: BarChart3 },
   { label: 'Paramètres', href: '#', icon: Settings },
 ]
