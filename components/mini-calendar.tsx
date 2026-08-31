@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -24,7 +23,7 @@ export function MiniCalendar({
   onSelectDate,
 }: MiniCalendarProps) {
   return (
-    <div className="flex h-full w-full flex-col justify-between rounded-2xl border border-border/80 bg-card p-3 shadow-[0_1px_3px_rgba(31,42,27,0.04)]">
+    <div className="flex h-full w-full flex-col justify-between rounded-2xl border border-border/80 bg-background/60 p-3 shadow-2xs">
       {/* Calendar Header */}
       <div className="mb-1.5 flex items-center justify-between">
         <div className="flex items-center gap-1.5">
@@ -60,7 +59,7 @@ export function MiniCalendar({
       {/* Weekdays */}
       <div className="grid grid-cols-7 gap-1 text-center border-b border-border/40 pb-1">
         {DAYS_OF_WEEK.map((d, i) => (
-          <span key={i} className="text-[10px] font-bold text-muted-foreground/70">
+          <span key={i} className="text-[9.5px] font-bold text-muted-foreground/70">
             {d}
           </span>
         ))}
@@ -70,7 +69,7 @@ export function MiniCalendar({
       <div className="grid grid-cols-7 gap-1 py-1">
         {/* Empty slots for offset */}
         {Array.from({ length: START_OFFSET }).map((_, i) => (
-          <span key={`empty-${i}`} className="h-6 w-full" />
+          <span key={`empty-${i}`} className="h-5.5 w-full" />
         ))}
 
         {AUG_2026_DAYS.map((day) => {
@@ -83,7 +82,7 @@ export function MiniCalendar({
               type="button"
               onClick={() => onSelectDate(day, selectedMonth, selectedYear)}
               className={cn(
-                'flex h-6 w-full items-center justify-center rounded-md text-[11px] font-semibold transition-all',
+                'flex h-5.5 w-full items-center justify-center rounded-md text-[10.5px] font-semibold transition-all',
                 isSelected
                   ? 'bg-rdv-green font-bold text-white shadow-xs scale-105'
                   : 'text-foreground/80 hover:bg-rdv-green-soft hover:text-rdv-green',
@@ -96,11 +95,18 @@ export function MiniCalendar({
         })}
       </div>
 
-      {/* Footer hint */}
-      <div className="flex items-center justify-between border-t border-border/50 pt-1 text-[10px] text-muted-foreground">
-        <span>Publication</span>
-        <span className="font-bold text-foreground">
-          {selectedDay} {selectedMonth.toLowerCase()} {selectedYear}
+      {/* Below the calendar: Publication date & Brouillon status pill */}
+      <div className="flex items-center justify-between border-t border-border/50 pt-1.5 text-[10.5px]">
+        <div className="flex items-center gap-1 text-muted-foreground font-medium">
+          <span>Publication :</span>
+          <span className="font-bold text-foreground">
+            {selectedDay} {selectedMonth.toLowerCase()} {selectedYear}
+          </span>
+        </div>
+
+        <span className="inline-flex items-center gap-1 rounded-full bg-rdv-orange-soft px-2 py-0.5 text-[10px] font-bold text-rdv-orange">
+          <span className="size-1.5 rounded-full bg-rdv-orange animate-pulse" />
+          Brouillon
         </span>
       </div>
     </div>

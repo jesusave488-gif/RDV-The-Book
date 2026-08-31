@@ -5,36 +5,21 @@ import Image from 'next/image'
 import Link from 'next/link'
 import {
   ChevronLeft,
-  Pencil,
-  Eye,
   Copy,
   CheckCircle2,
-  Calendar,
-  ChevronRight,
   UploadCloud,
-  Save,
-  Send,
-  Sparkles,
-  Check,
-  ImageIcon,
   X,
-  FileText,
 } from 'lucide-react'
 import { EditorTopBand } from '@/components/editor-top-band'
 import { StepColumn } from '@/components/step-column'
-import { MeditationPreview } from '@/components/meditation-preview'
 import {
   createStandard4Steps,
   uid,
   type Step,
   type BlockKind,
 } from '@/lib/meditation'
-import { cn } from '@/lib/utils'
-
-type ViewMode = 'edit' | 'preview'
 
 export default function Page() {
-  const [view, setView] = useState<ViewMode>('edit')
   const [title, setTitle] = useState('Choix radical')
   const [teaser, setTeaser] = useState(
     'Quel est le choix le plus radical que tu aies fait récemment ? Suivre Jésus, c’est parfois tout laisser…',
@@ -250,135 +235,83 @@ export default function Page() {
               </span>
             </div>
 
-            {/* Right: Actions */}
+            {/* Right: Gabarit standard button */}
             <div className="flex items-center gap-2.5">
-              {/* Duplicate layout */}
               <button
                 type="button"
                 onClick={handleDuplicateLayout}
                 title="Réinitialiser au modèle standard 4 étapes"
-                className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
               >
                 <Copy className="size-3.5" />
                 <span>Gabarit 4 étapes</span>
               </button>
-
-              {/* Edit / Preview segmented toggle */}
-              <div className="flex items-center rounded-xl border border-border bg-muted/60 p-0.5">
-                <button
-                  type="button"
-                  onClick={() => setView('edit')}
-                  className={cn(
-                    'inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors',
-                    view === 'edit'
-                      ? 'bg-card text-foreground shadow-xs'
-                      : 'text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  <Pencil className="size-3" />
-                  Éditeur
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setView('preview')}
-                  className={cn(
-                    'inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors',
-                    view === 'preview'
-                      ? 'bg-card text-foreground shadow-xs'
-                      : 'text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  <Eye className="size-3" />
-                  Aperçu
-                </button>
-              </div>
             </div>
           </div>
         </div>
       </header>
 
-      {/* BODY CONTENT */}
-      {view === 'preview' ? (
-        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-8 sm:px-6">
-          <div className="mb-6 text-center">
-            <h2 className="text-lg font-bold text-foreground">
-              Aperçu Mobile de la méditation dans RDV The App
+      {/* MAIN BODY CONTENT */}
+      <main className="w-full flex-1 px-4 py-5 sm:px-6 lg:px-8 space-y-6">
+        {/* ZONE 1 — TOP BAND (Full width, horizontal row with 3 balanced areas) */}
+        <EditorTopBand
+          title={title}
+          teaser={teaser}
+          publishDate={publishDate}
+          selectedDay={selectedDay}
+          selectedMonth={selectedMonth}
+          selectedYear={selectedYear}
+          featuredImage={featuredImage}
+          totalWords={totalWords}
+          onTitleChange={setTitle}
+          onTeaserChange={setTeaser}
+          onSelectDate={handleDateChange}
+          onImageChange={setFeaturedImage}
+          onOpenImageModal={() => setShowImageModal(true)}
+          onSave={handleSave}
+          onSaveAndClose={handleSaveAndClose}
+          onPublish={handlePublish}
+        />
+
+        {/* ZONE 2 — THE 4 STEP COLUMNS (Full width, 4 equal columns spanning 100%) */}
+        <div>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-sm font-bold text-foreground">
+              Les 4 étapes de la méditation quotidienne
             </h2>
-            <p className="text-xs text-muted-foreground mt-1">
-              Rendu final interactif visible par les jeunes chrétiens.
-            </p>
+            <span className="text-xs text-muted-foreground">
+              Gabarit interactif 4 étapes • Glisser pour réorganiser
+            </span>
           </div>
-          <MeditationPreview
-            title={title}
-            teaser={teaser}
-            steps={steps}
-            publishDate={publishDate}
-            featuredImage={featuredImage}
-          />
-        </main>
-      ) : (
-        <main className="w-full flex-1 px-4 py-5 sm:px-6 lg:px-8 space-y-6">
-          {/* ZONE 1 — TOP BAND (Full width, horizontal row with 3 areas) */}
-          <EditorTopBand
-            title={title}
-            teaser={teaser}
-            publishDate={publishDate}
-            selectedDay={selectedDay}
-            selectedMonth={selectedMonth}
-            selectedYear={selectedYear}
-            featuredImage={featuredImage}
-            totalWords={totalWords}
-            onTitleChange={setTitle}
-            onTeaserChange={setTeaser}
-            onSelectDate={handleDateChange}
-            onImageChange={setFeaturedImage}
-            onOpenImageModal={() => setShowImageModal(true)}
-            onOpenPreview={() => setView('preview')}
-            onSave={handleSave}
-            onSaveAndClose={handleSaveAndClose}
-            onPublish={handlePublish}
-          />
 
-          {/* ZONE 2 — THE 4 STEP COLUMNS (Full width, 4 equal columns spanning 100%) */}
-          <div>
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-sm font-bold text-foreground">
-                Les 4 étapes de la méditation quotidienne
-              </h2>
-              <span className="text-xs text-muted-foreground">
-                Gabarit interactif 4 étapes • Glisser pour réorganiser
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2 xl:grid-cols-4 items-stretch w-full">
-              {steps.map((step, i) => (
-                <StepColumn
-                  key={step.id}
-                  index={i + 1}
-                  title={step.title}
-                  subtitle={step.subtitle}
-                  icon={step.icon}
-                  headerBg={step.headerBg}
-                  accentText={step.accentText}
-                  accentBorder={step.accentBorder}
-                  badgeBg={step.badgeBg}
-                  blocks={step.blocks}
-                  onTitleChange={(val) =>
-                    updateStep(step.id, (s) => ({ ...s, title: val }))
-                  }
-                  onAddBlock={(kind) => handleAddBlock(step.id, kind)}
-                  onUpdateBlock={(blockId, val) =>
-                    handleUpdateBlock(step.id, blockId, val)
-                  }
-                  onDeleteBlock={(blockId) => handleDeleteBlock(step.id, blockId)}
-                  onMoveBlockUp={(blockIdx) => handleMoveBlockUp(step.id, blockIdx)}
-                  onMoveBlockDown={(blockIdx) => handleMoveBlockDown(step.id, blockIdx)}
-                />
-              ))}
-            </div>
+          <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2 xl:grid-cols-4 items-stretch w-full">
+            {steps.map((step, i) => (
+              <StepColumn
+                key={step.id}
+                index={i + 1}
+                title={step.title}
+                subtitle={step.subtitle}
+                icon={step.icon}
+                headerBg={step.headerBg}
+                accentText={step.accentText}
+                accentBorder={step.accentBorder}
+                badgeBg={step.badgeBg}
+                blocks={step.blocks}
+                onTitleChange={(val) =>
+                  updateStep(step.id, (s) => ({ ...s, title: val }))
+                }
+                onAddBlock={(kind) => handleAddBlock(step.id, kind)}
+                onUpdateBlock={(blockId, val) =>
+                  handleUpdateBlock(step.id, blockId, val)
+                }
+                onDeleteBlock={(blockId) => handleDeleteBlock(step.id, blockId)}
+                onMoveBlockUp={(blockIdx) => handleMoveBlockUp(step.id, blockIdx)}
+                onMoveBlockDown={(blockIdx) => handleMoveBlockDown(step.id, blockIdx)}
+              />
+            ))}
           </div>
-        </main>
-      )}
+        </div>
+      </main>
     </div>
   )
 }
