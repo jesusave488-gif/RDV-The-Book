@@ -64,35 +64,42 @@ export default function LandingPage() {
       </header>
 
       {/* HERO SECTION WITH BOLD EDITORIAL IMPACT & MOTION */}
-      <section className="relative isolate overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-28 lg:pt-24 lg:pb-32 border-b border-border/60">
-        {/* Pastoral Background Texture & Organic Floating Color Shapes */}
+      <section className="relative isolate overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-border/60 bg-[#F7F9F5]">
+        {/* Soft Pastoral Background Texture on Right & Organic Ambient Atmosphere */}
         <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-          <Image
-            src="/hero-pastoral-bg.jpg"
-            alt="Berger avec son troupeau dans un paysage pastoral verdoyant"
-            fill
-            priority
-            className="object-cover object-center scale-105 filter blur-[2px] opacity-90"
-          />
-          {/* Light readability overlay with left-to-right gradient */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(to right, rgba(247, 249, 245, 0.94) 0%, rgba(247, 249, 245, 0.86) 48%, rgba(247, 249, 245, 0.52) 100%)',
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#f7f9f5]/50 via-transparent to-[#f7f9f5]" />
+          {/* Landscape image restricted to the right side behind phone with soft fade */}
+          <div className="absolute inset-y-0 right-0 w-full lg:w-3/5 xl:w-7/12 overflow-hidden">
+            <Image
+              src="/hero-pastoral-bg.jpg"
+              alt="Berger avec son troupeau dans un paysage pastoral verdoyant"
+              fill
+              priority
+              className="object-cover object-center scale-105 filter blur-[1px] opacity-75 lg:opacity-85"
+            />
+            {/* Smooth left-to-right fade overlay so the left side seamlessly transitions to #F7F9F5 */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(to right, #F7F9F5 0%, rgba(247, 249, 245, 0.85) 20%, rgba(247, 249, 245, 0.25) 60%, rgba(247, 249, 245, 0.45) 100%)',
+              }}
+            />
+            {/* Top & bottom soft edge feathering into #F7F9F5 */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#F7F9F5] via-transparent to-[#F7F9F5]" />
+          </div>
 
-          {/* Organic floating color shapes for depth */}
-          <div className="absolute top-1/4 left-1/12 w-96 h-96 bg-rdv-green-soft/70 rounded-full blur-3xl animate-drift-slow pointer-events-none" />
-          <div className="absolute bottom-1/4 right-1/4 w-[28rem] h-[28rem] bg-rdv-orange-soft/60 rounded-full blur-3xl animate-drift-slow pointer-events-none" />
+          {/* Left side guaranteed pure soft-white base overlay for optimal text contrast */}
+          <div className="absolute inset-y-0 left-0 w-full lg:w-1/2 bg-[#F7F9F5] lg:bg-transparent pointer-events-none" />
+
+          {/* Organic floating color shapes for warm depth behind phone */}
+          <div className="absolute top-1/4 right-1/12 w-96 h-96 bg-rdv-green-soft/70 rounded-full blur-3xl animate-drift-slow pointer-events-none" />
+          <div className="absolute bottom-1/4 right-1/4 w-[26rem] h-[26rem] bg-rdv-orange-soft/60 rounded-full blur-3xl animate-drift-slow pointer-events-none" />
         </div>
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            {/* Left Content Column */}
-            <div className="lg:col-span-7 space-y-7 text-left">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+            {/* Left Content Column - Elevated headline block & balanced rhythm */}
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left">
               {/* Top Serif-Italic Label */}
               <div className="inline-flex items-center gap-2 text-sm sm:text-base font-serif italic text-rdv-green font-semibold">
                 <span className="size-1.5 rounded-full bg-rdv-green animate-ping" />
@@ -100,7 +107,7 @@ export default function LandingPage() {
               </div>
 
               {/* Massive Headline */}
-              <h1 className="text-4xl sm:text-6xl lg:text-[68px] xl:text-[76px] font-black tracking-[-0.035em] text-[#14331E] leading-[1.04]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[62px] xl:text-[70px] font-black tracking-[-0.035em] text-[#14331E] leading-[1.05]">
                 Donnez vie à la méditation{' '}
                 <span className="font-serif italic font-semibold text-rdv-green inline-block">
                   de chaque jour
@@ -108,16 +115,16 @@ export default function LandingPage() {
               </h1>
 
               {/* Confident Short Paragraph */}
-              <p className="text-base sm:text-lg lg:text-xl text-[#344630] leading-relaxed max-w-xl font-normal">
+              <p className="text-base sm:text-lg text-[#344630] leading-relaxed max-w-xl font-normal">
                 Ici, l&apos;équipe compose, programme et publie la méditation quotidienne qui
                 accompagne des milliers de jeunes à travers l&apos;Afrique francophone.
               </p>
 
               {/* Call to actions */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <Link
                   href="/connexion"
-                  className="group inline-flex h-13 items-center justify-center gap-3 rounded-full bg-rdv-green px-8 text-sm sm:text-base font-bold text-white shadow-md shadow-rdv-green/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-rdv-green/95 hover:shadow-lg hover:shadow-rdv-green/35 active:translate-y-0 active:scale-[0.98]"
+                  className="group inline-flex h-12 sm:h-12.5 items-center justify-center gap-2.5 rounded-full bg-rdv-green px-7 sm:px-8 text-sm sm:text-base font-bold text-white shadow-md shadow-rdv-green/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-rdv-green/95 hover:shadow-lg hover:shadow-rdv-green/35 active:translate-y-0 active:scale-[0.98]"
                 >
                   <span>Accéder à l&apos;espace éditeur</span>
                   <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -125,48 +132,65 @@ export default function LandingPage() {
 
                 <a
                   href="#fonctionnalites"
-                  className="inline-flex h-13 items-center justify-center rounded-full border border-border/90 bg-white/85 px-7 text-sm sm:text-base font-bold text-foreground/80 shadow-2xs backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green active:translate-y-0"
+                  className="inline-flex h-12 sm:h-12.5 items-center justify-center rounded-full border border-border/90 bg-white/85 px-6 sm:px-7 text-sm sm:text-base font-bold text-foreground/80 shadow-2xs backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green active:translate-y-0"
                 >
                   Explorer les méditations
                 </a>
               </div>
 
-              {/* Large Expressive Stats Strip */}
-              <div className="grid grid-cols-3 gap-6 sm:gap-10 border-t border-border/80 pt-8 max-w-2xl">
-                <div>
-                  <p className="text-3xl sm:text-4xl lg:text-5xl font-black bg-gradient-to-r from-foreground to-rdv-green bg-clip-text text-transparent tracking-tight">
-                    14 Pays
-                  </p>
-                  <p className="text-xs sm:text-sm text-muted-foreground font-semibold mt-1">
+              {/* Neatly Aligned & Consistent Stats Strip */}
+              <div className="grid grid-cols-3 gap-4 sm:gap-8 border-t border-border/80 pt-6 sm:pt-7 max-w-xl">
+                <div className="flex flex-col">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#14331E]">
+                      14
+                    </span>
+                    <span className="text-sm sm:text-base font-bold text-rdv-green">
+                      Pays
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-muted-foreground font-medium mt-0.5">
                     Afrique francophone
                   </p>
                 </div>
-                <div>
-                  <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-rdv-green tracking-tight">
-                    365 Jours
-                  </p>
-                  <p className="text-xs sm:text-sm text-muted-foreground font-semibold mt-1">
-                    parcours continu
+
+                <div className="flex flex-col">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#14331E]">
+                      365
+                    </span>
+                    <span className="text-sm sm:text-base font-bold text-rdv-green">
+                      Jours
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-muted-foreground font-medium mt-0.5">
+                    Parcours continu
                   </p>
                 </div>
-                <div>
-                  <p className="text-3xl sm:text-4xl lg:text-5xl font-black bg-gradient-to-r from-rdv-orange to-amber-600 bg-clip-text text-transparent tracking-tight">
-                    4 Étapes
-                  </p>
-                  <p className="text-xs sm:text-sm text-muted-foreground font-semibold mt-1">
-                    pédagogie de foi
+
+                <div className="flex flex-col">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#14331E]">
+                      4
+                    </span>
+                    <span className="text-sm sm:text-base font-bold text-rdv-orange">
+                      Étapes
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-muted-foreground font-medium mt-0.5">
+                    Pédagogie de foi
                   </p>
                 </div>
               </div>
             </div>
 
             {/* Right: Floating 3D Phone Mockup Area */}
-            <div className="lg:col-span-5 relative flex items-center justify-center pt-8 lg:pt-0">
+            <div className="lg:col-span-5 relative flex items-center justify-center pt-6 lg:pt-0">
               {/* Ambient warm radial glow (soft green #3F8A2E + warm orange #E8631A) */}
               <div className="absolute -inset-8 sm:-inset-12 rounded-full bg-gradient-to-tr from-rdv-green/25 via-rdv-orange/18 to-emerald-200/25 blur-3xl -z-10 animate-glow-pulse pointer-events-none" />
 
               {/* Floating Phone Container */}
-              <div className="relative w-full max-w-[320px] sm:max-w-[390px] lg:max-w-[440px] xl:max-w-[480px] animate-float-slow flex items-center justify-center">
+              <div className="relative w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[430px] xl:max-w-[460px] animate-float-slow flex items-center justify-center">
                 {/* Floating UI Badge 1: Top-Left "Publié ✓" */}
                 <div className="absolute top-10 -left-3 sm:-left-6 z-20 animate-float-badge-1 inline-flex items-center gap-2 rounded-2xl bg-white/95 px-4 py-2 text-xs font-bold text-rdv-green shadow-[0_10px_25px_rgba(0,0,0,0.08)] border border-rdv-green/25 backdrop-blur-md">
                   <span className="flex size-2 rounded-full bg-rdv-green animate-pulse" />
@@ -192,7 +216,7 @@ export default function LandingPage() {
                     width={520}
                     height={980}
                     priority
-                    className="w-full h-auto max-h-[540px] sm:max-h-[620px] lg:max-h-[680px] object-contain drop-shadow-[0_25px_40px_rgba(20,51,30,0.2)] drop-shadow-[0_45px_70px_rgba(0,0,0,0.25)] select-none"
+                    className="w-full h-auto max-h-[520px] sm:max-h-[580px] lg:max-h-[640px] object-contain drop-shadow-[0_25px_40px_rgba(20,51,30,0.2)] drop-shadow-[0_45px_70px_rgba(0,0,0,0.25)] select-none"
                   />
                 </div>
               </div>
