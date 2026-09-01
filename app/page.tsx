@@ -63,20 +63,21 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* HERO SECTION WITH PROMINENT BLURRED PASTORAL BACKGROUND */}
-      <section className="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 border-b border-border/60">
-        {/* Pastoral Background Image - clearly visible with artistic blur */}
-        <div className="absolute inset-0 -z-20 overflow-hidden pointer-events-none">
+      {/* HERO SECTION WITH VISIBLE BLURRED PASTORAL BACKGROUND */}
+      <section className="relative isolate overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 border-b border-border/60">
+        {/* Pastoral Background Image Layer */}
+        <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
           <Image
             src="/hero-pastoral-bg.jpg"
             alt="Paysage pastoral verdoyant avec berger et brebis"
             fill
             priority
-            className="object-cover object-center scale-105 filter blur-[5px] opacity-80"
+            className="object-cover object-center scale-105 filter blur-[3px]"
           />
-          {/* Frosted luminous overlay preserving readability while showcasing the image */}
-          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/85 to-background/60" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background" />
+          {/* Frosted glass veil: provides crisp contrast for text while keeping the background vividly visible */}
+          <div className="absolute inset-0 bg-[#f7f9f5]/65 backdrop-blur-[2px]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f7f9f5]/85 via-[#f7f9f5]/60 to-[#f7f9f5]/40" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#f7f9f5]/50 via-transparent to-[#f7f9f5]" />
         </div>
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
