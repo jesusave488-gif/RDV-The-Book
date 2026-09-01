@@ -65,14 +65,14 @@ export default function LandingPage() {
 
       {/* HERO SECTION WITH 3-LAYER SOFT BLURRED PASTORAL BACKGROUND */}
       <section className="relative isolate overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 border-b border-border/60">
-        {/* Layer 1: The shepherd image, gently blurred (blur ~10px) and scaled */}
+        {/* Layer 1: The shepherd image, lightly softened (blur ~2px) and scaled */}
         <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
           <Image
             src="/hero-pastoral-bg.jpg"
             alt="Berger avec son troupeau dans un paysage pastoral verdoyant"
             fill
             priority
-            className="object-cover object-center scale-110 filter blur-[10px]"
+            className="object-cover object-center scale-105 filter blur-[2px]"
           />
           {/* Layer 2: Light readability overlay with left-to-right gradient (opaque ~92% on left for text, transparent ~55% on right for phone preview) */}
           <div
