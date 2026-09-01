@@ -63,21 +63,20 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* HERO SECTION WITH BLURRED PASTORAL BACKGROUND */}
-      <section className="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
-        {/* Pastoral Background Image with Soft Blur & Gradient Overlay */}
+      {/* HERO SECTION WITH PROMINENT BLURRED PASTORAL BACKGROUND */}
+      <section className="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 border-b border-border/60">
+        {/* Pastoral Background Image - clearly visible with artistic blur */}
         <div className="absolute inset-0 -z-20 overflow-hidden pointer-events-none">
           <Image
             src="/hero-pastoral-bg.jpg"
-            alt="Paysage pastoral verdoyant et paisible"
+            alt="Paysage pastoral verdoyant avec berger et brebis"
             fill
             priority
-            className="object-cover object-center scale-105 filter blur-md opacity-25"
+            className="object-cover object-center scale-105 filter blur-[5px] opacity-80"
           />
-          {/* Luminous soft overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#f7f9f5]/80 via-[#f7f9f5]/90 to-[#f7f9f5]" />
-          <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-rdv-green-soft/50 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-10 left-1/4 w-[400px] h-[400px] bg-rdv-orange-soft/40 rounded-full blur-3xl pointer-events-none" />
+          {/* Frosted luminous overlay preserving readability while showcasing the image */}
+          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/85 to-background/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background" />
         </div>
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
