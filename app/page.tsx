@@ -63,20 +63,25 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* HERO SECTION WITH VISIBLE BLURRED PASTORAL BACKGROUND */}
+      {/* HERO SECTION WITH 3-LAYER SOFT BLURRED PASTORAL BACKGROUND */}
       <section className="relative isolate overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 border-b border-border/60">
-        {/* Pastoral Background Image Layer */}
+        {/* Layer 1: The shepherd image, gently blurred (blur ~10px) and scaled */}
         <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
           <Image
             src="/hero-pastoral-bg.jpg"
-            alt="Paysage pastoral verdoyant avec berger et brebis"
+            alt="Berger avec son troupeau dans un paysage pastoral verdoyant"
             fill
             priority
-            className="object-cover object-center scale-105 filter blur-[3px]"
+            className="object-cover object-center scale-110 filter blur-[10px]"
           />
-          {/* Frosted glass veil: provides crisp contrast for text while keeping the background vividly visible */}
-          <div className="absolute inset-0 bg-[#f7f9f5]/65 backdrop-blur-[2px]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f7f9f5]/85 via-[#f7f9f5]/60 to-[#f7f9f5]/40" />
+          {/* Layer 2: Light readability overlay with left-to-right gradient (opaque ~92% on left for text, transparent ~55% on right for phone preview) */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(to right, rgba(247, 249, 245, 0.93) 0%, rgba(247, 249, 245, 0.84) 45%, rgba(247, 249, 245, 0.55) 100%)',
+            }}
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-[#f7f9f5]/50 via-transparent to-[#f7f9f5]" />
         </div>
 
