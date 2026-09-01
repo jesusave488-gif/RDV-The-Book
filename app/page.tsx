@@ -160,54 +160,40 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Right: Floating Phone Mockup Area */}
+            {/* Right: Floating 3D Phone Mockup Area */}
             <div className="lg:col-span-5 relative flex items-center justify-center pt-8 lg:pt-0">
-              {/* Ambient warm glow behind phone */}
-              <div className="absolute -inset-6 rounded-full bg-gradient-to-tr from-rdv-green/25 via-rdv-orange/20 to-emerald-200/30 blur-3xl -z-10 animate-glow-pulse" />
+              {/* Ambient warm radial glow (soft green #3F8A2E + warm orange #E8631A) */}
+              <div className="absolute -inset-8 sm:-inset-12 rounded-full bg-gradient-to-tr from-rdv-green/25 via-rdv-orange/18 to-emerald-200/25 blur-3xl -z-10 animate-glow-pulse pointer-events-none" />
 
-              {/* Floating Phone Shell with Animated Accents */}
-              <div className="relative w-full max-w-[320px] sm:max-w-[350px] animate-float-slow">
+              {/* Floating Phone Container */}
+              <div className="relative w-full max-w-[320px] sm:max-w-[390px] lg:max-w-[440px] xl:max-w-[480px] animate-float-slow flex items-center justify-center">
                 {/* Floating UI Badge 1: Top-Left "Publié ✓" */}
-                <div className="absolute -top-4 -left-6 z-20 animate-float-badge-1 inline-flex items-center gap-1.5 rounded-2xl bg-white/95 px-3.5 py-2 text-xs font-bold text-rdv-green shadow-[0_8px_20px_rgba(0,0,0,0.08)] border border-rdv-green/25 backdrop-blur-md">
+                <div className="absolute top-10 -left-3 sm:-left-6 z-20 animate-float-badge-1 inline-flex items-center gap-2 rounded-2xl bg-white/95 px-4 py-2 text-xs font-bold text-rdv-green shadow-[0_10px_25px_rgba(0,0,0,0.08)] border border-rdv-green/25 backdrop-blur-md">
                   <span className="flex size-2 rounded-full bg-rdv-green animate-pulse" />
                   <span>Publié</span>
-                  <span className="font-black">✓</span>
+                  <span className="font-black text-sm">✓</span>
                 </div>
 
                 {/* Floating UI Badge 2: Bottom-Right "31 août" */}
-                <div className="absolute -bottom-4 -right-4 z-20 animate-float-badge-2 inline-flex items-center gap-2 rounded-2xl bg-white/95 px-4 py-2 text-xs font-bold text-foreground shadow-[0_8px_20px_rgba(0,0,0,0.08)] border border-border/80 backdrop-blur-md">
-                  <span className="text-rdv-orange font-black">●</span>
-                  <span>31 août</span>
-                  <span className="text-muted-foreground font-medium text-[11px]">· Méditation active</span>
+                <div className="absolute bottom-16 -right-2 sm:-right-5 z-20 animate-float-badge-2 inline-flex items-center gap-2.5 rounded-2xl bg-white/95 px-4 py-2 text-xs font-bold text-foreground shadow-[0_10px_25px_rgba(0,0,0,0.08)] border border-border/80 backdrop-blur-md">
+                  <span className="text-rdv-orange font-black text-sm">●</span>
+                  <span className="font-extrabold">31 août</span>
+                  <span className="text-muted-foreground font-medium text-[11px]">· Méditation</span>
                 </div>
 
-                {/* Smartphone Shell with Empty Screen for user SVG */}
-                <div className="rounded-[3rem] bg-zinc-950 p-3.5 shadow-[0_30px_70px_-15px_rgba(20,51,30,0.35),0_0_0_1px_rgba(255,255,255,0.12)] border-[4px] border-zinc-800">
-                  {/* Top Speaker / Dynamic Island */}
-                  <div className="mx-auto h-4 w-28 rounded-full bg-zinc-900 mb-3 flex items-center justify-center">
-                    <div className="size-1.5 rounded-full bg-zinc-700 mr-2" />
-                    <div className="h-1 w-8 rounded-full bg-zinc-800" />
-                  </div>
+                {/* Soft Drop Shadow under the tilted phone */}
+                <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-4/5 h-10 bg-black/25 blur-2xl rounded-full -z-10 pointer-events-none" />
 
-                  {/* Empty Screen Placeholder */}
-                  <div className="rounded-[2.4rem] bg-gradient-to-b from-white via-white to-[#f4f7f2] aspect-[9/18.5] w-full flex flex-col items-center justify-center p-6 border border-border/40 shadow-inner relative overflow-hidden">
-                    {/* Subtle dot watermark */}
-                    <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#14331E_1px,transparent_1px)] [background-size:16px_16px]" />
-
-                    <div className="relative text-center space-y-3">
-                      <div className="grid size-14 place-items-center rounded-2xl bg-rdv-green-soft text-rdv-green mx-auto shadow-2xs">
-                        <span className="text-xl font-black">R</span>
-                      </div>
-                      <div className="space-y-1">
-                        <p className="text-xs font-extrabold uppercase tracking-widest text-foreground/70">
-                          RDV The App
-                        </p>
-                        <p className="text-[11px] text-muted-foreground font-medium">
-                          Écran de prévisualisation
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+                {/* Realistic 3D Tilted Phone Image (Natural angle preserved, empty screen ready) */}
+                <div className="relative w-full flex items-center justify-center">
+                  <Image
+                    src="/SVG_PHONE.png"
+                    alt="RDV The App - Maquette 3D Smartphone"
+                    width={520}
+                    height={980}
+                    priority
+                    className="w-full h-auto max-h-[540px] sm:max-h-[620px] lg:max-h-[680px] object-contain drop-shadow-[0_25px_40px_rgba(20,51,30,0.2)] drop-shadow-[0_45px_70px_rgba(0,0,0,0.25)] select-none"
+                  />
                 </div>
               </div>
             </div>
