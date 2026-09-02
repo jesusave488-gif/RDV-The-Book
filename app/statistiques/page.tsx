@@ -28,7 +28,6 @@ import {
   Compass,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
-import { ThemeToggle } from '@/components/theme-toggle'
 import { cn } from '@/lib/utils'
 
 type TimePeriod = 'today' | '7days' | '30days' | 'year'
@@ -146,8 +145,7 @@ export default function StatistiquesPage() {
                 ))}
               </div>
 
-              {/* Theme Toggle + Export Report Button */}
-              <ThemeToggle />
+              {/* Export Report Button */}
               <button
                 type="button"
                 onClick={() => setShowExportModal(true)}

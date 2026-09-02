@@ -35,7 +35,6 @@ import {
   Compass,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
-import { ThemeToggle } from '@/components/theme-toggle'
 import { cn } from '@/lib/utils'
 
 // NATIONAL COMMUNITIES DEFINITION
@@ -467,9 +466,8 @@ export default function CommunautePage() {
                 </p>
               </div>
 
-              {/* Right Action: Theme Switcher + Message pastoral au pays sélectionné */}
+              {/* Right Action: Message pastoral au pays sélectionné */}
               <div className="flex items-center gap-2">
-                <ThemeToggle />
                 <button
                   type="button"
                   onClick={() => setShowBroadcastModal(true)}

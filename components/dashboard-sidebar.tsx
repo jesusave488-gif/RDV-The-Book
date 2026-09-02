@@ -14,7 +14,6 @@ import {
   Plus,
   Sparkles,
 } from 'lucide-react'
-import { ThemeToggle } from '@/components/theme-toggle'
 
 type NavItem = {
   label: string
@@ -113,14 +112,8 @@ export function DashboardSidebar() {
         </ul>
       </nav>
 
-      {/* User profile & Logout + Theme Switcher */}
-      <div className="mt-auto border-t border-[#d2ebe0] p-3.5 bg-[#F4FAF6]/40 space-y-2.5">
-        {/* Dark/Light Quick Switcher Pill */}
-        <div className="flex items-center justify-between px-1">
-          <span className="text-[11px] font-bold text-[#4e6b66]">Thème visuel</span>
-          <ThemeToggle variant="pill" />
-        </div>
-
+      {/* User profile & Logout */}
+      <div className="mt-auto border-t border-[#d2ebe0] p-3.5 bg-[#F4FAF6]/40">
         <div className="flex items-center gap-3 rounded-2xl bg-white p-2.5 border border-[#d2ebe0]/80 shadow-2xs">
           <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#EBFFF5] text-xs font-black text-[#004D43] border border-[#27EAA6]/40">
             EK

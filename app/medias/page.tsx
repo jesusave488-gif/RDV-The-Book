@@ -30,7 +30,6 @@ import {
   Info,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
-import { ThemeToggle } from '@/components/theme-toggle'
 import { cn } from '@/lib/utils'
 
 export type MediaCategory =
@@ -375,8 +374,6 @@ export default function MediasPage() {
 
             {/* Right: Actions */}
             <div className="flex flex-wrap items-center gap-2">
-              <ThemeToggle />
-
               {/* Banques libres button */}
               <button
                 type="button"

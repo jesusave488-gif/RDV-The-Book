@@ -21,7 +21,6 @@ import { EditorTopBand } from '@/components/editor-top-band'
 import { StepColumn } from '@/components/step-column'
 import { MeditationPreview } from '@/components/meditation-preview'
 import { VerseCardModal } from '@/components/verse-card-modal'
-import { ThemeToggle } from '@/components/theme-toggle'
 import {
   createEmpty4Steps,
   createStandard4Steps,
@@ -488,8 +487,6 @@ function EditorContent() {
 
           {/* Right: Quick Tools */}
           <div className="flex items-center gap-2.5">
-            <ThemeToggle />
-
             {/* Auto-saved indicator */}
             {lastSavedTime && (
               <span className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-bold text-[#004D43] bg-[#EBFFF5] px-2.5 py-1 rounded-xl border border-[#27EAA6]/40">

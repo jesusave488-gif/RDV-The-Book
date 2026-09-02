@@ -30,19 +30,15 @@ export const viewport: Viewport = {
   themeColor: '#3f8a2e',
 }
 
-import { ThemeProvider } from '@/components/theme-provider'
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
   return (
-    <html lang="fr" suppressHydrationWarning className={`${plusJakartaSans.variable} ${playfairDisplay.variable} bg-background font-sans`}>
+    <html lang="fr" className={`light ${plusJakartaSans.variable} ${playfairDisplay.variable} bg-background font-sans`}>
       <body className="font-sans antialiased selection:bg-rdv-green-soft selection:text-rdv-green">
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
+        {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
