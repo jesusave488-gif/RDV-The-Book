@@ -19,6 +19,7 @@ import {
   Menu,
   X,
 } from 'lucide-react'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -60,8 +61,9 @@ export default function LandingPage() {
             </Link>
           </nav>
 
-          {/* Right Action: Desktop Se Connecter + Mobile Hamburger Button */}
+          {/* Right Action: Theme Switcher + Desktop Se Connecter + Mobile Hamburger Button */}
           <div className="flex items-center gap-2.5 sm:gap-3">
+            <ThemeToggle />
             <Link
               href="/connexion"
               className="hidden sm:inline-flex items-center justify-center gap-2 rounded-full bg-[#004D43] px-4 sm:px-5 py-2 text-xs font-bold text-[#D0FF71] shadow-xs transition-all hover:bg-[#183132] active:scale-[0.98]"

@@ -30,6 +30,7 @@ import {
   BookMarked,
   ArrowUpRight,
 } from 'lucide-react'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
 import { cn } from '@/lib/utils'
 
@@ -466,6 +467,7 @@ export default function BiblesPage() {
 
             {/* Right: Actions */}
             <div className="flex flex-wrap items-center gap-2">
+              <ThemeToggle />
               <button
                 type="button"
                 onClick={() => setShowCompareModal(true)}

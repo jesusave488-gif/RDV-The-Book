@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { ChevronDown, Search, Plus, Sparkles, Bell, Globe } from 'lucide-react'
 
+import { ThemeToggle } from '@/components/theme-toggle'
+
 interface DashboardTopbarProps {
   searchQuery?: string
   onSearchChange?: (val: string) => void
@@ -50,8 +52,9 @@ export function DashboardTopbar({ searchQuery = '', onSearchChange }: DashboardT
           />
         </div>
 
-        {/* Right Action: Create button + Notifications */}
+        {/* Right Action: Dark/Light toggle + Create button */}
         <div className="flex items-center gap-2.5">
+          <ThemeToggle />
           <Link
             href="/editeur?new=true"
             className="inline-flex items-center gap-2 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs transition-all hover:bg-[#183132] active:scale-[0.98]"

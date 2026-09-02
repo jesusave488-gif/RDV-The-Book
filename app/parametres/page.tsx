@@ -29,7 +29,12 @@ import {
   ExternalLink,
   Shield,
   Key,
+  Moon,
+  Sun,
+  Sparkles,
 } from 'lucide-react'
+import { ThemeToggle } from '@/components/theme-toggle'
+import { useTheme } from '@/components/theme-provider'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
 import { cn } from '@/lib/utils'
 
@@ -51,6 +56,7 @@ interface TeamMember {
 }
 
 export default function ParametresPage() {
+  const { theme, setTheme } = useTheme()
   const [activeTab, setActiveTab] = useState<SettingsTab>('general')
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
@@ -200,16 +206,19 @@ export default function ParametresPage() {
               </p>
             </div>
 
-            {/* Right Action */}
-            <button
-              type="button"
-              disabled={isSaving}
-              onClick={handleSaveAll}
-              className="inline-flex items-center gap-2 rounded-2xl bg-[#004D43] px-5 py-2.5 text-xs font-bold text-[#D0FF71] shadow-xs transition-all hover:bg-[#183132] active:scale-[0.98] disabled:opacity-60"
-            >
-              <Save className="size-3.5" />
-              <span>{isSaving ? 'Enregistrement…' : 'Enregistrer les modifications'}</span>
-            </button>
+            {/* Right Action: Theme Switcher + Save */}
+            <div className="flex items-center gap-2.5">
+              <ThemeToggle />
+              <button
+                type="button"
+                disabled={isSaving}
+                onClick={handleSaveAll}
+                className="inline-flex items-center gap-2 rounded-2xl bg-[#004D43] px-5 py-2.5 text-xs font-bold text-[#D0FF71] shadow-xs transition-all hover:bg-[#183132] active:scale-[0.98] disabled:opacity-60"
+              >
+                <Save className="size-3.5" />
+                <span>{isSaving ? 'Enregistrement…' : 'Enregistrer les modifications'}</span>
+              </button>
+            </div>
           </div>
         </header>
 
@@ -318,6 +327,83 @@ export default function ParametresPage() {
                       onChange={(e) => setAdminOrganization(e.target.value)}
                       className="h-11 w-full rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] px-4 text-xs text-[#183132] outline-none focus:border-[#004D43] focus:bg-white transition-all"
                     />
+                  </div>
+                </div>
+
+                {/* Apparence & Thème de la plateforme */}
+                <div className="rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xs space-y-4">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="size-4 text-[#004D43]" />
+                    <h3 className="text-sm font-bold text-[#183132]">
+                      Thème Visuel &amp; Apparence
+                    </h3>
+                  </div>
+                  <p className="text-xs text-[#4e6b66] leading-relaxed">
+                    Personnalisez le style d&apos;affichage de l&apos;ensemble de la plateforme d&apos;administration RDV The App (Tableau de bord, Éditeur, Bibles, Statistiques).
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    {/* Option Mode Clair */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTheme('light')
+                        showToast('☀️ Mode Clair activé sur toute la plateforme.')
+                      }}
+                      className={cn(
+                        'flex items-center gap-3.5 rounded-2xl border p-4 text-left transition-all',
+                        theme === 'light'
+                          ? 'border-[#004D43] bg-[#EBFFF5] ring-2 ring-[#004D43]/20 shadow-xs'
+                          : 'border-[#d2ebe0] bg-[#F4FAF6] hover:bg-white',
+                      )}
+                    >
+                      <div className="grid size-10 place-items-center rounded-xl bg-white border border-[#d2ebe0] text-[#004D43] shadow-2xs">
+                        <Sun className="size-5 text-amber-500" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between">
+                          <p className="text-xs font-bold text-[#183132]">Mode Clair</p>
+                          {theme === 'light' && (
+                            <CheckCircle2 className="size-4 text-[#004D43]" />
+                          )}
+                        </div>
+                        <p className="text-[10.5px] text-[#4e6b66]">
+                          Palette menthe et pin lumineuse pour travail en journée
+                        </p>
+                      </div>
+                    </button>
+
+                    {/* Option Mode Sombre */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTheme('dark')
+                        showToast('🌙 Mode Sombre activé sur toute la plateforme.')
+                      }}
+                      className={cn(
+                        'flex items-center gap-3.5 rounded-2xl border p-4 text-left transition-all',
+                        theme === 'dark'
+                          ? 'border-[#27EAA6] bg-[#182C2D] ring-2 ring-[#27EAA6]/30 shadow-xs'
+                          : 'border-[#d2ebe0] bg-[#F4FAF6] hover:bg-white',
+                      )}
+                    >
+                      <div className="grid size-10 place-items-center rounded-xl bg-[#0D1617] border border-[#1E3739] text-[#27EAA6] shadow-2xs">
+                        <Moon className="size-5 text-[#27EAA6]" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between">
+                          <p className={cn('text-xs font-bold', theme === 'dark' ? 'text-white' : 'text-[#183132]')}>
+                            Mode Sombre
+                          </p>
+                          {theme === 'dark' && (
+                            <CheckCircle2 className="size-4 text-[#27EAA6]" />
+                          )}
+                        </div>
+                        <p className={cn('text-[10.5px]', theme === 'dark' ? 'text-[#8FAEA7]' : 'text-[#4e6b66]')}>
+                          Écran doux et contrasté pour reposer les yeux la nuit
+                        </p>
+                      </div>
+                    </button>
                   </div>
                 </div>
 
