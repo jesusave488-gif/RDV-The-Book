@@ -55,9 +55,6 @@ export default function LandingPage() {
             <a href="#pays" className="transition-colors hover:text-[#004D43]">
               14 Pays d&apos;Afrique
             </a>
-            <Link href="/bibles" className="transition-colors hover:text-[#004D43]">
-              Bibles
-            </Link>
           </nav>
 
           {/* Right Action: Desktop Se Connecter + Mobile Hamburger Button */}
@@ -107,13 +104,6 @@ export default function LandingPage() {
               >
                 14 Pays d&apos;Afrique
               </a>
-              <Link
-                href="/bibles"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-3 py-2.5 transition-colors hover:bg-[#EBFFF5] hover:text-[#004D43]"
-              >
-                Bibles &amp; Versions
-              </Link>
               <div className="pt-2 border-t border-[#d2ebe0]">
                 <Link
                   href="/connexion"
