@@ -14,6 +14,7 @@ import {
   CheckCircle2,
   Clock,
   Globe2,
+  Calendar as CalendarIcon,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
 import { DashboardTopbar } from '@/components/dashboard-topbar'
@@ -27,82 +28,166 @@ const thumbs = [
   '/thumb-water.png',
 ]
 
-const aoutTitles: { title: string; status: Meditation['status'] }[] = [
-  { title: 'Choix radical', status: 'Publié' },
-  { title: 'Invitation', status: 'Publié' },
-  { title: 'Les autres d’abord', status: 'Publié' },
-  { title: 'Marcher dans la lumière', status: 'Publié' },
-  { title: 'Le poids du pardon', status: 'Brouillon' },
-  { title: 'Une foi qui agit', status: 'Publié' },
-  { title: 'Rester ferme', status: 'Publié' },
-  { title: 'La source cachée', status: 'Brouillon' },
-  { title: 'Semer dans les larmes', status: 'Publié' },
-  { title: 'Écouter avant de parler', status: 'Publié' },
-  { title: 'Le courage du service', status: 'Brouillon' },
-  { title: 'Plus près de lui', status: 'Publié' },
+// 12 Months Definition
+const monthsData = [
+  { id: 'janvier', name: 'Janvier 2026', short: 'Jan', days: 31, published: 31, drafts: 0 },
+  { id: 'fevrier', name: 'Février 2026', short: 'Fév', days: 28, published: 28, drafts: 0 },
+  { id: 'mars', name: 'Mars 2026', short: 'Mar', days: 31, published: 31, drafts: 0 },
+  { id: 'avril', name: 'Avril 2026', short: 'Avr', days: 30, published: 30, drafts: 0 },
+  { id: 'mai', name: 'Mai 2026', short: 'Mai', days: 31, published: 31, drafts: 0 },
+  { id: 'juin', name: 'Juin 2026', short: 'Juin', days: 30, published: 30, drafts: 0 },
+  { id: 'juillet', name: 'Juillet 2026', short: 'Juil', days: 31, published: 31, drafts: 0 },
+  { id: 'aout', name: 'Août 2026', short: 'Août', days: 31, published: 26, drafts: 5 }, // Default current
+  { id: 'septembre', name: 'Septembre 2026', short: 'Sept', days: 30, published: 18, drafts: 8 },
+  { id: 'octobre', name: 'Octobre 2026', short: 'Oct', days: 31, published: 10, drafts: 12 },
+  { id: 'novembre', name: 'Novembre 2026', short: 'Nov', days: 30, published: 4, drafts: 10 },
+  { id: 'decembre', name: 'Décembre 2026', short: 'Déc', days: 31, published: 0, drafts: 0 },
 ]
 
-const juilletTitles: { title: string; status: Meditation['status'] }[] = [
-  { title: 'Recommencer', status: 'Publié' },
-  { title: 'La paix qui garde', status: 'Publié' },
-  { title: 'Donner sans compter', status: 'Publié' },
-  { title: 'Confiance au désert', status: 'Publié' },
-]
-
-function buildMeditations(
-  items: { title: string; status: Meditation['status'] }[],
-  month: string,
-  startDay: number,
-): Meditation[] {
-  return items.map((item, i) => ({
-    day: String(startDay - i),
-    month,
-    title: item.title,
-    status: item.status,
-    thumb: thumbs[i % thumbs.length],
-  }))
+// Sample titles for dynamic month generation
+const sampleThemes: Record<string, string[]> = {
+  aout: [
+    'Choix radical',
+    'Invitation céleste',
+    'Les autres d’abord',
+    'Marcher dans la lumière',
+    'Le poids du pardon',
+    'Une foi qui agit',
+    'Rester ferme',
+    'La source cachée',
+    'Semer dans les larmes',
+    'Écouter avant de parler',
+    'Le courage du service',
+    'Plus près de lui',
+    'Un cœur reconnaissant',
+    'La vérité qui libère',
+    'Demeurer dans sa paix',
+    'Vaincre la peur',
+    'Lumière du monde',
+    'Garder la foi',
+    'La grâce surabondante',
+    'Rendre grâce en tout temps',
+    'Courir vers le but',
+    'La force dans la faiblesse',
+    'Aimer son prochain',
+    'Un nouveau départ',
+    'La sagesse d’en haut',
+    'Vivre pour l’essentiel',
+    'Porter du bon fruit',
+    'Espérance vivante',
+    'Marcher par l’Esprit',
+    'Le bon berger',
+    'Un rendez-vous divin',
+  ],
+  juillet: [
+    'Recommencer avec Dieu',
+    'La paix qui garde',
+    'Donner sans compter',
+    'Confiance au désert',
+    'Garder ses pensées',
+    'L’ancre de l’âme',
+    'Bâtir sur le roc',
+    'Prier sans cesse',
+    'Le repos en Christ',
+    'La joie du pardon',
+    'Lumière sur mon sentier',
+    'Un cœur purifié',
+    'Vivre l’unité',
+    'Le secours qui vient d’en haut',
+    'Témoins de l’Évangile',
+    'La puissance de la croix',
+  ],
+  septembre: [
+    'L’appel au renouveau',
+    'La force du témoignage',
+    'Fidélité au quotidien',
+    'Dieu pourvoit',
+    'Vivre en disciples',
+    'La persévérance',
+    'L’amour sans hypocrisie',
+    'La voix du Seigneur',
+    'Garder la parole',
+    'Le festin de la grâce',
+    'Servir avec joie',
+    'Une vision claire',
+  ],
 }
 
-const allAoutMeditations = buildMeditations(aoutTitles, 'août', 31)
-const allJuilletMeditations = buildMeditations(juilletTitles, 'juil.', 31)
+function generateMonthMeditations(monthId: string, monthName: string, daysCount: number): Meditation[] {
+  const titles = sampleThemes[monthId] || [
+    'Lumière et vérité',
+    'La promesse divine',
+    'Marcher par la foi',
+    'Le don de la paix',
+    'Une espérance ferme',
+    'La sagesse du cœur',
+    'La joie partagée',
+    'Servir ensemble',
+  ]
+
+  const monthShort = monthName.split(' ')[0].toLowerCase().slice(0, 4) + '.'
+
+  const results: Meditation[] = []
+  for (let i = 0; i < Math.min(daysCount, 16); i++) {
+    const dayNum = daysCount - i
+    const title = titles[i % titles.length] || `Méditation du jour ${dayNum}`
+    const isDraft = i % 4 === 0 && monthId !== 'janvier' && monthId !== 'juillet'
+    results.push({
+      day: String(dayNum),
+      month: monthShort,
+      title,
+      status: isDraft ? 'Brouillon' : 'Publié',
+      thumb: thumbs[i % thumbs.length],
+    })
+  }
+  return results
+}
 
 export type StatusFilter = 'all' | 'published' | 'draft'
 export type ViewMode = 'grid' | 'calendar'
 
 export default function DashboardPage() {
+  const [selectedMonthId, setSelectedMonthId] = useState<string>('aout') // Default current month
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [viewMode, setViewMode] = useState<ViewMode>('grid')
-  const [calendarMonth, setCalendarMonth] = useState('Août 2026')
 
-  // Filter Aout
-  const filteredAout = useMemo(() => {
-    return allAoutMeditations.filter((m) => {
+  // Find selected month meta
+  const currentMonthIndex = monthsData.findIndex((m) => m.id === selectedMonthId)
+  const currentMonth = monthsData[currentMonthIndex] || monthsData[7]
+
+  // Quick next / previous month functions
+  function handlePrevMonth() {
+    if (currentMonthIndex > 0) {
+      setSelectedMonthId(monthsData[currentMonthIndex - 1].id)
+    }
+  }
+
+  function handleNextMonth() {
+    if (currentMonthIndex < monthsData.length - 1) {
+      setSelectedMonthId(monthsData[currentMonthIndex + 1].id)
+    }
+  }
+
+  // Generate meditations for ONLY the selected month
+  const monthMeditations = useMemo(() => {
+    return generateMonthMeditations(currentMonth.id, currentMonth.name, currentMonth.days)
+  }, [currentMonth])
+
+  // Filter for search & status
+  const filteredMeditations = useMemo(() => {
+    return monthMeditations.filter((m) => {
       if (statusFilter === 'published' && m.status !== 'Publié') return false
       if (statusFilter === 'draft' && m.status !== 'Brouillon') return false
       const q = search.toLowerCase().trim()
       if (!q) return true
       return m.title.toLowerCase().includes(q) || m.day.includes(q)
     })
-  }, [search, statusFilter])
+  }, [monthMeditations, search, statusFilter])
 
-  // Filter Juillet
-  const filteredJuillet = useMemo(() => {
-    return allJuilletMeditations.filter((m) => {
-      if (statusFilter === 'published' && m.status !== 'Publié') return false
-      if (statusFilter === 'draft' && m.status !== 'Brouillon') return false
-      const q = search.toLowerCase().trim()
-      if (!q) return true
-      return m.title.toLowerCase().includes(q) || m.day.includes(q)
-    })
-  }, [search, statusFilter])
-
-  const totalCount = filteredAout.length + filteredJuillet.length
-
-  // Production Metrics
+  // Annual Totals
   const totalPublished = 280
   const totalDrafts = 35
-  const totalPending = 50
   const totalYearGoal = 365
   const progressPercent = Math.round(((totalPublished + totalDrafts) / totalYearGoal) * 100)
 
@@ -114,14 +199,12 @@ export default function DashboardPage() {
         <DashboardTopbar searchQuery={search} onSearchChange={setSearch} />
 
         <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 sm:py-8 space-y-6 lg:space-y-8">
-          {/* ANNUAL MASTER PROGRESS BANNER (Chiron Aesthetic) */}
+          {/* ANNUAL MASTER PROGRESS BANNER */}
           <div className="relative overflow-hidden rounded-3xl bg-[#183132] p-6 sm:p-8 lg:p-10 text-white shadow-xl isolate">
-            {/* Ambient Lighting Orbs */}
             <div className="absolute -top-10 -right-10 size-72 rounded-full bg-[#27EAA6]/20 blur-3xl pointer-events-none" />
             <div className="absolute -bottom-10 -left-10 size-72 rounded-full bg-[#D0FF71]/15 blur-3xl pointer-events-none" />
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-              {/* Left Info */}
               <div className="space-y-3 max-w-2xl">
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#D0FF71] backdrop-blur-md">
                   <span className="size-1.5 rounded-full bg-[#27EAA6] animate-pulse" />
@@ -129,8 +212,7 @@ export default function DashboardPage() {
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight">
-                  Collection Annuelle{' '}
-                  <span className="text-[#D0FF71]">2026 / 2027</span>
+                  Collection Annuelle <span className="text-[#D0FF71]">2026 / 2027</span>
                 </h1>
 
                 <p className="text-xs sm:text-sm text-[#EBFFF5]/75 leading-relaxed font-normal">
@@ -138,7 +220,6 @@ export default function DashboardPage() {
                   14 pays francophones.
                 </p>
 
-                {/* 4 Stats Chips */}
                 <div className="pt-2 flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-bold">
                   <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5 text-white">
                     <CheckCircle2 className="size-3.5 text-[#27EAA6]" />
@@ -149,12 +230,11 @@ export default function DashboardPage() {
                     <strong className="text-[#D0FF71]">{totalDrafts}</strong> brouillons
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5 text-[#EBFFF5]/80">
-                    <strong>{totalPending}</strong> à composer
+                    <strong>50</strong> à composer
                   </span>
                 </div>
               </div>
 
-              {/* Right CTA & Direct Action */}
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
                 <Link
                   href="/editeur?new=true"
@@ -190,14 +270,103 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* PAGE HEADING + CONTROLS (Status filters + View switcher) */}
+          {/* 🌟 12-MONTH HORIZONTAL SWITCHER BAR (Select month with 1 click) */}
+          <div className="rounded-3xl border border-[#d2ebe0] bg-white p-3 sm:p-4 shadow-2xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#d2ebe0]/60">
+              <div className="flex items-center gap-2">
+                <CalendarIcon className="size-4 text-[#004D43]" />
+                <span className="text-xs sm:text-sm font-black text-[#183132]">
+                  Sélectionner un mois de l&apos;année 2026 :
+                </span>
+              </div>
+
+              {/* Quick Prev / Current / Next Controls */}
+              <div className="flex items-center gap-2 text-xs">
+                <button
+                  type="button"
+                  onClick={handlePrevMonth}
+                  disabled={currentMonthIndex === 0}
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#d2ebe0] bg-[#F4FAF6] px-2.5 py-1.5 font-bold text-[#183132] hover:bg-[#EBFFF5] disabled:opacity-40 transition-colors"
+                >
+                  <ChevronLeft className="size-3.5" />
+                  <span className="hidden xs:inline">Précédent</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedMonthId('aout')}
+                  className={cn(
+                    'rounded-xl px-3 py-1.5 font-bold transition-all',
+                    selectedMonthId === 'aout'
+                      ? 'bg-[#004D43] text-[#D0FF71] shadow-2xs'
+                      : 'border border-[#d2ebe0] bg-white text-[#004D43] hover:bg-[#EBFFF5]',
+                  )}
+                >
+                  Ce mois-ci (Août)
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleNextMonth}
+                  disabled={currentMonthIndex === monthsData.length - 1}
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#d2ebe0] bg-[#F4FAF6] px-2.5 py-1.5 font-bold text-[#183132] hover:bg-[#EBFFF5] disabled:opacity-40 transition-colors"
+                >
+                  <span className="hidden xs:inline">Suivant</span>
+                  <ChevronRight className="size-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Scrollable Month Pills Carousel */}
+            <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pt-3 pb-1 scrollbar-none">
+              {monthsData.map((m) => {
+                const isSelected = m.id === selectedMonthId
+                const isComplete = m.published === m.days
+
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setSelectedMonthId(m.id)}
+                    className={cn(
+                      'shrink-0 flex items-center gap-2 rounded-2xl px-3.5 py-2 text-xs font-extrabold transition-all duration-200',
+                      isSelected
+                        ? 'bg-[#004D43] text-[#D0FF71] shadow-sm scale-[1.02]'
+                        : 'bg-[#F4FAF6] text-[#183132] hover:bg-[#EBFFF5] hover:text-[#004D43] border border-[#d2ebe0]/70',
+                    )}
+                  >
+                    <span>{m.short}</span>
+                    <span
+                      className={cn(
+                        'rounded-full px-1.5 py-0.2 text-[10px] font-black',
+                        isSelected
+                          ? 'bg-white/20 text-white'
+                          : isComplete
+                          ? 'bg-[#EBFFF5] text-[#004D43]'
+                          : 'bg-white text-[#4e6b66]',
+                      )}
+                    >
+                      {m.published}/{m.days}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* ACTIVE MONTH HEADER + CONTROLS (Filters + View Switcher) */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#d2ebe0] pb-4">
             <div>
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#183132]">
-                Catalogue des Méditations
-              </h2>
-              <p className="mt-0.5 text-xs text-[#4e6b66] font-medium">
-                {totalCount} méditation{totalCount > 1 ? 's' : ''} visible{totalCount > 1 ? 's' : ''} · Année 2026
+              <div className="flex items-center gap-2.5">
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-[#183132]">
+                  {currentMonth.name}
+                </h2>
+                <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/30 px-3 py-0.5 text-xs font-bold text-[#004D43]">
+                  {currentMonth.days} jours au programme
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-[#4e6b66] font-medium">
+                Affichage des méditations exclusives de {currentMonth.name} · {filteredMeditations.length} éléments visibles
               </p>
             </div>
 
@@ -206,9 +375,9 @@ export default function DashboardPage() {
               {/* Status Filter Tabs */}
               <div className="flex items-center rounded-2xl border border-[#d2ebe0] bg-white p-1 shadow-2xs">
                 {[
-                  { id: 'all', label: 'Toutes (365)' },
-                  { id: 'published', label: 'Publiées (280)' },
-                  { id: 'draft', label: 'Brouillons (35)' },
+                  { id: 'all', label: `Toutes (${currentMonth.days})` },
+                  { id: 'published', label: `Publiées (${currentMonth.published})` },
+                  { id: 'draft', label: `Brouillons (${currentMonth.drafts})` },
                 ].map((f) => (
                   <button
                     key={f.id}
@@ -244,7 +413,7 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setViewMode('calendar')}
-                  title="Vue Calendrier 365 Jours"
+                  title="Vue Calendrier du Mois"
                   className={cn(
                     'grid size-8.5 place-items-center rounded-xl text-xs font-bold transition-colors',
                     viewMode === 'calendar'
@@ -258,52 +427,22 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* VIEW 1: GRID MODE */}
+          {/* VIEW 1: GRID MODE (Displays ONLY the selected month) */}
           {viewMode === 'grid' && (
-            <div className="space-y-8 animate-in fade-in duration-300">
-              {/* Août 2026 */}
-              {filteredAout.length > 0 && (
-                <section>
-                  <div className="mb-4 flex items-center gap-3">
-                    <h3 className="text-base sm:text-lg font-black text-[#183132]">Août 2026</h3>
-                    <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/30 px-3 py-0.5 text-xs font-bold text-[#004D43]">
-                      {filteredAout.length} méditations
-                    </span>
-                    <span className="h-px flex-1 bg-[#d2ebe0]" aria-hidden />
-                  </div>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {filteredAout.map((m) => (
-                      <MeditationCard key={`${m.month}-${m.day}-${m.title}`} meditation={m} />
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {/* Juillet 2026 */}
-              {filteredJuillet.length > 0 && (
-                <section>
-                  <div className="mb-4 flex items-center gap-3">
-                    <h3 className="text-base sm:text-lg font-black text-[#183132]">Juillet 2026</h3>
-                    <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/30 px-3 py-0.5 text-xs font-bold text-[#004D43]">
-                      {filteredJuillet.length} méditations
-                    </span>
-                    <span className="h-px flex-1 bg-[#d2ebe0]" aria-hidden />
-                  </div>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {filteredJuillet.map((m) => (
-                      <MeditationCard key={`${m.month}-${m.day}-${m.title}`} meditation={m} />
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {totalCount === 0 && (
+            <div className="space-y-6 animate-in fade-in duration-300">
+              {filteredMeditations.length > 0 ? (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {filteredMeditations.map((m) => (
+                    <MeditationCard key={`${m.month}-${m.day}-${m.title}`} meditation={m} />
+                  ))}
+                </div>
+              ) : (
                 <div className="rounded-3xl border border-dashed border-[#d2ebe0] bg-white p-12 text-center">
                   <p className="text-sm font-bold text-[#183132]">
-                    Aucune méditation trouvée pour « {search} »
+                    Aucune méditation trouvée pour « {search} » en {currentMonth.name}
                   </p>
                   <p className="mt-1 text-xs text-[#4e6b66]">
-                    Essayez un autre terme de recherche ou réinitialisez vos filtres.
+                    Essayez un autre mot-clé ou réinitialisez les filtres.
                   </p>
                   <button
                     type="button"
@@ -320,30 +459,36 @@ export default function DashboardPage() {
             </div>
           )}
 
-          {/* VIEW 2: CALENDAR 365 DAYS MODE */}
+          {/* VIEW 2: CALENDAR 365 DAYS MODE (Displays the calendar grid of the selected month) */}
           {viewMode === 'calendar' && (
             <div className="rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-8 shadow-2xs space-y-6 animate-in fade-in duration-300">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <h3 className="text-lg sm:text-xl font-black text-[#183132]">{calendarMonth}</h3>
+                  <h3 className="text-lg sm:text-xl font-black text-[#183132]">
+                    Grille Calendrier · {currentMonth.name}
+                  </h3>
                   <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/30 px-3 py-0.5 text-xs font-bold text-[#004D43]">
-                    31 jours programmés
+                    {currentMonth.days} jours programmés
                   </span>
                 </div>
 
+                {/* Quick month switchers inside calendar */}
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setCalendarMonth('Juillet 2026')}
-                    className="grid size-9 place-items-center rounded-2xl border border-[#d2ebe0] text-[#183132] hover:bg-[#EBFFF5] transition-colors"
+                    onClick={handlePrevMonth}
+                    disabled={currentMonthIndex === 0}
+                    className="grid size-9 place-items-center rounded-2xl border border-[#d2ebe0] text-[#183132] hover:bg-[#EBFFF5] disabled:opacity-40 transition-colors"
                     title="Mois précédent"
                   >
                     <ChevronLeft className="size-4" />
                   </button>
+                  <span className="text-xs font-bold text-[#183132] px-2">{currentMonth.name}</span>
                   <button
                     type="button"
-                    onClick={() => setCalendarMonth('Août 2026')}
-                    className="grid size-9 place-items-center rounded-2xl border border-[#d2ebe0] text-[#183132] hover:bg-[#EBFFF5] transition-colors"
+                    onClick={handleNextMonth}
+                    disabled={currentMonthIndex === monthsData.length - 1}
+                    className="grid size-9 place-items-center rounded-2xl border border-[#d2ebe0] text-[#183132] hover:bg-[#EBFFF5] disabled:opacity-40 transition-colors"
                     title="Mois suivant"
                   >
                     <ChevronRight className="size-4" />
@@ -367,7 +512,7 @@ export default function DashboardPage() {
                 </span>
               </div>
 
-              {/* Month Grid */}
+              {/* Month Days Grid */}
               <div className="grid grid-cols-7 gap-2 sm:gap-3 text-center">
                 {['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map((d) => (
                   <div key={d} className="text-xs font-bold text-[#4e6b66] py-1 uppercase tracking-wider">
@@ -375,18 +520,18 @@ export default function DashboardPage() {
                   </div>
                 ))}
 
-                {Array.from({ length: 31 }, (_, i) => {
+                {Array.from({ length: currentMonth.days }, (_, i) => {
                   const day = i + 1
-                  const isPublished = day % 3 !== 0
-                  const isDraft = day % 3 === 0 && day <= 24
-                  const isPending = day > 24 && day % 3 === 0
+                  const isPublished = day <= currentMonth.published
+                  const isDraft = !isPublished && day <= (currentMonth.published + currentMonth.drafts)
+                  const isPending = !isPublished && !isDraft
 
                   return (
                     <Link
                       key={day}
-                      href={`/editeur?day=${day}&title=Méditation du ${day} août`}
+                      href={`/editeur?day=${day}&month=${encodeURIComponent(currentMonth.short)}&title=Méditation du ${day} ${currentMonth.short}`}
                       className={cn(
-                        'group rounded-2xl border p-2.5 sm:p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs min-h-[82px] flex flex-col justify-between',
+                        'group rounded-2xl border p-2.5 sm:p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs min-h-[84px] flex flex-col justify-between',
                         isPublished
                           ? 'border-[#27EAA6]/40 bg-[#EBFFF5]/70 text-[#004D43] hover:border-[#004D43]'
                           : isDraft
