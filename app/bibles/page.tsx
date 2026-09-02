@@ -358,9 +358,9 @@ export default function BiblesPage() {
     <div className="flex min-h-dvh flex-col bg-[#F4FAF6] text-[#183132] lg:flex-row selection:bg-[#D0FF71] selection:text-[#004D43]">
       <DashboardSidebar />
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        {/* TOP BAR: Navigation Controls & Actions */}
-        <header className="sticky top-0 z-30 border-b border-[#d2ebe0] bg-[#F4FAF6]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
+      <div className="flex min-w-0 flex-1 flex-col lg:h-dvh lg:overflow-hidden">
+        {/* TOP BAR: Navigation Controls & Actions (Pinned) */}
+        <header className="shrink-0 border-b border-[#d2ebe0] bg-[#F4FAF6]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8 z-30">
           <div className="flex flex-wrap items-center justify-between gap-4">
             {/* Left: Heading & Badge */}
             <div>
@@ -400,8 +400,8 @@ export default function BiblesPage() {
           </div>
         </header>
 
-        {/* SUB-HEADER: BOOK, CHAPTER & TRANSLATION SELECTOR */}
-        <div className="border-b border-[#d2ebe0] bg-white px-4 py-3 sm:px-6 lg:px-8">
+        {/* SUB-HEADER: BOOK, CHAPTER & TRANSLATION SELECTOR (Pinned) */}
+        <div className="shrink-0 border-b border-[#d2ebe0] bg-white px-4 py-3 sm:px-6 lg:px-8 z-20">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
               {/* Book Picker Button */}
@@ -607,9 +607,9 @@ export default function BiblesPage() {
         </div>
 
         {/* MAIN BODY: Reading Area + Right Sidebar */}
-        <div className="flex-1 flex flex-col xl:flex-row">
-          {/* CENTER: Bible Reader Area (Pure Simple Sans-Serif Typography) */}
-          <main className="flex-1 p-6 sm:p-8 lg:p-10 max-w-4xl mx-auto w-full relative">
+        <div className="flex-1 flex flex-col xl:flex-row min-h-0 lg:overflow-hidden">
+          {/* CENTER: Bible Reader Area (Pure Simple Sans-Serif Typography - SCROLLABLE HERE) */}
+          <main className="flex-1 lg:overflow-y-auto p-6 sm:p-8 lg:p-10 max-w-4xl mx-auto w-full relative scrollbar-thin">
             {/* 🌟 MEDITATION BRIDGE BANNER (Shows exact connection to daily meditation) */}
             {activePassage.linkedMeditation && (
               <div className="mb-6 rounded-3xl border border-[#27EAA6]/40 bg-[#EBFFF5] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
@@ -708,8 +708,8 @@ export default function BiblesPage() {
             </div>
           </main>
 
-          {/* RIGHT SIDEBAR: Youth Themes & Reading Plan */}
-          <aside className="w-full xl:w-84 shrink-0 border-t xl:border-t-0 xl:border-l border-[#d2ebe0] bg-white p-5 sm:p-6 space-y-6">
+          {/* RIGHT SIDEBAR: Youth Themes & Reading Plan (FIGÉ / STATIQUE) */}
+          <aside className="w-full xl:w-84 shrink-0 border-t xl:border-t-0 xl:border-l border-[#d2ebe0] bg-white p-5 sm:p-6 space-y-6 xl:overflow-y-auto scrollbar-thin">
             {/* Youth Themes Section */}
             <div>
               <div className="flex items-center gap-2 mb-2.5">
