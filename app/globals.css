@@ -7,8 +7,21 @@
 @theme inline {
   --font-sans: var(--font-sans), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-serif), 'Playfair Display', Georgia, serif;
+  
+  /* Chiron / Aeonik Design System Color Tokens */
+  --color-chiron-green: #004D43;
+  --color-chiron-dark: #183132;
+  --color-chiron-mint: #EBFFF5;
+  --color-chiron-radiant: #D0FF71;
+  --color-chiron-neon: #27EAA6;
+  --color-chiron-purple: #8F93FF;
+
   --color-rdv-green: var(--rdv-green);
   --color-rdv-green-soft: var(--rdv-green-soft);
+  --color-rdv-radiant: var(--rdv-radiant);
+  --color-rdv-neon: var(--rdv-neon);
+  --color-rdv-dark: var(--rdv-dark);
+  --color-rdv-purple: var(--rdv-purple);
   --color-rdv-orange: var(--rdv-orange);
   --color-rdv-orange-soft: var(--rdv-orange-soft);
   --color-step-pause: var(--step-pause);
@@ -61,38 +74,50 @@
 
 :root {
   color-scheme: light;
-  --background: #f7f9f5;
-  --foreground: #1f2a1b;
+  --background: #F4FAF6;
+  --foreground: #183132;
   --card: #ffffff;
-  --card-foreground: #1f2a1b;
+  --card-foreground: #183132;
   --popover: #ffffff;
-  --popover-foreground: #1f2a1b;
-  --primary: #3f8a2e;
-  --primary-foreground: #ffffff;
-  --secondary: #eef3ea;
-  --secondary-foreground: #2f4726;
-  --muted: #eef3ea;
-  --muted-foreground: #6b7a63;
-  --accent: #eef3ea;
-  --accent-foreground: #2f4726;
+  --popover-foreground: #183132;
+  --primary: #004D43;
+  --primary-foreground: #EBFFF5;
+  --secondary: #EBFFF5;
+  --secondary-foreground: #004D43;
+  --muted: #EBFFF5;
+  --muted-foreground: #4e6b66;
+  --accent: #EBFFF5;
+  --accent-foreground: #004D43;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e3ebdd;
-  --input: #e3ebdd;
-  --ring: #3f8a2e;
+  --border: #d2ebe0;
+  --input: #d2ebe0;
+  --ring: #004D43;
 
-  --rdv-green: #3f8a2e;
-  --rdv-green-soft: #e8f2e2;
-  --rdv-orange: #e8631a;
-  --rdv-orange-soft: #fdeadd;
+  /* Chiron System Brand Colors */
+  --chiron-green: #004D43;
+  --chiron-dark: #183132;
+  --chiron-mint: #EBFFF5;
+  --chiron-radiant: #D0FF71;
+  --chiron-neon: #27EAA6;
+  --chiron-purple: #8F93FF;
 
-  --step-pause: #d1477a;
-  --step-pause-soft: #fce7ef;
-  --step-bible: #3f8a2e;
-  --step-bible-soft: #e8f2e2;
-  --step-meditate: #2f74c0;
-  --step-meditate-soft: #e4eefb;
-  --step-live: #e8631a;
-  --step-live-soft: #fdeadd;
+  --rdv-green: #004D43;
+  --rdv-green-soft: #EBFFF5;
+  --rdv-radiant: #D0FF71;
+  --rdv-neon: #27EAA6;
+  --rdv-dark: #183132;
+  --rdv-purple: #8F93FF;
+  --rdv-orange: #27EAA6;
+  --rdv-orange-soft: #EBFFF5;
+
+  --step-pause: #8F93FF;
+  --step-pause-soft: #f0f1ff;
+  --step-bible: #004D43;
+  --step-bible-soft: #EBFFF5;
+  --step-meditate: #27EAA6;
+  --step-meditate-soft: #e6fcf5;
+  --step-live: #004D43;
+  --step-live-soft: #D0FF71;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
