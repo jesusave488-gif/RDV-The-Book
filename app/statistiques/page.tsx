@@ -3,28 +3,31 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import {
-  Clock,
-  CheckCircle2,
+  Calendar,
   AlertTriangle,
+  CheckCircle2,
   ArrowRight,
   TrendingUp,
   TrendingDown,
+  Users,
   BookOpen,
-  PhoneCall,
-  Download,
-  Calendar,
   Sparkles,
-  HelpCircle,
+  Heart,
+  Download,
   X,
   FileText,
-  Users,
+  Clock,
+  Compass,
+  Check,
+  Send,
+  HelpCircle,
+  Flame,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
 import { cn } from '@/lib/utils'
 
 export default function StatistiquesPage() {
   const [toastMessage, setToastMessage] = useState<string | null>(null)
-  const [contactModalTarget, setContactModalTarget] = useState<string | null>(null)
   const [showExportModal, setShowExportModal] = useState(false)
 
   function showToast(msg: string) {
@@ -39,7 +42,7 @@ export default function StatistiquesPage() {
       {/* Sidebar */}
       <DashboardSidebar />
 
-      {/* Main Content Area */}
+      {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* TOP BAR */}
         <header className="sticky top-0 z-30 border-b border-[#d2ebe0] bg-[#F4FAF6]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
@@ -47,316 +50,347 @@ export default function StatistiquesPage() {
             <div>
               <div className="flex items-center gap-2.5">
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#183132]">
-                  Tableau de Pilotage &amp; Décisions
+                  Tableau de Pilotage &amp; Décisions RDV
                 </h1>
                 <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#004D43]">
-                  3 priorités d&apos;action
+                  3 Décisions Clés
                 </span>
               </div>
               <p className="text-xs text-[#4e6b66] font-medium mt-0.5">
-                Chaque donnée ci-dessous sert à prendre une décision concrète pour la Ligue et les jeunes
+                Les 3 indicateurs indispensables pour agir : Sécurité éditoriale, Engagement des jeunes, et Soutien aux pays.
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setShowExportModal(true)}
-                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3.5 py-2 text-xs font-bold text-[#183132] hover:bg-[#EBFFF5] shadow-2xs transition-all"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5] px-4 py-2 text-xs font-bold text-[#004D43] hover:bg-[#EBFFF5]/80 shadow-2xs transition-all"
               >
-                <Download className="size-3.5 text-[#004D43]" />
-                <span>Rapport Direction (PDF)</span>
+                <Download className="size-3.5" />
+                <span>Exporter le bilan officiel</span>
               </button>
             </div>
           </div>
         </header>
 
-        {/* MAIN BODY: 3 ACTIONABLE DECISION BLOCKS */}
-        <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-6 sm:px-6 sm:py-8 space-y-7">
+        {/* MAIN BODY: THE 3 DECISION BLOCKS */}
+        <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 sm:px-6 sm:py-8 space-y-8">
           {/* ========================================================================= */}
-          {/* BLOC 1 : URGENCE ÉDITORIALE (Suis-je en avance ou en retard ?)             */}
+          {/* DÉCISION 1 : URGENCE ÉDITORIALE (Est-ce qu'on risque d'être à sec ?)     */}
           {/* ========================================================================= */}
-          <section className="rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d2ebe0] pb-3.5">
-              <div>
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#004D43]">
-                  DÉCISION 1 · GESTION DU CALENDRIER
-                </span>
-                <h2 className="text-lg font-black text-[#183132] mt-0.5">
-                  Est-ce que l&apos;application risque d&apos;être vide bientôt ?
-                </h2>
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-3 py-1 text-xs font-black text-[#004D43]">
-                <CheckCircle2 className="size-3.5 text-[#004D43]" />
-                24 jours d&apos;avance (Sérénité assurée)
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 pt-1">
-              {/* Août */}
-              <div className="rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5]/40 p-4 space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-[#004D43]">Août 2026 (Mois en cours)</span>
-                  <span className="font-black text-[#004D43]">31/31 prêts (100%)</span>
-                </div>
-                <p className="text-xs text-[#183132] font-semibold">
-                  Toutes les méditations sont en ligne sans exception.
-                </p>
-                <p className="text-[11px] text-[#4e6b66]">
-                  Action : Aucune intervention requise.
-                </p>
-              </div>
-
-              {/* Septembre */}
-              <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-4 space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-[#183132]">Septembre 2026</span>
-                  <span className="font-black text-[#004D43]">24/30 rédigés (80%)</span>
-                </div>
-                <p className="text-xs text-[#183132] font-semibold">
-                  Il reste seulement 6 jours à finaliser pour le mois prochain.
-                </p>
-                <p className="text-[11px] text-[#4e6b66]">
-                  Action : Relecture des 6 derniers jours programmée ce vendredi.
-                </p>
-              </div>
-
-              {/* Octobre (Alerte Action) */}
-              <div className="rounded-2xl border border-amber-300 bg-amber-50/50 p-4 space-y-1.5 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-amber-900">Octobre 2026 (Chantier)</span>
-                    <span className="font-black text-amber-900">8/31 écrits (26%)</span>
-                  </div>
-                  <p className="text-xs text-amber-950 font-semibold mt-1">
-                    Attention : 23 méditations manquent pour Octobre.
-                  </p>
-                </div>
-                <Link
-                  href="/dashboard"
-                  className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#004D43] px-3 py-1.5 text-xs font-bold text-[#D0FF71] hover:bg-[#183132] transition-colors"
-                >
-                  <span>Planifier la rédaction d&apos;Octobre</span>
-                  <ArrowRight className="size-3 text-[#D0FF71]" />
-                </Link>
-              </div>
-            </div>
-          </section>
-
-          {/* ========================================================================= */}
-          {/* BLOC 2 : QUALITÉ SPIRITUELLE (Où les jeunes décrochent-ils ?)              */}
-          {/* ========================================================================= */}
-          <section className="rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d2ebe0] pb-3.5">
-              <div>
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#004D43]">
-                  DÉCISION 2 · IMPACT PÉDAGOGIQUE
-                </span>
-                <h2 className="text-lg font-black text-[#183132] mt-0.5">
-                  Les jeunes vont-ils jusqu&apos;au bout ou abandonnent-ils en cours de route ?
-                </h2>
-              </div>
-              <span className="text-xs text-[#4e6b66] font-bold">
-                Moyenne : 8 min 45s par méditation
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-center pt-1">
-              {/* Entonnoir des étapes */}
-              <div className="lg:col-span-7 space-y-3 font-sans">
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-bold">
-                    <span>1. Pause (Silence &amp; Prière)</span>
-                    <span className="text-[#004D43] font-black">96% (14 280 jeunes)</span>
-                  </div>
-                  <div className="h-2 w-full bg-[#F4FAF6] border border-[#d2ebe0] rounded-full overflow-hidden">
-                    <div className="h-full bg-[#8F93FF] rounded-full" style={{ width: '96%' }} />
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-bold">
-                    <span>2. Lis la Bible (Texte biblique complet)</span>
-                    <span className="text-[#004D43] font-black">91% (13 590 jeunes)</span>
-                  </div>
-                  <div className="h-2 w-full bg-[#F4FAF6] border border-[#d2ebe0] rounded-full overflow-hidden">
-                    <div className="h-full bg-[#004D43] rounded-full" style={{ width: '91%' }} />
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-bold">
-                    <span>3. Médite (Journal intime dans le téléphone)</span>
-                    <span className="text-[#004D43] font-black">78% (11 640 jeunes)</span>
-                  </div>
-                  <div className="h-2 w-full bg-[#F4FAF6] border border-[#d2ebe0] rounded-full overflow-hidden">
-                    <div className="h-full bg-[#27EAA6] rounded-full" style={{ width: '78%' }} />
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-bold">
-                    <span>4. Vis-le (Défi pratique &amp; Prière finale)</span>
-                    <span className="text-amber-800 font-black">72% (10 710 jeunes)</span>
-                  </div>
-                  <div className="h-2 w-full bg-[#F4FAF6] border border-[#d2ebe0] rounded-full overflow-hidden">
-                    <div className="h-full bg-amber-500 rounded-full" style={{ width: '72%' }} />
-                  </div>
-                </div>
-              </div>
-
-              {/* Ce que cette statistique nous fait faire */}
-              <div className="lg:col-span-5 rounded-2xl bg-[#EBFFF5] border border-[#27EAA6]/40 p-4 space-y-2">
+          <section className="rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#d2ebe0] pb-4">
+              <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="size-4 text-[#004D43]" />
-                  <span className="text-xs font-black text-[#004D43] uppercase tracking-wider">
-                    Action concrète pour les rédacteurs
+                  <span className="grid size-7 place-items-center rounded-xl bg-[#004D43] text-[#D0FF71] text-xs font-black">
+                    1
                   </span>
+                  <h2 className="text-base sm:text-lg font-black text-[#183132]">
+                    Sécurité Éditoriale : Avons-nous de l&apos;avance sur les 365 jours ?
+                  </h2>
                 </div>
-                <p className="text-xs text-[#183132] leading-relaxed font-medium">
-                  <strong>Constat :</strong> 19% des jeunes décrochent entre l&apos;Étape 2 et l&apos;Étape 4.
-                </p>
-                <p className="text-xs text-[#204944] leading-relaxed">
-                  👉 <strong>Consigne de rédaction :</strong> Rendre les défis pratiques plus simples, réalistes et faciles à vivre pour un adolescent au lycée ou à la maison (éviter les exercices trop théoriques).
+                <p className="text-xs text-[#4e6b66]">
+                  <strong>Objectif :</strong> S&apos;assurer que l&apos;application a toujours au moins 15 jours de méditations prêtes à l&apos;avance.
                 </p>
               </div>
+
+              {/* Status Badge */}
+              <div className="inline-flex items-center gap-2 rounded-2xl bg-[#EBFFF5] border border-[#27EAA6]/40 px-3.5 py-1.5 text-xs font-black text-[#004D43]">
+                <CheckCircle2 className="size-4 text-[#004D43]" />
+                <span>SITUATION SÉCURISÉE : 24 JOURS D&apos;AVANCE</span>
+              </div>
+            </div>
+
+            {/* Visual 3 Months Timeline */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {/* Août 2026 */}
+              <div className="rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5]/40 p-4 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black text-[#004D43] uppercase tracking-wider">
+                    Août (Mois en cours)
+                  </span>
+                  <span className="rounded-full bg-[#004D43] px-2 py-0.5 text-[10px] font-black text-[#D0FF71]">
+                    31 / 31 (100%)
+                  </span>
+                </div>
+                <div className="h-2.5 w-full bg-white rounded-full overflow-hidden border border-[#d2ebe0]">
+                  <div className="h-full bg-[#004D43] rounded-full" style={{ width: '100%' }} />
+                </div>
+                <p className="text-[11px] text-[#004D43] font-bold">
+                  ✓ Entièrement publié et distribué sur mobile
+                </p>
+              </div>
+
+              {/* Septembre 2026 */}
+              <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-4 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black text-[#183132] uppercase tracking-wider">
+                    Septembre (Mois prochain)
+                  </span>
+                  <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2 py-0.5 text-[10px] font-bold text-[#004D43]">
+                    24 / 30 (80%)
+                  </span>
+                </div>
+                <div className="h-2.5 w-full bg-white rounded-full overflow-hidden border border-[#d2ebe0]">
+                  <div className="h-full bg-[#27EAA6] rounded-full" style={{ width: '80%' }} />
+                </div>
+                <p className="text-[11px] text-[#4e6b66]">
+                  Reste 6 jours à relire avant le 15 septembre
+                </p>
+              </div>
+
+              {/* Octobre 2026 */}
+              <div className="rounded-2xl border border-amber-200 bg-amber-50/40 p-4 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black text-amber-900 uppercase tracking-wider">
+                    Octobre (À anticiper)
+                  </span>
+                  <span className="rounded-full bg-amber-100 border border-amber-300 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                    8 / 31 (26%)
+                  </span>
+                </div>
+                <div className="h-2.5 w-full bg-white rounded-full overflow-hidden border border-amber-200">
+                  <div className="h-full bg-amber-500 rounded-full" style={{ width: '26%' }} />
+                </div>
+                <p className="text-[11px] text-amber-900 font-medium">
+                  ⚠️ Action requise : 23 méditations à rédiger
+                </p>
+              </div>
+            </div>
+
+            {/* Decision Action Banner */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F4FAF6] border border-[#d2ebe0] p-4 text-xs">
+              <div className="flex items-center gap-2.5">
+                <Calendar className="size-4.5 text-[#004D43] shrink-0" />
+                <span className="text-[#183132] leading-relaxed">
+                  <strong>Votre décision aujourd&apos;hui :</strong> Vous n&apos;avez aucune urgence pour août ou début septembre. Vous pouvez planifier sereinement l&apos;atelier de rédaction pour le mois d&apos;octobre.
+                </span>
+              </div>
+              <Link
+                href="/editeur"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] hover:bg-[#183132] transition-colors shrink-0"
+              >
+                <span>Ouvrir l&apos;Éditeur de Méditation</span>
+                <ArrowRight className="size-3.5" />
+              </Link>
             </div>
           </section>
 
           {/* ========================================================================= */}
-          {/* BLOC 3 : SANTÉ DES 14 PAYS (Quel pays a besoin de soutien cette semaine ?) */}
+          {/* DÉCISION 2 : ENGAGEMENT (Où les jeunes décrochent-ils dans le culte ?)   */}
           {/* ========================================================================= */}
-          <section className="rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d2ebe0] pb-3.5">
-              <div>
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#004D43]">
-                  DÉCISION 3 · SOUTIEN PASTORAL DES 14 PAYS
-                </span>
-                <h2 className="text-lg font-black text-[#183132] mt-0.5">
-                  Dans quel pays la flamme faiblit-elle et nécessite une aide de la Ligue ?
-                </h2>
+          <section className="rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#d2ebe0] pb-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="grid size-7 place-items-center rounded-xl bg-[#004D43] text-[#D0FF71] text-xs font-black">
+                    2
+                  </span>
+                  <h2 className="text-base sm:text-lg font-black text-[#183132]">
+                    Qualité Pédagogique : Les jeunes vont-ils jusqu&apos;au bout des 4 étapes ?
+                  </h2>
+                </div>
+                <p className="text-xs text-[#4e6b66]">
+                  <strong>Objectif :</strong> Savoir si les méditations sont trop longues, trop dures, ou si elles transforment réellement le quotidien.
+                </p>
               </div>
-              <span className="text-xs text-[#4e6b66] font-bold">
-                14 équipes nationales réparties
+
+              <div className="text-right">
+                <span className="text-xs font-black text-[#004D43] bg-[#EBFFF5] px-3 py-1 rounded-full border border-[#27EAA6]/30">
+                  72.1% mènent le culte complet à terme
+                </span>
+              </div>
+            </div>
+
+            {/* Retention Bar Breakdown */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-4 font-sans text-xs">
+              <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-3.5 space-y-1">
+                <div className="flex items-center justify-between font-black">
+                  <span className="text-[#8F93FF]">1. Pause</span>
+                  <span className="text-[#183132]">96%</span>
+                </div>
+                <p className="text-[11px] text-[#4e6b66]">Silence et ouverture</p>
+                <div className="h-1.5 w-full bg-white rounded-full overflow-hidden">
+                  <div className="h-full bg-[#8F93FF]" style={{ width: '96%' }} />
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-3.5 space-y-1">
+                <div className="flex items-center justify-between font-black">
+                  <span className="text-[#004D43]">2. Lis la Bible</span>
+                  <span className="text-[#183132]">91%</span>
+                </div>
+                <p className="text-[11px] text-[#4e6b66]">Lecture du texte</p>
+                <div className="h-1.5 w-full bg-white rounded-full overflow-hidden">
+                  <div className="h-full bg-[#004D43]" style={{ width: '91%' }} />
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-3.5 space-y-1">
+                <div className="flex items-center justify-between font-black">
+                  <span className="text-[#27EAA6]">3. Médite</span>
+                  <span className="text-[#183132]">78%</span>
+                </div>
+                <p className="text-[11px] text-[#4e6b66]">Réflexion &amp; notes</p>
+                <div className="h-1.5 w-full bg-white rounded-full overflow-hidden">
+                  <div className="h-full bg-[#27EAA6]" style={{ width: '78%' }} />
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5] p-3.5 space-y-1">
+                <div className="flex items-center justify-between font-black">
+                  <span className="text-[#004D43]">4. Vis-le</span>
+                  <span className="text-[#004D43]">72%</span>
+                </div>
+                <p className="text-[11px] text-[#4e6b66]">Défi &amp; prière finale</p>
+                <div className="h-1.5 w-full bg-white rounded-full overflow-hidden">
+                  <div className="h-full bg-[#004D43]" style={{ width: '72%' }} />
+                </div>
+              </div>
+            </div>
+
+            {/* Concrete Actionable Pedagogical Insight */}
+            <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-4 space-y-2 text-xs">
+              <div className="flex items-center gap-2 text-[#004D43] font-black">
+                <Sparkles className="size-4" />
+                <span>Ce que cela nous enseigne pour les prochaines méditations :</span>
+              </div>
+              <p className="text-[#183132] leading-relaxed">
+                Les jeunes lisent la Bible avec fidélité (91%), mais <strong>1 jeune sur 4 s&apos;arrête à l&apos;étape de réflexion</strong>.
+                <br />
+                👉 <strong>Recommandation pour les auteurs :</strong> Éviter les questions théologiques abstraites ou trop longues. Privilégier des défis pratiques immédiats (ex: <em>« Envoie un message de pardon à un ami aujourd&apos;hui »</em> plutôt qu&apos;une dissertation).
+              </p>
+            </div>
+          </section>
+
+          {/* ========================================================================= */}
+          {/* DÉCISION 3 : SOUTIEN PASTORAL DES 14 PAYS (Où intervenir cette semaine ?) */}
+          {/* ========================================================================= */}
+          <section className="rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#d2ebe0] pb-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="grid size-7 place-items-center rounded-xl bg-[#004D43] text-[#D0FF71] text-xs font-black">
+                    3
+                  </span>
+                  <h2 className="text-base sm:text-lg font-black text-[#183132]">
+                    Terrain Panafricain : Quel pays a besoin de soutien pastoral ?
+                  </h2>
+                </div>
+                <p className="text-xs text-[#4e6b66]">
+                  <strong>Objectif :</strong> Identifier immédiatement les territoires où la flamme faiblit pour encourager l&apos;équipe locale de la Ligue.
+                </p>
+              </div>
+
+              <span className="text-xs font-bold text-[#4e6b66]">
+                Actualisé aujourd&apos;hui
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 pt-1">
-              {/* Colonne A : Les pays qui rayonnent */}
-              <div className="rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5]/30 p-4 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-black text-[#004D43] uppercase tracking-wider flex items-center gap-1.5">
-                    <TrendingUp className="size-3.5 text-[#004D43]" />
-                    Pôles très dynamiques (Autonomes)
+            {/* 3 Categories: Autonomes, Stables, À soutenir */}
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+              {/* Category 1: 🟢 8 Pays en forte croissance */}
+              <div className="rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5]/40 p-4 space-y-3">
+                <div className="flex items-center justify-between border-b border-[#d2ebe0] pb-2">
+                  <span className="text-xs font-black text-[#004D43] flex items-center gap-1.5">
+                    <span className="size-2 rounded-full bg-[#27EAA6]" />
+                    8 Pôles Très Actifs
                   </span>
-                  <span className="text-[10.5px] font-bold text-[#004D43]">Fidélité &gt; 75%</span>
+                  <span className="text-[11px] font-bold text-[#004D43]">&gt; 74% de régularité</span>
                 </div>
-
-                <div className="space-y-2 text-xs">
-                  {[
-                    { flag: '🇹🇬', name: 'Togo', hub: 'Lomé & Kara', readers: '2 480', rate: '79% réguliers' },
-                    { flag: '🇧🇯', name: 'Bénin', hub: 'Cotonou & Parakou', readers: '4 210', rate: '78% réguliers' },
-                    { flag: '🇨🇮', name: 'Côte d’Ivoire', hub: 'Abidjan & Bouaké', readers: '3 890', rate: '74% réguliers' },
-                    { flag: '🇨🇲', name: 'Cameroun', hub: 'Yaoundé & Douala', readers: '2 750', rate: '76% réguliers' },
-                  ].map((item) => (
-                    <div
-                      key={item.name}
-                      className="flex items-center justify-between rounded-xl bg-white p-2.5 border border-[#d2ebe0]"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="text-base">{item.flag}</span>
-                        <span className="font-bold text-[#183132]">{item.name}</span>
-                        <span className="text-[11px] text-[#4e6b66]">({item.hub})</span>
-                      </div>
-                      <span className="font-black text-[#004D43]">{item.readers} jeunes</span>
-                    </div>
-                  ))}
-                </div>
-
                 <p className="text-[11px] text-[#4e6b66]">
-                  Action : Laisser ces comités nationaux tourner en toute autonomie.
+                  Aucune intervention requise. Les animateurs locaux mènent la mission avec dynamisme.
                 </p>
+                <div className="space-y-1.5 text-xs font-bold">
+                  <div className="flex justify-between">
+                    <span>🇹🇬 Togo (Lomé, Kara)</span>
+                    <span className="text-[#004D43]">79% fidélité</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>🇧🇯 Bénin (Cotonou, Parakou)</span>
+                    <span className="text-[#004D43]">78% fidélité</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>🇨🇲 Cameroun (Yaoundé, Douala)</span>
+                    <span className="text-[#004D43]">76% fidélité</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>🇨🇮 Côte d’Ivoire (Abidjan)</span>
+                    <span className="text-[#004D43]">74% fidélité</span>
+                  </div>
+                  <div className="flex justify-between text-[#4e6b66] text-[11px] pt-1">
+                    <span>+ RDC 🇨🇩, Gabon 🇬🇦, Burkina 🇧🇫, Sénégal 🇸🇳</span>
+                  </div>
+                </div>
               </div>
 
-              {/* Colonne B : Les pays nécessitant un coup de pouce */}
-              <div className="rounded-2xl border border-amber-300 bg-amber-50/40 p-4 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-black text-amber-900 uppercase tracking-wider flex items-center gap-1.5">
-                    <AlertTriangle className="size-3.5 text-amber-700" />
-                    2 Pays à contacter cette semaine
+              {/* Category 2: 🟡 4 Pays Stables */}
+              <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-4 space-y-3">
+                <div className="flex items-center justify-between border-b border-[#d2ebe0] pb-2">
+                  <span className="text-xs font-black text-[#183132] flex items-center gap-1.5">
+                    <span className="size-2 rounded-full bg-amber-400" />
+                    4 Pays Stables
                   </span>
-                  <span className="text-[10.5px] font-bold text-amber-900">Ralentissement</span>
+                  <span className="text-[11px] font-bold text-[#4e6b66]">68% - 70%</span>
                 </div>
-
-                <div className="space-y-2.5 text-xs">
-                  {/* Tchad */}
-                  <div className="rounded-xl bg-white p-3 border border-amber-200 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-base">🇹🇩</span>
-                        <span className="font-bold text-[#183132]">Tchad (N’Djaména)</span>
-                      </div>
-                      <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">
-                        -8% ce mois
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-[#4e6b66]">
-                      Diagnostic : Coupures réseau internet fréquentes signalées par les jeunes.
-                    </p>
-                    <div className="flex items-center justify-between pt-1 border-t border-amber-100">
-                      <span className="text-[10.5px] text-[#004D43] font-bold">
-                        Solution : Promouvoir le mode hors-ligne du dimanche.
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setContactModalTarget('Pasteur Samuel (LLB Tchad)')
-                          showToast('Coordonnées du référent Tchad affichées.')
-                        }}
-                        className="inline-flex items-center gap-1 rounded-lg bg-[#004D43] px-2.5 py-1 text-[11px] font-bold text-[#D0FF71]"
-                      >
-                        <PhoneCall className="size-3" />
-                        <span>Contacter référent</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Niger */}
-                  <div className="rounded-xl bg-white p-3 border border-amber-200 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-base">🇳🇪</span>
-                        <span className="font-bold text-[#183132]">Niger (Niamey)</span>
-                      </div>
-                      <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">
-                        Faible volume (360)
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-[#4e6b66]">
-                      Diagnostic : Manque de relais dans les groupes de jeunes d&apos;églises locales.
-                    </p>
-                    <div className="flex items-center justify-between pt-1 border-t border-amber-100">
-                      <span className="text-[10.5px] text-[#004D43] font-bold">
-                        Solution : Envoyer 50 guides papier promotionnels.
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setContactModalTarget('Équipe Jeunesse Niamey (LLB Niger)')
-                          showToast('Coordonnées du référent Niger affichées.')
-                        }}
-                        className="inline-flex items-center gap-1 rounded-lg bg-[#004D43] px-2.5 py-1 text-[11px] font-bold text-[#D0FF71]"
-                      >
-                        <PhoneCall className="size-3" />
-                        <span>Contacter référent</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
                 <p className="text-[11px] text-[#4e6b66]">
-                  Action : Un appel téléphonique ou un message WhatsApp suffit à relancer l&apos;élan.
+                  Activité régulière, bon usage de la version audio dans les transports.
                 </p>
+                <div className="space-y-1.5 text-xs font-medium">
+                  <div className="flex justify-between">
+                    <span>🇲🇬 Madagascar (Antananarivo)</span>
+                    <span className="font-bold text-[#183132]">70%</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>🇨🇬 Congo (Brazzaville)</span>
+                    <span className="font-bold text-[#183132]">69%</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>🇬🇳 Guinée (Conakry)</span>
+                    <span className="font-bold text-[#183132]">65%</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>🇲🇱 Mali (Bamako)</span>
+                    <span className="font-bold text-[#183132]">64%</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Category 3: 🔴 2 Pays prioritaires à soutenir */}
+              <div className="rounded-2xl border border-amber-300 bg-amber-50/60 p-4 space-y-3">
+                <div className="flex items-center justify-between border-b border-amber-200 pb-2">
+                  <span className="text-xs font-black text-amber-900 flex items-center gap-1.5">
+                    <AlertTriangle className="size-3.5 text-amber-600" />
+                    2 Pays à Soutenir
+                  </span>
+                  <span className="text-[11px] font-bold text-amber-800">&lt; 65% (Baisse)</span>
+                </div>
+                <p className="text-[11px] text-amber-900 leading-relaxed">
+                  <strong>Constat :</strong> Des difficultés de connexion signalées. Les jeunes ont besoin de relances dans les groupes de jeunesse.
+                </p>
+                <div className="space-y-2 text-xs">
+                  <div className="flex items-center justify-between font-bold">
+                    <span>🇹🇩 Tchad (N’Djaména)</span>
+                    <button
+                      type="button"
+                      onClick={() => showToast('Message d’encouragement envoyé au référent LLB Tchad !')}
+                      className="rounded-lg bg-amber-200 px-2 py-1 text-[10.5px] font-black text-amber-900 hover:bg-amber-300"
+                    >
+                      Encourager l&apos;équipe
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-between font-bold">
+                    <span>🇳🇪 Niger (Niamey)</span>
+                    <button
+                      type="button"
+                      onClick={() => showToast('Message d’encouragement envoyé au référent LLB Niger !')}
+                      className="rounded-lg bg-amber-200 px-2 py-1 text-[10.5px] font-black text-amber-900 hover:bg-amber-300"
+                    >
+                      Encourager l&apos;équipe
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -371,107 +405,53 @@ export default function StatistiquesPage() {
         </div>
       )}
 
-      {/* MODAL CONTACT RÉFÉRENT */}
-      {contactModalTarget && (
+      {/* MODAL EXPORT RAPPORT */}
+      {showExportModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-[#d2ebe0] bg-white p-6 shadow-2xl animate-in zoom-in-95 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#d2ebe0] pb-3">
+          <div className="w-full max-w-md rounded-3xl border border-[#d2ebe0] bg-white p-6 shadow-2xl animate-in zoom-in-95">
+            <div className="mb-4 flex items-center justify-between border-b border-[#d2ebe0] pb-3">
               <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43]">
-                  <PhoneCall className="size-4" />
-                </span>
-                <h3 className="text-sm font-bold text-[#183132]">{contactModalTarget}</h3>
+                <FileText className="size-4.5 text-[#004D43]" />
+                <h3 className="text-base font-bold text-[#183132]">Bilan Synthétique Officiel</h3>
               </div>
               <button
                 type="button"
-                onClick={() => setContactModalTarget(null)}
-                className="grid size-7 place-items-center rounded-lg text-[#4e6b66] hover:bg-[#F4FAF6]"
+                onClick={() => setShowExportModal(false)}
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
               >
                 <X className="size-4" />
               </button>
             </div>
 
-            <div className="text-xs space-y-2 text-[#4e6b66]">
+            <div className="space-y-2.5 text-xs text-[#4e6b66] mb-5">
               <p>
-                <strong>Coordination nationale :</strong> Ligue pour la Lecture de la Bible
+                Ce document PDF de 2 pages résume les 3 décisions stratégiques pour le Comité Directeur de la Ligue :
               </p>
-              <p>
-                <strong>Ligne WhatsApp directe :</strong> +235 99 12 34 56 / +227 90 23 45 67
-              </p>
-              <p className="rounded-xl bg-[#F4FAF6] p-3 border border-[#d2ebe0] text-[#183132] mt-2">
-                💬 <em>Message suggéré :</em> « Bonjour cher frère, nous voyons que les jeunes ont du mal avec la connexion cette semaine. N&apos;hésitez pas à leur rappeler qu&apos;ils peuvent télécharger les méditations le dimanche au culte ! »
-              </p>
+              <ul className="list-disc list-inside space-y-1 font-medium text-[#183132]">
+                <li>Avance éditoriale (24 jours d&apos;avance)</li>
+                <li>Rétention des 4 étapes (72.1% de complétion)</li>
+                <li>Cartographie d&apos;activité des 14 pays</li>
+              </ul>
             </div>
 
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex items-center justify-end gap-2">
               <button
                 type="button"
-                onClick={() => setContactModalTarget(null)}
-                className="rounded-xl border border-[#d2ebe0] px-4 py-1.5 text-xs font-bold text-[#4e6b66]"
+                onClick={() => setShowExportModal(false)}
+                className="rounded-xl border border-[#d2ebe0] px-4 py-2 text-xs font-bold text-[#4e6b66]"
               >
                 Fermer
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  setContactModalTarget(null)
-                  showToast('Lien WhatsApp ouvert avec le message pré-rempli !')
-                }}
-                className="rounded-xl bg-[#004D43] px-4 py-1.5 text-xs font-bold text-[#D0FF71]"
-              >
-                Ouvrir sur WhatsApp
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL RAPPORT DIRECTION */}
-      {showExportModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-[#d2ebe0] bg-white p-6 shadow-2xl animate-in zoom-in-95 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#d2ebe0] pb-3">
-              <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43]">
-                  <FileText className="size-4" />
-                </span>
-                <h3 className="text-base font-bold text-[#183132]">Rapport Synthétique de Décision</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowExportModal(false)}
-                className="grid size-7 place-items-center rounded-lg text-[#4e6b66] hover:bg-[#F4FAF6]"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-
-            <div className="space-y-2 text-xs text-[#183132]">
-              <p>Ce document d&apos;une seule page résume pour le comité directeur :</p>
-              <ul className="list-disc pl-5 space-y-1 text-[#4e6b66]">
-                <li>L&apos;état d&apos;avance de la rédaction (24 jours d&apos;avance)</li>
-                <li>Le taux de complétion des 4 étapes (72% vont jusqu&apos;au défi)</li>
-                <li>Le suivi des 14 pays dont les 2 pays sous vigilance (Tchad et Niger)</li>
-              </ul>
-            </div>
-
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowExportModal(false)}
-                className="rounded-xl border border-[#d2ebe0] px-4 py-1.5 text-xs font-bold text-[#4e6b66]"
-              >
-                Annuler
-              </button>
-              <button
-                type="button"
-                onClick={() => {
                   setShowExportModal(false)
-                  showToast('Rapport synthétique officiel généré en PDF.')
+                  showToast('📊 Bilan officiel 2026 téléchargé avec succès.')
                 }}
-                className="rounded-xl bg-[#004D43] px-4 py-1.5 text-xs font-bold text-[#D0FF71]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71]"
               >
-                Télécharger le PDF
+                <Download className="size-3.5" />
+                <span>Télécharger le PDF</span>
               </button>
             </div>
           </div>
