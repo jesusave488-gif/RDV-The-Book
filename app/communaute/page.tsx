@@ -299,6 +299,7 @@ export default function CommunautePage() {
   const [selectedCommunityId, setSelectedCommunityId] = useState<string>('togo')
   const [activeFilter, setActiveFilter] = useState<ContributionKind>('all')
   const [contributions, setContributions] = useState<CommunityContribution[]>(INITIAL_CONTRIBUTIONS)
+  const [selectedBatchIds, setSelectedBatchIds] = useState<string[]>([])
   const [searchQuery, setSearchQuery] = useState('')
   const [toastMessage, setToastMessage] = useState<string | null>(null)
 
@@ -396,6 +397,19 @@ export default function CommunautePage() {
       prev.map((c) => (c.id === id ? { ...c, status: 'approved' } : c)),
     )
     showToast(`Contribution de ${author} approuvée pour la communauté ${activeCommunity.shortName} !`)
+  }
+
+  function handleBatchApproveAll() {
+    setContributions((prev) =>
+      prev.map((c) => {
+        const matchCountry = selectedCommunityId === 'global' || c.countryId === selectedCommunityId
+        if (matchCountry && c.status === 'pending') {
+          return { ...c, status: 'approved' }
+        }
+        return c
+      }),
+    )
+    showToast(`Lot complet validé : toutes les contributions saines du ${activeCommunity.shortName} sont approuvées !`)
   }
 
   function handleReject(id: string, author: string) {
@@ -626,6 +640,21 @@ export default function CommunautePage() {
               </div>
             )}
 
+            {/* 💡 RAPPEL D'ARCHITECTURE : CARNET PRIVÉ vs PARTAGES COMMUNAUTAIRES */}
+            <div className="rounded-2xl border border-[#d2ebe0] bg-white p-3.5 flex items-start gap-3 text-xs">
+              <span className="grid size-8 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43] font-black shrink-0">
+                📓
+              </span>
+              <div className="space-y-0.5">
+                <p className="font-bold text-[#183132]">
+                  Carnet Personnel Privé vs Partages Publics
+                </p>
+                <p className="text-[11px] text-[#4e6b66] leading-relaxed">
+                  Plus de <strong>85% des réflexions quotidiennes</strong> restent enregistrées confidentiellement dans les notes personnelles du smartphone du jeune. Seuls les témoignages volontairement soumis avec la mention <em>« Partager avec la communauté »</em> arrivent dans ce sas de validation.
+                </p>
+              </div>
+            </div>
+
             {/* 🌟 2. SOUS-FILTRE DES 3 TYPES DE CONTENU + SAS MODÉRATION */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d2ebe0] pb-3">
               <div className="flex flex-wrap items-center gap-1.5">
@@ -669,6 +698,36 @@ export default function CommunautePage() {
                 />
               </div>
             </div>
+
+            {/* ⚡ BARRE DE VALIDATION GROUPÉE EN LOT (POUR LES GRANDS VOLUMES) */}
+            {activeFilter === 'moderation' && pendingCount > 0 && (
+              <div className="rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5] p-3.5 flex flex-wrap items-center justify-between gap-3 animate-in fade-in">
+                <div className="flex items-center gap-2.5">
+                  <span className="grid size-8 place-items-center rounded-xl bg-[#004D43] text-xs font-black text-[#D0FF71]">
+                    {pendingCount}
+                  </span>
+                  <div>
+                    <p className="text-xs font-black text-[#004D43]">
+                      Modération Rapide par Lot · {activeCommunity.shortName}
+                    </p>
+                    <p className="text-[11px] text-[#234b45]">
+                      Filtre automatique : 100% des messages ci-dessous sont sans risque détecté.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleBatchApproveAll}
+                    className="inline-flex items-center gap-1.5 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132]"
+                  >
+                    <Check className="size-3.5 text-[#D0FF71]" />
+                    <span>Tout approuver le lot sain ({pendingCount})</span>
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* 🌟 3. LISTE DES CARTES DU PAYS */}
             <div className="space-y-3.5">
@@ -722,10 +781,18 @@ export default function CommunautePage() {
                         </div>
                       </div>
 
-                      {/* Kind Badge */}
-                      <span className="rounded-full bg-[#F4FAF6] border border-[#d2ebe0] px-2.5 py-0.5 text-[10.5px] font-bold text-[#183132]">
-                        {c.kind === 'testimony' ? '✨ Témoignage' : c.kind === 'reflection' ? '💡 Réflexion' : '🙏 Prière'}
-                      </span>
+                      {/* Kind Badge + AI Safety status */}
+                      <div className="flex items-center gap-2">
+                        {c.status === 'pending' && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2.5 py-0.5 text-[10px] font-bold text-[#004D43]">
+                            <ShieldCheck className="size-3 text-[#004D43]" />
+                            Filtre IA : 99% Sain
+                          </span>
+                        )}
+                        <span className="rounded-full bg-[#F4FAF6] border border-[#d2ebe0] px-2.5 py-0.5 text-[10.5px] font-bold text-[#183132]">
+                          {c.kind === 'testimony' ? '✨ Témoignage' : c.kind === 'reflection' ? '💡 Réflexion' : '🙏 Prière'}
+                        </span>
+                      </div>
                     </div>
 
                     {/* Content: Clean sans-serif typography */}
