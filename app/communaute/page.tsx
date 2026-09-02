@@ -29,186 +29,285 @@ import {
   ArrowRight,
   ShieldAlert,
   HelpCircle,
+  BookOpen,
+  Award,
+  Users,
+  Compass,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
 import { cn } from '@/lib/utils'
 
-export type CommunityTab = 'pending' | 'pinned' | 'approved' | 'prayers'
+// NATIONAL COMMUNITIES DEFINITION
+export interface NationalCommunity {
+  id: string
+  name: string
+  shortName: string
+  flag: string
+  activeYouthToday: number
+  completionRate: number
+  leadPastor: string
+  cities: string[]
+}
 
-export interface ReflectionItem {
+const NATIONAL_COMMUNITIES: NationalCommunity[] = [
+  {
+    id: 'global',
+    name: 'Panafricain (Consolidé 14 Pays)',
+    shortName: 'Tous les 14 pays',
+    flag: '🌍',
+    activeYouthToday: 1840,
+    completionRate: 86,
+    leadPastor: 'Coordination Régionale LLB Afrique',
+    cities: ['Lomé', 'Cotonou', 'Abidjan', 'Kinshasa', 'Yaoundé', 'Dakar'],
+  },
+  {
+    id: 'togo',
+    name: 'Communauté RDV Togo',
+    shortName: 'Togo',
+    flag: '🇹🇬',
+    activeYouthToday: 142,
+    completionRate: 89,
+    leadPastor: 'Équipe Jeunesse LLB Togo (Lomé)',
+    cities: ['Lomé', 'Kara', 'Kpalimé', 'Atakpamé', 'Sokodé'],
+  },
+  {
+    id: 'benin',
+    name: 'Communauté RDV Bénin',
+    shortName: 'Bénin',
+    flag: '🇧🇯',
+    activeYouthToday: 210,
+    completionRate: 87,
+    leadPastor: 'Ligue pour la Lecture de la Bible Bénin',
+    cities: ['Cotonou', 'Porto-Novo', 'Parakou', 'Abomey-Calavi'],
+  },
+  {
+    id: 'cote-ivoire',
+    name: 'Communauté RDV Côte d’Ivoire',
+    shortName: 'Côte d’Ivoire',
+    flag: '🇨🇮',
+    activeYouthToday: 320,
+    completionRate: 91,
+    leadPastor: 'Pastorale Jeunesse RDV Côte d’Ivoire',
+    cities: ['Abidjan', 'Bouaké', 'Yamoussoukro', 'San Pedro'],
+  },
+  {
+    id: 'rdc',
+    name: 'Communauté RDV RD Congo',
+    shortName: 'RDC',
+    flag: '🇨🇩',
+    activeYouthToday: 285,
+    completionRate: 84,
+    leadPastor: 'Ligue RDC (Kinshasa & Lubumbashi)',
+    cities: ['Kinshasa', 'Lubumbashi', 'Goma', 'Kisangani'],
+  },
+  {
+    id: 'cameroun',
+    name: 'Communauté RDV Cameroun',
+    shortName: 'Cameroun',
+    flag: '🇨🇲',
+    activeYouthToday: 195,
+    completionRate: 85,
+    leadPastor: 'Ligue Cameroun (Yaoundé & Douala)',
+    cities: ['Yaoundé', 'Douala', 'Bafoussam', 'Garoua'],
+  },
+  {
+    id: 'burkina',
+    name: 'Communauté RDV Burkina Faso',
+    shortName: 'Burkina Faso',
+    flag: '🇧🇫',
+    activeYouthToday: 130,
+    completionRate: 88,
+    leadPastor: 'LLB Burkina Faso (Ouagadougou)',
+    cities: ['Ouagadougou', 'Bobo-Dioulasso', 'Koudougou'],
+  },
+  {
+    id: 'senegal',
+    name: 'Communauté RDV Sénégal',
+    shortName: 'Sénégal',
+    flag: '🇸🇳',
+    activeYouthToday: 98,
+    completionRate: 82,
+    leadPastor: 'Mission Jeunesse Sénégal (Dakar)',
+    cities: ['Dakar', 'Thiès', 'Saint-Louis', 'Mbour'],
+  },
+  {
+    id: 'gabon',
+    name: 'Communauté RDV Gabon',
+    shortName: 'Gabon',
+    flag: '🇬🇦',
+    activeYouthToday: 85,
+    completionRate: 84,
+    leadPastor: 'Coordination Gabon (Libreville)',
+    cities: ['Libreville', 'Port-Gentil', 'Franceville'],
+  },
+]
+
+export type ContributionKind = 'all' | 'reflection' | 'testimony' | 'prayer' | 'moderation'
+
+export interface CommunityContribution {
   id: string
   author: string
   age: number
   city: string
   country: string
+  countryId: string
   flag: string
+  kind: 'reflection' | 'testimony' | 'prayer'
+  stepTitle: string
   meditationTitle: string
   meditationDate: string
-  step: 'Étape 3 (Médite)' | 'Étape 4 (Vis-le)'
   content: string
-  status: 'pending' | 'approved' | 'rejected'
-  isPinned?: boolean
-  likes: number
+  status: 'pending' | 'approved'
+  isSpotlight?: boolean
+  prayerCount?: number
+  prayedByTeam?: boolean
   dateSubmitted: string
 }
 
-export interface PrayerItem {
-  id: string
-  author: string
-  age: number
-  city: string
-  country: string
-  flag: string
-  subject: string
-  prayerCount: number
-  prayedByLeague: boolean
-  dateSubmitted: string
-}
-
-const INITIAL_REFLECTIONS: ReflectionItem[] = [
+const INITIAL_CONTRIBUTIONS: CommunityContribution[] = [
   {
-    id: 'r1',
+    id: 'c1',
+    author: 'Paul Mawuto Mensah',
+    age: 22,
+    city: 'Lomé',
+    country: 'Togo',
+    countryId: 'togo',
+    flag: '🇹🇬',
+    kind: 'testimony',
+    stepTitle: 'Étape 4 (Vis-le)',
+    meditationTitle: 'Choix radical',
+    meditationDate: '31 août 2026',
+    content:
+      'Dans mon quartier à Lomé, j’ai décidé après cette méditation d’abandonner un groupe de jeunes qui m’entraînait dans les jeux d’argent. Ce matin, j’ai partagé mon repas avec un apprenti mécanicien. La paix dans mon cœur n’a pas de prix.',
+    status: 'approved',
+    isSpotlight: true,
+    dateSubmitted: 'Il y a 1h',
+  },
+  {
+    id: 'c2',
+    author: 'Ablavi Sedjro',
+    age: 19,
+    city: 'Kpalimé',
+    country: 'Togo',
+    countryId: 'togo',
+    flag: '🇹🇬',
+    kind: 'reflection',
+    stepTitle: 'Étape 3 (Médite)',
+    meditationTitle: 'La vraie vigne (Jean 15)',
+    meditationDate: '31 août 2026',
+    content:
+      'Le verset 5 me touche profondément : séparée de Jésus, je ne peux rien faire. À l’université pendant les révisions, je m’appuie sur Lui chaque matin avant mes cours.',
+    status: 'approved',
+    isSpotlight: false,
+    dateSubmitted: 'Il y a 2h',
+  },
+  {
+    id: 'c3',
+    author: 'Koffi Agbeve',
+    age: 20,
+    city: 'Kara',
+    country: 'Togo',
+    countryId: 'togo',
+    flag: '🇹🇬',
+    kind: 'prayer',
+    stepTitle: 'Étape 4 (Prière)',
+    meditationTitle: 'Choix radical',
+    meditationDate: '31 août 2026',
+    content:
+      'Priez pour ma recherche de stage à Kara et pour que Dieu donne la santé à mon grand-père qui est souffrant au village.',
+    status: 'approved',
+    prayerCount: 42,
+    prayedByTeam: true,
+    dateSubmitted: 'Il y a 3h',
+  },
+  {
+    id: 'c4',
     author: 'Samuel Agossou',
     age: 19,
     city: 'Cotonou',
     country: 'Bénin',
+    countryId: 'benin',
     flag: '🇧🇯',
+    kind: 'reflection',
+    stepTitle: 'Étape 3 (Médite)',
     meditationTitle: 'Choix radical',
     meditationDate: '31 août 2026',
-    step: 'Étape 3 (Médite)',
     content:
-      'Ce passage sur la vraie vigne et les sarments m’a profondément parlé. J’ai compris que je ne peux rien porter par moi-même. J’ai décidé de couper une fréquentation toxique dans mon quartier pour rester fermement attaché à Jésus.',
+      'J’ai compris ce matin que porter du fruit demande d’être émondé par le Père. Les épreuves actuelles ne sont pas là pour me détruire, mais pour me purifier.',
     status: 'pending',
-    isPinned: false,
-    likes: 18,
+    isSpotlight: false,
     dateSubmitted: 'Il y a 25 min',
   },
   {
-    id: 'r2',
+    id: 'c5',
     author: 'Esther Kouamé',
     age: 21,
     city: 'Abidjan',
     country: 'Côte d’Ivoire',
+    countryId: 'cote-ivoire',
     flag: '🇨🇮',
+    kind: 'testimony',
+    stepTitle: 'Étape 4 (Vis-le)',
     meditationTitle: 'Choix radical',
     meditationDate: '31 août 2026',
-    step: 'Étape 4 (Vis-le)',
     content:
-      'Vivre radicalement pour Christ dans ma promo à l’université, ce n’est pas facile tous les jours avec les moqueries, mais la paix qu’Il donne dépasse tout. Mon défi aujourd’hui : assumer ma foi en public.',
+      'Témoigner de ma foi sur le campus d’Abidjan est parfois intimidant. Aujourd’hui, j’ai prié avec ma colocataire qui traverse un deuil. Dieu était présent.',
     status: 'approved',
-    isPinned: true,
-    likes: 42,
-    dateSubmitted: 'Il y a 1h',
+    isSpotlight: true,
+    dateSubmitted: 'Il y a 4h',
   },
   {
-    id: 'r3',
+    id: 'c6',
     author: 'David Mulumba',
     age: 18,
     city: 'Kinshasa',
     country: 'RDC',
+    countryId: 'rdc',
     flag: '🇨🇩',
+    kind: 'reflection',
+    stepTitle: 'Étape 3 (Médite)',
     meditationTitle: 'Rien ne nous séparera',
     meditationDate: '30 août 2026',
-    step: 'Étape 3 (Médite)',
     content:
-      'Malgré les difficultés financières de ma famille et mes doutes sur l’avenir, ce verset de Romains 8 me donne l’assurance absolue que Dieu est avec nous.',
+      'Même au milieu des embouteillages et des défis du quotidien à Kinshasa, la fidélité de Dieu demeure inébranlable.',
     status: 'approved',
-    isPinned: false,
-    likes: 29,
+    isSpotlight: false,
     dateSubmitted: 'Hier',
   },
   {
-    id: 'r4',
+    id: 'c7',
     author: 'Sarah Tchakounté',
     age: 20,
     city: 'Yaoundé',
     country: 'Cameroun',
+    countryId: 'cameroun',
     flag: '🇨🇲',
+    kind: 'prayer',
+    stepTitle: 'Étape 4 (Prière)',
     meditationTitle: 'L’Éternel est mon berger',
     meditationDate: '29 août 2026',
-    step: 'Étape 3 (Médite)',
     content:
-      'J’ai fait la pause de 1 minute en silence comme l’application le propose avant de lire : mon stress s’est apaisé avant mes examens. Merci pour cette étape !',
-    status: 'pending',
-    isPinned: false,
-    likes: 14,
-    dateSubmitted: 'Il y a 3h',
-  },
-  {
-    id: 'r5',
-    author: 'Paul Mensah',
-    age: 22,
-    city: 'Lomé',
-    country: 'Togo',
-    flag: '🇹🇬',
-    meditationTitle: 'Vaincre l’inquiétude',
-    meditationDate: '28 août 2026',
-    step: 'Étape 4 (Vis-le)',
-    content:
-      'Le défi du jour m’a poussé à partager mon repas avec un jeune mendiant près de notre église. La joie ressentie était immense.',
+      'Portez ma famille dans la prière pour le paiement des frais de scolarité de mes jeunes frères à Yaoundé.',
     status: 'approved',
-    isPinned: true,
-    likes: 56,
-    dateSubmitted: 'Il y a 2 jours',
-  },
-]
-
-const INITIAL_PRAYERS: PrayerItem[] = [
-  {
-    id: 'p1',
-    author: 'Grace Nikiema',
-    age: 17,
-    city: 'Ouagadougou',
-    country: 'Burkina Faso',
-    flag: '🇧🇫',
-    subject:
-      'Priez pour mes épreuves du baccalauréat la semaine prochaine et la paix dans ma famille.',
-    prayerCount: 48,
-    prayedByLeague: true,
-    dateSubmitted: 'Il y a 40 min',
-  },
-  {
-    id: 'p2',
-    author: 'Jonathan Diop',
-    age: 23,
-    city: 'Dakar',
-    country: 'Sénégal',
-    flag: '🇸🇳',
-    subject:
-      'Sujet de prière pour trouver un stage professionnel et rester ferme dans ma foi face aux tentations au travail.',
-    prayerCount: 31,
-    prayedByLeague: false,
-    dateSubmitted: 'Il y a 2h',
-  },
-  {
-    id: 'p3',
-    author: 'Ruth Mengue',
-    age: 19,
-    city: 'Libreville',
-    country: 'Gabon',
-    flag: '🇬🇦',
-    subject:
-      'Ma maman est hospitalisée depuis 3 jours. S’il vous plaît, portez-la en prière pour sa guérison rapide et complète.',
-    prayerCount: 74,
-    prayedByLeague: true,
-    dateSubmitted: 'Il y a 5h',
+    prayerCount: 65,
+    prayedByTeam: true,
+    dateSubmitted: 'Il y a 6h',
   },
 ]
 
 export default function CommunautePage() {
-  const [tab, setTab] = useState<CommunityTab>('pending')
-  const [reflections, setReflections] = useState<ReflectionItem[]>(INITIAL_REFLECTIONS)
-  const [prayers, setPrayers] = useState<PrayerItem[]>(INITIAL_PRAYERS)
+  const [selectedCommunityId, setSelectedCommunityId] = useState<string>('togo')
+  const [activeFilter, setActiveFilter] = useState<ContributionKind>('all')
+  const [contributions, setContributions] = useState<CommunityContribution[]>(INITIAL_CONTRIBUTIONS)
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedCountry, setSelectedCountry] = useState('Tous les pays')
   const [toastMessage, setToastMessage] = useState<string | null>(null)
 
   // Modals
-  const [replyTarget, setReplyTarget] = useState<ReflectionItem | PrayerItem | null>(null)
+  const [replyTarget, setReplyTarget] = useState<CommunityContribution | null>(null)
   const [replyMessage, setReplyMessage] = useState('')
   const [showBroadcastModal, setShowBroadcastModal] = useState(false)
   const [broadcastMessage, setBroadcastMessage] = useState(
-    '« Que la paix de Christ, à laquelle vous avez été appelés, règne dans vos cœurs. » (Colossiens 3:15) — Bonne méditation à tous les jeunes d’Afrique francophone !',
+    '« Que la paix de Christ, à laquelle vous avez été appelés, règne dans vos cœurs. » (Colossiens 3:15) — Bonne journée à tous les jeunes RDV !',
   )
 
   function showToast(msg: string) {
@@ -218,91 +317,107 @@ export default function CommunautePage() {
     }, 3500)
   }
 
-  // Counts
-  const pendingCount = reflections.filter((r) => r.status === 'pending').length
-  const approvedCount = reflections.filter((r) => r.status === 'approved').length
-  const pinnedCount = reflections.filter((r) => r.isPinned).length
+  // Active Community
+  const activeCommunity = useMemo(() => {
+    return (
+      NATIONAL_COMMUNITIES.find((c) => c.id === selectedCommunityId) ||
+      NATIONAL_COMMUNITIES[0]
+    )
+  }, [selectedCommunityId])
 
-  // Filtered Reflections
-  const filteredReflections = useMemo(() => {
-    return reflections.filter((r) => {
-      // Tab filter
-      if (tab === 'pending' && r.status !== 'pending') return false
-      if (tab === 'approved' && r.status !== 'approved') return false
-      if (tab === 'pinned' && !r.isPinned) return false
+  // Spotlight contribution for current community
+  const spotlightContribution = useMemo(() => {
+    return contributions.find((c) => {
+      const matchCountry =
+        selectedCommunityId === 'global' || c.countryId === selectedCommunityId
+      return matchCountry && c.isSpotlight && c.status === 'approved'
+    })
+  }, [contributions, selectedCommunityId])
 
-      // Country filter
-      if (selectedCountry !== 'Tous les pays' && r.country !== selectedCountry) {
-        return false
+  // Filtered contributions
+  const filteredContributions = useMemo(() => {
+    return contributions.filter((c) => {
+      // Community filter
+      const matchCountry =
+        selectedCommunityId === 'global' || c.countryId === selectedCommunityId
+      if (!matchCountry) return false
+
+      // Kind filter
+      if (activeFilter === 'moderation') {
+        if (c.status !== 'pending') return false
+      } else if (activeFilter !== 'all') {
+        if (c.status !== 'approved') return false
+        if (c.kind !== activeFilter) return false
+      } else {
+        if (c.status !== 'approved') return false
       }
 
-      // Search filter
+      // Search
       const q = searchQuery.toLowerCase().trim()
       if (!q) return true
       return (
-        r.author.toLowerCase().includes(q) ||
-        r.city.toLowerCase().includes(q) ||
-        r.content.toLowerCase().includes(q) ||
-        r.meditationTitle.toLowerCase().includes(q)
+        c.author.toLowerCase().includes(q) ||
+        c.city.toLowerCase().includes(q) ||
+        c.content.toLowerCase().includes(q) ||
+        c.meditationTitle.toLowerCase().includes(q)
       )
     })
-  }, [reflections, tab, selectedCountry, searchQuery])
+  }, [contributions, selectedCommunityId, activeFilter, searchQuery])
 
-  // Filtered Prayers
-  const filteredPrayers = useMemo(() => {
-    return prayers.filter((p) => {
-      if (selectedCountry !== 'Tous les pays' && p.country !== selectedCountry) {
-        return false
-      }
-      const q = searchQuery.toLowerCase().trim()
-      if (!q) return true
-      return (
-        p.author.toLowerCase().includes(q) ||
-        p.city.toLowerCase().includes(q) ||
-        p.subject.toLowerCase().includes(q)
-      )
-    })
-  }, [prayers, selectedCountry, searchQuery])
+  // Pending count for active community
+  const pendingCount = useMemo(() => {
+    return contributions.filter((c) => {
+      const matchCountry =
+        selectedCommunityId === 'global' || c.countryId === selectedCommunityId
+      return matchCountry && c.status === 'pending'
+    }).length
+  }, [contributions, selectedCommunityId])
 
   // Actions
-  function handleApprove(id: string, author: string) {
-    setReflections((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, status: 'approved' } : r)),
+  function handleToggleSpotlight(id: string, author: string) {
+    setContributions((prev) =>
+      prev.map((c) => {
+        if (c.id === id) {
+          const willSpotlight = !c.isSpotlight
+          return { ...c, isSpotlight: willSpotlight, status: 'approved' }
+        }
+        // If enabling spotlight in current country, turn off others in same country to keep it light
+        if (selectedCommunityId !== 'global' && c.countryId === selectedCommunityId) {
+          return { ...c, isSpotlight: false }
+        }
+        return c
+      }),
     )
-    showToast(`Réflexion de ${author} approuvée pour l'application mobile !`)
+    showToast(`Coup de projecteur mis à jour pour ${author} sur l'App au ${activeCommunity.shortName} !`)
   }
 
-  function handleTogglePin(id: string, author: string) {
-    setReflections((prev) =>
-      prev.map((r) =>
-        r.id === id ? { ...r, isPinned: !r.isPinned, status: 'approved' } : r,
-      ),
+  function handleApprove(id: string, author: string) {
+    setContributions((prev) =>
+      prev.map((c) => (c.id === id ? { ...c, status: 'approved' } : c)),
     )
-    showToast(`Témoignage de ${author} mis en avant sur l’accueil de l'App !`)
+    showToast(`Contribution de ${author} approuvée pour la communauté ${activeCommunity.shortName} !`)
   }
 
   function handleReject(id: string, author: string) {
-    setReflections((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, status: 'rejected' } : r)),
-    )
-    showToast(`Réflexion de ${author} retirée du flux.`)
+    setContributions((prev) => prev.filter((c) => c.id !== id))
+    showToast(`Contribution de ${author} retirée.`)
   }
 
   function handlePrayFor(id: string, author: string) {
-    setPrayers((prev) =>
-      prev.map((p) =>
-        p.id === id
-          ? { ...p, prayerCount: p.prayerCount + 1, prayedByLeague: true }
-          : p,
+    setContributions((prev) =>
+      prev.map((c) =>
+        c.id === id
+          ? { ...c, prayerCount: (c.prayerCount || 0) + 1, prayedByTeam: true }
+          : c,
       ),
     )
-    showToast(`🙏 Prière envoyée ! Une notification a été transmise au jeune (${author}).`)
+    showToast(`🙏 Prière transmise ! Une notification a été envoyée au jeune (${author}).`)
   }
 
   function handleSendReply(e: React.FormEvent) {
     e.preventDefault()
     if (!replyMessage.trim()) return
-    showToast(`Message pastoral & verset transmis à ${replyTarget?.author} sur son smartphone !`)
+    showToast(`Encouragement pastoral envoyé à ${replyTarget?.author} sur son smartphone !`)
     setReplyTarget(null)
     setReplyMessage('')
   }
@@ -310,7 +425,7 @@ export default function CommunautePage() {
   function handleBroadcast(e: React.FormEvent) {
     e.preventDefault()
     setShowBroadcastModal(false)
-    showToast('🚀 Pensée pastorale diffusée aux smartphones des 14 pays !')
+    showToast(`🚀 Pensée pastorale diffusée aux smartphones de la ${activeCommunity.name} !`)
   }
 
   return (
@@ -321,39 +436,21 @@ export default function CommunautePage() {
         {/* TOP BAR */}
         <header className="sticky top-0 z-30 border-b border-[#d2ebe0] bg-[#F4FAF6]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            {/* Left Title */}
             <div>
               <div className="flex items-center gap-2.5">
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#183132]">
-                  Communauté &amp; Intercession
+                  Communautés RDV Nationales
                 </h1>
-                {pendingCount > 0 && (
-                  <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#004D43]">
-                    {pendingCount} à modérer
-                  </span>
-                )}
+                <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#004D43]">
+                  14 Nations Panafricaines
+                </span>
               </div>
               <p className="text-xs text-[#4e6b66] font-medium mt-0.5">
-                Supervision éditoriale des partages mobiles, requêtes de prière et diffusion pastorale
+                Chaque pays forme une communauté vivante avec ses lecteurs, ses réflexions et son coup de projecteur
               </p>
             </div>
 
-            {/* Center Search */}
-            <div className="relative w-full max-w-sm order-last sm:order-none">
-              <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#4e6b66]/60"
-                aria-hidden
-              />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Rechercher par jeune, ville, mot-clé…"
-                className="h-10 w-full rounded-2xl border border-[#d2ebe0] bg-white pl-10 pr-3.5 text-xs text-[#183132] outline-none transition-all placeholder:text-[#4e6b66]/50 focus:border-[#004D43] focus:ring-2 focus:ring-[#004D43]/15 shadow-2xs"
-              />
-            </div>
-
-            {/* Right Action: Message Pastoral */}
+            {/* Right Action: Message pastoral au pays sélectionné */}
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -361,385 +458,396 @@ export default function CommunautePage() {
                 className="inline-flex items-center gap-2 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132] active:scale-[0.98] transition-all"
               >
                 <Radio className="size-3.5 text-[#D0FF71]" />
-                <span>Diffuser une Pensée Pastorale</span>
+                <span>Message pastoral ({activeCommunity.shortName})</span>
               </button>
             </div>
           </div>
         </header>
 
-        {/* 🌟 LE BANDEAU DE PROCÉDÉ VISUEL : POUR QUE CHACUN COMPRENNE LE FLUX */}
-        <section className="border-b border-[#d2ebe0] bg-white px-4 py-3.5 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 mb-2 text-xs font-bold text-[#004D43]">
-            <HelpCircle className="size-3.5 text-[#004D43]" />
-            <span>Procédé du Flux Communautaire (De l&apos;App Mobile au Back-Office)</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            {/* Step 1 */}
-            <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-2.5 flex items-start gap-2.5">
-              <span className="grid size-6 place-items-center rounded-xl bg-[#004D43] text-[11px] font-black text-[#D0FF71] shrink-0 mt-0.5">
-                1
-              </span>
-              <div className="text-[11px]">
-                <p className="font-bold text-[#183132]">Réception Mobile</p>
-                <p className="text-[#4e6b66] leading-snug">Envoyés depuis l&apos;Étape 3 (Médite) et 4 (Vis-le) des 14 pays.</p>
-              </div>
-            </div>
-
-            {/* Step 2 */}
-            <div className="rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5]/60 p-2.5 flex items-start gap-2.5">
-              <span className="grid size-6 place-items-center rounded-xl bg-[#004D43] text-[11px] font-black text-[#D0FF71] shrink-0 mt-0.5">
-                2
-              </span>
-              <div className="text-[11px]">
-                <p className="font-bold text-[#004D43]">Sas de Modération</p>
-                <p className="text-[#234b45] leading-snug">Filtrage bienveillant &amp; sécurisé par l&apos;équipe pastorale.</p>
-              </div>
-            </div>
-
-            {/* Step 3 */}
-            <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-2.5 flex items-start gap-2.5">
-              <span className="grid size-6 place-items-center rounded-xl bg-[#004D43] text-[11px] font-black text-[#D0FF71] shrink-0 mt-0.5">
-                3
-              </span>
-              <div className="text-[11px]">
-                <p className="font-bold text-[#183132]">Publication dans l&apos;App</p>
-                <p className="text-[#4e6b66] leading-snug">Visible par tous les jeunes connectés pour édifier la foi.</p>
-              </div>
-            </div>
-
-            {/* Step 4 */}
-            <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-2.5 flex items-start gap-2.5">
-              <span className="grid size-6 place-items-center rounded-xl bg-[#004D43] text-[11px] font-black text-[#D0FF71] shrink-0 mt-0.5">
-                4
-              </span>
-              <div className="text-[11px]">
-                <p className="font-bold text-[#183132]">Intercession Panafricaine</p>
-                <p className="text-[#4e6b66] leading-snug">Prière &amp; envoi de versets réconfortants directement au jeune.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SUB-HEADER: Tabs & Country Filter */}
+        {/* 🌟 LE SÉLECTEUR DE COMMUNAUTÉS NATIONALES (HORIZONTAL & IMMÉDIAT) */}
         <div className="border-b border-[#d2ebe0] bg-white px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Tabs */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              {[
-                { id: 'pending', label: 'À modérer (Sas prioritaire)', count: pendingCount, highlight: true },
-                { id: 'pinned', label: 'Témoignages en vedette', count: pinnedCount },
-                { id: 'approved', label: 'Réflexions publiées', count: approvedCount },
-                { id: 'prayers', label: 'Mur d’Intercession', count: prayers.length },
-              ].map((t) => {
-                const isSelected = tab === t.id
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setTab(t.id as CommunityTab)}
+          <div className="flex items-center justify-between gap-3 mb-2.5">
+            <span className="text-xs font-black uppercase tracking-wider text-[#4e6b66] flex items-center gap-1.5">
+              <Globe className="size-3.5 text-[#004D43]" />
+              <span>Sélectionner la Communauté RDV Nationale :</span>
+            </span>
+            <span className="text-xs font-bold text-[#004D43]">
+              {activeCommunity.name} {activeCommunity.flag}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+            {NATIONAL_COMMUNITIES.map((c) => {
+              const isSelected = selectedCommunityId === c.id
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCommunityId(c.id)
+                    showToast(`Communauté activée : ${c.name} ${c.flag}`)
+                  }}
+                  className={cn(
+                    'inline-flex shrink-0 items-center gap-2 rounded-2xl px-3.5 py-2 text-xs font-bold transition-all',
+                    isSelected
+                      ? 'bg-[#004D43] text-[#D0FF71] shadow-xs'
+                      : 'bg-[#F4FAF6] text-[#183132] hover:bg-[#EBFFF5] hover:text-[#004D43] border border-[#d2ebe0]',
+                  )}
+                >
+                  <span className="text-sm">{c.flag}</span>
+                  <span>{c.shortName}</span>
+                  <span
                     className={cn(
-                      'inline-flex items-center gap-2 rounded-2xl px-3.5 py-2 text-xs font-bold transition-all',
-                      isSelected
-                        ? 'bg-[#004D43] text-[#D0FF71] shadow-xs'
-                        : 'bg-[#F4FAF6] text-[#183132] hover:bg-[#EBFFF5] hover:text-[#004D43] border border-[#d2ebe0]',
+                      'rounded-full px-1.5 py-0.2 text-[10px] font-black',
+                      isSelected ? 'bg-white/20 text-white' : 'bg-white text-[#4e6b66] border border-[#d2ebe0]',
                     )}
                   >
-                    <span>{t.label}</span>
-                    <span
-                      className={cn(
-                        'rounded-full px-2 py-0.5 text-[10px] font-black',
-                        isSelected
-                          ? 'bg-white/20 text-white'
-                          : t.highlight && t.count > 0
-                          ? 'bg-[#EBFFF5] text-[#004D43] border border-[#27EAA6]/40'
-                          : 'bg-white text-[#4e6b66] border border-[#d2ebe0]',
-                      )}
-                    >
-                      {t.count}
-                    </span>
-                  </button>
-                )
-              })}
+                    {c.activeYouthToday}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* 🌟 BANDEAU D'ACTIVITÉ LOCALE & DES LECTEURS DU JOUR (LÉGER & INSPIRANT) */}
+        <div className="border-b border-[#d2ebe0] bg-[#EBFFF5]/50 px-4 py-3 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="text-2xl">{activeCommunity.flag}</span>
+              <div>
+                <p className="text-xs sm:text-sm font-black text-[#183132]">
+                  {activeCommunity.name} · {activeCommunity.activeYouthToday} jeunes ont médité aujourd&apos;hui
+                </p>
+                <p className="text-[11px] text-[#234b45]">
+                  Taux de complétion des 4 étapes : <strong>{activeCommunity.completionRate}%</strong> · Référent : {activeCommunity.leadPastor}
+                </p>
+              </div>
             </div>
 
-            {/* Country Selector */}
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-[#4e6b66] font-bold flex items-center gap-1">
-                <Globe className="size-3.5 text-[#004D43]" />
-                <span>Filtrer par pays :</span>
-              </span>
-              <select
-                value={selectedCountry}
-                onChange={(e) => setSelectedCountry(e.target.value)}
-                className="h-9 rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] px-3 text-xs font-bold text-[#183132] outline-none focus:border-[#004D43] shadow-2xs"
-              >
-                <option value="Tous les pays">Tous les 14 pays (Consolidé)</option>
-                <option value="Bénin">Bénin 🇧🇯</option>
-                <option value="Côte d’Ivoire">Côte d’Ivoire 🇨🇮</option>
-                <option value="RDC">RDC 🇨🇩</option>
-                <option value="Cameroun">Cameroun 🇨🇲</option>
-                <option value="Togo">Togo 🇹🇬</option>
-                <option value="Burkina Faso">Burkina Faso 🇧🇫</option>
-                <option value="Sénégal">Sénégal 🇸🇳</option>
-                <option value="Gabon">Gabon 🇬🇦</option>
-              </select>
+            {/* Villes actives pill strip */}
+            <div className="flex items-center gap-1.5 text-xs text-[#4e6b66]">
+              <span className="font-bold text-[#004D43]">Villes connectées :</span>
+              <div className="flex flex-wrap gap-1">
+                {activeCommunity.cities.map((city) => (
+                  <span
+                    key={city}
+                    className="rounded-lg bg-white border border-[#d2ebe0] px-2 py-0.5 text-[10px] font-bold text-[#183132]"
+                  >
+                    {city}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* MAIN BODY: Content Feed + Right Live Sidebar */}
+        {/* MAIN BODY: Spotlight + Filter Tabs + Content */}
         <div className="flex-1 flex flex-col xl:flex-row">
-          {/* LEFT: Feed of cards */}
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-4 max-w-4xl mx-auto w-full">
-            {/* VIEW 1, 2, 3: REFLECTIONS */}
-            {tab !== 'prayers' && (
-              <>
-                {filteredReflections.length === 0 ? (
-                  <div className="rounded-3xl border border-dashed border-[#d2ebe0] bg-white p-12 text-center">
-                    <CheckCircle2 className="size-10 text-[#004D43] mx-auto mb-2.5" />
-                    <p className="text-base font-bold text-[#183132]">
-                      Toutes les contributions sont à jour !
-                    </p>
-                    <p className="mt-1 text-xs text-[#4e6b66]">
-                      Aucun message dans cette catégorie pour le moment.
-                    </p>
+          <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-4xl mx-auto w-full">
+            {/* 🌟 1. LE COUP DE PROJECTEUR DU JOUR (HERO CARD LÉGÈRE DU PAYS) */}
+            {spotlightContribution ? (
+              <div className="rounded-3xl border border-[#27EAA6] bg-gradient-to-br from-white to-[#EBFFF5]/60 p-5 sm:p-6 shadow-xs relative overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-3 border-b border-[#27EAA6]/30 pb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#004D43] px-3 py-1 text-xs font-black text-[#D0FF71]">
+                      <Star className="size-3.5 fill-[#D0FF71] text-[#D0FF71]" />
+                      Coup de Projecteur {activeCommunity.shortName} du Jour
+                    </span>
+                    <span className="text-xs font-semibold text-[#4e6b66]">
+                      (En vedette en tête de l&apos;App mobile au {activeCommunity.shortName})
+                    </span>
                   </div>
-                ) : (
-                  filteredReflections.map((r) => (
-                    <article
-                      key={r.id}
-                      className={cn(
-                        'rounded-3xl border bg-white p-5 sm:p-6 shadow-2xs transition-all space-y-4',
-                        r.isPinned
-                          ? 'border-[#27EAA6] bg-[#EBFFF5]/30 shadow-xs'
-                          : r.status === 'pending'
-                          ? 'border-amber-200 bg-amber-50/15'
-                          : 'border-[#d2ebe0]',
-                      )}
-                    >
-                      {/* Header of card */}
-                      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#d2ebe0]/60 pb-3.5">
-                        <div className="flex items-center gap-3">
-                          <span className="grid size-10 place-items-center rounded-2xl bg-[#004D43] text-sm font-black text-[#D0FF71] shadow-2xs">
-                            {r.author[0]}
-                          </span>
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <span className="text-sm font-black text-[#183132]">
-                                {r.author}
-                              </span>
-                              <span className="text-xs text-[#4e6b66] font-medium">
-                                ({r.age} ans · {r.city} {r.flag})
-                              </span>
-                              {r.isPinned && (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-[#004D43] px-2.5 py-0.5 text-[10px] font-black text-[#D0FF71]">
-                                  <Star className="size-3 fill-[#D0FF71] text-[#D0FF71]" />
-                                  En Vedette
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-xs text-[#4e6b66] mt-0.5">
-                              Méditation : <strong>{r.meditationTitle}</strong> ({r.meditationDate}) · <span className="font-bold text-[#004D43]">{r.step}</span> · {r.dateSubmitted}
-                            </p>
-                          </div>
-                        </div>
 
-                        {/* Status Badge */}
-                        <span
-                          className={cn(
-                            'rounded-full px-3 py-1 text-[11px] font-bold',
-                            r.status === 'pending'
-                              ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                              : 'bg-[#EBFFF5] text-[#004D43] border border-[#27EAA6]/30',
-                          )}
-                        >
-                          {r.status === 'pending' ? 'À modérer' : 'Approuvé dans l’App ✓'}
+                  <button
+                    type="button"
+                    onClick={() => handleToggleSpotlight(spotlightContribution.id, spotlightContribution.author)}
+                    className="text-[11px] font-bold text-[#4e6b66] hover:text-[#004D43] underline"
+                  >
+                    Changer le coup de projecteur
+                  </button>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-[#004D43] text-base font-black text-[#D0FF71] shadow-2xs shrink-0">
+                    {spotlightContribution.author[0]}
+                  </span>
+                  <div className="space-y-2 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span className="text-sm font-black text-[#183132]">
+                          {spotlightContribution.author}
+                        </span>
+                        <span className="text-xs text-[#4e6b66] ml-2">
+                          ({spotlightContribution.age} ans · {spotlightContribution.city} {spotlightContribution.flag})
                         </span>
                       </div>
+                      <span className="text-[11px] font-bold text-[#004D43] bg-[#EBFFF5] px-2.5 py-0.5 rounded-lg border border-[#27EAA6]/30">
+                        {spotlightContribution.stepTitle} · {spotlightContribution.meditationTitle}
+                      </span>
+                    </div>
 
-                      {/* Content: Clean, non-script, readable typography */}
-                      <p className="text-sm sm:text-base leading-relaxed text-[#183132] font-normal not-italic">
-                        « {r.content} »
-                      </p>
+                    <p className="text-sm sm:text-base leading-relaxed text-[#183132] font-medium not-italic">
+                      « {spotlightContribution.content} »
+                    </p>
 
-                      {/* Actions Toolbar */}
-                      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#d2ebe0]/60 text-xs">
-                        <div className="flex items-center gap-2">
-                          {/* Approve Button */}
-                          {r.status === 'pending' && (
-                            <button
-                              type="button"
-                              onClick={() => handleApprove(r.id, r.author)}
-                              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132]"
-                            >
-                              <Check className="size-3.5 text-[#D0FF71]" />
-                              <span>Approuver pour l&apos;App mobile</span>
-                            </button>
-                          )}
+                    <div className="flex items-center justify-between pt-2">
+                      <span className="text-[11px] text-[#4e6b66]">
+                        Reçu {spotlightContribution.dateSubmitted}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setReplyTarget(spotlightContribution)}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#004D43] px-3.5 py-1.5 text-xs font-bold text-[#D0FF71] hover:bg-[#183132]"
+                      >
+                        <MessageCircle className="size-3.5 text-[#D0FF71]" />
+                        <span>Encourager ce jeune</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-3xl border border-dashed border-[#d2ebe0] bg-white p-5 text-center flex items-center justify-between gap-4">
+                <div className="text-left">
+                  <p className="text-xs sm:text-sm font-bold text-[#183132]">
+                    Aucun témoignage en coup de projecteur aujourd&apos;hui pour le {activeCommunity.shortName}
+                  </p>
+                  <p className="text-[11px] text-[#4e6b66]">
+                    Choisissez une réflexion ci-dessous et cliquez sur « Mettre en avant » pour l&apos;épingler en tête de l&apos;App.
+                  </p>
+                </div>
+                <span className="text-xs font-bold text-[#004D43] bg-[#EBFFF5] px-3 py-1 rounded-xl">
+                  {activeCommunity.flag} En attente
+                </span>
+              </div>
+            )}
 
-                          {/* Pin / Unpin Button */}
+            {/* 🌟 2. SOUS-FILTRE DES 3 TYPES DE CONTENU + SAS MODÉRATION */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d2ebe0] pb-3">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {[
+                  { id: 'all', label: 'Toutes les contributions' },
+                  { id: 'reflection', label: '💡 Réflexions Bibliques' },
+                  { id: 'testimony', label: '✨ Témoignages Vécus' },
+                  { id: 'prayer', label: '🙏 Sujets de Prière' },
+                  { id: 'moderation', label: `🛡️ Sas à modérer (${pendingCount})`, highlight: pendingCount > 0 },
+                ].map((f) => {
+                  const isSelected = activeFilter === f.id
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setActiveFilter(f.id as ContributionKind)}
+                      className={cn(
+                        'rounded-2xl px-3 py-1.5 text-xs font-bold transition-all',
+                        isSelected
+                          ? 'bg-[#004D43] text-[#D0FF71] shadow-2xs'
+                          : f.highlight
+                          ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                          : 'bg-white text-[#183132] hover:bg-[#EBFFF5] border border-[#d2ebe0]',
+                      )}
+                    >
+                      {f.label}
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* Search in this country */}
+              <div className="relative w-full sm:w-60">
+                <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-[#4e6b66]" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={`Rechercher au ${activeCommunity.shortName}…`}
+                  className="h-8.5 w-full rounded-2xl border border-[#d2ebe0] bg-white pl-8 pr-3 text-xs text-[#183132] outline-none focus:border-[#004D43]"
+                />
+              </div>
+            </div>
+
+            {/* 🌟 3. LISTE DES CARTES DU PAYS */}
+            <div className="space-y-3.5">
+              {filteredContributions.length === 0 ? (
+                <div className="rounded-3xl border border-dashed border-[#d2ebe0] bg-white p-10 text-center">
+                  <CheckCircle2 className="size-8 text-[#004D43] mx-auto mb-2" />
+                  <p className="text-sm font-bold text-[#183132]">
+                    Aucune contribution dans cette sélection pour le {activeCommunity.shortName}.
+                  </p>
+                  <p className="text-xs text-[#4e6b66] mt-1">
+                    Changez de filtre ou sélectionnez un autre pays pour voir ses activités.
+                  </p>
+                </div>
+              ) : (
+                filteredContributions.map((c) => (
+                  <article
+                    key={c.id}
+                    className={cn(
+                      'rounded-3xl border bg-white p-5 shadow-2xs transition-all space-y-3.5',
+                      c.isSpotlight
+                        ? 'border-[#27EAA6] bg-[#EBFFF5]/30'
+                        : c.status === 'pending'
+                        ? 'border-amber-200 bg-amber-50/15'
+                        : 'border-[#d2ebe0]',
+                    )}
+                  >
+                    {/* Header */}
+                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#d2ebe0]/60 pb-3">
+                      <div className="flex items-center gap-3">
+                        <span className="grid size-9 place-items-center rounded-2xl bg-[#EBFFF5] text-xs font-black text-[#004D43] shadow-2xs">
+                          {c.author[0]}
+                        </span>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs sm:text-sm font-black text-[#183132]">
+                              {c.author}
+                            </span>
+                            <span className="text-xs text-[#4e6b66]">
+                              ({c.age} ans · {c.city} {c.flag})
+                            </span>
+                            {c.isSpotlight && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[#004D43] px-2 py-0.5 text-[9.5px] font-black text-[#D0FF71]">
+                                <Star className="size-3 fill-[#D0FF71] text-[#D0FF71]" />
+                                Coup de Projecteur
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[11px] text-[#4e6b66] mt-0.5">
+                            Méditation : <strong>{c.meditationTitle}</strong> ({c.meditationDate}) · <span className="font-bold text-[#004D43]">{c.stepTitle}</span> · {c.dateSubmitted}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Kind Badge */}
+                      <span className="rounded-full bg-[#F4FAF6] border border-[#d2ebe0] px-2.5 py-0.5 text-[10.5px] font-bold text-[#183132]">
+                        {c.kind === 'testimony' ? '✨ Témoignage' : c.kind === 'reflection' ? '💡 Réflexion' : '🙏 Prière'}
+                      </span>
+                    </div>
+
+                    {/* Content: Clean sans-serif typography */}
+                    <p className="text-xs sm:text-sm leading-relaxed text-[#183132] font-normal not-italic">
+                      « {c.content} »
+                    </p>
+
+                    {/* Toolbar Actions */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#d2ebe0]/60 text-xs">
+                      <div className="flex items-center gap-2">
+                        {/* Approve button if pending */}
+                        {c.status === 'pending' && (
                           <button
                             type="button"
-                            onClick={() => handleTogglePin(r.id, r.author)}
+                            onClick={() => handleApprove(c.id, c.author)}
+                            className="inline-flex items-center gap-1.5 rounded-2xl bg-[#004D43] px-3.5 py-1.5 text-xs font-bold text-[#D0FF71] hover:bg-[#183132]"
+                          >
+                            <Check className="size-3.5 text-[#D0FF71]" />
+                            <span>Approuver pour le {c.country}</span>
+                          </button>
+                        )}
+
+                        {/* Toggle Spotlight button */}
+                        {c.status === 'approved' && (
+                          <button
+                            type="button"
+                            onClick={() => handleToggleSpotlight(c.id, c.author)}
                             className={cn(
-                              'inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-bold transition-colors',
-                              r.isPinned
+                              'inline-flex items-center gap-1.5 rounded-2xl border px-3 py-1.5 text-xs font-bold transition-colors',
+                              c.isSpotlight
                                 ? 'border-[#004D43] bg-[#004D43] text-[#D0FF71]'
                                 : 'border-[#d2ebe0] bg-white hover:bg-[#EBFFF5] text-[#183132]',
                             )}
                           >
-                            <Star className={cn('size-3.5', r.isPinned && 'fill-[#D0FF71] text-[#D0FF71]')} />
-                            <span>{r.isPinned ? 'En Vedette' : 'Mettre en vedette'}</span>
+                            <Star className={cn('size-3.5', c.isSpotlight && 'fill-[#D0FF71] text-[#D0FF71]')} />
+                            <span>{c.isSpotlight ? 'En Vedette' : 'Mettre en Coup de Projecteur'}</span>
                           </button>
+                        )}
 
-                          {/* Reply privately */}
+                        {/* Pray button for prayer items */}
+                        {c.kind === 'prayer' && (
                           <button
                             type="button"
-                            onClick={() => setReplyTarget(r)}
-                            className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3.5 py-2 text-xs font-bold text-[#183132] hover:bg-[#EBFFF5]"
+                            onClick={() => handlePrayFor(c.id, c.author)}
+                            className="inline-flex items-center gap-1.5 rounded-2xl bg-[#004D43] px-3 py-1.5 text-xs font-bold text-[#D0FF71] hover:bg-[#183132]"
                           >
-                            <MessageCircle className="size-3.5 text-[#004D43]" />
-                            <span>Envoyer un mot au jeune</span>
+                            <Heart className="size-3.5 fill-[#D0FF71]" />
+                            <span>Prier ({c.prayerCount || 0})</span>
                           </button>
-                        </div>
+                        )}
 
-                        {/* Reject */}
+                        {/* Reply / Encourage */}
                         <button
                           type="button"
-                          onClick={() => handleReject(r.id, r.author)}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#4e6b66] hover:text-rose-600 transition-colors"
-                        >
-                          <X className="size-3" />
-                          <span>Retirer</span>
-                        </button>
-                      </div>
-                    </article>
-                  ))
-                )}
-              </>
-            )}
-
-            {/* VIEW 4: PRAYER WALL */}
-            {tab === 'prayers' && (
-              <>
-                {filteredPrayers.map((p) => (
-                  <article
-                    key={p.id}
-                    className="rounded-3xl border border-[#d2ebe0] bg-white p-5 sm:p-6 shadow-2xs space-y-4"
-                  >
-                    <div className="flex items-center justify-between border-b border-[#d2ebe0]/60 pb-3.5">
-                      <div className="flex items-center gap-3">
-                        <span className="grid size-10 place-items-center rounded-2xl bg-[#EBFFF5] text-[#004D43] font-bold text-sm shadow-2xs">
-                          🙏
-                        </span>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-black text-[#183132]">
-                              {p.author}
-                            </span>
-                            <span className="text-xs text-[#4e6b66]">
-                              ({p.age} ans · {p.city} {p.flag})
-                            </span>
-                          </div>
-                          <p className="text-xs text-[#4e6b66] mt-0.5">{p.dateSubmitted}</p>
-                        </div>
-                      </div>
-
-                      {p.prayedByLeague && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#EBFFF5] border border-[#27EAA6]/30 px-3 py-1 text-[11px] font-bold text-[#004D43]">
-                          <CheckCircle2 className="size-3.5 text-[#004D43]" />
-                          Porté par l&apos;équipe
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Prayer text: clean, readable, not-italic */}
-                    <p className="text-sm sm:text-base leading-relaxed text-[#183132] font-normal not-italic">
-                      « {p.subject} »
-                    </p>
-
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#d2ebe0]/60 text-xs">
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handlePrayFor(p.id, p.author)}
-                          className="inline-flex items-center gap-1.5 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132]"
-                        >
-                          <Heart className="size-3.5 fill-[#D0FF71]" />
-                          <span>Prier pour ce jeune ({p.prayerCount})</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => setReplyTarget(p)}
-                          className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3.5 py-2 text-xs font-bold text-[#183132] hover:bg-[#EBFFF5]"
+                          onClick={() => setReplyTarget(c)}
+                          className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3 py-1.5 text-xs font-bold text-[#183132] hover:bg-[#EBFFF5]"
                         >
                           <MessageCircle className="size-3.5 text-[#004D43]" />
-                          <span>Envoyer un verset de réconfort</span>
+                          <span>Encourager</span>
                         </button>
                       </div>
 
-                      <span className="text-xs text-[#4e6b66] font-bold">
-                        {p.prayerCount} jeunes prient pour ce sujet
-                      </span>
+                      {/* Remove */}
+                      <button
+                        type="button"
+                        onClick={() => handleReject(c.id, c.author)}
+                        className="text-[11px] font-bold text-[#4e6b66] hover:text-rose-600 transition-colors"
+                      >
+                        Retirer
+                      </button>
                     </div>
                   </article>
-                ))}
-              </>
-            )}
+                ))
+              )}
+            </div>
           </main>
 
-          {/* RIGHT LIVE SIDEBAR */}
+          {/* RIGHT SIDEBAR: Community Stats & Pastoral Network */}
           <aside className="w-full xl:w-84 shrink-0 border-t xl:border-t-0 xl:border-l border-[#d2ebe0] bg-white p-5 sm:p-6 space-y-6">
-            {/* Live Moderation Stats */}
-            <div className="rounded-3xl border border-[#d2ebe0] bg-[#F4FAF6] p-4 sm:p-5 space-y-3.5 shadow-2xs">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-[#004D43]" />
-                <h3 className="text-xs font-black uppercase tracking-wider text-[#183132]">
-                  Modération &amp; Sécurité Jeunesse
-                </h3>
-              </div>
-              <p className="text-xs text-[#4e6b66]">
-                Filtre automatique de protection des mineurs : <strong className="text-[#004D43]">Actif</strong>
-              </p>
-
-              <div className="grid grid-cols-2 gap-2 text-xs pt-1.5 border-t border-[#d2ebe0]">
-                <div className="rounded-2xl bg-white p-3 text-center border border-[#d2ebe0]">
-                  <p className="text-[10.5px] text-[#4e6b66] font-medium">Validées ce mois</p>
-                  <p className="text-lg font-black text-[#004D43]">1 420</p>
+            {/* National Community Card */}
+            <div className="rounded-3xl border border-[#d2ebe0] bg-[#F4FAF6] p-5 space-y-3.5 shadow-2xs">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="text-xl">{activeCommunity.flag}</span>
+                  <h3 className="text-xs font-black uppercase tracking-wider text-[#183132]">
+                    {activeCommunity.shortName}
+                  </h3>
                 </div>
-                <div className="rounded-2xl bg-white p-3 text-center border border-[#d2ebe0]">
-                  <p className="text-[10.5px] text-[#4e6b66] font-medium">Prières portées</p>
-                  <p className="text-lg font-black text-[#004D43]">3 890</p>
+                <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2 py-0.5 text-[10px] font-bold text-[#004D43]">
+                  En direct
+                </span>
+              </div>
+
+              <div className="space-y-2 text-xs">
+                <div className="flex justify-between items-center font-semibold">
+                  <span className="text-[#4e6b66]">Lecteurs ce matin :</span>
+                  <span className="font-black text-[#004D43]">{activeCommunity.activeYouthToday} jeunes</span>
+                </div>
+                <div className="flex justify-between items-center font-semibold">
+                  <span className="text-[#4e6b66]">Méditations complétées :</span>
+                  <span className="font-bold text-[#183132]">{activeCommunity.completionRate}%</span>
+                </div>
+                <div className="flex justify-between items-center font-semibold">
+                  <span className="text-[#4e6b66]">Référent pastoral :</span>
+                  <span className="font-bold text-[#004D43] text-right truncate max-w-[150px]">{activeCommunity.leadPastor}</span>
                 </div>
               </div>
             </div>
 
-            {/* Quick Country Highlight */}
-            <div className="rounded-3xl border border-[#d2ebe0] bg-[#F4FAF6] p-4 sm:p-5 space-y-3 text-xs shadow-2xs">
-              <div className="flex items-center gap-2 font-black text-[#183132]">
-                <Flame className="size-4 text-[#004D43]" />
-                <span>Pays les plus actifs ce matin</span>
-              </div>
-              <ul className="space-y-2 text-xs">
-                <li className="flex justify-between items-center font-bold">
-                  <span>🇧🇯 Bénin</span>
-                  <span className="text-[#004D43] bg-[#EBFFF5] px-2.5 py-0.5 rounded-lg border border-[#27EAA6]/30">42 réflexions</span>
-                </li>
-                <li className="flex justify-between items-center font-bold">
-                  <span>🇨🇮 Côte d’Ivoire</span>
-                  <span className="text-[#004D43] bg-[#EBFFF5] px-2.5 py-0.5 rounded-lg border border-[#27EAA6]/30">38 réflexions</span>
-                </li>
-                <li className="flex justify-between items-center font-bold">
-                  <span>🇨🇩 RDC</span>
-                  <span className="text-[#004D43] bg-[#EBFFF5] px-2.5 py-0.5 rounded-lg border border-[#27EAA6]/30">31 réflexions</span>
-                </li>
-                <li className="flex justify-between items-center font-bold">
-                  <span>🇨🇲 Cameroun</span>
-                  <span className="text-[#004D43] bg-[#EBFFF5] px-2.5 py-0.5 rounded-lg border border-[#27EAA6]/30">24 réflexions</span>
-                </li>
-              </ul>
+            {/* Quick Action: Broadcast to this country */}
+            <div className="rounded-3xl border border-[#27EAA6]/40 bg-[#EBFFF5] p-5 space-y-2.5 text-xs text-[#004D43]">
+              <p className="font-black flex items-center gap-1.5 text-sm">
+                <Radio className="size-4 text-[#004D43]" />
+                Diffusion Ciblée
+              </p>
+              <p className="text-[11px] leading-relaxed text-[#234b45]">
+                Votre pensée pastorale sera envoyée exclusivement aux smartphones des jeunes connectés au <strong>{activeCommunity.name}</strong>.
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowBroadcastModal(true)}
+                className="w-full mt-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#004D43] px-4 py-2 font-bold text-[#D0FF71]"
+              >
+                Diffuser au {activeCommunity.shortName}
+              </button>
             </div>
           </aside>
         </div>
@@ -763,7 +871,7 @@ export default function CommunautePage() {
                   <MessageCircle className="size-4" />
                 </span>
                 <h3 className="text-base font-bold text-[#183132]">
-                  Encourager {replyTarget.author}
+                  Encourager {replyTarget.author} ({replyTarget.city}, {replyTarget.country})
                 </h3>
               </div>
               <button
@@ -777,7 +885,7 @@ export default function CommunautePage() {
 
             <form onSubmit={handleSendReply} className="space-y-4 text-xs">
               <div className="rounded-2xl bg-[#F4FAF6] border border-[#d2ebe0] p-3 text-[11px] text-[#4e6b66]">
-                « {('content' in replyTarget ? replyTarget.content : replyTarget.subject).slice(0, 140)}… »
+                « {replyTarget.content.slice(0, 140)}… »
               </div>
 
               <div>
@@ -806,7 +914,7 @@ export default function CommunautePage() {
                   type="submit"
                   className="rounded-2xl bg-[#004D43] px-4 py-2 font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132]"
                 >
-                  Envoyer sur son mobile
+                  Envoyer sur son smartphone
                 </button>
               </div>
             </form>
@@ -814,7 +922,7 @@ export default function CommunautePage() {
         </div>
       )}
 
-      {/* MODAL 2: DIFFUSION MESSAGE PASTORAL GLOBALE */}
+      {/* MODAL 2: MESSAGE PASTORAL CIBLÉ */}
       {showBroadcastModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
           <div className="w-full max-w-lg rounded-3xl border border-[#d2ebe0] bg-white p-6 shadow-2xl animate-in zoom-in-95">
@@ -825,10 +933,10 @@ export default function CommunautePage() {
                 </span>
                 <div>
                   <h3 className="text-base font-bold text-[#183132]">
-                    Diffuser une Pensée Pastorale Panafricaine
+                    Diffuser au {activeCommunity.name} {activeCommunity.flag}
                   </h3>
                   <p className="text-[11px] text-[#4e6b66]">
-                    Notification push envoyée aux smartphones des 14 pays
+                    Notification envoyée aux {activeCommunity.activeYouthToday} jeunes connectés dans ce pays
                   </p>
                 </div>
               </div>
@@ -844,7 +952,7 @@ export default function CommunautePage() {
             <form onSubmit={handleBroadcast} className="space-y-4 text-xs">
               <div>
                 <label className="block font-bold text-[#183132] mb-1.5">
-                  Message ou verset du jour
+                  Message ou verset d&apos;édification
                 </label>
                 <textarea
                   rows={4}
@@ -856,7 +964,7 @@ export default function CommunautePage() {
               </div>
 
               <div className="rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5] p-3 text-[11px] text-[#004D43]">
-                Ce message s&apos;affichera en bannière supérieure sur l&apos;application mobile de tous les jeunes connectés.
+                Ce message s&apos;affichera en tête de l&apos;application pour tous les utilisateurs du {activeCommunity.shortName}.
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-2">
