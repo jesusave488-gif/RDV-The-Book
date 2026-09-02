@@ -126,18 +126,18 @@ export default function LandingPage() {
           {/* Landscape image restricted to the right side behind phone with soft fade */}
           <div className="absolute inset-y-0 right-0 w-full lg:w-3/5 xl:w-7/12 overflow-hidden opacity-50 sm:opacity-80">
             <Image
-              src="/hero-pastoral-bg.jpg"
-              alt="Berger avec son troupeau dans un paysage pastoral verdoyant"
+              src="/hero-youth-meditation.jpg"
+              alt="Groupe de jeunes méditant ensemble la Bible dans une douce lumière matinale"
               fill
               priority
-              className="object-cover object-center scale-105 filter blur-[1px]"
+              className="object-cover object-center scale-105 filter blur-[0.5px]"
             />
             {/* Smooth left-to-right fade overlay so the left side seamlessly transitions to #F4FAF6 */}
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(to right, #F4FAF6 0%, rgba(244, 250, 246, 0.92) 25%, rgba(244, 250, 246, 0.3) 65%, rgba(244, 250, 246, 0.55) 100%)',
+                  'linear-gradient(to right, #F4FAF6 0%, rgba(244, 250, 246, 0.94) 22%, rgba(244, 250, 246, 0.4) 65%, rgba(244, 250, 246, 0.6) 100%)',
               }}
             />
             {/* Top & bottom soft edge feathering into #F4FAF6 */}
@@ -351,13 +351,27 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* 4 Cards Grid - Chiron Palette (1 col mobile, 2 col tablet, 4 col desktop) */}
+          {/* 4 Cards Grid - Chiron Palette with Real Step Photos (1 col mobile, 2 col tablet, 4 col desktop) */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
             {/* Étape 1: Fais une pause (Chiron Purple #8F93FF) */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#D3D6FF] bg-[#F0F1FF] p-6 sm:p-7 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#8F93FF]/15">
-              <div className="space-y-4">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#D3D6FF] bg-[#F0F1FF] p-5 sm:p-6 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#8F93FF]/15">
+              <div className="space-y-3.5">
+                {/* Real Illustrative Photo */}
+                <div className="relative h-36 w-full overflow-hidden rounded-2xl border border-white/60 shadow-2xs">
+                  <Image
+                    src="/step-1-pause.jpg"
+                    alt="Étape 1 : Moment de pause et calme intérieur"
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <span className="absolute bottom-2 left-2.5 rounded-lg bg-black/40 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-xs">
+                    Calme &amp; Recueillement
+                  </span>
+                </div>
+
                 <div className="flex items-center justify-between">
-                  <span className="grid size-10 place-items-center rounded-2xl bg-[#8F93FF] text-sm font-black text-white shadow-xs transition-transform duration-200 group-hover:scale-110">
+                  <span className="grid size-9 place-items-center rounded-2xl bg-[#8F93FF] text-sm font-black text-white shadow-xs transition-transform duration-200 group-hover:scale-110">
                     1
                   </span>
                   <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#5c60d8] shadow-2xs">
@@ -367,14 +381,14 @@ export default function LandingPage() {
 
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-[#183132]">Silence &amp; Prière</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#3c4082]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#3c4082]">
                     Faire le calme intérieur, éteindre les distractions et confier sa journée à Dieu
                     avant d&apos;ouvrir les Écritures.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#D3D6FF]">
+              <div className="mt-5 pt-3.5 border-t border-[#D3D6FF]">
                 <div className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-1.5 text-[11px] font-semibold text-[#5c60d8] shadow-2xs">
                   <Heart className="size-3 text-[#8F93FF]" />
                   <span>« Respire. Dieu est là avec toi. »</span>
@@ -383,10 +397,24 @@ export default function LandingPage() {
             </div>
 
             {/* Étape 2: Lis la Bible (Chiron Forest Green #004D43 & Mint #EBFFF5) */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#B8F5D8] bg-[#EBFFF5] p-6 sm:p-7 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#004D43]/10">
-              <div className="space-y-4">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#B8F5D8] bg-[#EBFFF5] p-5 sm:p-6 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#004D43]/10">
+              <div className="space-y-3.5">
+                {/* Real Illustrative Photo */}
+                <div className="relative h-36 w-full overflow-hidden rounded-2xl border border-white/60 shadow-2xs">
+                  <Image
+                    src="/step-2-bible.jpg"
+                    alt="Étape 2 : Lecture attentive de la Bible ouverte"
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <span className="absolute bottom-2 left-2.5 rounded-lg bg-black/40 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-xs">
+                    Lecture des Écritures
+                  </span>
+                </div>
+
                 <div className="flex items-center justify-between">
-                  <span className="grid size-10 place-items-center rounded-2xl bg-[#004D43] text-sm font-black text-[#D0FF71] shadow-xs transition-transform duration-200 group-hover:scale-110">
+                  <span className="grid size-9 place-items-center rounded-2xl bg-[#004D43] text-sm font-black text-[#D0FF71] shadow-xs transition-transform duration-200 group-hover:scale-110">
                     2
                   </span>
                   <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#004D43] shadow-2xs">
@@ -396,14 +424,14 @@ export default function LandingPage() {
 
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-[#183132]">Texte des Écritures</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#234b45]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#234b45]">
                     Intégration directe du passage dans la version adaptée (Segond 21, BDS, Français
                     Courant, NFC) avec questions d&apos;observation.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#B8F5D8]">
+              <div className="mt-5 pt-3.5 border-t border-[#B8F5D8]">
                 <div className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-1.5 text-[11px] font-semibold text-[#004D43] shadow-2xs">
                   <BookOpen className="size-3 text-[#004D43]" />
                   <span>« Que dit ce texte sur Jésus ? »</span>
@@ -412,10 +440,24 @@ export default function LandingPage() {
             </div>
 
             {/* Étape 3: Médite (Chiron Neon Green #27EAA6) */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#A2F4D7] bg-[#E6FCF5] p-6 sm:p-7 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#27EAA6]/20">
-              <div className="space-y-4">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#A2F4D7] bg-[#E6FCF5] p-5 sm:p-6 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#27EAA6]/20">
+              <div className="space-y-3.5">
+                {/* Real Illustrative Photo */}
+                <div className="relative h-36 w-full overflow-hidden rounded-2xl border border-white/60 shadow-2xs">
+                  <Image
+                    src="/step-3-medite.jpg"
+                    alt="Étape 3 : Écriture et réflexion dans un carnet personnel"
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <span className="absolute bottom-2 left-2.5 rounded-lg bg-black/40 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-xs">
+                    Réflexion &amp; Carnet
+                  </span>
+                </div>
+
                 <div className="flex items-center justify-between">
-                  <span className="grid size-10 place-items-center rounded-2xl bg-[#27EAA6] text-sm font-black text-[#004D43] shadow-xs transition-transform duration-200 group-hover:scale-110">
+                  <span className="grid size-9 place-items-center rounded-2xl bg-[#27EAA6] text-sm font-black text-[#004D43] shadow-xs transition-transform duration-200 group-hover:scale-110">
                     3
                   </span>
                   <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#00705a] shadow-2xs">
@@ -425,14 +467,14 @@ export default function LandingPage() {
 
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-[#183132]">Éclairage &amp; Sens</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#1e5349]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#1e5349]">
                     Le cœur de la rédaction : un commentaire vivant, percutant et ancré dans les
                     vrais défis des adolescents et jeunes adultes.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#A2F4D7]">
+              <div className="mt-5 pt-3.5 border-t border-[#A2F4D7]">
                 <div className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-1.5 text-[11px] font-semibold text-[#00705a] shadow-2xs">
                   <Compass className="size-3 text-[#27EAA6]" />
                   <span>« Comment cela éclaire ma vie ? »</span>
@@ -441,10 +483,24 @@ export default function LandingPage() {
             </div>
 
             {/* Étape 4: Vis-le (Chiron Radiant Lime #D0FF71) */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#E0FFA6] bg-[#F5FFDF] p-6 sm:p-7 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#D0FF71]/25">
-              <div className="space-y-4">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#E0FFA6] bg-[#F5FFDF] p-5 sm:p-6 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#D0FF71]/25">
+              <div className="space-y-3.5">
+                {/* Real Illustrative Photo */}
+                <div className="relative h-36 w-full overflow-hidden rounded-2xl border border-white/60 shadow-2xs">
+                  <Image
+                    src="/step-4-vis-le.jpg"
+                    alt="Étape 4 : Vivre sa foi concrètement en communauté"
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <span className="absolute bottom-2 left-2.5 rounded-lg bg-black/40 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-xs">
+                    Foi Vécue &amp; Action
+                  </span>
+                </div>
+
                 <div className="flex items-center justify-between">
-                  <span className="grid size-10 place-items-center rounded-2xl bg-[#183132] text-sm font-black text-[#D0FF71] shadow-xs transition-transform duration-200 group-hover:scale-110">
+                  <span className="grid size-9 place-items-center rounded-2xl bg-[#183132] text-sm font-black text-[#D0FF71] shadow-xs transition-transform duration-200 group-hover:scale-110">
                     4
                   </span>
                   <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#183132] shadow-2xs">
@@ -454,14 +510,14 @@ export default function LandingPage() {
 
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-[#183132]">Action concrète</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#3b4725]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#3b4725]">
                     Un défi pratique, un sujet de prière ou une décision pour transformer la parole
                     entendue en obéissance vécue dans la journée.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#E0FFA6]">
+              <div className="mt-5 pt-3.5 border-t border-[#E0FFA6]">
                 <div className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-1.5 text-[11px] font-semibold text-[#183132] shadow-2xs">
                   <Send className="size-3 text-[#004D43]" />
                   <span>« Pose un geste d&apos;amour aujourd&apos;hui. »</span>
