@@ -15,10 +15,14 @@ import {
   Clock,
   Globe2,
   Calendar as CalendarIcon,
+  Layers,
+  Bell,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
 import { DashboardTopbar } from '@/components/dashboard-topbar'
 import { MeditationCard, type Meditation } from '@/components/meditation-card'
+import { SeriesModal } from '@/components/series-modal'
+import { PushNotificationModal } from '@/components/push-notification-modal'
 import { cn } from '@/lib/utils'
 
 const thumbs = [
@@ -151,6 +155,16 @@ export default function DashboardPage() {
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [viewMode, setViewMode] = useState<ViewMode>('grid')
+  const [showSeriesModal, setShowSeriesModal] = useState(false)
+  const [showPushModal, setShowPushModal] = useState(false)
+  const [toastMessage, setToastMessage] = useState<string | null>(null)
+
+  function showToast(msg: string) {
+    setToastMessage(msg)
+    setTimeout(() => {
+      setToastMessage((c) => (c === msg ? null : c))
+    }, 3500)
+  }
 
   // Find selected month meta
   const currentMonthIndex = monthsData.findIndex((m) => m.id === selectedMonthId)
@@ -246,10 +260,30 @@ export default function DashboardPage() {
 
                 <Link
                   href="/bibles"
-                  className="inline-flex h-12 items-center justify-center rounded-2xl border border-white/20 bg-white/10 px-5 text-xs font-bold text-[#EBFFF5] backdrop-blur-md transition-colors hover:bg-white/20"
+                  className="inline-flex h-11 items-center justify-center rounded-2xl border border-white/20 bg-white/10 px-5 text-xs font-bold text-[#EBFFF5] backdrop-blur-md transition-colors hover:bg-white/20"
                 >
                   Consulter les versions bibliques
                 </Link>
+
+                {/* Quick Series & Push Triggers */}
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowSeriesModal(true)}
+                    className="flex-1 inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 text-xs font-bold text-[#EBFFF5] backdrop-blur-md transition-colors hover:bg-white/20 active:scale-95"
+                  >
+                    <Layers className="size-3.5 text-[#D0FF71]" />
+                    <span>Séries</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowPushModal(true)}
+                    className="flex-1 inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 text-xs font-bold text-[#EBFFF5] backdrop-blur-md transition-colors hover:bg-white/20 active:scale-95"
+                  >
+                    <Bell className="size-3.5 text-[#D0FF71]" />
+                    <span>Rappels Push</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -563,6 +597,35 @@ export default function DashboardPage() {
           )}
         </main>
       </div>
+
+      {/* Series Modal */}
+      <SeriesModal
+        isOpen={showSeriesModal}
+        onClose={() => setShowSeriesModal(false)}
+        onSelectSeries={(series) => {
+          if (series) {
+            showToast(`Série « ${series.title} » prête pour affectation aux méditations !`)
+          }
+        }}
+        onToast={showToast}
+      />
+
+      {/* Push Notification Scheduler Modal */}
+      <PushNotificationModal
+        isOpen={showPushModal}
+        onClose={() => setShowPushModal(false)}
+        meditationTitle="Choix radical"
+        verseReference="Jean 15:5"
+        publishDate={`31 ${currentMonth.name.toLowerCase()}`}
+        onToast={showToast}
+      />
+
+      {/* Floating Toast Notification */}
+      {toastMessage && (
+        <div className="fixed bottom-6 right-6 z-50 rounded-2xl bg-[#004D43] px-5 py-3 text-xs font-bold text-[#D0FF71] shadow-xl animate-in fade-in slide-in-from-bottom-2">
+          {toastMessage}
+        </div>
+      )}
     </div>
   )
 }

@@ -21,12 +21,17 @@ import { EditorTopBand } from '@/components/editor-top-band'
 import { StepColumn } from '@/components/step-column'
 import { MeditationPreview } from '@/components/meditation-preview'
 import { VerseCardModal } from '@/components/verse-card-modal'
+import { PrintMeditationModal } from '@/components/print-meditation-modal'
+import { PushNotificationModal } from '@/components/push-notification-modal'
+import { SeriesModal } from '@/components/series-modal'
 import {
   createEmpty4Steps,
   createStandard4Steps,
   uid,
   type Step,
   type BlockKind,
+  THEMATIC_SERIES_LIST,
+  type ThematicSeries,
 } from '@/lib/meditation'
 
 function EditorContent() {
@@ -78,6 +83,11 @@ function EditorContent() {
   const [showBibleImportModal, setShowBibleImportModal] = useState(false)
   const [showPreviewModal, setShowPreviewModal] = useState(false)
   const [showVerseCardModal, setShowVerseCardModal] = useState(false)
+  const [showPrintModal, setShowPrintModal] = useState(false)
+  const [showPushModal, setShowPushModal] = useState(false)
+  const [showSeriesModal, setShowSeriesModal] = useState(false)
+  const [currentSeries, setCurrentSeries] = useState<ThematicSeries | null>(() => THEMATIC_SERIES_LIST[0])
+  const [currentSeriesEpisode, setCurrentSeriesEpisode] = useState(3)
   const [lastSavedTime, setLastSavedTime] = useState<string | null>(null)
 
   const publishDate = `${selectedDay} ${selectedMonth.toLowerCase()} ${selectedYear}`
@@ -550,12 +560,18 @@ function EditorContent() {
           selectedYear={selectedYear}
           featuredImage={featuredImage}
           totalWords={totalWords}
+          seriesTitle={currentSeries?.title}
+          seriesEpisode={currentSeriesEpisode}
+          seriesTotal={currentSeries?.totalDays}
           onTitleChange={setTitle}
           onTeaserChange={setTeaser}
           onSelectDate={handleDateChange}
           onImageChange={setFeaturedImage}
           onOpenImageModal={() => setShowImageModal(true)}
           onOpenVerseCardModal={() => setShowVerseCardModal(true)}
+          onOpenSeriesModal={() => setShowSeriesModal(true)}
+          onOpenPrintModal={() => setShowPrintModal(true)}
+          onOpenPushModal={() => setShowPushModal(true)}
           onSave={handleSave}
           onSaveAndClose={handleSaveAndClose}
           onPublish={handlePublish}
@@ -615,6 +631,82 @@ function EditorContent() {
           </div>
         </div>
       </main>
+
+      {/* 1. Modal Aperçu Smartphone Réel */}
+      {showPreviewModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs overflow-y-auto">
+          <div className="relative w-full max-w-lg rounded-3xl bg-white/95 p-4 sm:p-6 shadow-2xl animate-in zoom-in-95 my-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#d2ebe0] mb-2">
+              <div className="flex items-center gap-2">
+                <Smartphone className="size-4 text-[#004D43]" />
+                <span className="text-xs font-bold text-[#183132]">Simulateur Application Mobile RDV</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPreviewModal(false)}
+                className="grid size-7 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+            <MeditationPreview
+              title={title}
+              teaser={teaser}
+              steps={steps}
+              publishDate={publishDate}
+              featuredImage={featuredImage}
+              seriesTitle={currentSeries?.title}
+              seriesEpisode={currentSeriesEpisode}
+              seriesTotal={currentSeries?.totalDays}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* 2. Modal Carte Verset WhatsApp */}
+      <VerseCardModal
+        isOpen={showVerseCardModal}
+        onClose={() => setShowVerseCardModal(false)}
+        verseText={primaryVerse.text}
+        verseReference={primaryVerse.ref}
+        meditationTitle={title || 'Méditation du jour'}
+        publishDate={publishDate}
+        onToast={showToast}
+      />
+
+      {/* 3. Modal Fiche Imprimable A4 / PDF */}
+      <PrintMeditationModal
+        isOpen={showPrintModal}
+        onClose={() => setShowPrintModal(false)}
+        title={title}
+        teaser={teaser}
+        publishDate={publishDate}
+        steps={steps}
+      />
+
+      {/* 4. Modal Programmation des Notifications Push & WhatsApp */}
+      <PushNotificationModal
+        isOpen={showPushModal}
+        onClose={() => setShowPushModal(false)}
+        meditationTitle={title}
+        verseReference={primaryVerse.ref}
+        challengeText={steps[3]?.blocks[0]?.value}
+        publishDate={publishDate}
+        onToast={showToast}
+      />
+
+      {/* 5. Modal Gestionnaire de Séries Thématiques */}
+      <SeriesModal
+        isOpen={showSeriesModal}
+        onClose={() => setShowSeriesModal(false)}
+        currentSeriesId={currentSeries?.id}
+        currentSeriesEpisode={currentSeriesEpisode}
+        onSelectSeries={(series, ep) => {
+          setCurrentSeries(series)
+          setCurrentSeriesEpisode(ep)
+        }}
+        onToast={showToast}
+      />
     </div>
   )
 }

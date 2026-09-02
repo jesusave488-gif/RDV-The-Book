@@ -12,6 +12,9 @@ import {
   Calendar,
   Sparkles,
   Share2,
+  Layers,
+  Printer,
+  Bell,
 } from 'lucide-react'
 import { MiniCalendar } from '@/components/mini-calendar'
 
@@ -24,12 +27,18 @@ interface EditorTopBandProps {
   selectedYear: number
   featuredImage: string
   totalWords: number
+  seriesTitle?: string
+  seriesEpisode?: number
+  seriesTotal?: number
   onTitleChange: (value: string) => void
   onTeaserChange: (value: string) => void
   onSelectDate: (day: number, month: string, year: number) => void
   onImageChange: (image: string) => void
   onOpenImageModal: () => void
   onOpenVerseCardModal?: () => void
+  onOpenSeriesModal?: () => void
+  onOpenPrintModal?: () => void
+  onOpenPushModal?: () => void
   onSave: () => void
   onSaveAndClose: () => void
   onPublish: () => void
@@ -44,12 +53,18 @@ export function EditorTopBand({
   selectedYear,
   featuredImage,
   totalWords,
+  seriesTitle,
+  seriesEpisode,
+  seriesTotal,
   onTitleChange,
   onTeaserChange,
   onSelectDate,
   onImageChange,
   onOpenImageModal,
   onOpenVerseCardModal,
+  onOpenSeriesModal,
+  onOpenPrintModal,
+  onOpenPushModal,
   onSave,
   onSaveAndClose,
   onPublish,
@@ -102,6 +117,22 @@ export function EditorTopBand({
               <Calendar className="size-3.5 text-[#004D43]" />
               <span>Diffusion : {publishDate}</span>
             </div>
+
+            {/* Thematic Series Pill */}
+            {onOpenSeriesModal && (
+              <button
+                type="button"
+                onClick={onOpenSeriesModal}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#27EAA6]/40 bg-[#EBFFF5] px-3.5 py-1.5 font-bold text-[#004D43] hover:bg-[#EBFFF5]/80 hover:shadow-2xs transition-all active:scale-95"
+              >
+                <Layers className="size-3.5 text-[#004D43]" />
+                <span>
+                  {seriesTitle
+                    ? `Série : ${seriesTitle} (${seriesEpisode || 1}/${seriesTotal || 7})`
+                    : '+ Assigner à une série'}
+                </span>
+              </button>
+            )}
 
             {/* Word count */}
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#d2ebe0] bg-[#F4FAF6] px-3.5 py-1.5 font-semibold text-[#183132]">
@@ -184,6 +215,31 @@ export function EditorTopBand({
                 <span>Carte Verset WhatsApp</span>
               </button>
             )}
+
+            {/* Quick Utility Strip: Print A4 & Push Scheduler */}
+            <div className="grid grid-cols-2 gap-2 pt-0.5">
+              {onOpenPrintModal && (
+                <button
+                  type="button"
+                  onClick={onOpenPrintModal}
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[#d2ebe0] bg-white px-2.5 text-[11px] font-bold text-[#183132] hover:bg-[#EBFFF5] hover:text-[#004D43] transition-all active:scale-[0.99]"
+                >
+                  <Printer className="size-3 text-[#004D43]" />
+                  <span>Fiche A4 / PDF</span>
+                </button>
+              )}
+
+              {onOpenPushModal && (
+                <button
+                  type="button"
+                  onClick={onOpenPushModal}
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[#d2ebe0] bg-white px-2.5 text-[11px] font-bold text-[#183132] hover:bg-[#EBFFF5] hover:text-[#004D43] transition-all active:scale-[0.99]"
+                >
+                  <Bell className="size-3 text-[#004D43]" />
+                  <span>Rappels Push</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

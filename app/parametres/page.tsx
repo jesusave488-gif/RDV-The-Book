@@ -31,6 +31,7 @@ import {
   Key,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
+import { PushNotificationModal } from '@/components/push-notification-modal'
 import { cn } from '@/lib/utils'
 
 type SettingsTab =
@@ -54,6 +55,7 @@ export default function ParametresPage() {
   const [activeTab, setActiveTab] = useState<SettingsTab>('general')
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
+  const [showPushModal, setShowPushModal] = useState(false)
 
   // General Settings State
   const [adminName, setAdminName] = useState('Emmanuel J. KIKI')
@@ -564,6 +566,23 @@ export default function ParametresPage() {
                       />
                     </label>
                   </div>
+
+                  <div className="pt-4 border-t border-[#d2ebe0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-bold text-[#183132]">Simulateur de Notifications &amp; Diffusion</p>
+                      <p className="text-[11px] text-[#4e6b66]">
+                        Prévisualisez en direct le rendu sur écran de verrouillage et canal WhatsApp (06h, 14h, 20h30)
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowPushModal(true)}
+                      className="inline-flex items-center gap-2 rounded-2xl bg-[#004D43] px-4 py-2.5 text-xs font-bold text-[#D0FF71] hover:bg-[#183132] transition-colors shadow-xs active:scale-95 shrink-0"
+                    >
+                      <Bell className="size-3.5 text-[#D0FF71]" />
+                      <span>Ouvrir le simulateur</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
@@ -817,6 +836,16 @@ export default function ParametresPage() {
           </div>
         </div>
       )}
+
+      {/* Push Notification Scheduler Modal */}
+      <PushNotificationModal
+        isOpen={showPushModal}
+        onClose={() => setShowPushModal(false)}
+        meditationTitle="Choix radical"
+        verseReference="Jean 15:5"
+        publishDate="31 août 2026"
+        onToast={showToast}
+      />
     </div>
   )
 }
