@@ -225,190 +225,470 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* SECTION PÉDAGOGIE 4 ÉTAPES */}
-      <section id="pedagogie" className="border-t border-border/80 bg-card py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-rdv-green bg-rdv-green-soft px-3 py-1 rounded-full">
-              Pédagogie 4 Étapes
+      {/* SECTION 1: AFFIRMATION PLEIN ÉCRAN — « Chaque jour. Un rendez-vous. » */}
+      <section className="relative isolate overflow-hidden bg-background py-20 sm:py-28 lg:py-32 border-b border-border/70">
+        {/* Soft atmospheric ambient glow */}
+        <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[42rem] h-[26rem] bg-gradient-to-tr from-rdv-green-soft/70 via-rdv-orange-soft/40 to-emerald-100/40 rounded-full blur-3xl pointer-events-none" />
+        </div>
+
+        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+          {/* Small Top Kicker */}
+          <div className="inline-flex items-center gap-2 rounded-full border border-rdv-green/30 bg-rdv-green-soft/80 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rdv-green backdrop-blur-xs mb-8">
+            <Sparkles className="size-3.5 text-rdv-green" />
+            <span>La conviction fondatrice</span>
+          </div>
+
+          {/* Giant Expressive Typography */}
+          <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[84px] font-black tracking-[-0.04em] text-[#14331E] leading-[1.03]">
+            Chaque jour.{' '}
+            <span className="block sm:inline font-serif italic font-semibold text-rdv-green">
+              Un rendez-vous
+            </span>{' '}
+            <span className="bg-gradient-to-r from-rdv-orange to-amber-600 bg-clip-text text-transparent">
+              qui transforme.
             </span>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          </h2>
+
+          {/* Deep Editorial Subtitle */}
+          <p className="mt-8 text-lg sm:text-xl lg:text-2xl text-[#344630] font-normal leading-relaxed max-w-3xl mx-auto text-balance">
+            Pas un rituel machinal ni un devoir aride, mais une respiration vivante et quotidienne où
+            la Parole de Dieu rencontre les réalités concrètes des jeunes d&apos;Afrique francophone.
+          </p>
+
+          {/* Floating Pill Highlights Strip */}
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border/90 bg-card/90 px-4 py-2 text-xs sm:text-sm font-semibold text-foreground/85 shadow-2xs backdrop-blur-xs">
+              <span className="size-2 rounded-full bg-rdv-green" />
+              5 minutes qui changent la journée
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-border/90 bg-card/90 px-4 py-2 text-xs sm:text-sm font-semibold text-foreground/85 shadow-2xs backdrop-blur-xs">
+              <span className="size-2 rounded-full bg-rdv-orange" />
+              Ancré dans les défis des ados &amp; jeunes
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-border/90 bg-card/90 px-4 py-2 text-xs sm:text-sm font-semibold text-foreground/85 shadow-2xs backdrop-blur-xs">
+              <span className="size-2 rounded-full bg-[#2F74C0]" />
+              100% biblique, accessible et engageant
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: LA PÉDAGOGIE 4 ÉTAPES — VIVANTE & COLORÉE */}
+      <section id="pedagogie" className="relative isolate overflow-hidden bg-card py-20 sm:py-28 border-b border-border/70">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Section Header */}
+          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
+            <div className="inline-flex items-center gap-2 rounded-full bg-rdv-green-soft px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-rdv-green mb-4">
+              <BookmarkCheck className="size-3.5 text-rdv-green" />
+              <span>Pédagogie 4 Étapes</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground">
               Une méthode simple,{' '}
-              <span className="font-serif italic text-rdv-green">profonde et engageante</span>
+              <span className="font-serif italic font-semibold text-rdv-green">
+                profonde et engageante
+              </span>
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-              Chaque jour, les rédacteurs construisent la méditation selon le parcours en 4 temps
-              éprouvé de la Ligue pour la Lecture de la Bible.
+            <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
+              Depuis des décennies, la Ligue pour la Lecture de la Bible accompagne les nouvelles
+              générations avec un parcours structuré en 4 temps, rythmé et accessible.
             </p>
           </div>
 
+          {/* 4 Cards Grid - Lively, Color-coded, Editorial */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {/* Étape 1 */}
-            <div className="rounded-3xl border border-[#F7D3E1] bg-[#fdf2f6] p-6 shadow-2xs transition-transform hover:-translate-y-1">
-              <div className="flex items-center justify-between mb-4">
-                <span className="grid size-9 place-items-center rounded-xl bg-[#D1477A] text-sm font-black text-white">
-                  1
-                </span>
-                <span className="text-xs font-bold text-[#D1477A]">Fais une pause</span>
+            {/* Étape 1: Fais une pause */}
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#F7D3E1] bg-[#fdf2f6] p-7 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#D1477A]/10">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-10 place-items-center rounded-2xl bg-[#D1477A] text-sm font-black text-white shadow-xs transition-transform duration-200 group-hover:scale-110">
+                    1
+                  </span>
+                  <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold text-[#D1477A] shadow-2xs">
+                    Fais une pause
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-bold text-foreground">Silence &amp; Prière</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#5c3e49]">
+                    Faire le calme intérieur, éteindre les distractions et confier sa journée à Dieu
+                    avant d&apos;ouvrir les Écritures.
+                  </p>
+                </div>
               </div>
-              <h3 className="text-base font-bold text-foreground">Silence &amp; Prière</h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                Inviter le jeune à faire le calme, se déconnecter des distractions et confier son
-                cœur à Dieu avant d&apos;ouvrir le texte.
-              </p>
+
+              <div className="mt-6 pt-4 border-t border-[#F7D3E1]/80">
+                <div className="inline-flex items-center gap-2 rounded-xl bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-[#D1477A] shadow-2xs">
+                  <Heart className="size-3 text-[#D1477A]" />
+                  <span>« Respire. Dieu est là avec toi. »</span>
+                </div>
+              </div>
             </div>
 
-            {/* Étape 2 */}
-            <div className="rounded-3xl border border-[#D3E5CA] bg-[#f2f8ef] p-6 shadow-2xs transition-transform hover:-translate-y-1">
-              <div className="flex items-center justify-between mb-4">
-                <span className="grid size-9 place-items-center rounded-xl bg-[#3F8A2E] text-sm font-black text-white">
-                  2
-                </span>
-                <span className="text-xs font-bold text-[#3F8A2E]">Lis la Bible</span>
+            {/* Étape 2: Lis la Bible */}
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#D3E5CA] bg-[#f2f8ef] p-7 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-rdv-green/10">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-10 place-items-center rounded-2xl bg-[#3F8A2E] text-sm font-black text-white shadow-xs transition-transform duration-200 group-hover:scale-110">
+                    2
+                  </span>
+                  <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold text-[#3F8A2E] shadow-2xs">
+                    Lis la Bible
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-bold text-foreground">Texte des Écritures</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#2f4628]">
+                    Intégration directe du passage dans la version adaptée (Segond 21, BDS, Français
+                    Courant, NFC) avec questions d&apos;observation.
+                  </p>
+                </div>
               </div>
-              <h3 className="text-base font-bold text-foreground">Texte des Écritures</h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                Intégration directe du passage dans la version choisie (Segond 21, BDS, Français
-                Courant, etc.) avec questions d&apos;observation.
-              </p>
+
+              <div className="mt-6 pt-4 border-t border-[#D3E5CA]/80">
+                <div className="inline-flex items-center gap-2 rounded-xl bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-[#3F8A2E] shadow-2xs">
+                  <BookOpen className="size-3 text-[#3F8A2E]" />
+                  <span>« Que dit ce texte sur Jésus ? »</span>
+                </div>
+              </div>
             </div>
 
-            {/* Étape 3 */}
-            <div className="rounded-3xl border border-[#CDE0F7] bg-[#f0f6fd] p-6 shadow-2xs transition-transform hover:-translate-y-1">
-              <div className="flex items-center justify-between mb-4">
-                <span className="grid size-9 place-items-center rounded-xl bg-[#2F74C0] text-sm font-black text-white">
-                  3
-                </span>
-                <span className="text-xs font-bold text-[#2F74C0]">Médite</span>
+            {/* Étape 3: Médite */}
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#CDE0F7] bg-[#f0f6fd] p-7 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#2F74C0]/10">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-10 place-items-center rounded-2xl bg-[#2F74C0] text-sm font-black text-white shadow-xs transition-transform duration-200 group-hover:scale-110">
+                    3
+                  </span>
+                  <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold text-[#2F74C0] shadow-2xs">
+                    Médite
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-bold text-foreground">Éclairage &amp; Sens</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#29425d]">
+                    Le cœur de la rédaction : un commentaire vivant, percutant et ancré dans les
+                    vrais défis des adolescents et jeunes adultes.
+                  </p>
+                </div>
               </div>
-              <h3 className="text-base font-bold text-foreground">Éclairage &amp; Sens</h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                Le cœur de la rédaction : un commentaire vivant, accessible et ancré dans les
-                défis réels des adolescents et jeunes adultes.
-              </p>
+
+              <div className="mt-6 pt-4 border-t border-[#CDE0F7]/80">
+                <div className="inline-flex items-center gap-2 rounded-xl bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-[#2F74C0] shadow-2xs">
+                  <Compass className="size-3 text-[#2F74C0]" />
+                  <span>« Comment cela éclaire ma vie ? »</span>
+                </div>
+              </div>
             </div>
 
-            {/* Étape 4 */}
-            <div className="rounded-3xl border border-[#F9D7C2] bg-[#fdf3ec] p-6 shadow-2xs transition-transform hover:-translate-y-1">
-              <div className="flex items-center justify-between mb-4">
-                <span className="grid size-9 place-items-center rounded-xl bg-[#E8631A] text-sm font-black text-white">
-                  4
-                </span>
-                <span className="text-xs font-bold text-[#E8631A]">Vis-le</span>
+            {/* Étape 4: Vis-le */}
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#F9D7C2] bg-[#fdf3ec] p-7 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-rdv-orange/10">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-10 place-items-center rounded-2xl bg-[#E8631A] text-sm font-black text-white shadow-xs transition-transform duration-200 group-hover:scale-110">
+                    4
+                  </span>
+                  <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold text-[#E8631A] shadow-2xs">
+                    Vis-le
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-bold text-foreground">Action concrète</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#5a3824]">
+                    Un défi pratique, un sujet de prière ou une décision pour transformer la parole
+                    entendue en obéissance vécue dans la journée.
+                  </p>
+                </div>
               </div>
-              <h3 className="text-base font-bold text-foreground">Action concrète</h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                Un défi pratique, un sujet de prière ou une décision pour transformer la parole
-                entendue en obéissance vécue dans la journée.
-              </p>
+
+              <div className="mt-6 pt-4 border-t border-[#F9D7C2]/80">
+                <div className="inline-flex items-center gap-2 rounded-xl bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-[#E8631A] shadow-2xs">
+                  <Send className="size-3 text-[#E8631A]" />
+                  <span>« Pose un geste d&apos;amour aujourd&apos;hui. »</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION FONCTIONNALITÉS CLÉS */}
-      <section id="fonctionnalites" className="border-t border-border/80 bg-background py-16 sm:py-20">
+      {/* SECTION 3: LES CHIFFRES EN GRAND — 14 PAYS / 365 JOURS TRAITÉS COMME DES ŒUVRES */}
+      <section id="pays" className="relative isolate overflow-hidden bg-background py-20 sm:py-28 border-b border-border/70">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-rdv-green bg-rdv-green-soft px-3 py-1 rounded-full">
-              Fonctionnalités Clés
-            </span>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-              Ce que permet la plateforme
+          {/* Section Header */}
+          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
+            <div className="inline-flex items-center gap-2 rounded-full bg-rdv-green-soft px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-rdv-green mb-4">
+              <Globe2 className="size-3.5 text-rdv-green" />
+              <span>Rayonnement &amp; Fidélité</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground">
+              Des chiffres traités{' '}
+              <span className="font-serif italic font-semibold text-rdv-green">comme des œuvres</span>
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-              Un ensemble d&apos;outils pensé pour concevoir des parcours de méditations bibliques
-              réguliers, collaboratifs et inspirants.
+            <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
+              Une présence vivante sur tout le continent et un engagement ininterrompu auprès de chaque jeune.
             </p>
           </div>
 
-          {/* Three Feature Cards in a row */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {/* Card 1: Créer les méditations */}
-            <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-7 shadow-xs transition-all hover:border-rdv-green/40 hover:shadow-[0_4px_16px_rgba(63,138,46,0.08)] flex flex-col justify-between">
+          {/* Two Monumental Masterpiece Cards */}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+            {/* Masterpiece Card 1: 14 Pays Panafricains */}
+            <div className="lg:col-span-7 relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/90 bg-card p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-rdv-green/40 hover:shadow-md">
+              {/* Subtle Warm Green Radial Glow */}
+              <div className="absolute -top-16 -right-16 size-72 rounded-full bg-rdv-green-soft/80 blur-3xl -z-10 pointer-events-none" />
+
               <div>
-                <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-rdv-green-soft text-rdv-green shadow-2xs">
-                  <BookOpen className="size-6" />
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tighter bg-gradient-to-r from-[#14331E] to-rdv-green bg-clip-text text-transparent">
+                    14
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-rdv-green/30 bg-rdv-green-soft px-3.5 py-1.5 text-xs font-bold text-rdv-green">
+                    <span className="size-2 rounded-full bg-rdv-green animate-pulse" />
+                    Panafricain
+                  </span>
                 </div>
-                <h3 className="text-lg font-bold text-foreground">Créer les méditations</h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  Composez les 4 étapes du jour : Fais une pause, Lis la Bible, Médite, Vis-le
-                  avec un éditeur riche et intuitif.
+
+                <h3 className="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                  Pays d&apos;Afrique francophone unis chaque matin
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                  Du Golfe de Guinée aux plateaux de l&apos;Océan Indien, des milliers de jeunes ouvrent la
+                  même méditation synchronisée, rédigée par des équipiers locaux de la Ligue.
                 </p>
+
+                {/* Country Tags Cloud */}
+                <div className="mt-6 flex flex-wrap gap-2 pt-2">
+                  {[
+                    'Bénin',
+                    'Burkina Faso',
+                    'Burundi',
+                    'Cameroun',
+                    'Centrafrique',
+                    'Congo',
+                    'Côte d’Ivoire',
+                    'Gabon',
+                    'Guinée',
+                    'Madagascar',
+                    'Mali',
+                    'Niger',
+                    'RDC',
+                    'Sénégal',
+                    'Tchad',
+                    'Togo',
+                  ].map((country) => (
+                    <span
+                      key={country}
+                      className="inline-flex items-center gap-1 rounded-full border border-border/80 bg-background/80 px-3 py-1 text-xs font-semibold text-foreground/80 transition-colors hover:border-rdv-green/40 hover:text-rdv-green hover:bg-rdv-green-soft/50"
+                    >
+                      <span className="size-1.5 rounded-full bg-rdv-green" />
+                      {country}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <div className="mt-6 pt-4 border-t border-border/60 flex items-center gap-1.5 text-xs font-semibold text-rdv-green">
-                <span>Structure standardisée</span>
-                <CheckCircle2 className="size-3.5" />
+
+              <div className="mt-8 pt-6 border-t border-border/70 flex items-center justify-between text-xs text-muted-foreground font-medium">
+                <span>Réseau LLB Afrique Francophone</span>
+                <span className="font-bold text-rdv-green">Diffusion instantanée</span>
               </div>
             </div>
 
-            {/* Card 2: Programmer par date */}
-            <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-7 shadow-xs transition-all hover:border-rdv-green/40 hover:shadow-[0_4px_16px_rgba(63,138,46,0.08)] flex flex-col justify-between">
+            {/* Masterpiece Card 2: 365 Jours de Fidélité Continue */}
+            <div className="lg:col-span-5 relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/90 bg-card p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-rdv-orange/40 hover:shadow-md">
+              {/* Subtle Warm Orange Radial Glow */}
+              <div className="absolute -bottom-16 -right-16 size-72 rounded-full bg-rdv-orange-soft/80 blur-3xl -z-10 pointer-events-none" />
+
               <div>
-                <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-blue-50 text-[#2F74C0] shadow-2xs">
-                  <Calendar className="size-6" />
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#14331E]">
+                    365
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-rdv-orange/30 bg-rdv-orange-soft px-3.5 py-1.5 text-xs font-bold text-rdv-orange">
+                    <span className="size-2 rounded-full bg-rdv-orange animate-pulse" />
+                    Sans interruption
+                  </span>
                 </div>
-                <h3 className="text-lg font-bold text-foreground">Programmer par date</h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  Préparez vos méditations à l&apos;avance, suivez les statuts de relecture et
-                  gardez le cap tout au long de l&apos;année.
+
+                <h3 className="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                  Jours de parcours spirituel par an
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                  52 semaines de méditations rythmées, programmées à l&apos;avance pour nourrir la foi dans la
+                  durée sans aucun jour blanc.
                 </p>
+
+                {/* 3 Metric Pills */}
+                <div className="mt-6 space-y-2.5">
+                  <div className="flex items-center justify-between rounded-2xl bg-muted/60 px-4 py-3 text-xs font-semibold text-foreground/90">
+                    <span className="flex items-center gap-2">
+                      <Calendar className="size-4 text-rdv-orange" />
+                      52 thématiques annuelles
+                    </span>
+                    <span className="font-bold text-rdv-orange">100% couvert</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded-2xl bg-muted/60 px-4 py-3 text-xs font-semibold text-foreground/90">
+                    <span className="flex items-center gap-2">
+                      <Users className="size-4 text-rdv-green" />
+                      Équipe collaborative
+                    </span>
+                    <span className="font-bold text-rdv-green">Multi-auteurs</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded-2xl bg-muted/60 px-4 py-3 text-xs font-semibold text-foreground/90">
+                    <span className="flex items-center gap-2">
+                      <Sparkles className="size-4 text-[#2F74C0]" />
+                      Synchronisation automatique
+                    </span>
+                    <span className="font-bold text-[#2F74C0]">Temps réel</span>
+                  </div>
+                </div>
               </div>
-              <div className="mt-6 pt-4 border-t border-border/60 flex items-center gap-1.5 text-xs font-semibold text-[#2F74C0]">
+
+              <div className="mt-8 pt-6 border-t border-border/70 flex items-center justify-between text-xs text-muted-foreground font-medium">
                 <span>Calendrier interactif 365j</span>
-                <CheckCircle2 className="size-3.5" />
-              </div>
-            </div>
-
-            {/* Card 3: Publier en un clic */}
-            <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-7 shadow-xs transition-all hover:border-rdv-orange/40 hover:shadow-[0_4px_16px_rgba(232,99,26,0.08)] flex flex-col justify-between">
-              <div>
-                <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-rdv-orange-soft text-rdv-orange shadow-2xs">
-                  <Send className="size-6" />
-                </div>
-                <h3 className="text-lg font-bold text-foreground">Publier en un clic</h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  Envoyez la méditation du jour synchronisée instantanément sur les applications
-                  mobiles des jeunes dans 14 pays.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-border/60 flex items-center gap-1.5 text-xs font-semibold text-rdv-orange">
-                <span>Distribution immédiate</span>
-                <CheckCircle2 className="size-3.5" />
+                <span className="font-bold text-rdv-orange">0 jour d&apos;interruption</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 14 PAYS D'AFRIQUE */}
-      <section id="pays" className="border-t border-border/80 bg-card py-16 sm:py-20">
+      {/* SECTION 4: CE QUE PERMET LA PLATEFORME + APPEL GRANDIOSE À SE CONNECTER */}
+      <section id="fonctionnalites" className="relative isolate overflow-hidden bg-card py-20 sm:py-28 border-b border-border/70">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-border/80 bg-gradient-to-tr from-rdv-green-soft/60 via-background to-rdv-orange-soft/40 p-8 sm:p-12">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7 space-y-4">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rdv-green bg-rdv-green-soft px-3 py-1 rounded-full">
-                  <Globe2 className="size-3.5" />
-                  Rayonnement panafricain
-                </span>
-                <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-                  Présent auprès de la jeunesse dans{' '}
-                  <span className="font-serif italic text-rdv-green">14 pays francophones</span>
-                </h2>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Bénin, Burkina Faso, Burundi, Cameroun, Centrafrique, Congo, Côte d&apos;Ivoire,
-                  Gabon, Guinée, Madagascar, Mali, Niger, RDC, Sénégal, Tchad, Togo...
-                  Une communauté unie chaque matin autour de la même Parole vivante.
+          {/* Section Header */}
+          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
+            <div className="inline-flex items-center gap-2 rounded-full bg-rdv-green-soft px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-rdv-green mb-4">
+              <Sparkles className="size-3.5 text-rdv-green" />
+              <span>Outils Éditoriaux</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground">
+              Ce que permet{' '}
+              <span className="font-serif italic font-semibold text-rdv-green">
+                la plateforme RDV
+              </span>
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
+              Un écosystème conçu sur mesure pour composer, relire, planifier et diffuser des
+              méditations bibliques avec précision et simplicité.
+            </p>
+          </div>
+
+          {/* Three Feature Bento Cards */}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3 mb-16 sm:mb-24">
+            {/* Card 1: Créer & Composer */}
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/90 bg-background p-8 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-rdv-green/40 hover:shadow-md">
+              <div>
+                <div className="mb-6 grid size-14 place-items-center rounded-2xl bg-rdv-green-soft text-rdv-green shadow-2xs transition-transform group-hover:scale-105">
+                  <BookOpen className="size-7" />
+                </div>
+                <h3 className="text-xl font-bold text-foreground">Éditeur 4 Étapes dédié</h3>
+                <p className="mt-3 text-xs sm:text-sm leading-relaxed text-muted-foreground">
+                  Composez directement les 4 temps de la méditation avec intégration de passages
+                  bibliques, suggestions thématiques et mise en forme soignée.
                 </p>
               </div>
-              <div className="lg:col-span-5 flex flex-col items-center lg:items-end justify-center">
+              <div className="mt-8 pt-4 border-t border-border/60 flex items-center justify-between text-xs font-bold text-rdv-green">
+                <span>Format standardisé LLB</span>
+                <CheckCircle2 className="size-4" />
+              </div>
+            </div>
+
+            {/* Card 2: Calendrier 365 & Relecture */}
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/90 bg-background p-8 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#2F74C0]/40 hover:shadow-md">
+              <div>
+                <div className="mb-6 grid size-14 place-items-center rounded-2xl bg-blue-50 text-[#2F74C0] shadow-2xs transition-transform group-hover:scale-105">
+                  <Calendar className="size-7" />
+                </div>
+                <h3 className="text-xl font-bold text-foreground">Calendrier &amp; Relecture</h3>
+                <p className="mt-3 text-xs sm:text-sm leading-relaxed text-muted-foreground">
+                  Visualisez en un clin d&apos;œil les méditations prêtes, en cours de rédaction ou à
+                  relire, et planifiez les thématiques à l&apos;avance sur l&apos;année.
+                </p>
+              </div>
+              <div className="mt-8 pt-4 border-t border-border/60 flex items-center justify-between text-xs font-bold text-[#2F74C0]">
+                <span>Suivi de production 365j</span>
+                <CheckCircle2 className="size-4" />
+              </div>
+            </div>
+
+            {/* Card 3: Diffusion & Publication */}
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/90 bg-background p-8 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-rdv-orange/40 hover:shadow-md">
+              <div>
+                <div className="mb-6 grid size-14 place-items-center rounded-2xl bg-rdv-orange-soft text-rdv-orange shadow-2xs transition-transform group-hover:scale-105">
+                  <Send className="size-7" />
+                </div>
+                <h3 className="text-xl font-bold text-foreground">Publication Panafricaine</h3>
+                <p className="mt-3 text-xs sm:text-sm leading-relaxed text-muted-foreground">
+                  Validez la méditation et synchronisez-la instantanément sur les applications mobiles
+                  des milliers de jeunes à travers les 14 pays d&apos;Afrique.
+                </p>
+              </div>
+              <div className="mt-8 pt-4 border-t border-border/60 flex items-center justify-between text-xs font-bold text-rdv-orange">
+                <span>Distribution mobile temps réel</span>
+                <CheckCircle2 className="size-4" />
+              </div>
+            </div>
+          </div>
+
+          {/* Grandiose Final Call-to-Action Banner */}
+          <div className="relative overflow-hidden rounded-3xl bg-[#14331E] p-8 sm:p-12 lg:p-16 text-white shadow-2xl">
+            {/* Ambient Lighting Orbs */}
+            <div className="absolute top-0 right-0 size-96 rounded-full bg-rdv-green/30 blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-0 size-96 rounded-full bg-rdv-orange/20 blur-3xl pointer-events-none" />
+
+            <div className="relative z-10 max-w-3xl mx-auto text-center space-y-6">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white/90 backdrop-blur-md">
+                <span className="size-2 rounded-full bg-rdv-orange animate-pulse" />
+                <span>Espace Équipe de Rédaction</span>
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.1]">
+                Prêt à inspirer la jeunesse{' '}
+                <span className="font-serif italic font-semibold text-emerald-300">
+                  chaque matin ?
+                </span>
+              </h2>
+
+              <p className="text-base sm:text-lg text-emerald-100/80 leading-relaxed max-w-2xl mx-auto">
+                Connectez-vous à la plateforme pour rédiger, programmer et faire rayonner la
+                méditation quotidienne auprès de milliers d&apos;adolescents et de jeunes adultes.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
                 <Link
                   href="/connexion"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-rdv-green px-7 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-rdv-green/90 active:scale-[0.98]"
+                  className="group inline-flex h-13 items-center justify-center gap-3 rounded-full bg-white px-8 text-sm sm:text-base font-extrabold text-[#14331E] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-50 active:translate-y-0 active:scale-[0.98]"
                 >
-                  <span>Rejoindre l&apos;équipe de rédaction</span>
-                  <ArrowRight className="size-4" />
+                  <span>Accéder à l&apos;espace éditeur</span>
+                  <ArrowRight className="size-4 text-[#14331E] transition-transform group-hover:translate-x-1" />
                 </Link>
+
+                <Link
+                  href="/bibles"
+                  className="inline-flex h-13 items-center justify-center rounded-full border border-white/25 bg-white/10 px-7 text-sm sm:text-base font-bold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20 active:translate-y-0"
+                >
+                  Découvrir les Bibles
+                </Link>
+              </div>
+
+              {/* Reassurance Footer */}
+              <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-emerald-200/70">
+                <span className="flex items-center gap-1.5">
+                  <ShieldCheck className="size-4 text-emerald-300" />
+                  Accès sécurisé réservé aux rédacteurs LLB
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Globe2 className="size-4 text-emerald-300" />
+                  14 pays interconnectés
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Sparkles className="size-4 text-emerald-300" />
+                  Synchronisation cloud
+                </span>
               </div>
             </div>
           </div>
