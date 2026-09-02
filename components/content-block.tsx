@@ -13,6 +13,10 @@ import {
   Type,
   Bookmark,
   Music,
+  Headphones,
+  Play,
+  Pause,
+  Volume2,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { BlockKind } from '@/lib/meditation'
@@ -22,10 +26,12 @@ interface ContentBlockProps {
   kind: BlockKind
   value: string
   pageNumber?: string
+  audioUrl?: string
   isFirst?: boolean
   isLast?: boolean
   onChange: (value: string) => void
   onPageNumberChange?: (page: string) => void
+  onAudioUrlChange?: (audioUrl: string) => void
   onDelete: () => void
   onMoveUp?: () => void
   onMoveDown?: () => void
@@ -35,16 +41,19 @@ export function ContentBlock({
   kind,
   value,
   pageNumber = 'Page 248 · Méditation du 31 août',
+  audioUrl,
   isFirst = false,
   isLast = false,
   onChange,
   onPageNumberChange,
+  onAudioUrlChange,
   onDelete,
   onMoveUp,
   onMoveDown,
 }: ContentBlockProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const [isFocused, setIsFocused] = useState(false)
+  const [isPlayingAudio, setIsPlayingAudio] = useState(false)
   const meta = BLOCK_META[kind] || BLOCK_META.text
   const IconComponent = meta.icon
 
@@ -208,7 +217,7 @@ export function ContentBlock({
           />
         </div>
       ) : kind === 'bible' ? (
-        <div className="rounded-xl border-l-4 border-[#004D43] bg-[#EBFFF5]/40 p-3.5">
+        <div className="rounded-xl border-l-4 border-[#004D43] bg-[#EBFFF5]/40 p-3.5 space-y-3">
           <textarea
             ref={textareaRef}
             value={value}
@@ -219,6 +228,68 @@ export function ContentBlock({
             rows={2}
             className="w-full resize-none bg-transparent font-sans text-sm font-medium not-italic leading-relaxed text-[#004D43] outline-none placeholder:text-[#4e6b66]/50"
           />
+
+          {/* Integrated Bible Audio Player Module */}
+          <div className="rounded-2xl border border-[#27EAA6]/40 bg-white p-3 space-y-2.5 shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="grid size-7 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43]">
+                  <Headphones className="size-3.5" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-[#183132]">Bible Audio · Parole lue</p>
+                  <p className="text-[10px] text-[#4e6b66]">Lecture audio pour l&apos;application des jeunes</p>
+                </div>
+              </div>
+
+              {/* Play / Pause Interactive Demo Button */}
+              <button
+                type="button"
+                onClick={() => setIsPlayingAudio(!isPlayingAudio)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#004D43] px-3 py-1.5 text-xs font-bold text-[#D0FF71] shadow-2xs hover:bg-[#183132] transition-colors"
+              >
+                {isPlayingAudio ? (
+                  <>
+                    <Pause className="size-3 text-[#D0FF71]" />
+                    <span>01:14 / 01:45</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="size-3 text-[#D0FF71]" />
+                    <span>Écouter (01:45)</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            {/* Audio Waveform / progress bar */}
+            {isPlayingAudio && (
+              <div className="flex items-center gap-1 h-3 px-1">
+                {[40, 75, 100, 60, 85, 30, 95, 50, 80, 65, 45, 90, 70, 35, 60, 80].map((h, i) => (
+                  <div
+                    key={i}
+                    className="flex-1 bg-[#27EAA6] rounded-full animate-pulse"
+                    style={{
+                      height: `${h}%`,
+                      animationDelay: `${i * 80}ms`,
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+
+            {/* Audio URL Input */}
+            <div className="flex items-center gap-2 pt-1 border-t border-[#d2ebe0]/50">
+              <Volume2 className="size-3.5 text-[#4e6b66] shrink-0" />
+              <input
+                type="text"
+                value={audioUrl || ''}
+                onChange={(e) => onAudioUrlChange?.(e.target.value)}
+                placeholder="URL audio MP3 (ex : https://.../jean15_s21.mp3)"
+                className="w-full text-[11px] text-[#183132] bg-transparent outline-none placeholder:text-[#4e6b66]/50"
+              />
+            </div>
+          </div>
         </div>
       ) : kind === 'question' ? (
         <div className="rounded-xl border-l-4 border-[#27EAA6] bg-[#E6FCF5]/40 p-3">

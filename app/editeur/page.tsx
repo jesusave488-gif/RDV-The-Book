@@ -185,6 +185,13 @@ function EditorContent() {
     }))
   }
 
+  function handleUpdateAudioUrl(stepId: string, blockId: string, audioUrl: string) {
+    updateStep(stepId, (s) => ({
+      ...s,
+      blocks: s.blocks.map((b) => (b.id === blockId ? { ...b, audioUrl } : b)),
+    }))
+  }
+
   function handleDeleteBlock(stepId: string, blockId: string) {
     updateStep(stepId, (s) => ({
       ...s,
@@ -204,8 +211,8 @@ function EditorContent() {
   }
 
   function handleMoveBlockDown(stepId: string, blockIndex: number) {
-    if (blockIndex >= s.blocks.length - 1) return s
     updateStep(stepId, (s) => {
+      if (blockIndex >= s.blocks.length - 1) return s
       const newBlocks = [...s.blocks]
       const temp = newBlocks[blockIndex]
       newBlocks[blockIndex] = newBlocks[blockIndex + 1]
@@ -225,12 +232,13 @@ function EditorContent() {
             id: uid('block'),
             kind: 'bible',
             reference: refText,
+            audioUrl: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3',
             value: `${refText} — « ${content} »`,
           },
         ],
       }))
       setShowBibleImportModal(false)
-      showToast(`Passage biblique « ${refText} » inséré dans l'étape 2 !`)
+      showToast(`Passage biblique et audio « ${refText} » insérés dans l'étape 2 !`)
     }
   }
 
@@ -595,6 +603,9 @@ function EditorContent() {
                 }
                 onUpdatePageNumber={(blockId, page) =>
                   handleUpdatePageNumber(step.id, blockId, page)
+                }
+                onUpdateAudioUrl={(blockId, url) =>
+                  handleUpdateAudioUrl(step.id, blockId, url)
                 }
                 onDeleteBlock={(blockId) => handleDeleteBlock(step.id, blockId)}
                 onMoveBlockUp={(blockIdx) => handleMoveBlockUp(step.id, blockIdx)}

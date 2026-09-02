@@ -33,6 +33,7 @@ interface StepColumnProps {
   onAddBlock: (kind: BlockKind) => void
   onUpdateBlock: (blockId: string, value: string) => void
   onUpdatePageNumber?: (blockId: string, page: string) => void
+  onUpdateAudioUrl?: (blockId: string, audioUrl: string) => void
   onDeleteBlock: (blockId: string) => void
   onMoveBlockUp: (index: number) => void
   onMoveDown: (index: number) => void
@@ -53,6 +54,7 @@ export function StepColumn({
   onAddBlock,
   onUpdateBlock,
   onUpdatePageNumber,
+  onUpdateAudioUrl,
   onDeleteBlock,
   onMoveBlockUp,
   onMoveDown,
@@ -167,10 +169,12 @@ export function StepColumn({
               kind={block.kind}
               value={block.value}
               pageNumber={block.pageNumber}
+              audioUrl={block.audioUrl}
               isFirst={idx === 0}
               isLast={idx === blocks.length - 1}
               onChange={(val) => onUpdateBlock(block.id, val)}
               onPageNumberChange={(page) => onUpdatePageNumber?.(block.id, page)}
+              onAudioUrlChange={(url) => onUpdateAudioUrl?.(block.id, url)}
               onDelete={() => onDeleteBlock(block.id)}
               onMoveUp={() => onMoveBlockUp(idx)}
               onMoveDown={() => onMoveDown(idx)}

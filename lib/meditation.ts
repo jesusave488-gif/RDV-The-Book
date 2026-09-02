@@ -30,6 +30,7 @@ export interface Block {
   caption?: string
   reference?: string
   pageNumber?: string
+  audioUrl?: string
 }
 
 export interface StepPalette {
@@ -222,6 +223,7 @@ export function createStandard4Steps(title = 'Choix radical', day = 31): Step[] 
           id: uid('block'),
           kind: 'bible',
           reference: 'Jean 15:1-8 (Segond 21)',
+          audioUrl: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3',
           value:
             'Jean 15.1-8 (S21) — « Moi, je suis le vrai cep, et mon Père est le vigneron. Tout sarment qui est en moi et qui ne porte pas de fruit, il le retranche ; et tout sarment qui porte du fruit, il l’émonde afin qu’il porte encore plus de fruit. »',
         },

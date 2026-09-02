@@ -16,6 +16,9 @@ import {
   Moon,
   MessageCircle,
   ShieldCheck,
+  Headphones,
+  Play,
+  Pause,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Step } from '@/lib/meditation'
@@ -37,6 +40,7 @@ export function MeditationPreview({
 }: MeditationPreviewProps) {
   const [activeStepTab, setActiveStepTab] = useState<number | 'all'>('all')
   const [phoneTheme, setPhoneTheme] = useState<'day' | 'night'>('day')
+  const [isPlayingAudio, setIsPlayingAudio] = useState(false)
 
   const isNight = phoneTheme === 'night'
 
@@ -278,6 +282,65 @@ export function MeditationPreview({
                                 Segond 21
                               </span>
                             </div>
+
+                            {/* Mobile App Bible Audio Player Pill */}
+                            <div
+                              className={cn(
+                                'flex items-center justify-between rounded-2xl p-2.5 border transition-colors',
+                                isNight
+                                  ? 'bg-[#182729] border-[#2e474b]'
+                                  : 'bg-white border-[#27EAA6]/40 shadow-2xs',
+                              )}
+                            >
+                              <div className="flex items-center gap-2">
+                                <span className="grid size-7 place-items-center rounded-xl bg-[#004D43] text-[#D0FF71]">
+                                  <Headphones className="size-3.5" />
+                                </span>
+                                <div>
+                                  <p className={cn('text-[11px] font-bold leading-tight', isNight ? 'text-white' : 'text-[#183132]')}>
+                                    Bible Audio · Écouter
+                                  </p>
+                                  <p className="text-[9.5px] text-[#4e6b66]">
+                                    {isPlayingAudio ? 'Lecture en cours… 01:14' : 'Lecture voix parlée · 01:45'}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() => setIsPlayingAudio(!isPlayingAudio)}
+                                className="inline-flex items-center gap-1.5 rounded-xl bg-[#004D43] px-3 py-1 text-[11px] font-bold text-[#D0FF71] shadow-2xs hover:bg-[#183132] transition-all active:scale-95"
+                              >
+                                {isPlayingAudio ? (
+                                  <>
+                                    <Pause className="size-2.5 fill-[#D0FF71]" />
+                                    <span>Pause</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Play className="size-2.5 fill-[#D0FF71]" />
+                                    <span>Play</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+
+                            {/* Waveform indicator when playing */}
+                            {isPlayingAudio && (
+                              <div className="flex items-center gap-1 h-2.5 px-2">
+                                {[50, 85, 100, 45, 90, 60, 75, 100, 35, 70, 95, 55, 80].map((h, i) => (
+                                  <div
+                                    key={i}
+                                    className="flex-1 bg-[#27EAA6] rounded-full animate-pulse"
+                                    style={{
+                                      height: `${h}%`,
+                                      animationDelay: `${i * 90}ms`,
+                                    }}
+                                  />
+                                ))}
+                              </div>
+                            )}
+
                             <p className={cn('font-sans not-italic font-normal leading-relaxed text-xs sm:text-sm', isNight ? 'text-[#e0f2ed]' : 'text-[#183132]')}>
                               {b.value}
                             </p>
