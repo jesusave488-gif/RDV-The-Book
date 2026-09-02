@@ -543,7 +543,7 @@ export default function CommunautePage() {
         </div>
 
         {/* MAIN BODY: Spotlight + Filter Tabs + Content */}
-        <div className="flex-1 flex flex-col xl:flex-row">
+        <div className="flex-1 flex flex-col xl:flex-row items-start">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-4xl mx-auto w-full">
             {/* 🌟 1. LE COUP DE PROJECTEUR DU JOUR (HERO CARD LÉGÈRE DU PAYS) */}
             {spotlightContribution ? (
@@ -800,43 +800,48 @@ export default function CommunautePage() {
             </div>
           </main>
 
-          {/* RIGHT SIDEBAR: Community Stats & Pastoral Network */}
-          <aside className="w-full xl:w-84 shrink-0 border-t xl:border-t-0 xl:border-l border-[#d2ebe0] bg-white p-5 sm:p-6 space-y-6">
+          {/* RIGHT SIDEBAR: Community Stats & Pastoral Network (Sticky on Scroll) */}
+          <aside className="w-full xl:w-84 shrink-0 border-t xl:border-t-0 xl:border-l border-[#d2ebe0] bg-white p-5 sm:p-6 space-y-5 xl:sticky xl:top-[65px] xl:self-start xl:max-h-[calc(100vh-65px)] xl:overflow-y-auto scrollbar-none">
             {/* National Community Card */}
             <div className="rounded-3xl border border-[#d2ebe0] bg-[#F4FAF6] p-5 space-y-3.5 shadow-2xs">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="text-xl">{activeCommunity.flag}</span>
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#183132]">
-                    {activeCommunity.shortName}
-                  </h3>
+                <div className="flex items-center gap-2.5">
+                  <span className="grid size-9 place-items-center rounded-xl bg-[#004D43] text-xs font-black text-[#D0FF71] shadow-2xs">
+                    {activeCommunity.id === 'global' ? '🌍' : activeCommunity.shortName.slice(0, 2).toUpperCase()}
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-black tracking-wide text-[#183132] uppercase">
+                      {activeCommunity.shortName}
+                    </h3>
+                    <p className="text-[11px] text-[#4e6b66] font-medium">{activeCommunity.flag} Afrique</p>
+                  </div>
                 </div>
-                <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2 py-0.5 text-[10px] font-bold text-[#004D43]">
+                <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2.5 py-0.5 text-[10.5px] font-bold text-[#004D43]">
                   En direct
                 </span>
               </div>
 
-              <div className="space-y-2 text-xs">
+              <div className="space-y-2 text-xs pt-1">
                 <div className="flex justify-between items-center font-semibold">
                   <span className="text-[#4e6b66]">Lecteurs ce matin :</span>
-                  <span className="font-black text-[#004D43]">{activeCommunity.activeYouthToday} jeunes</span>
+                  <span className="font-black text-[#004D43] text-sm">{activeCommunity.activeYouthToday} jeunes</span>
                 </div>
                 <div className="flex justify-between items-center font-semibold">
                   <span className="text-[#4e6b66]">Méditations complétées :</span>
                   <span className="font-bold text-[#183132]">{activeCommunity.completionRate}%</span>
                 </div>
-                <div className="flex justify-between items-center font-semibold">
-                  <span className="text-[#4e6b66]">Référent pastoral :</span>
-                  <span className="font-bold text-[#004D43] text-right truncate max-w-[150px]">{activeCommunity.leadPastor}</span>
+                <div className="pt-2 border-t border-[#d2ebe0]/60 space-y-0.5">
+                  <span className="text-[#4e6b66] text-[11px] block">Référent pastoral :</span>
+                  <span className="font-bold text-[#004D43] block leading-snug">{activeCommunity.leadPastor}</span>
                 </div>
               </div>
             </div>
 
             {/* Quick Action: Broadcast to this country */}
-            <div className="rounded-3xl border border-[#27EAA6]/40 bg-[#EBFFF5] p-5 space-y-2.5 text-xs text-[#004D43]">
-              <p className="font-black flex items-center gap-1.5 text-sm">
+            <div className="rounded-3xl border border-[#27EAA6]/40 bg-[#EBFFF5] p-5 space-y-3 text-xs text-[#004D43]">
+              <p className="font-black flex items-center gap-2 text-sm">
                 <Radio className="size-4 text-[#004D43]" />
-                Diffusion Ciblée
+                <span>Diffusion Ciblée</span>
               </p>
               <p className="text-[11px] leading-relaxed text-[#234b45]">
                 Votre pensée pastorale sera envoyée exclusivement aux smartphones des jeunes connectés au <strong>{activeCommunity.name}</strong>.
@@ -844,7 +849,7 @@ export default function CommunautePage() {
               <button
                 type="button"
                 onClick={() => setShowBroadcastModal(true)}
-                className="w-full mt-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#004D43] px-4 py-2 font-bold text-[#D0FF71]"
+                className="w-full mt-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#004D43] px-4 py-2.5 font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132] transition-all"
               >
                 Diffuser au {activeCommunity.shortName}
               </button>
