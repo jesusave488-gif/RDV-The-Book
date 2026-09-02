@@ -26,6 +26,8 @@ import {
   Tag,
   Check,
   Download,
+  HardDrive,
+  Info,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
 import { cn } from '@/lib/utils'
@@ -174,7 +176,7 @@ export default function MediasPage() {
 
   // AI Modal States
   const [aiPrompt, setAiPrompt] = useState(
-    'Un chemin de campagne bordé d\'arbres au lever du soleil, doux, spirituel et paisible',
+    'Un chemin paisible au lever du soleil bordé de verdure et de lumière douce',
   )
   const [isAiGenerating, setIsAiGenerating] = useState(false)
   const [aiGeneratedList, setAiGeneratedList] = useState<string[]>([])
@@ -231,7 +233,7 @@ export default function MediasPage() {
 
     const newItem: MediaItem = {
       id: `link-${Date.now()}`,
-      title: linkName.trim() || 'Vidéo YouTube importée',
+      title: linkName.trim() || 'Vidéo multimédia importée',
       type: 'video',
       category: 'Audio & Vidéo',
       thumb: '/thumb-sunrise.png',
@@ -249,7 +251,7 @@ export default function MediasPage() {
     setShowLinkModal(false)
     setLinkUrl('')
     setLinkName('')
-    showToast('Lien multimédia ajouté à la bibliothèque avec succès !')
+    showToast('Lien multimédia ajouté avec succès !')
   }
 
   function handleSimulateUpload(fileName: string) {
@@ -311,7 +313,7 @@ export default function MediasPage() {
     }
     setItems((prev) => [newItem, ...prev])
     setShowAiModal(false)
-    showToast('Illustration IA ajoutée à la bibliothèque !')
+    showToast('Illustration IA ajoutée à la médiathèque !')
   }
 
   function handleImportStock(name: string, src: string) {
@@ -331,37 +333,42 @@ export default function MediasPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background lg:flex-row text-foreground">
-      {/* Sidebar with Médias highlighted */}
+    <div className="flex min-h-dvh flex-col bg-[#F4FAF6] text-[#183132] lg:flex-row selection:bg-[#D0FF71] selection:text-[#004D43]">
+      {/* Sidebar */}
       <DashboardSidebar />
 
-      {/* Main Column */}
+      {/* Main Content Column */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* TOP BAR */}
-        <header className="sticky top-0 z-20 border-b border-border/80 bg-background/95 px-4 py-3.5 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 border-b border-[#d2ebe0] bg-[#F4FAF6]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             {/* Left: Heading */}
             <div>
-              <h1 className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
-                Médias
-              </h1>
-              <p className="text-xs text-muted-foreground font-medium">
-                Votre bibliothèque d&apos;images, de sons et de vidéos
+              <div className="flex items-center gap-2.5">
+                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#183132]">
+                  Médiathèque
+                </h1>
+                <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#004D43]">
+                  {items.length} ressources
+                </span>
+              </div>
+              <p className="text-xs text-[#4e6b66] font-medium mt-0.5">
+                Images à la une 16:9, illustrations des 4 étapes, enregistrements audio et vidéos
               </p>
             </div>
 
             {/* Center: Search */}
             <div className="relative w-full max-w-sm order-last sm:order-none">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#4e6b66]/60"
                 aria-hidden
               />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Rechercher un média par titre, tag ou date…"
-                className="h-10 w-full rounded-xl border border-border bg-card pl-10 pr-3.5 text-xs text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-rdv-green focus:ring-2 focus:ring-rdv-green/20"
+                placeholder="Rechercher par titre, mot-clé ou date…"
+                className="h-10 w-full rounded-2xl border border-[#d2ebe0] bg-white pl-10 pr-3.5 text-xs text-[#183132] outline-none transition-all placeholder:text-[#4e6b66]/50 focus:border-[#004D43] focus:ring-2 focus:ring-[#004D43]/15 shadow-2xs"
               />
             </div>
 
@@ -371,9 +378,9 @@ export default function MediasPage() {
               <button
                 type="button"
                 onClick={() => setShowStockModal(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3 py-2 text-xs font-bold text-[#183132] transition-colors hover:border-[#004D43]/40 hover:bg-[#EBFFF5] shadow-2xs"
               >
-                <Globe className="size-3.5 text-rdv-green" />
+                <Globe className="size-3.5 text-[#004D43]" />
                 <span className="hidden sm:inline">Banques libres</span>
               </button>
 
@@ -381,9 +388,9 @@ export default function MediasPage() {
               <button
                 type="button"
                 onClick={() => setShowAiModal(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3 py-2 text-xs font-bold text-[#183132] transition-colors hover:border-[#27EAA6] hover:bg-[#E6FCF5] shadow-2xs"
               >
-                <Sparkles className="size-3.5 text-rdv-orange" />
+                <Sparkles className="size-3.5 text-[#00705a]" />
                 <span className="hidden sm:inline">Générer IA</span>
               </button>
 
@@ -391,7 +398,7 @@ export default function MediasPage() {
               <button
                 type="button"
                 onClick={() => setShowLinkModal(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-rdv-green/40 bg-rdv-green-soft px-3.5 py-2 text-xs font-bold text-rdv-green transition-all hover:bg-rdv-green-soft/80 shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5] px-3.5 py-2 text-xs font-bold text-[#004D43] transition-all hover:bg-[#EBFFF5]/80 shadow-2xs"
               >
                 <LinkIcon className="size-3.5" />
                 <span>Ajouter par lien</span>
@@ -401,9 +408,9 @@ export default function MediasPage() {
               <button
                 type="button"
                 onClick={() => setShowUploadModal(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-rdv-orange px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-rdv-orange/90 active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs transition-all hover:bg-[#183132] active:scale-[0.98]"
               >
-                <UploadCloud className="size-4" />
+                <UploadCloud className="size-4 text-[#D0FF71]" />
                 <span>Importer un fichier</span>
               </button>
             </div>
@@ -413,85 +420,112 @@ export default function MediasPage() {
         {/* BODY: Category Rail + Media Grid */}
         <div className="flex-1 flex flex-col md:flex-row">
           {/* LEFT: Category/Folder Rail */}
-          <aside className="w-full md:w-60 shrink-0 border-b md:border-b-0 md:border-r border-border/80 bg-card/60 p-4">
-            <p className="mb-3 text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground px-2">
-              Catégories & Dossiers
-            </p>
+          <aside className="w-full md:w-64 shrink-0 border-b md:border-b-0 md:border-r border-[#d2ebe0] bg-white p-4 sm:p-5 flex flex-col justify-between">
+            <div className="space-y-4">
+              <p className="text-[10.5px] font-black uppercase tracking-wider text-[#4e6b66] px-2">
+                Dossiers & Catégories
+              </p>
 
-            <div className="flex flex-row md:flex-col gap-1 overflow-x-auto md:overflow-visible pb-2 md:pb-0">
-              {(
-                [
-                  { label: 'Tout', icon: Layers },
-                  { label: 'Images à la une', icon: ImageIcon },
-                  { label: 'Illustrations', icon: Sparkles },
-                  { label: 'Fonds d\'ambiance', icon: FolderOpen },
-                  { label: 'Audio & Vidéo', icon: Film },
-                ] as const
-              ).map(({ label, icon: Icon }) => {
-                const isSelected = selectedCategory === label
-                const count = categoryCounts[label]
+              <div className="flex flex-row md:flex-col gap-1.5 overflow-x-auto md:overflow-visible pb-2 md:pb-0 scrollbar-none">
+                {(
+                  [
+                    { label: 'Tout', icon: Layers },
+                    { label: 'Images à la une', icon: ImageIcon },
+                    { label: 'Illustrations', icon: Sparkles },
+                    { label: 'Fonds d\'ambiance', icon: FolderOpen },
+                    { label: 'Audio & Vidéo', icon: Film },
+                  ] as const
+                ).map(({ label, icon: Icon }) => {
+                  const isSelected = selectedCategory === label
+                  const count = categoryCounts[label]
 
-                return (
-                  <button
-                    key={label}
-                    type="button"
-                    onClick={() => setSelectedCategory(label)}
-                    className={cn(
-                      'flex shrink-0 items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-all text-left',
-                      isSelected
-                        ? 'bg-rdv-green-soft font-bold text-rdv-green shadow-2xs'
-                        : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-                    )}
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <Icon className="size-4 shrink-0" />
-                      <span>{label}</span>
-                    </div>
-                    <span
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => setSelectedCategory(label)}
                       className={cn(
-                        'rounded-full px-2 py-0.5 text-[10px] font-bold',
+                        'flex shrink-0 items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-xs font-bold transition-all text-left',
                         isSelected
-                          ? 'bg-rdv-green text-white'
-                          : 'bg-muted text-muted-foreground',
+                          ? 'bg-[#004D43] text-[#D0FF71] shadow-xs'
+                          : 'text-[#183132]/80 hover:bg-[#F4FAF6] hover:text-[#004D43]',
                       )}
                     >
-                      {count}
-                    </span>
-                  </button>
-                )
-              })}
+                      <div className="flex items-center gap-2.5">
+                        <Icon className="size-4 shrink-0" />
+                        <span>{label}</span>
+                      </div>
+                      <span
+                        className={cn(
+                          'rounded-full px-2 py-0.5 text-[10px] font-black',
+                          isSelected
+                            ? 'bg-white/20 text-white'
+                            : 'bg-[#F4FAF6] text-[#4e6b66] border border-[#d2ebe0]',
+                        )}
+                      >
+                        {count}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
             </div>
 
-            {/* Quick Tips Box */}
-            <div className="mt-8 hidden md:block rounded-2xl border border-border/80 bg-background/80 p-3.5 text-xs text-muted-foreground shadow-2xs">
-              <div className="flex items-center gap-2 text-foreground font-bold mb-1">
-                <Crop className="size-3.5 text-rdv-green" />
-                <span>Format Recommandé</span>
+            {/* Storage Quota & Guidelines */}
+            <div className="mt-8 space-y-3 hidden md:block">
+              {/* Storage Quota Widget */}
+              <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-3.5 space-y-2">
+                <div className="flex items-center justify-between text-xs font-bold text-[#183132]">
+                  <span className="flex items-center gap-1.5">
+                    <HardDrive className="size-3.5 text-[#004D43]" />
+                    Espace Stockage
+                  </span>
+                  <span className="text-[#004D43]">1.2 Go / 10 Go</span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-[#d2ebe0]">
+                  <div className="h-full bg-[#004D43] rounded-full" style={{ width: '12%' }} />
+                </div>
+                <p className="text-[10px] text-[#4e6b66]">
+                  Optimisation WebP automatique activée
+                </p>
               </div>
-              <p className="text-[11px] leading-relaxed">
-                Les images de méditation s&apos;affichent idéalement au format <strong>16:9</strong> pour une netteté optimale sur mobile.
-              </p>
+
+              {/* Format recommendation */}
+              <div className="rounded-2xl border border-[#B8F5D8] bg-[#EBFFF5]/50 p-3.5 text-xs text-[#004D43]">
+                <div className="flex items-center gap-2 font-bold mb-1">
+                  <Crop className="size-3.5 text-[#004D43]" />
+                  <span>Standard 16:9 Mobile</span>
+                </div>
+                <p className="text-[11px] leading-relaxed text-[#234b45]">
+                  Les visuels au format <strong>16:9</strong> garantissent un rendu parfait sans coupure sur tous les smartphones des 14 pays.
+                </p>
+              </div>
             </div>
           </aside>
 
           {/* MAIN AREA: Grid of Media Cards */}
           <main className="flex-1 p-4 sm:p-6 lg:p-8">
-            <div className="mb-5 flex items-center justify-between">
-              <h2 className="text-sm font-bold text-foreground">
-                {selectedCategory} ({filteredItems.length})
-              </h2>
+            <div className="mb-6 flex items-center justify-between">
+              <div>
+                <h2 className="text-base sm:text-lg font-black text-[#183132]">
+                  {selectedCategory}
+                </h2>
+                <p className="text-xs text-[#4e6b66]">
+                  {filteredItems.length} fichier{filteredItems.length > 1 ? 's' : ''} disponible{filteredItems.length > 1 ? 's' : ''}
+                </p>
+              </div>
               {search && (
-                <span className="text-xs text-muted-foreground">
-                  Filtre : « {search} »
+                <span className="text-xs font-bold text-[#004D43] bg-[#EBFFF5] px-3 py-1 rounded-full border border-[#27EAA6]/30">
+                  Filtre actif : « {search} »
                 </span>
               )}
             </div>
 
             {filteredItems.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-border p-12 text-center">
-                <p className="text-sm font-bold text-foreground">Aucun média trouvé</p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  Essayez d&apos;ajuster votre recherche ou importez un nouveau fichier.
+              <div className="rounded-3xl border border-dashed border-[#d2ebe0] bg-white p-12 text-center">
+                <p className="text-sm font-bold text-[#183132]">Aucun média trouvé</p>
+                <p className="mt-1 text-xs text-[#4e6b66]">
+                  Essayez d&apos;ajuster votre recherche ou importez un nouveau fichier multimédia.
                 </p>
                 <button
                   type="button"
@@ -499,7 +533,7 @@ export default function MediasPage() {
                     setSearch('')
                     setSelectedCategory('Tout')
                   }}
-                  className="mt-4 inline-flex items-center rounded-xl bg-rdv-green-soft px-4 py-2 text-xs font-bold text-rdv-green"
+                  className="mt-4 inline-flex items-center rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71]"
                 >
                   Réinitialiser les filtres
                 </button>
@@ -509,10 +543,10 @@ export default function MediasPage() {
                 {filteredItems.map((item) => (
                   <article
                     key={item.id}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:border-rdv-green/40 hover:shadow-md"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#d2ebe0] bg-white shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:border-[#004D43]/40 hover:shadow-md"
                   >
                     {/* Thumbnail & Overlays */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4FAF6]">
                       <Image
                         src={item.thumb}
                         alt={item.title}
@@ -522,15 +556,15 @@ export default function MediasPage() {
                       />
 
                       {/* Format Badge Top Left */}
-                      <span className="absolute left-3 top-3 rounded-full bg-background/90 px-2 py-0.5 text-[10px] font-bold text-foreground backdrop-blur-xs shadow-2xs">
+                      <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-extrabold text-[#183132] backdrop-blur-xs border border-[#d2ebe0] shadow-2xs">
                         {item.format}
                       </span>
 
                       {/* Video / YouTube Play overlay */}
                       {item.type === 'video' && (
                         <div className="absolute inset-0 flex items-center justify-center bg-black/25 transition-opacity group-hover:bg-black/40">
-                          <span className="grid size-11 place-items-center rounded-full bg-rdv-orange text-white shadow-md transition-transform duration-200 group-hover:scale-110">
-                            <Play className="size-5 fill-white translate-x-0.5" />
+                          <span className="grid size-11 place-items-center rounded-full bg-[#004D43] text-[#D0FF71] shadow-md transition-transform duration-200 group-hover:scale-110">
+                            <Play className="size-5 fill-[#D0FF71] translate-x-0.5" />
                           </span>
                         </div>
                       )}
@@ -538,7 +572,7 @@ export default function MediasPage() {
                       {/* Audio Icon overlay */}
                       {item.type === 'audio' && (
                         <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                          <span className="grid size-10 place-items-center rounded-full bg-rdv-green text-white shadow-md">
+                          <span className="grid size-11 place-items-center rounded-full bg-[#004D43] text-[#D0FF71] shadow-md">
                             <Music className="size-5" />
                           </span>
                         </div>
@@ -546,7 +580,7 @@ export default function MediasPage() {
 
                       {/* Platform Badge */}
                       {item.platform && (
-                        <span className="absolute right-3 bottom-3 rounded-md bg-black/75 px-1.5 py-0.5 text-[9.5px] font-bold text-white backdrop-blur-xs">
+                        <span className="absolute right-3 bottom-3 rounded-lg bg-black/75 px-2 py-0.5 text-[10px] font-extrabold text-white backdrop-blur-xs">
                           {item.platform}
                         </span>
                       )}
@@ -559,7 +593,7 @@ export default function MediasPage() {
                           onClick={() => setActivePreviewItem(item)}
                           title="Aperçu / Lecture"
                           aria-label="Aperçu"
-                          className="grid size-7.5 place-items-center rounded-lg bg-card/95 text-muted-foreground shadow-xs backdrop-blur-xs transition-colors hover:bg-card hover:text-rdv-green"
+                          className="grid size-8 place-items-center rounded-xl bg-white text-[#183132] shadow-xs backdrop-blur-xs transition-colors hover:bg-[#004D43] hover:text-[#D0FF71]"
                         >
                           <Eye className="size-3.5" />
                         </button>
@@ -573,7 +607,7 @@ export default function MediasPage() {
                             }}
                             title="Recadrer au format 16:9"
                             aria-label="Recadrer"
-                            className="grid size-7.5 place-items-center rounded-lg bg-card/95 text-muted-foreground shadow-xs backdrop-blur-xs transition-colors hover:bg-card hover:text-rdv-green"
+                            className="grid size-8 place-items-center rounded-xl bg-white text-[#183132] shadow-xs backdrop-blur-xs transition-colors hover:bg-[#004D43] hover:text-[#D0FF71]"
                           >
                             <Crop className="size-3.5" />
                           </button>
@@ -585,7 +619,7 @@ export default function MediasPage() {
                           onClick={() => handleDeleteMedia(item.id, item.title)}
                           title="Supprimer le média"
                           aria-label="Supprimer"
-                          className="grid size-7.5 place-items-center rounded-lg bg-card/95 text-muted-foreground shadow-xs backdrop-blur-xs transition-colors hover:bg-card hover:text-destructive"
+                          className="grid size-8 place-items-center rounded-xl bg-white text-[#183132] shadow-xs backdrop-blur-xs transition-colors hover:bg-rose-50 hover:text-rose-600"
                         >
                           <Trash2 className="size-3.5" />
                         </button>
@@ -593,18 +627,18 @@ export default function MediasPage() {
                     </div>
 
                     {/* Card Body */}
-                    <div className="p-3.5 flex flex-col justify-between flex-1 space-y-3">
+                    <div className="p-4 flex flex-col justify-between flex-1 space-y-3">
                       <div>
-                        <h3 className="text-xs font-bold leading-snug text-foreground line-clamp-1 group-hover:text-rdv-green transition-colors">
+                        <h3 className="text-xs sm:text-sm font-bold leading-snug text-[#183132] line-clamp-1 group-hover:text-[#004D43] transition-colors">
                           {item.title}
                         </h3>
 
                         {/* Tags */}
-                        <div className="mt-1.5 flex flex-wrap gap-1">
+                        <div className="mt-2 flex flex-wrap gap-1">
                           {item.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
+                              className="rounded-lg bg-[#F4FAF6] border border-[#d2ebe0] px-2 py-0.5 text-[10px] font-semibold text-[#4e6b66]"
                             >
                               #{tag}
                             </span>
@@ -613,14 +647,14 @@ export default function MediasPage() {
                       </div>
 
                       {/* Used in info */}
-                      <div className="flex items-center justify-between border-t border-border/50 pt-2 text-[10.5px]">
-                        <span className="text-muted-foreground">Utilisé dans :</span>
+                      <div className="flex items-center justify-between border-t border-[#d2ebe0]/70 pt-2.5 text-xs">
+                        <span className="text-[#4e6b66]">Utilisé dans :</span>
                         <span
                           className={cn(
-                            'font-semibold',
+                            'font-bold',
                             item.usedIn === 'Non utilisé'
-                              ? 'text-muted-foreground/70'
-                              : 'text-rdv-green font-bold',
+                              ? 'text-[#4e6b66]/60'
+                              : 'text-[#004D43] bg-[#EBFFF5] px-2 py-0.5 rounded-md border border-[#27EAA6]/30',
                           )}
                         >
                           {item.usedIn}
@@ -637,8 +671,8 @@ export default function MediasPage() {
 
       {/* TOAST FEEDBACK */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-rdv-green/40 bg-card px-5 py-3.5 text-xs font-semibold text-foreground shadow-2xl animate-in fade-in slide-in-from-bottom-3">
-          <CheckCircle2 className="size-4.5 text-rdv-green" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#27EAA6]/40 bg-white px-5 py-3.5 text-xs font-bold text-[#183132] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
+          <CheckCircle2 className="size-4.5 text-[#004D43]" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -646,18 +680,21 @@ export default function MediasPage() {
       {/* 1. MODAL: AJOUTER PAR LIEN */}
       {showLinkModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95">
+          <div className="w-full max-w-lg rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
             <div className="mb-4 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-xl bg-rdv-green-soft text-rdv-green">
-                  <LinkIcon className="size-4" />
+              <div className="flex items-center gap-2.5">
+                <span className="grid size-9 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43]">
+                  <LinkIcon className="size-4.5" />
                 </span>
-                <h3 className="text-base font-bold text-foreground">Ajouter par lien</h3>
+                <div>
+                  <h3 className="text-base font-bold text-[#183132]">Ajouter un lien multimédia</h3>
+                  <p className="text-[11px] text-[#4e6b66]">YouTube, Vimeo, Podcast audio externe</p>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowLinkModal(false)}
-                className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
               >
                 <X className="size-4" />
               </button>
@@ -665,8 +702,8 @@ export default function MediasPage() {
 
             <form onSubmit={handleAddByLink} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
-                  Collez un lien (YouTube, audio, vidéo…)
+                <label className="block text-xs font-bold text-[#183132] mb-1">
+                  Collez l&apos;URL de la ressource
                 </label>
                 <input
                   type="url"
@@ -679,15 +716,15 @@ export default function MediasPage() {
                     }
                   }}
                   placeholder="https://youtu.be/..."
-                  className="h-10 w-full rounded-xl border border-border bg-background px-3 text-xs text-foreground outline-none focus:border-rdv-green focus:ring-2 focus:ring-rdv-green/20"
+                  className="h-11 w-full rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]/60 px-3.5 text-xs text-[#183132] outline-none focus:border-[#004D43] focus:bg-white"
                 />
               </div>
 
               {/* Live Preview affordance if link is present */}
               {linkUrl && (
-                <div className="rounded-2xl border border-border/80 bg-muted/40 p-3 space-y-2">
-                  <p className="text-[11px] font-bold text-rdv-green flex items-center gap-1.5">
-                    <CheckCircle2 className="size-3.5" />
+                <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-3 space-y-2">
+                  <p className="text-[11px] font-bold text-[#004D43] flex items-center gap-1.5">
+                    <CheckCircle2 className="size-3.5 text-[#27EAA6]" />
                     Lien détecté · Aperçu du lecteur
                   </p>
                   <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black/80 flex items-center justify-center text-white">
@@ -697,36 +734,36 @@ export default function MediasPage() {
                       fill
                       className="object-cover opacity-70"
                     />
-                    <span className="relative z-10 grid size-12 place-items-center rounded-full bg-rdv-orange text-white shadow-lg">
-                      <Play className="size-6 fill-white translate-x-0.5" />
+                    <span className="relative z-10 grid size-12 place-items-center rounded-full bg-[#004D43] text-[#D0FF71] shadow-lg">
+                      <Play className="size-6 fill-[#D0FF71] translate-x-0.5" />
                     </span>
                   </div>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
-                  Nom du média
+                <label className="block text-xs font-bold text-[#183132] mb-1">
+                  Titre du média
                 </label>
                 <input
                   type="text"
                   value={linkName}
                   onChange={(e) => setLinkName(e.target.value)}
                   placeholder="Ex : Chant de louange – RDV Jeunesse"
-                  className="h-10 w-full rounded-xl border border-border bg-background px-3 text-xs text-foreground outline-none focus:border-rdv-green focus:ring-2 focus:ring-rdv-green/20"
+                  className="h-11 w-full rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]/60 px-3.5 text-xs text-[#183132] outline-none focus:border-[#004D43] focus:bg-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
-                  Tags (séparés par des virgules)
+                <label className="block text-xs font-bold text-[#183132] mb-1">
+                  Mots-clés / Tags (séparés par des virgules)
                 </label>
                 <input
                   type="text"
                   value={linkTags}
                   onChange={(e) => setLinkTags(e.target.value)}
                   placeholder="louange, foi, vidéo"
-                  className="h-10 w-full rounded-xl border border-border bg-background px-3 text-xs text-foreground outline-none focus:border-rdv-green focus:ring-2 focus:ring-rdv-green/20"
+                  className="h-11 w-full rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]/60 px-3.5 text-xs text-[#183132] outline-none focus:border-[#004D43] focus:bg-white"
                 />
               </div>
 
@@ -734,15 +771,15 @@ export default function MediasPage() {
                 <button
                   type="button"
                   onClick={() => setShowLinkModal(false)}
-                  className="rounded-xl border border-border px-4 py-2 text-xs font-semibold text-muted-foreground hover:bg-muted"
+                  className="rounded-2xl border border-[#d2ebe0] px-4 py-2 text-xs font-bold text-[#4e6b66] hover:bg-[#F4FAF6]"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-rdv-green px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-rdv-green/90"
+                  className="rounded-2xl bg-[#004D43] px-5 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132]"
                 >
-                  Ajouter à la bibliothèque
+                  Ajouter à la médiathèque
                 </button>
               </div>
             </form>
@@ -753,18 +790,21 @@ export default function MediasPage() {
       {/* 2. MODAL: IMPORTER UN FICHIER (DRAG & DROP) */}
       {showUploadModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95">
+          <div className="w-full max-w-lg rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
             <div className="mb-4 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-xl bg-rdv-orange-soft text-rdv-orange">
-                  <UploadCloud className="size-4" />
+              <div className="flex items-center gap-2.5">
+                <span className="grid size-9 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43]">
+                  <UploadCloud className="size-4.5" />
                 </span>
-                <h3 className="text-base font-bold text-foreground">Importer un fichier</h3>
+                <div>
+                  <h3 className="text-base font-bold text-[#183132]">Importer un fichier</h3>
+                  <p className="text-[11px] text-[#4e6b66]">Images (JPG, PNG, WEBP) ou Audio (MP3)</p>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowUploadModal(false)}
-                className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
               >
                 <X className="size-4" />
               </button>
@@ -773,50 +813,50 @@ export default function MediasPage() {
             {/* Drag and Drop Zone */}
             <div
               onClick={() => handleSimulateUpload('paysage-matinal-afrique.jpg')}
-              className="cursor-pointer group flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border hover:border-rdv-green bg-muted/20 hover:bg-rdv-green-soft/20 p-8 text-center transition-all"
+              className="cursor-pointer group flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-[#d2ebe0] hover:border-[#004D43] bg-[#F4FAF6]/50 hover:bg-[#EBFFF5]/40 p-8 text-center transition-all"
             >
-              <span className="mb-3 grid size-14 place-items-center rounded-2xl bg-rdv-orange-soft text-rdv-orange shadow-2xs group-hover:scale-105 transition-transform">
+              <span className="mb-3 grid size-14 place-items-center rounded-2xl bg-[#EBFFF5] text-[#004D43] shadow-2xs group-hover:scale-105 transition-transform">
                 <UploadCloud className="size-7" />
               </span>
-              <p className="text-xs font-bold text-foreground">
-                Glissez vos fichiers ici ou <span className="text-rdv-green underline">cliquez pour parcourir</span>
+              <p className="text-xs font-bold text-[#183132]">
+                Glissez votre visuel ici ou <span className="text-[#004D43] underline">cliquez pour parcourir</span>
               </p>
-              <p className="mt-1 text-[11px] text-muted-foreground">
-                Formats acceptés : JPG, PNG, WEBP, MP3 (Max 15 Mo)
+              <p className="mt-1 text-[11px] text-[#4e6b66]">
+                Format recommandé 16:9 · Poids maximal : 15 Mo
               </p>
             </div>
 
             {/* Upload Progress Simulation */}
             {uploadProgress !== null && (
-              <div className="mt-4 space-y-1.5 rounded-xl border border-border bg-background p-3">
-                <div className="flex items-center justify-between text-xs font-semibold">
+              <div className="mt-4 space-y-1.5 rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-3.5">
+                <div className="flex items-center justify-between text-xs font-bold text-[#183132]">
                   <span>Importation de {uploadedFileName}</span>
-                  <span className="text-rdv-green">{uploadProgress}%</span>
+                  <span className="text-[#004D43]">{uploadProgress}%</span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#d2ebe0]">
                   <div
-                    className="h-full bg-rdv-green transition-all duration-200"
+                    className="h-full bg-gradient-to-r from-[#27EAA6] to-[#004D43] transition-all duration-200 rounded-full"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
               </div>
             )}
 
-            {/* Sample quick files button */}
-            <div className="mt-4 border-t border-border/60 pt-3">
-              <p className="text-[11px] font-semibold text-muted-foreground mb-2">Exemples de fichiers rapides :</p>
+            {/* Quick sample files */}
+            <div className="mt-4 border-t border-[#d2ebe0] pt-3">
+              <p className="text-[11px] font-bold text-[#4e6b66] mb-2">Exemples de fichiers rapides :</p>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => handleSimulateUpload('aurore-esperance-2026.png')}
-                  className="rounded-lg border border-border bg-muted/50 px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-muted"
+                  className="rounded-xl border border-[#d2ebe0] bg-white px-3 py-1 text-[11px] font-bold text-[#183132] hover:bg-[#EBFFF5]"
                 >
                   + aurore-esperance-2026.png
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSimulateUpload('meditation-audio-verset.mp3')}
-                  className="rounded-lg border border-border bg-muted/50 px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-muted"
+                  className="rounded-xl border border-[#d2ebe0] bg-white px-3 py-1 text-[11px] font-bold text-[#183132] hover:bg-[#EBFFF5]"
                 >
                   + meditation-audio-verset.mp3
                 </button>
@@ -829,21 +869,21 @@ export default function MediasPage() {
       {/* 3. MODAL: GÉNÉRER UNE IMAGE (IA) */}
       {showAiModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-xl rounded-3xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95">
+          <div className="w-full max-w-xl rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
             <div className="mb-4 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-xl bg-rdv-orange-soft text-rdv-orange">
-                  <Sparkles className="size-4" />
+              <div className="flex items-center gap-2.5">
+                <span className="grid size-9 place-items-center rounded-xl bg-[#E6FCF5] text-[#00705a]">
+                  <Sparkles className="size-4.5" />
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-foreground">Générer une image avec l&apos;IA</h3>
-                  <p className="text-[11px] text-muted-foreground">Style illustration biblique et contemplation paisible</p>
+                  <h3 className="text-base font-bold text-[#183132]">Générateur d&apos;illustrations bibliques (IA)</h3>
+                  <p className="text-[11px] text-[#4e6b66]">Style contemplation, paysages paisibles et lumière pastorale</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAiModal(false)}
-                className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
               >
                 <X className="size-4" />
               </button>
@@ -851,44 +891,44 @@ export default function MediasPage() {
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
-                  Décrivez l&apos;image souhaitée…
+                <label className="block text-xs font-bold text-[#183132] mb-1">
+                  Décrivez la scène contemplative à générer…
                 </label>
                 <textarea
                   rows={3}
                   value={aiPrompt}
                   onChange={(e) => setAiPrompt(e.target.value)}
-                  placeholder="Ex : Un sentier lumineux dans les collines au matin, ciel doux et teintes d'or…"
-                  className="w-full resize-none rounded-xl border border-border bg-background p-3 text-xs text-foreground outline-none focus:border-rdv-green focus:ring-2 focus:ring-rdv-green/20"
+                  placeholder="Ex : Un berger marchant sur une colline verdoyante au coucher du soleil, style paisible et pur…"
+                  className="w-full resize-none rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]/60 p-3.5 text-xs text-[#183132] outline-none focus:border-[#004D43] focus:bg-white"
                 />
               </div>
 
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                  <span className="size-2 rounded-full bg-rdv-green" />
-                  Format standardisé 16:9 (HD)
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#004D43]">
+                  <span className="size-2 rounded-full bg-[#27EAA6] animate-pulse" />
+                  Format standardisé 16:9 haute résolution
                 </div>
                 <button
                   type="button"
                   disabled={isAiGenerating}
                   onClick={handleGenerateAi}
-                  className="inline-flex items-center gap-2 rounded-xl bg-rdv-green px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-rdv-green/90 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132] disabled:opacity-60"
                 >
                   <Sparkles className="size-3.5" />
-                  <span>{isAiGenerating ? 'Génération en cours…' : 'Générer les options'}</span>
+                  <span>{isAiGenerating ? 'Création en cours…' : 'Générer les options'}</span>
                 </button>
               </div>
 
               {/* Generated Images Grid */}
               {aiGeneratedList.length > 0 && (
-                <div className="border-t border-border/80 pt-4 space-y-2">
-                  <p className="text-xs font-bold text-foreground">Sélectionnez une illustration :</p>
+                <div className="border-t border-[#d2ebe0] pt-4 space-y-2">
+                  <p className="text-xs font-bold text-[#183132]">Sélectionnez votre illustration :</p>
                   <div className="grid grid-cols-3 gap-3">
                     {aiGeneratedList.map((src, idx) => (
                       <div
                         key={idx}
                         onClick={() => handleAddAiImage(src)}
-                        className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-border cursor-pointer hover:border-rdv-green shadow-2xs"
+                        className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#d2ebe0] cursor-pointer hover:border-[#004D43] shadow-2xs"
                       >
                         <Image
                           src={src}
@@ -896,7 +936,7 @@ export default function MediasPage() {
                           fill
                           className="object-cover group-hover:scale-105 transition-transform"
                         />
-                        <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white text-[11px] font-bold">
+                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white text-xs font-bold">
                           Choisir
                         </div>
                       </div>
@@ -909,24 +949,24 @@ export default function MediasPage() {
         </div>
       )}
 
-      {/* 4. MODAL: BANQUES D'IMAGES LIBRES */}
+      {/* 4. MODAL: BANQUES D'IMAGES LIBRES (UNSPLASH / PEXELS) */}
       {showStockModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-2xl rounded-3xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95 max-h-[90vh] flex flex-col">
+          <div className="w-full max-w-2xl rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95 max-h-[90vh] flex flex-col">
             <div className="mb-4 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-xl bg-rdv-green-soft text-rdv-green">
-                  <Globe className="size-4" />
+              <div className="flex items-center gap-2.5">
+                <span className="grid size-9 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43]">
+                  <Globe className="size-4.5" />
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-foreground">Banques d&apos;images libres</h3>
-                  <p className="text-[11px] text-muted-foreground">Unsplash · Pexels · Pixabay (Licence libre de droits)</p>
+                  <h3 className="text-base font-bold text-[#183132]">Banques d&apos;images libres de droits</h3>
+                  <p className="text-[11px] text-[#4e6b66]">Photos chrétiennes &amp; paysages naturels haute qualité</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowStockModal(false)}
-                className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
               >
                 <X className="size-4" />
               </button>
@@ -934,13 +974,13 @@ export default function MediasPage() {
 
             {/* Search Stock */}
             <div className="relative mb-4">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#4e6b66]" />
               <input
                 type="search"
                 value={stockSearchQuery}
                 onChange={(e) => setStockSearchQuery(e.target.value)}
-                placeholder="Rechercher : prière, lumière, paysage, ciel, nature…"
-                className="h-10 w-full rounded-xl border border-border bg-background pl-10 pr-3 text-xs text-foreground outline-none focus:border-rdv-green focus:ring-2 focus:ring-rdv-green/20"
+                placeholder="Rechercher : prière, lumière, montagne, ciel, rivière…"
+                className="h-11 w-full rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] pl-10 pr-3 text-xs text-[#183132] outline-none focus:border-[#004D43] focus:bg-white"
               />
             </div>
 
@@ -958,7 +998,7 @@ export default function MediasPage() {
                   <div
                     key={i}
                     onClick={() => handleImportStock(stock.name, stock.src)}
-                    className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-muted cursor-pointer hover:border-rdv-green shadow-2xs"
+                    className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] cursor-pointer hover:border-[#004D43] shadow-2xs"
                   >
                     <Image
                       src={stock.src}
@@ -966,9 +1006,9 @@ export default function MediasPage() {
                       fill
                       className="object-cover group-hover:scale-105 transition-transform"
                     />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex flex-col justify-between p-2.5 transition-opacity text-white">
-                      <span className="text-[10px] font-bold truncate">{stock.name}</span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rdv-green bg-white/95 px-2 py-0.5 rounded-md self-end">
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex flex-col justify-between p-3 transition-opacity text-white">
+                      <span className="text-[11px] font-bold truncate">{stock.name}</span>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#004D43] bg-white px-2.5 py-1 rounded-xl self-end shadow-xs">
                         <Download className="size-3" />
                         Importer
                       </span>
@@ -984,23 +1024,23 @@ export default function MediasPage() {
       {/* 5. MODAL: APERÇU GRAND & RECADRAGE */}
       {activePreviewItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-2xl rounded-3xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95">
+          <div className="w-full max-w-2xl rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h3 className="text-base font-bold text-foreground">{activePreviewItem.title}</h3>
-                <p className="text-xs text-muted-foreground">{activePreviewItem.format} · Utilisé dans : {activePreviewItem.usedIn}</p>
+                <h3 className="text-base font-bold text-[#183132]">{activePreviewItem.title}</h3>
+                <p className="text-xs text-[#4e6b66]">{activePreviewItem.format} · Utilisé dans : {activePreviewItem.usedIn}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setActivePreviewItem(null)}
-                className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
               >
                 <X className="size-4" />
               </button>
             </div>
 
             {/* Large Preview Media */}
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border bg-black">
+            <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-[#d2ebe0] bg-black">
               <Image
                 src={activePreviewItem.thumb}
                 alt={activePreviewItem.title}
@@ -1014,10 +1054,10 @@ export default function MediasPage() {
                     href={activePreviewItem.url || '#'}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-2xl bg-rdv-orange px-5 py-2.5 text-xs font-bold text-white shadow-lg hover:bg-rdv-orange/90"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-[#004D43] px-5 py-2.5 text-xs font-bold text-[#D0FF71] shadow-lg hover:bg-[#183132]"
                   >
-                    <Play className="size-4 fill-white" />
-                    <span>Regarder sur {activePreviewItem.platform || 'YouTube'}</span>
+                    <Play className="size-4 fill-[#D0FF71]" />
+                    <span>Visionner sur {activePreviewItem.platform || 'YouTube'}</span>
                     <ExternalLink className="size-3.5 ml-1" />
                   </a>
                 </div>
@@ -1025,12 +1065,12 @@ export default function MediasPage() {
             </div>
 
             {/* Modal Actions */}
-            <div className="mt-4 flex items-center justify-between border-t border-border/80 pt-3 text-xs">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#d2ebe0] pt-4 text-xs">
               <div className="flex items-center gap-1.5">
-                <Tag className="size-3.5 text-muted-foreground" />
-                <span className="text-muted-foreground">Tags :</span>
+                <Tag className="size-3.5 text-[#4e6b66]" />
+                <span className="text-[#4e6b66]">Tags :</span>
                 {activePreviewItem.tags.map((t) => (
-                  <span key={t} className="font-semibold text-foreground bg-muted px-2 py-0.5 rounded-md">
+                  <span key={t} className="font-bold text-[#183132] bg-[#F4FAF6] border border-[#d2ebe0] px-2.5 py-0.5 rounded-lg">
                     #{t}
                   </span>
                 ))}
@@ -1040,18 +1080,18 @@ export default function MediasPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    showToast('Image recadrée au format 16:9 parfait.')
+                    showToast('Visuel recadré au format 16:9 parfait.')
                     setActivePreviewItem(null)
                   }}
-                  className="inline-flex items-center gap-1 rounded-xl border border-border bg-background px-3 py-1.5 font-semibold text-foreground hover:bg-muted"
+                  className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3.5 py-2 font-bold text-[#183132] hover:bg-[#EBFFF5] hover:text-[#004D43]"
                 >
-                  <Crop className="size-3.5 text-rdv-green" />
+                  <Crop className="size-3.5 text-[#004D43]" />
                   <span>Recadrer (16:9)</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActivePreviewItem(null)}
-                  className="rounded-xl bg-rdv-green px-4 py-1.5 font-bold text-white"
+                  className="rounded-2xl bg-[#004D43] px-5 py-2 font-bold text-[#D0FF71]"
                 >
                   Fermer
                 </button>
