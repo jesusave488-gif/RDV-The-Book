@@ -15,13 +15,11 @@ import {
   Clock,
   Globe2,
   Calendar as CalendarIcon,
-  Layers,
   Bell,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
 import { DashboardTopbar } from '@/components/dashboard-topbar'
 import { MeditationCard, type Meditation } from '@/components/meditation-card'
-import { SeriesModal } from '@/components/series-modal'
 import { PushNotificationModal } from '@/components/push-notification-modal'
 import { cn } from '@/lib/utils'
 
@@ -155,7 +153,6 @@ export default function DashboardPage() {
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [viewMode, setViewMode] = useState<ViewMode>('grid')
-  const [showSeriesModal, setShowSeriesModal] = useState(false)
   const [showPushModal, setShowPushModal] = useState(false)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
 
@@ -265,25 +262,14 @@ export default function DashboardPage() {
                   Consulter les versions bibliques
                 </Link>
 
-                {/* Quick Series & Push Triggers */}
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowSeriesModal(true)}
-                    className="flex-1 inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 text-xs font-bold text-[#EBFFF5] backdrop-blur-md transition-colors hover:bg-white/20 active:scale-95"
-                  >
-                    <Layers className="size-3.5 text-[#D0FF71]" />
-                    <span>Séries</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowPushModal(true)}
-                    className="flex-1 inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 text-xs font-bold text-[#EBFFF5] backdrop-blur-md transition-colors hover:bg-white/20 active:scale-95"
-                  >
-                    <Bell className="size-3.5 text-[#D0FF71]" />
-                    <span>Rappels Push</span>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowPushModal(true)}
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 text-xs font-bold text-[#EBFFF5] backdrop-blur-md transition-colors hover:bg-white/20 active:scale-95"
+                >
+                  <Bell className="size-3.5 text-[#D0FF71]" />
+                  <span>Rappels Push</span>
+                </button>
               </div>
             </div>
 
@@ -597,18 +583,6 @@ export default function DashboardPage() {
           )}
         </main>
       </div>
-
-      {/* Series Modal */}
-      <SeriesModal
-        isOpen={showSeriesModal}
-        onClose={() => setShowSeriesModal(false)}
-        onSelectSeries={(series) => {
-          if (series) {
-            showToast(`Série « ${series.title} » prête pour affectation aux méditations !`)
-          }
-        }}
-        onToast={showToast}
-      />
 
       {/* Push Notification Scheduler Modal */}
       <PushNotificationModal

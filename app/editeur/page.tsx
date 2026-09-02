@@ -23,15 +23,12 @@ import { MeditationPreview } from '@/components/meditation-preview'
 import { VerseCardModal } from '@/components/verse-card-modal'
 import { PrintMeditationModal } from '@/components/print-meditation-modal'
 import { PushNotificationModal } from '@/components/push-notification-modal'
-import { SeriesModal } from '@/components/series-modal'
 import {
   createEmpty4Steps,
   createStandard4Steps,
   uid,
   type Step,
   type BlockKind,
-  THEMATIC_SERIES_LIST,
-  type ThematicSeries,
 } from '@/lib/meditation'
 
 function EditorContent() {
@@ -85,9 +82,6 @@ function EditorContent() {
   const [showVerseCardModal, setShowVerseCardModal] = useState(false)
   const [showPrintModal, setShowPrintModal] = useState(false)
   const [showPushModal, setShowPushModal] = useState(false)
-  const [showSeriesModal, setShowSeriesModal] = useState(false)
-  const [currentSeries, setCurrentSeries] = useState<ThematicSeries | null>(() => THEMATIC_SERIES_LIST[0])
-  const [currentSeriesEpisode, setCurrentSeriesEpisode] = useState(3)
   const [lastSavedTime, setLastSavedTime] = useState<string | null>(null)
 
   const publishDate = `${selectedDay} ${selectedMonth.toLowerCase()} ${selectedYear}`
@@ -560,16 +554,12 @@ function EditorContent() {
           selectedYear={selectedYear}
           featuredImage={featuredImage}
           totalWords={totalWords}
-          seriesTitle={currentSeries?.title}
-          seriesEpisode={currentSeriesEpisode}
-          seriesTotal={currentSeries?.totalDays}
           onTitleChange={setTitle}
           onTeaserChange={setTeaser}
           onSelectDate={handleDateChange}
           onImageChange={setFeaturedImage}
           onOpenImageModal={() => setShowImageModal(true)}
           onOpenVerseCardModal={() => setShowVerseCardModal(true)}
-          onOpenSeriesModal={() => setShowSeriesModal(true)}
           onOpenPrintModal={() => setShowPrintModal(true)}
           onOpenPushModal={() => setShowPushModal(true)}
           onSave={handleSave}
@@ -655,9 +645,6 @@ function EditorContent() {
               steps={steps}
               publishDate={publishDate}
               featuredImage={featuredImage}
-              seriesTitle={currentSeries?.title}
-              seriesEpisode={currentSeriesEpisode}
-              seriesTotal={currentSeries?.totalDays}
             />
           </div>
         </div>
@@ -692,19 +679,6 @@ function EditorContent() {
         verseReference={primaryVerse.ref}
         challengeText={steps[3]?.blocks[0]?.value}
         publishDate={publishDate}
-        onToast={showToast}
-      />
-
-      {/* 5. Modal Gestionnaire de Séries Thématiques */}
-      <SeriesModal
-        isOpen={showSeriesModal}
-        onClose={() => setShowSeriesModal(false)}
-        currentSeriesId={currentSeries?.id}
-        currentSeriesEpisode={currentSeriesEpisode}
-        onSelectSeries={(series, ep) => {
-          setCurrentSeries(series)
-          setCurrentSeriesEpisode(ep)
-        }}
         onToast={showToast}
       />
     </div>

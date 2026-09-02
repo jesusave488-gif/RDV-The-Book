@@ -33,55 +33,6 @@ export interface Block {
   audioUrl?: string
 }
 
-export interface ThematicSeries {
-  id: string
-  title: string
-  theme: string
-  totalDays: number
-  bookReference: string
-  color: string
-  badgeBg: string
-}
-
-export const THEMATIC_SERIES_LIST: ThematicSeries[] = [
-  {
-    id: 'jean-15',
-    title: 'Demeurer en Christ',
-    theme: 'Vie spirituelle & Portée de fruit',
-    totalDays: 7,
-    bookReference: 'Jean 15',
-    color: 'text-[#004D43]',
-    badgeBg: 'bg-[#EBFFF5] border-[#27EAA6]/40',
-  },
-  {
-    id: 'ephesiens-6',
-    title: 'L’Armure de Dieu',
-    theme: 'Combat spirituel & Victoire quotidienne',
-    totalDays: 7,
-    bookReference: 'Éphésiens 6',
-    color: 'text-emerald-800',
-    badgeBg: 'bg-emerald-50 border-emerald-300',
-  },
-  {
-    id: 'romains-8',
-    title: 'Inébranlable dans la Foi',
-    theme: 'Sécurité, Grâce & Amour souverain',
-    totalDays: 14,
-    bookReference: 'Romains 8',
-    color: 'text-teal-900',
-    badgeBg: 'bg-teal-50 border-teal-300',
-  },
-  {
-    id: 'psaumes-23',
-    title: 'Le Bon Berger',
-    theme: 'Confiance, Paix intérieure & Repos',
-    totalDays: 5,
-    bookReference: 'Psaume 23',
-    color: 'text-amber-900',
-    badgeBg: 'bg-amber-50 border-amber-300',
-  },
-]
-
 export interface StepPalette {
   icon: LucideIcon
   headerBg: string

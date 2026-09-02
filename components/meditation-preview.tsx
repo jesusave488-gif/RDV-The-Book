@@ -29,9 +29,6 @@ interface MeditationPreviewProps {
   steps: Step[]
   publishDate?: string
   featuredImage?: string
-  seriesTitle?: string
-  seriesEpisode?: number
-  seriesTotal?: number
 }
 
 export function MeditationPreview({
@@ -40,9 +37,6 @@ export function MeditationPreview({
   steps,
   publishDate = '31 août 2026',
   featuredImage = '/meditation-featured.png',
-  seriesTitle,
-  seriesEpisode,
-  seriesTotal,
 }: MeditationPreviewProps) {
   const [activeStepTab, setActiveStepTab] = useState<number | 'all'>('all')
   const [phoneTheme, setPhoneTheme] = useState<'day' | 'night'>('day')
@@ -213,15 +207,6 @@ export function MeditationPreview({
               </span>
               <span className="text-[11px] text-[#EBFFF5]/80 font-medium">3 min de lecture</span>
             </div>
-
-            {/* Thematic Series Badge on Mobile */}
-            {seriesTitle && (
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-black/30 border border-[#27EAA6]/40 px-2.5 py-0.5 text-[10px] font-bold text-[#D0FF71]">
-                <span>🔥 Série : {seriesTitle}</span>
-                <span>·</span>
-                <span>Épisode {seriesEpisode || 1}/{seriesTotal || 7}</span>
-              </div>
-            )}
 
             <h1 className="text-xl sm:text-2xl font-black leading-tight text-white">
               {title || 'Choix radical'}
