@@ -243,6 +243,18 @@ function EditorContent() {
     showToast(`Méditation « ${title || 'Sans titre'} » enregistrée en brouillon.`)
   }
 
+  // Keyboard Shortcut: Ctrl+S / Cmd+S to save draft instantly
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault()
+        handleSave()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [title])
+
   function handleSaveAndClose() {
     showToast('Enregistrement effectué. Retour au tableau de bord…')
     setTimeout(() => {
