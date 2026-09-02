@@ -126,8 +126,8 @@ export default function LandingPage() {
           {/* Landscape image restricted to the right side behind phone with soft fade */}
           <div className="absolute inset-y-0 right-0 w-full lg:w-3/5 xl:w-7/12 overflow-hidden opacity-50 sm:opacity-80">
             <Image
-              src="/hero-youth-meditation.jpg"
-              alt="Groupe de jeunes méditant ensemble la Bible dans une douce lumière matinale"
+              src="/hero-warm-dawn.jpg"
+              alt="Aurore africaine lumineuse et chaleureuse sur la savane au lever du soleil"
               fill
               priority
               className="object-cover object-center scale-105 filter blur-[0.5px]"
@@ -137,11 +137,12 @@ export default function LandingPage() {
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(to right, #F4FAF6 0%, rgba(244, 250, 246, 0.94) 22%, rgba(244, 250, 246, 0.4) 65%, rgba(244, 250, 246, 0.6) 100%)',
+                  'linear-gradient(to right, #F4FAF6 0%, rgba(244, 250, 246, 0.94) 22%, rgba(244, 250, 246, 0.35) 65%, rgba(244, 250, 246, 0.55) 100%)',
               }}
             />
-            {/* Top & bottom soft edge feathering into #F4FAF6 */}
+            {/* Top & bottom soft edge feathering into #F4FAF6 with warm morning glow */}
             <div className="absolute inset-0 bg-gradient-to-b from-[#F4FAF6] via-transparent to-[#F4FAF6]" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#D0FF71]/10 via-transparent to-[#27EAA6]/10 mix-blend-overlay" />
           </div>
 
           {/* Left side guaranteed pure soft mint-white base overlay for optimal text contrast */}
