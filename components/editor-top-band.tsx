@@ -11,6 +11,7 @@ import {
   ImageIcon,
   Calendar,
   Sparkles,
+  Share2,
 } from 'lucide-react'
 import { MiniCalendar } from '@/components/mini-calendar'
 
@@ -28,6 +29,7 @@ interface EditorTopBandProps {
   onSelectDate: (day: number, month: string, year: number) => void
   onImageChange: (image: string) => void
   onOpenImageModal: () => void
+  onOpenVerseCardModal?: () => void
   onSave: () => void
   onSaveAndClose: () => void
   onPublish: () => void
@@ -47,6 +49,7 @@ export function EditorTopBand({
   onSelectDate,
   onImageChange,
   onOpenImageModal,
+  onOpenVerseCardModal,
   onSave,
   onSaveAndClose,
   onPublish,
@@ -169,6 +172,18 @@ export function EditorTopBand({
               <Save className="size-3.5 text-[#004D43]" />
               <span>Enregistrer le brouillon</span>
             </button>
+
+            {/* Generate WhatsApp Verse Card */}
+            {onOpenVerseCardModal && (
+              <button
+                type="button"
+                onClick={onOpenVerseCardModal}
+                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5] px-4 text-xs font-bold text-[#004D43] transition-all hover:bg-[#EBFFF5]/80 active:scale-[0.99]"
+              >
+                <Share2 className="size-3.5 text-[#004D43]" />
+                <span>Carte Verset WhatsApp</span>
+              </button>
+            )}
           </div>
         </div>
       </div>

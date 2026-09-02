@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, Suspense } from 'react'
+import { useState, useMemo, useEffect, Suspense } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useSearchParams, useRouter } from 'next/navigation'
@@ -14,9 +14,13 @@ import {
   ArrowRight,
   ShieldCheck,
   Calendar as CalendarIcon,
+  Smartphone,
+  Share2,
 } from 'lucide-react'
 import { EditorTopBand } from '@/components/editor-top-band'
 import { StepColumn } from '@/components/step-column'
+import { MeditationPreview } from '@/components/meditation-preview'
+import { VerseCardModal } from '@/components/verse-card-modal'
 import {
   createEmpty4Steps,
   createStandard4Steps,
@@ -72,8 +76,53 @@ function EditorContent() {
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [showImageModal, setShowImageModal] = useState(false)
   const [showBibleImportModal, setShowBibleImportModal] = useState(false)
+  const [showPreviewModal, setShowPreviewModal] = useState(false)
+  const [showVerseCardModal, setShowVerseCardModal] = useState(false)
+  const [lastSavedTime, setLastSavedTime] = useState<string | null>(null)
 
   const publishDate = `${selectedDay} ${selectedMonth.toLowerCase()} ${selectedYear}`
+
+  // Primary verse extraction for the social card
+  const primaryVerse = useMemo(() => {
+    const bibleStep = steps[1]
+    const bibleBlock = bibleStep?.blocks.find((b) => b.kind === 'bible')
+    if (bibleBlock && bibleBlock.value.trim()) {
+      const parts = bibleBlock.value.split(/—|«|»/)
+      return {
+        ref: bibleBlock.reference || parts[0]?.trim() || 'Jean 15:5',
+        text: parts[1]?.trim() || bibleBlock.value,
+      }
+    }
+    return {
+      ref: 'Jean 15:5',
+      text: 'Je suis le cep, vous êtes les sarments. Celui qui demeure en moi et en qui je demeure porte beaucoup de fruit.',
+    }
+  }, [steps])
+
+  // Anti-loss LocalStorage Auto-save
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const timer = setTimeout(() => {
+      try {
+        const draftKey = `rdv_draft_${selectedDay}_${selectedMonth}_${selectedYear}`
+        const draft = {
+          title,
+          teaser,
+          selectedDay,
+          selectedMonth,
+          selectedYear,
+          steps,
+          savedAt: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+        }
+        localStorage.setItem(draftKey, JSON.stringify(draft))
+        setLastSavedTime(draft.savedAt)
+      } catch (err) {
+        console.error(err)
+      }
+    }, 1200)
+
+    return () => clearTimeout(timer)
+  }, [title, teaser, selectedDay, selectedMonth, selectedYear, steps])
 
   function showToast(msg: string) {
     setToastMessage(msg)
@@ -335,6 +384,51 @@ function EditorContent() {
         </div>
       )}
 
+      {/* MOBILE SMARTPHONE PREVIEW MODAL */}
+      {showPreviewModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs">
+          <div className="relative w-full max-w-lg rounded-3xl border border-[#d2ebe0] bg-white p-6 shadow-2xl animate-in zoom-in-95 max-h-[92vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#d2ebe0] pb-3 mb-2">
+              <div className="flex items-center gap-2">
+                <span className="grid size-8 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43]">
+                  <Smartphone className="size-4.5" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-bold text-[#183132]">Aperçu Mobile Réel (Smartphone)</h3>
+                  <p className="text-[10.5px] text-[#4e6b66]">Rendu exact sur l&apos;application des jeunes</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPreviewModal(false)}
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <MeditationPreview
+              title={title}
+              teaser={teaser}
+              steps={steps}
+              publishDate={publishDate}
+              featuredImage={featuredImage}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* VERSE CARD GENERATOR MODAL FOR WHATSAPP */}
+      <VerseCardModal
+        isOpen={showVerseCardModal}
+        onClose={() => setShowVerseCardModal(false)}
+        verseText={primaryVerse.text}
+        verseReference={primaryVerse.ref}
+        meditationTitle={title || 'Méditation du jour'}
+        publishDate={publishDate}
+        onToast={showToast}
+      />
+
       {/* TOP NAVIGATION BAR (Spacious, Minimalist, Elegant) */}
       <header className="sticky top-0 z-40 border-b border-[#d2ebe0] bg-[#F4FAF6]/90 px-4 py-3 sm:px-6 lg:px-8 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-4">
@@ -373,6 +467,36 @@ function EditorContent() {
 
           {/* Right: Quick Tools */}
           <div className="flex items-center gap-2.5">
+            {/* Auto-saved indicator */}
+            {lastSavedTime && (
+              <span className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-bold text-[#004D43] bg-[#EBFFF5] px-2.5 py-1 rounded-xl border border-[#27EAA6]/40">
+                <span className="size-1.5 rounded-full bg-[#27EAA6] animate-pulse" />
+                Sauvegardé {lastSavedTime}
+              </span>
+            )}
+
+            {/* Mobile Preview CTA */}
+            <button
+              type="button"
+              onClick={() => setShowPreviewModal(true)}
+              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#004D43] px-3.5 py-1.5 text-xs font-bold text-[#D0FF71] hover:bg-[#183132] transition-colors shadow-2xs"
+            >
+              <Smartphone className="size-3.5 text-[#D0FF71]" />
+              <span>Aperçu Mobile</span>
+            </button>
+
+            {/* Verse Card CTA */}
+            <button
+              type="button"
+              onClick={() => setShowVerseCardModal(true)}
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5] px-3 py-1.5 text-xs font-bold text-[#004D43] hover:bg-[#EBFFF5]/80 transition-colors shadow-2xs"
+              title="Générer le visuel du verset pour statuts WhatsApp"
+            >
+              <Share2 className="size-3.5 text-[#004D43]" />
+              <span className="hidden md:inline">Carte WhatsApp</span>
+            </button>
+
+            {/* Bible modal CTA */}
             <button
               type="button"
               onClick={() => setShowBibleImportModal(true)}
@@ -411,6 +535,7 @@ function EditorContent() {
           onSelectDate={handleDateChange}
           onImageChange={setFeaturedImage}
           onOpenImageModal={() => setShowImageModal(true)}
+          onOpenVerseCardModal={() => setShowVerseCardModal(true)}
           onSave={handleSave}
           onSaveAndClose={handleSaveAndClose}
           onPublish={handlePublish}
