@@ -433,110 +433,113 @@ export default function CommunautePage() {
       <DashboardSidebar />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* TOP BAR */}
-        <header className="sticky top-0 z-30 border-b border-[#d2ebe0] bg-[#F4FAF6]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2.5">
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#183132]">
-                  Communautés RDV Nationales
-                </h1>
-                <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#004D43]">
-                  14 Nations Panafricaines
-                </span>
+        {/* STICKY TOP CONTROL PANEL: FIGÉ EN HAUT POUR POUVOIR VOIR ET CHANGER DE PAYS À TOUT MOMENT */}
+        <div className="sticky top-0 z-30 bg-[#F4FAF6]/95 backdrop-blur-md border-b border-[#d2ebe0] shadow-xs">
+          {/* 1. TOP BAR */}
+          <header className="px-4 py-3 sm:px-6 lg:px-8 border-b border-[#d2ebe0]/60">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#183132]">
+                    Communautés RDV Nationales
+                  </h1>
+                  <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#004D43]">
+                    14 Nations Panafricaines
+                  </span>
+                </div>
+                <p className="text-xs text-[#4e6b66] font-medium mt-0.5">
+                  Chaque pays forme une communauté vivante avec ses lecteurs, ses réflexions et son coup de projecteur
+                </p>
               </div>
-              <p className="text-xs text-[#4e6b66] font-medium mt-0.5">
-                Chaque pays forme une communauté vivante avec ses lecteurs, ses réflexions et son coup de projecteur
-              </p>
-            </div>
 
-            {/* Right Action: Message pastoral au pays sélectionné */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setShowBroadcastModal(true)}
-                className="inline-flex items-center gap-2 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132] active:scale-[0.98] transition-all"
-              >
-                <Radio className="size-3.5 text-[#D0FF71]" />
-                <span>Message pastoral ({activeCommunity.shortName})</span>
-              </button>
-            </div>
-          </div>
-        </header>
-
-        {/* 🌟 LE SÉLECTEUR DE COMMUNAUTÉS NATIONALES (HORIZONTAL & IMMÉDIAT) */}
-        <div className="border-b border-[#d2ebe0] bg-white px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-3 mb-2.5">
-            <span className="text-xs font-black uppercase tracking-wider text-[#4e6b66] flex items-center gap-1.5">
-              <Globe className="size-3.5 text-[#004D43]" />
-              <span>Sélectionner la Communauté RDV Nationale :</span>
-            </span>
-            <span className="text-xs font-bold text-[#004D43]">
-              {activeCommunity.name} {activeCommunity.flag}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-            {NATIONAL_COMMUNITIES.map((c) => {
-              const isSelected = selectedCommunityId === c.id
-              return (
+              {/* Right Action: Message pastoral au pays sélectionné */}
+              <div className="flex items-center gap-2">
                 <button
-                  key={c.id}
                   type="button"
-                  onClick={() => {
-                    setSelectedCommunityId(c.id)
-                    showToast(`Communauté activée : ${c.name} ${c.flag}`)
-                  }}
-                  className={cn(
-                    'inline-flex shrink-0 items-center gap-2 rounded-2xl px-3.5 py-2 text-xs font-bold transition-all',
-                    isSelected
-                      ? 'bg-[#004D43] text-[#D0FF71] shadow-xs'
-                      : 'bg-[#F4FAF6] text-[#183132] hover:bg-[#EBFFF5] hover:text-[#004D43] border border-[#d2ebe0]',
-                  )}
+                  onClick={() => setShowBroadcastModal(true)}
+                  className="inline-flex items-center gap-2 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132] active:scale-[0.98] transition-all"
                 >
-                  <span className="text-sm">{c.flag}</span>
-                  <span>{c.shortName}</span>
-                  <span
+                  <Radio className="size-3.5 text-[#D0FF71]" />
+                  <span>Message pastoral ({activeCommunity.shortName})</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          {/* 2. LE SÉLECTEUR DE COMMUNAUTÉS NATIONALES (HORIZONTAL & IMMÉDIAT) */}
+          <div className="bg-white/95 px-4 py-2.5 sm:px-6 lg:px-8 border-b border-[#d2ebe0]/60">
+            <div className="flex items-center justify-between gap-3 mb-2">
+              <span className="text-xs font-black uppercase tracking-wider text-[#4e6b66] flex items-center gap-1.5">
+                <Globe className="size-3.5 text-[#004D43]" />
+                <span>Sélectionner la Communauté RDV Nationale :</span>
+              </span>
+              <span className="text-xs font-bold text-[#004D43]">
+                {activeCommunity.name} {activeCommunity.flag}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+              {NATIONAL_COMMUNITIES.map((c) => {
+                const isSelected = selectedCommunityId === c.id
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCommunityId(c.id)
+                      showToast(`Communauté activée : ${c.name} ${c.flag}`)
+                    }}
                     className={cn(
-                      'rounded-full px-1.5 py-0.2 text-[10px] font-black',
-                      isSelected ? 'bg-white/20 text-white' : 'bg-white text-[#4e6b66] border border-[#d2ebe0]',
+                      'inline-flex shrink-0 items-center gap-2 rounded-2xl px-3 py-1.5 text-xs font-bold transition-all',
+                      isSelected
+                        ? 'bg-[#004D43] text-[#D0FF71] shadow-xs'
+                        : 'bg-[#F4FAF6] text-[#183132] hover:bg-[#EBFFF5] hover:text-[#004D43] border border-[#d2ebe0]',
                     )}
                   >
-                    {c.activeYouthToday}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* 🌟 BANDEAU D'ACTIVITÉ LOCALE & DES LECTEURS DU JOUR (LÉGER & INSPIRANT) */}
-        <div className="border-b border-[#d2ebe0] bg-[#EBFFF5]/50 px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="text-2xl">{activeCommunity.flag}</span>
-              <div>
-                <p className="text-xs sm:text-sm font-black text-[#183132]">
-                  {activeCommunity.name} · {activeCommunity.activeYouthToday} jeunes ont médité aujourd&apos;hui
-                </p>
-                <p className="text-[11px] text-[#234b45]">
-                  Taux de complétion des 4 étapes : <strong>{activeCommunity.completionRate}%</strong> · Référent : {activeCommunity.leadPastor}
-                </p>
-              </div>
+                    <span className="text-sm">{c.flag}</span>
+                    <span>{c.shortName}</span>
+                    <span
+                      className={cn(
+                        'rounded-full px-1.5 py-0.2 text-[10px] font-black',
+                        isSelected ? 'bg-white/20 text-white' : 'bg-white text-[#4e6b66] border border-[#d2ebe0]',
+                      )}
+                    >
+                      {c.activeYouthToday}
+                    </span>
+                  </button>
+                )
+              })}
             </div>
+          </div>
 
-            {/* Villes actives pill strip */}
-            <div className="flex items-center gap-1.5 text-xs text-[#4e6b66]">
-              <span className="font-bold text-[#004D43]">Villes connectées :</span>
-              <div className="flex flex-wrap gap-1">
-                {activeCommunity.cities.map((city) => (
-                  <span
-                    key={city}
-                    className="rounded-lg bg-white border border-[#d2ebe0] px-2 py-0.5 text-[10px] font-bold text-[#183132]"
-                  >
-                    {city}
-                  </span>
-                ))}
+          {/* 3. BANDEAU D'ACTIVITÉ LOCALE & DES LECTEURS DU JOUR */}
+          <div className="bg-[#EBFFF5]/90 px-4 py-2 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="text-xl">{activeCommunity.flag}</span>
+                <div>
+                  <p className="text-xs sm:text-sm font-black text-[#183132]">
+                    {activeCommunity.name} · {activeCommunity.activeYouthToday} jeunes ont médité aujourd&apos;hui
+                  </p>
+                  <p className="text-[11px] text-[#234b45]">
+                    Taux de complétion des 4 étapes : <strong>{activeCommunity.completionRate}%</strong> · Référent : {activeCommunity.leadPastor}
+                  </p>
+                </div>
+              </div>
+
+              {/* Villes actives pill strip */}
+              <div className="flex items-center gap-1.5 text-xs text-[#4e6b66]">
+                <span className="font-bold text-[#004D43]">Villes connectées :</span>
+                <div className="flex flex-wrap gap-1">
+                  {activeCommunity.cities.map((city) => (
+                    <span
+                      key={city}
+                      className="rounded-lg bg-white border border-[#d2ebe0] px-2 py-0.5 text-[10px] font-bold text-[#183132]"
+                    >
+                      {city}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -801,7 +804,7 @@ export default function CommunautePage() {
           </main>
 
           {/* RIGHT SIDEBAR: Community Stats & Pastoral Network (Sticky on Scroll) */}
-          <aside className="w-full xl:w-84 shrink-0 border-t xl:border-t-0 xl:border-l border-[#d2ebe0] bg-white p-5 sm:p-6 space-y-5 xl:sticky xl:top-[65px] xl:self-start xl:max-h-[calc(100vh-65px)] xl:overflow-y-auto scrollbar-none">
+          <aside className="w-full xl:w-84 shrink-0 border-t xl:border-t-0 xl:border-l border-[#d2ebe0] bg-white p-5 sm:p-6 space-y-5 xl:sticky xl:top-[175px] xl:self-start xl:max-h-[calc(100vh-185px)] xl:overflow-y-auto scrollbar-none">
             {/* National Community Card */}
             <div className="rounded-3xl border border-[#d2ebe0] bg-[#F4FAF6] p-5 space-y-3.5 shadow-2xs">
               <div className="flex items-center justify-between">
