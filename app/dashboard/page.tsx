@@ -255,17 +255,10 @@ export default function DashboardPage() {
                   <span>Composer aujourd&apos;hui</span>
                 </Link>
 
-                <Link
-                  href="/bibles"
-                  className="inline-flex h-11 items-center justify-center rounded-2xl border border-white/20 bg-white/10 px-5 text-xs font-bold text-[#EBFFF5] backdrop-blur-md transition-colors hover:bg-white/20"
-                >
-                  Consulter les versions bibliques
-                </Link>
-
                 <button
                   type="button"
                   onClick={() => setShowPushModal(true)}
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 text-xs font-bold text-[#EBFFF5] backdrop-blur-md transition-colors hover:bg-white/20 active:scale-95"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 text-xs font-bold text-[#EBFFF5] backdrop-blur-md transition-colors hover:bg-white/20 active:scale-95"
                 >
                   <Bell className="size-3.5 text-[#D0FF71]" />
                   <span>Rappels Push</span>
