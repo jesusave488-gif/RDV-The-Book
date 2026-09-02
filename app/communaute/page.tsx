@@ -24,11 +24,16 @@ import {
   ChevronDown,
   UserCheck,
   Bell,
+  Radio,
+  Share2,
+  ArrowRight,
+  ShieldAlert,
+  HelpCircle,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
 import { cn } from '@/lib/utils'
 
-export type CommunityTab = 'pending' | 'approved' | 'prayers' | 'pinned'
+export type CommunityTab = 'pending' | 'pinned' | 'approved' | 'prayers'
 
 export interface ReflectionItem {
   id: string
@@ -39,7 +44,7 @@ export interface ReflectionItem {
   flag: string
   meditationTitle: string
   meditationDate: string
-  step: 'Médite' | 'Vis-le'
+  step: 'Étape 3 (Médite)' | 'Étape 4 (Vis-le)'
   content: string
   status: 'pending' | 'approved' | 'rejected'
   isPinned?: boolean
@@ -70,7 +75,7 @@ const INITIAL_REFLECTIONS: ReflectionItem[] = [
     flag: '🇧🇯',
     meditationTitle: 'Choix radical',
     meditationDate: '31 août 2026',
-    step: 'Médite',
+    step: 'Étape 3 (Médite)',
     content:
       'Ce passage sur la vraie vigne et les sarments m’a profondément parlé. J’ai compris que je ne peux rien porter par moi-même. J’ai décidé de couper une fréquentation toxique dans mon quartier pour rester fermement attaché à Jésus.',
     status: 'pending',
@@ -87,7 +92,7 @@ const INITIAL_REFLECTIONS: ReflectionItem[] = [
     flag: '🇨🇮',
     meditationTitle: 'Choix radical',
     meditationDate: '31 août 2026',
-    step: 'Vis-le',
+    step: 'Étape 4 (Vis-le)',
     content:
       'Vivre radicalement pour Christ dans ma promo à l’université, ce n’est pas facile tous les jours avec les moqueries, mais la paix qu’Il donne dépasse tout. Mon défi aujourd’hui : assumer ma foi en public.',
     status: 'approved',
@@ -104,7 +109,7 @@ const INITIAL_REFLECTIONS: ReflectionItem[] = [
     flag: '🇨🇩',
     meditationTitle: 'Rien ne nous séparera',
     meditationDate: '30 août 2026',
-    step: 'Médite',
+    step: 'Étape 3 (Médite)',
     content:
       'Malgré les difficultés financières de ma famille et mes doutes sur l’avenir, ce verset de Romains 8 me donne l’assurance absolue que Dieu est avec nous.',
     status: 'approved',
@@ -121,7 +126,7 @@ const INITIAL_REFLECTIONS: ReflectionItem[] = [
     flag: '🇨🇲',
     meditationTitle: 'L’Éternel est mon berger',
     meditationDate: '29 août 2026',
-    step: 'Médite',
+    step: 'Étape 3 (Médite)',
     content:
       'J’ai fait la pause de 1 minute en silence comme l’application le propose avant de lire : mon stress s’est apaisé avant mes examens. Merci pour cette étape !',
     status: 'pending',
@@ -138,7 +143,7 @@ const INITIAL_REFLECTIONS: ReflectionItem[] = [
     flag: '🇹🇬',
     meditationTitle: 'Vaincre l’inquiétude',
     meditationDate: '28 août 2026',
-    step: 'Vis-le',
+    step: 'Étape 4 (Vis-le)',
     content:
       'Le défi du jour m’a poussé à partager mon repas avec un jeune mendiant près de notre église. La joie ressentie était immense.',
     status: 'approved',
@@ -264,7 +269,7 @@ export default function CommunautePage() {
     setReflections((prev) =>
       prev.map((r) => (r.id === id ? { ...r, status: 'approved' } : r)),
     )
-    showToast(`Réflexion de ${author} approuvée pour la communauté !`)
+    showToast(`Réflexion de ${author} approuvée pour l'application mobile !`)
   }
 
   function handleTogglePin(id: string, author: string) {
@@ -273,17 +278,17 @@ export default function CommunautePage() {
         r.id === id ? { ...r, isPinned: !r.isPinned, status: 'approved' } : r,
       ),
     )
-    showToast(`Témoignage de ${author} mis en avant sur l’accueil !`)
+    showToast(`Témoignage de ${author} mis en avant sur l’accueil de l'App !`)
   }
 
   function handleReject(id: string, author: string) {
     setReflections((prev) =>
       prev.map((r) => (r.id === id ? { ...r, status: 'rejected' } : r)),
     )
-    showToast(`Réflexion de ${author} rejetée.`)
+    showToast(`Réflexion de ${author} retirée du flux.`)
   }
 
-  function handlePrayFor(id: string) {
+  function handlePrayFor(id: string, author: string) {
     setPrayers((prev) =>
       prev.map((p) =>
         p.id === id
@@ -291,13 +296,13 @@ export default function CommunautePage() {
           : p,
       ),
     )
-    showToast('🙏 Prière enregistrée et transmise au jeune !')
+    showToast(`🙏 Prière envoyée ! Une notification a été transmise au jeune (${author}).`)
   }
 
   function handleSendReply(e: React.FormEvent) {
     e.preventDefault()
     if (!replyMessage.trim()) return
-    showToast(`Message d’encouragement envoyé à ${replyTarget?.author} !`)
+    showToast(`Message pastoral & verset transmis à ${replyTarget?.author} sur son smartphone !`)
     setReplyTarget(null)
     setReplyMessage('')
   }
@@ -305,46 +310,46 @@ export default function CommunautePage() {
   function handleBroadcast(e: React.FormEvent) {
     e.preventDefault()
     setShowBroadcastModal(false)
-    showToast('🚀 Message pastoral diffusé à l’ensemble des jeunes connectés !')
+    showToast('🚀 Pensée pastorale diffusée aux smartphones des 14 pays !')
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background lg:flex-row text-foreground">
-      {/* Sidebar with Communauté highlighted */}
+    <div className="flex min-h-dvh flex-col bg-[#F4FAF6] text-[#183132] lg:flex-row selection:bg-[#D0FF71] selection:text-[#004D43]">
       <DashboardSidebar />
 
-      {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* TOP BAR */}
-        <header className="sticky top-0 z-20 border-b border-border/80 bg-background/95 px-4 py-3.5 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 border-b border-[#d2ebe0] bg-[#F4FAF6]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             {/* Left Title */}
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
-                  Communauté & Prière
+              <div className="flex items-center gap-2.5">
+                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#183132]">
+                  Communauté &amp; Intercession
                 </h1>
-                <span className="rounded-full bg-rdv-orange-soft px-2.5 py-0.5 text-[10px] font-bold text-rdv-orange">
-                  {pendingCount} en attente
-                </span>
+                {pendingCount > 0 && (
+                  <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#004D43]">
+                    {pendingCount} à modérer
+                  </span>
+                )}
               </div>
-              <p className="text-xs text-muted-foreground font-medium">
-                Modération des réflexions, intercession et partage spirituel des jeunes
+              <p className="text-xs text-[#4e6b66] font-medium mt-0.5">
+                Supervision éditoriale des partages mobiles, requêtes de prière et diffusion pastorale
               </p>
             </div>
 
             {/* Center Search */}
             <div className="relative w-full max-w-sm order-last sm:order-none">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#4e6b66]/60"
                 aria-hidden
               />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Rechercher un jeune, ville, mot-clé…"
-                className="h-10 w-full rounded-xl border border-border bg-card pl-10 pr-3.5 text-xs text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-rdv-green focus:ring-2 focus:ring-rdv-green/20"
+                placeholder="Rechercher par jeune, ville, mot-clé…"
+                className="h-10 w-full rounded-2xl border border-[#d2ebe0] bg-white pl-10 pr-3.5 text-xs text-[#183132] outline-none transition-all placeholder:text-[#4e6b66]/50 focus:border-[#004D43] focus:ring-2 focus:ring-[#004D43]/15 shadow-2xs"
               />
             </div>
 
@@ -353,25 +358,79 @@ export default function CommunautePage() {
               <button
                 type="button"
                 onClick={() => setShowBroadcastModal(true)}
-                className="inline-flex items-center gap-2 rounded-xl bg-rdv-orange px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-rdv-orange/90 active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132] active:scale-[0.98] transition-all"
               >
-                <Send className="size-3.5" />
-                <span>Message Pastoral</span>
+                <Radio className="size-3.5 text-[#D0FF71]" />
+                <span>Diffuser une Pensée Pastorale</span>
               </button>
             </div>
           </div>
         </header>
 
+        {/* 🌟 LE BANDEAU DE PROCÉDÉ VISUEL : POUR QUE CHACUN COMPRENNE LE FLUX */}
+        <section className="border-b border-[#d2ebe0] bg-white px-4 py-3.5 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 mb-2 text-xs font-bold text-[#004D43]">
+            <HelpCircle className="size-3.5 text-[#004D43]" />
+            <span>Procédé du Flux Communautaire (De l&apos;App Mobile au Back-Office)</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {/* Step 1 */}
+            <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-2.5 flex items-start gap-2.5">
+              <span className="grid size-6 place-items-center rounded-xl bg-[#004D43] text-[11px] font-black text-[#D0FF71] shrink-0 mt-0.5">
+                1
+              </span>
+              <div className="text-[11px]">
+                <p className="font-bold text-[#183132]">Réception Mobile</p>
+                <p className="text-[#4e6b66] leading-snug">Envoyés depuis l&apos;Étape 3 (Médite) et 4 (Vis-le) des 14 pays.</p>
+              </div>
+            </div>
+
+            {/* Step 2 */}
+            <div className="rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5]/60 p-2.5 flex items-start gap-2.5">
+              <span className="grid size-6 place-items-center rounded-xl bg-[#004D43] text-[11px] font-black text-[#D0FF71] shrink-0 mt-0.5">
+                2
+              </span>
+              <div className="text-[11px]">
+                <p className="font-bold text-[#004D43]">Sas de Modération</p>
+                <p className="text-[#234b45] leading-snug">Filtrage bienveillant &amp; sécurisé par l&apos;équipe pastorale.</p>
+              </div>
+            </div>
+
+            {/* Step 3 */}
+            <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-2.5 flex items-start gap-2.5">
+              <span className="grid size-6 place-items-center rounded-xl bg-[#004D43] text-[11px] font-black text-[#D0FF71] shrink-0 mt-0.5">
+                3
+              </span>
+              <div className="text-[11px]">
+                <p className="font-bold text-[#183132]">Publication dans l&apos;App</p>
+                <p className="text-[#4e6b66] leading-snug">Visible par tous les jeunes connectés pour édifier la foi.</p>
+              </div>
+            </div>
+
+            {/* Step 4 */}
+            <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-2.5 flex items-start gap-2.5">
+              <span className="grid size-6 place-items-center rounded-xl bg-[#004D43] text-[11px] font-black text-[#D0FF71] shrink-0 mt-0.5">
+                4
+              </span>
+              <div className="text-[11px]">
+                <p className="font-bold text-[#183132]">Intercession Panafricaine</p>
+                <p className="text-[#4e6b66] leading-snug">Prière &amp; envoi de versets réconfortants directement au jeune.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* SUB-HEADER: Tabs & Country Filter */}
-        <div className="border-b border-border/80 bg-card/70 px-4 py-2.5 sm:px-6 shadow-2xs">
+        <div className="border-b border-[#d2ebe0] bg-white px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Tabs */}
             <div className="flex flex-wrap items-center gap-1.5">
               {[
-                { id: 'pending', label: 'À modérer', count: pendingCount, highlight: true },
-                { id: 'approved', label: 'Réflexions approuvées', count: approvedCount },
-                { id: 'prayers', label: 'Mur de Prière', count: prayers.length },
-                { id: 'pinned', label: 'Témoignages Épinglés', count: pinnedCount },
+                { id: 'pending', label: 'À modérer (Sas prioritaire)', count: pendingCount, highlight: true },
+                { id: 'pinned', label: 'Témoignages en vedette', count: pinnedCount },
+                { id: 'approved', label: 'Réflexions publiées', count: approvedCount },
+                { id: 'prayers', label: 'Mur d’Intercession', count: prayers.length },
               ].map((t) => {
                 const isSelected = tab === t.id
                 return (
@@ -380,21 +439,21 @@ export default function CommunautePage() {
                     type="button"
                     onClick={() => setTab(t.id as CommunityTab)}
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all',
+                      'inline-flex items-center gap-2 rounded-2xl px-3.5 py-2 text-xs font-bold transition-all',
                       isSelected
-                        ? 'bg-rdv-green text-white shadow-xs'
-                        : 'bg-background/80 text-muted-foreground hover:bg-muted hover:text-foreground border border-border/70',
+                        ? 'bg-[#004D43] text-[#D0FF71] shadow-xs'
+                        : 'bg-[#F4FAF6] text-[#183132] hover:bg-[#EBFFF5] hover:text-[#004D43] border border-[#d2ebe0]',
                     )}
                   >
                     <span>{t.label}</span>
                     <span
                       className={cn(
-                        'rounded-full px-1.5 py-0.2 text-[10px] font-bold',
+                        'rounded-full px-2 py-0.5 text-[10px] font-black',
                         isSelected
                           ? 'bg-white/20 text-white'
                           : t.highlight && t.count > 0
-                          ? 'bg-rdv-orange-soft text-rdv-orange'
-                          : 'bg-muted text-muted-foreground',
+                          ? 'bg-[#EBFFF5] text-[#004D43] border border-[#27EAA6]/40'
+                          : 'bg-white text-[#4e6b66] border border-[#d2ebe0]',
                       )}
                     >
                       {t.count}
@@ -406,14 +465,14 @@ export default function CommunautePage() {
 
             {/* Country Selector */}
             <div className="flex items-center gap-2">
-              <span className="text-xs text-muted-foreground font-medium flex items-center gap-1">
-                <Globe className="size-3.5 text-rdv-green" />
-                <span>Pays :</span>
+              <span className="text-xs text-[#4e6b66] font-bold flex items-center gap-1">
+                <Globe className="size-3.5 text-[#004D43]" />
+                <span>Filtrer par pays :</span>
               </span>
               <select
                 value={selectedCountry}
                 onChange={(e) => setSelectedCountry(e.target.value)}
-                className="h-8.5 rounded-xl border border-border bg-card px-2.5 text-xs font-semibold text-foreground outline-none focus:border-rdv-green shadow-2xs"
+                className="h-9 rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] px-3 text-xs font-bold text-[#183132] outline-none focus:border-[#004D43] shadow-2xs"
               >
                 <option value="Tous les pays">Tous les 14 pays (Consolidé)</option>
                 <option value="Bénin">Bénin 🇧🇯</option>
@@ -429,21 +488,21 @@ export default function CommunautePage() {
           </div>
         </div>
 
-        {/* MAIN BODY: Content Grid + Right Live Sidebar */}
+        {/* MAIN BODY: Content Feed + Right Live Sidebar */}
         <div className="flex-1 flex flex-col xl:flex-row">
           {/* LEFT: Feed of cards */}
           <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-4 max-w-4xl mx-auto w-full">
-            {/* VIEW 1, 2, 4: REFLECTIONS */}
+            {/* VIEW 1, 2, 3: REFLECTIONS */}
             {tab !== 'prayers' && (
               <>
                 {filteredReflections.length === 0 ? (
-                  <div className="rounded-3xl border border-dashed border-border p-12 text-center">
-                    <CheckCircle2 className="size-8 text-rdv-green mx-auto mb-2" />
-                    <p className="text-sm font-bold text-foreground">
-                      Toutes les réflexions sont à jour !
+                  <div className="rounded-3xl border border-dashed border-[#d2ebe0] bg-white p-12 text-center">
+                    <CheckCircle2 className="size-10 text-[#004D43] mx-auto mb-2.5" />
+                    <p className="text-base font-bold text-[#183132]">
+                      Toutes les contributions sont à jour !
                     </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Aucune nouvelle réflexion en attente de modération pour le moment.
+                    <p className="mt-1 text-xs text-[#4e6b66]">
+                      Aucun message dans cette catégorie pour le moment.
                     </p>
                   </div>
                 ) : (
@@ -451,38 +510,37 @@ export default function CommunautePage() {
                     <article
                       key={r.id}
                       className={cn(
-                        'rounded-3xl border bg-card p-5 shadow-2xs transition-all space-y-3.5',
+                        'rounded-3xl border bg-white p-5 sm:p-6 shadow-2xs transition-all space-y-4',
                         r.isPinned
-                          ? 'border-amber-300/80 bg-amber-50/20 shadow-xs'
+                          ? 'border-[#27EAA6] bg-[#EBFFF5]/30 shadow-xs'
                           : r.status === 'pending'
-                          ? 'border-rdv-orange/30'
-                          : 'border-border/80',
+                          ? 'border-amber-200 bg-amber-50/15'
+                          : 'border-[#d2ebe0]',
                       )}
                     >
                       {/* Header of card */}
-                      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/50 pb-3">
+                      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#d2ebe0]/60 pb-3.5">
                         <div className="flex items-center gap-3">
-                          <span className="grid size-10 place-items-center rounded-2xl bg-rdv-green-soft text-sm font-black text-rdv-green shadow-2xs">
+                          <span className="grid size-10 place-items-center rounded-2xl bg-[#004D43] text-sm font-black text-[#D0FF71] shadow-2xs">
                             {r.author[0]}
                           </span>
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-bold text-foreground">
+                              <span className="text-sm font-black text-[#183132]">
                                 {r.author}
                               </span>
-                              <span className="text-[11px] text-muted-foreground">
-                                ({r.age} ans, {r.city} {r.flag})
+                              <span className="text-xs text-[#4e6b66] font-medium">
+                                ({r.age} ans · {r.city} {r.flag})
                               </span>
                               {r.isPinned && (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[9.5px] font-bold text-amber-800">
-                                  <Star className="size-3 fill-amber-500 text-amber-500" />
-                                  Épinglé
+                                <span className="inline-flex items-center gap-1 rounded-full bg-[#004D43] px-2.5 py-0.5 text-[10px] font-black text-[#D0FF71]">
+                                  <Star className="size-3 fill-[#D0FF71] text-[#D0FF71]" />
+                                  En Vedette
                                 </span>
                               )}
                             </div>
-                            <p className="text-[10.5px] text-muted-foreground">
-                              Méditation : <strong>{r.meditationTitle}</strong> ({r.meditationDate}) · Étape{' '}
-                              <span className="font-semibold text-rdv-green">{r.step}</span> · {r.dateSubmitted}
+                            <p className="text-xs text-[#4e6b66] mt-0.5">
+                              Méditation : <strong>{r.meditationTitle}</strong> ({r.meditationDate}) · <span className="font-bold text-[#004D43]">{r.step}</span> · {r.dateSubmitted}
                             </p>
                           </div>
                         </div>
@@ -490,33 +548,33 @@ export default function CommunautePage() {
                         {/* Status Badge */}
                         <span
                           className={cn(
-                            'rounded-full px-2.5 py-0.5 text-[10px] font-bold',
+                            'rounded-full px-3 py-1 text-[11px] font-bold',
                             r.status === 'pending'
-                              ? 'bg-rdv-orange-soft text-rdv-orange'
-                              : 'bg-rdv-green-soft text-rdv-green',
+                              ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                              : 'bg-[#EBFFF5] text-[#004D43] border border-[#27EAA6]/30',
                           )}
                         >
-                          {r.status === 'pending' ? 'En attente' : 'Approuvé ✓'}
+                          {r.status === 'pending' ? 'À modérer' : 'Approuvé dans l’App ✓'}
                         </span>
                       </div>
 
-                      {/* Content */}
-                      <p className="text-xs sm:text-sm leading-relaxed text-foreground/90 font-medium">
+                      {/* Content: Clean, non-script, readable typography */}
+                      <p className="text-sm sm:text-base leading-relaxed text-[#183132] font-normal not-italic">
                         « {r.content} »
                       </p>
 
                       {/* Actions Toolbar */}
-                      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border/40 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#d2ebe0]/60 text-xs">
                         <div className="flex items-center gap-2">
                           {/* Approve Button */}
                           {r.status === 'pending' && (
                             <button
                               type="button"
                               onClick={() => handleApprove(r.id, r.author)}
-                              className="inline-flex items-center gap-1.5 rounded-xl bg-rdv-green px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-rdv-green/90"
+                              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132]"
                             >
-                              <Check className="size-3.5" />
-                              <span>Approuver pour l&apos;App</span>
+                              <Check className="size-3.5 text-[#D0FF71]" />
+                              <span>Approuver pour l&apos;App mobile</span>
                             </button>
                           )}
 
@@ -525,24 +583,24 @@ export default function CommunautePage() {
                             type="button"
                             onClick={() => handleTogglePin(r.id, r.author)}
                             className={cn(
-                              'inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors',
+                              'inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-bold transition-colors',
                               r.isPinned
-                                ? 'border-amber-400 bg-amber-100/80 text-amber-800'
-                                : 'border-border bg-background hover:bg-muted text-foreground',
+                                ? 'border-[#004D43] bg-[#004D43] text-[#D0FF71]'
+                                : 'border-[#d2ebe0] bg-white hover:bg-[#EBFFF5] text-[#183132]',
                             )}
                           >
-                            <Star className={cn('size-3.5', r.isPinned && 'fill-amber-500 text-amber-500')} />
-                            <span>{r.isPinned ? 'Épinglé' : 'Épingler en vedette'}</span>
+                            <Star className={cn('size-3.5', r.isPinned && 'fill-[#D0FF71] text-[#D0FF71]')} />
+                            <span>{r.isPinned ? 'En Vedette' : 'Mettre en vedette'}</span>
                           </button>
 
                           {/* Reply privately */}
                           <button
                             type="button"
                             onClick={() => setReplyTarget(r)}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
+                            className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3.5 py-2 text-xs font-bold text-[#183132] hover:bg-[#EBFFF5]"
                           >
-                            <MessageCircle className="size-3.5 text-rdv-green" />
-                            <span>Encourager</span>
+                            <MessageCircle className="size-3.5 text-[#004D43]" />
+                            <span>Envoyer un mot au jeune</span>
                           </button>
                         </div>
 
@@ -550,10 +608,10 @@ export default function CommunautePage() {
                         <button
                           type="button"
                           onClick={() => handleReject(r.id, r.author)}
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:text-destructive transition-colors"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#4e6b66] hover:text-rose-600 transition-colors"
                         >
                           <X className="size-3" />
-                          <span>Rejeter / Supprimer</span>
+                          <span>Retirer</span>
                         </button>
                       </div>
                     </article>
@@ -562,66 +620,67 @@ export default function CommunautePage() {
               </>
             )}
 
-            {/* VIEW 3: PRAYER WALL */}
+            {/* VIEW 4: PRAYER WALL */}
             {tab === 'prayers' && (
               <>
                 {filteredPrayers.map((p) => (
                   <article
                     key={p.id}
-                    className="rounded-3xl border border-border/80 bg-card p-5 shadow-2xs space-y-3.5"
+                    className="rounded-3xl border border-[#d2ebe0] bg-white p-5 sm:p-6 shadow-2xs space-y-4"
                   >
-                    <div className="flex items-center justify-between border-b border-border/50 pb-3">
+                    <div className="flex items-center justify-between border-b border-[#d2ebe0]/60 pb-3.5">
                       <div className="flex items-center gap-3">
-                        <span className="grid size-10 place-items-center rounded-2xl bg-amber-50 text-amber-700 font-bold text-sm shadow-2xs">
+                        <span className="grid size-10 place-items-center rounded-2xl bg-[#EBFFF5] text-[#004D43] font-bold text-sm shadow-2xs">
                           🙏
                         </span>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-foreground">
+                            <span className="text-sm font-black text-[#183132]">
                               {p.author}
                             </span>
-                            <span className="text-[11px] text-muted-foreground">
-                              ({p.age} ans, {p.city} {p.flag})
+                            <span className="text-xs text-[#4e6b66]">
+                              ({p.age} ans · {p.city} {p.flag})
                             </span>
                           </div>
-                          <p className="text-[10.5px] text-muted-foreground">{p.dateSubmitted}</p>
+                          <p className="text-xs text-[#4e6b66] mt-0.5">{p.dateSubmitted}</p>
                         </div>
                       </div>
 
                       {p.prayedByLeague && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-rdv-green-soft px-2.5 py-0.5 text-[10px] font-bold text-rdv-green">
-                          <CheckCircle2 className="size-3" />
-                          Porté par la Ligue
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#EBFFF5] border border-[#27EAA6]/30 px-3 py-1 text-[11px] font-bold text-[#004D43]">
+                          <CheckCircle2 className="size-3.5 text-[#004D43]" />
+                          Porté par l&apos;équipe
                         </span>
                       )}
                     </div>
 
-                    <p className="text-xs sm:text-sm leading-relaxed text-foreground font-medium">
+                    {/* Prayer text: clean, readable, not-italic */}
+                    <p className="text-sm sm:text-base leading-relaxed text-[#183132] font-normal not-italic">
                       « {p.subject} »
                     </p>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-border/40 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#d2ebe0]/60 text-xs">
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
-                          onClick={() => handlePrayFor(p.id)}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-rdv-green px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-rdv-green/90"
+                          onClick={() => handlePrayFor(p.id, p.author)}
+                          className="inline-flex items-center gap-1.5 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132]"
                         >
-                          <Heart className="size-3.5 fill-white" />
-                          <span>Prier ({p.prayerCount})</span>
+                          <Heart className="size-3.5 fill-[#D0FF71]" />
+                          <span>Prier pour ce jeune ({p.prayerCount})</span>
                         </button>
 
                         <button
                           type="button"
                           onClick={() => setReplyTarget(p)}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
+                          className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3.5 py-2 text-xs font-bold text-[#183132] hover:bg-[#EBFFF5]"
                         >
-                          <MessageCircle className="size-3.5 text-rdv-green" />
-                          <span>Envoyer un verset</span>
+                          <MessageCircle className="size-3.5 text-[#004D43]" />
+                          <span>Envoyer un verset de réconfort</span>
                         </button>
                       </div>
 
-                      <span className="text-[11px] text-muted-foreground font-semibold">
+                      <span className="text-xs text-[#4e6b66] font-bold">
                         {p.prayerCount} jeunes prient pour ce sujet
                       </span>
                     </div>
@@ -632,53 +691,53 @@ export default function CommunautePage() {
           </main>
 
           {/* RIGHT LIVE SIDEBAR */}
-          <aside className="w-full xl:w-80 shrink-0 border-t xl:border-t-0 xl:border-l border-border/80 bg-card/60 p-5 space-y-6">
+          <aside className="w-full xl:w-84 shrink-0 border-t xl:border-t-0 xl:border-l border-[#d2ebe0] bg-white p-5 sm:p-6 space-y-6">
             {/* Live Moderation Stats */}
-            <div className="rounded-2xl border border-border/80 bg-background/80 p-4 space-y-3 shadow-2xs">
+            <div className="rounded-3xl border border-[#d2ebe0] bg-[#F4FAF6] p-4 sm:p-5 space-y-3.5 shadow-2xs">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-rdv-green" />
-                <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
-                  Modération & Sécurité
+                <ShieldCheck className="size-4 text-[#004D43]" />
+                <h3 className="text-xs font-black uppercase tracking-wider text-[#183132]">
+                  Modération &amp; Sécurité Jeunesse
                 </h3>
               </div>
-              <p className="text-[11px] text-muted-foreground">
-                Filtre automatique de mots inappropriés : <strong className="text-rdv-green">Actif</strong>
+              <p className="text-xs text-[#4e6b66]">
+                Filtre automatique de protection des mineurs : <strong className="text-[#004D43]">Actif</strong>
               </p>
 
-              <div className="grid grid-cols-2 gap-2 text-xs pt-1 border-t border-border/50">
-                <div className="rounded-xl bg-muted/40 p-2.5 text-center">
-                  <p className="text-[10px] text-muted-foreground">Validées ce mois</p>
-                  <p className="text-sm font-black text-rdv-green">1 420</p>
+              <div className="grid grid-cols-2 gap-2 text-xs pt-1.5 border-t border-[#d2ebe0]">
+                <div className="rounded-2xl bg-white p-3 text-center border border-[#d2ebe0]">
+                  <p className="text-[10.5px] text-[#4e6b66] font-medium">Validées ce mois</p>
+                  <p className="text-lg font-black text-[#004D43]">1 420</p>
                 </div>
-                <div className="rounded-xl bg-muted/40 p-2.5 text-center">
-                  <p className="text-[10px] text-muted-foreground">Prières portées</p>
-                  <p className="text-sm font-black text-rdv-orange">3 890</p>
+                <div className="rounded-2xl bg-white p-3 text-center border border-[#d2ebe0]">
+                  <p className="text-[10.5px] text-[#4e6b66] font-medium">Prières portées</p>
+                  <p className="text-lg font-black text-[#004D43]">3 890</p>
                 </div>
               </div>
             </div>
 
             {/* Quick Country Highlight */}
-            <div className="rounded-2xl border border-border/80 bg-background/80 p-4 space-y-2.5 text-xs shadow-2xs">
-              <div className="flex items-center gap-2 font-bold text-foreground">
-                <Flame className="size-4 text-rdv-orange" />
+            <div className="rounded-3xl border border-[#d2ebe0] bg-[#F4FAF6] p-4 sm:p-5 space-y-3 text-xs shadow-2xs">
+              <div className="flex items-center gap-2 font-black text-[#183132]">
+                <Flame className="size-4 text-[#004D43]" />
                 <span>Pays les plus actifs ce matin</span>
               </div>
-              <ul className="space-y-1.5 text-[11px]">
-                <li className="flex justify-between font-semibold">
+              <ul className="space-y-2 text-xs">
+                <li className="flex justify-between items-center font-bold">
                   <span>🇧🇯 Bénin</span>
-                  <span className="font-bold text-rdv-green">42 réflexions</span>
+                  <span className="text-[#004D43] bg-[#EBFFF5] px-2.5 py-0.5 rounded-lg border border-[#27EAA6]/30">42 réflexions</span>
                 </li>
-                <li className="flex justify-between font-semibold">
+                <li className="flex justify-between items-center font-bold">
                   <span>🇨🇮 Côte d’Ivoire</span>
-                  <span className="font-bold text-rdv-green">38 réflexions</span>
+                  <span className="text-[#004D43] bg-[#EBFFF5] px-2.5 py-0.5 rounded-lg border border-[#27EAA6]/30">38 réflexions</span>
                 </li>
-                <li className="flex justify-between font-semibold">
+                <li className="flex justify-between items-center font-bold">
                   <span>🇨🇩 RDC</span>
-                  <span className="font-bold text-rdv-green">31 réflexions</span>
+                  <span className="text-[#004D43] bg-[#EBFFF5] px-2.5 py-0.5 rounded-lg border border-[#27EAA6]/30">31 réflexions</span>
                 </li>
-                <li className="flex justify-between font-semibold">
+                <li className="flex justify-between items-center font-bold">
                   <span>🇨🇲 Cameroun</span>
-                  <span className="font-bold text-rdv-green">24 réflexions</span>
+                  <span className="text-[#004D43] bg-[#EBFFF5] px-2.5 py-0.5 rounded-lg border border-[#27EAA6]/30">24 réflexions</span>
                 </li>
               </ul>
             </div>
@@ -688,8 +747,8 @@ export default function CommunautePage() {
 
       {/* TOAST FEEDBACK */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-rdv-green/40 bg-card px-5 py-3.5 text-xs font-semibold text-foreground shadow-2xl animate-in fade-in slide-in-from-bottom-3">
-          <CheckCircle2 className="size-4.5 text-rdv-green" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#27EAA6]/40 bg-white px-5 py-3.5 text-xs font-bold text-[#183132] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
+          <CheckCircle2 className="size-4.5 text-[#004D43]" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -697,32 +756,32 @@ export default function CommunautePage() {
       {/* MODAL 1: ENCOURAGEMENT INDIVIDUEL */}
       {replyTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95">
-            <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
+          <div className="w-full max-w-md rounded-3xl border border-[#d2ebe0] bg-white p-6 shadow-2xl animate-in zoom-in-95">
+            <div className="mb-4 flex items-center justify-between border-b border-[#d2ebe0] pb-3">
               <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-xl bg-rdv-green-soft text-rdv-green">
+                <span className="grid size-8 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43]">
                   <MessageCircle className="size-4" />
                 </span>
-                <h3 className="text-base font-bold text-foreground">
+                <h3 className="text-base font-bold text-[#183132]">
                   Encourager {replyTarget.author}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setReplyTarget(null)}
-                className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
               >
                 <X className="size-4" />
               </button>
             </div>
 
             <form onSubmit={handleSendReply} className="space-y-4 text-xs">
-              <div className="rounded-xl bg-muted/40 p-3 text-[11px] text-muted-foreground italic">
-                « {('content' in replyTarget ? replyTarget.content : replyTarget.subject).slice(0, 120)}… »
+              <div className="rounded-2xl bg-[#F4FAF6] border border-[#d2ebe0] p-3 text-[11px] text-[#4e6b66]">
+                « {('content' in replyTarget ? replyTarget.content : replyTarget.subject).slice(0, 140)}… »
               </div>
 
               <div>
-                <label className="block font-semibold text-foreground mb-1.5">
+                <label className="block font-bold text-[#183132] mb-1.5">
                   Votre mot pastoral / verset d&apos;encouragement
                 </label>
                 <textarea
@@ -730,8 +789,8 @@ export default function CommunautePage() {
                   required
                   value={replyMessage}
                   onChange={(e) => setReplyMessage(e.target.value)}
-                  placeholder="Ex : Sois fortifiée, toute l'équipe prie pour toi. Que Philippiens 4:13 t'accompagne !"
-                  className="w-full resize-none rounded-xl border border-border bg-background p-3 text-xs text-foreground outline-none focus:border-rdv-green"
+                  placeholder="Ex : Sois fortifié, toute l'équipe prie pour toi. Que Philippiens 4:13 t'accompagne !"
+                  className="w-full resize-none rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]/60 p-3 text-xs text-[#183132] outline-none focus:border-[#004D43] focus:bg-white"
                 />
               </div>
 
@@ -739,15 +798,15 @@ export default function CommunautePage() {
                 <button
                   type="button"
                   onClick={() => setReplyTarget(null)}
-                  className="rounded-xl border border-border px-4 py-2 font-semibold text-muted-foreground hover:bg-muted"
+                  className="rounded-2xl border border-[#d2ebe0] px-4 py-2 font-bold text-[#4e6b66] hover:bg-[#F4FAF6]"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-rdv-green px-4 py-2 font-bold text-white shadow-xs hover:bg-rdv-green/90"
+                  className="rounded-2xl bg-[#004D43] px-4 py-2 font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132]"
                 >
-                  Envoyer l&apos;encouragement
+                  Envoyer sur son mobile
                 </button>
               </div>
             </form>
@@ -755,24 +814,28 @@ export default function CommunautePage() {
         </div>
       )}
 
-      {/* MODAL 2: DIFFUSION MESSAGE PASTORAL GLOBAL */}
+      {/* MODAL 2: DIFFUSION MESSAGE PASTORAL GLOBALE */}
       {showBroadcastModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95">
-            <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
+          <div className="w-full max-w-lg rounded-3xl border border-[#d2ebe0] bg-white p-6 shadow-2xl animate-in zoom-in-95">
+            <div className="mb-4 flex items-center justify-between border-b border-[#d2ebe0] pb-3">
               <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-xl bg-rdv-orange-soft text-rdv-orange">
-                  <Send className="size-4" />
+                <span className="grid size-8 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43]">
+                  <Radio className="size-4" />
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-foreground">Message Pastoral Global</h3>
-                  <p className="text-[11px] text-muted-foreground">Affiché sur l&apos;accueil de l&apos;app pour tous les jeunes</p>
+                  <h3 className="text-base font-bold text-[#183132]">
+                    Diffuser une Pensée Pastorale Panafricaine
+                  </h3>
+                  <p className="text-[11px] text-[#4e6b66]">
+                    Notification push envoyée aux smartphones des 14 pays
+                  </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowBroadcastModal(false)}
-                className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
               >
                 <X className="size-4" />
               </button>
@@ -780,31 +843,35 @@ export default function CommunautePage() {
 
             <form onSubmit={handleBroadcast} className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-foreground mb-1.5">
-                  Texte du message pour la jeunesse (14 pays)
+                <label className="block font-bold text-[#183132] mb-1.5">
+                  Message ou verset du jour
                 </label>
                 <textarea
                   rows={4}
                   required
                   value={broadcastMessage}
                   onChange={(e) => setBroadcastMessage(e.target.value)}
-                  className="w-full resize-none rounded-xl border border-border bg-background p-3 text-xs text-foreground outline-none focus:border-rdv-green"
+                  className="w-full resize-none rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]/60 p-3 text-xs text-[#183132] outline-none focus:border-[#004D43] focus:bg-white"
                 />
+              </div>
+
+              <div className="rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5] p-3 text-[11px] text-[#004D43]">
+                Ce message s&apos;affichera en bannière supérieure sur l&apos;application mobile de tous les jeunes connectés.
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowBroadcastModal(false)}
-                  className="rounded-xl border border-border px-4 py-2 font-semibold text-muted-foreground hover:bg-muted"
+                  className="rounded-2xl border border-[#d2ebe0] px-4 py-2 font-bold text-[#4e6b66] hover:bg-[#F4FAF6]"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-rdv-orange px-4 py-2 font-bold text-white shadow-xs hover:bg-rdv-orange/90"
+                  className="rounded-2xl bg-[#004D43] px-5 py-2 font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132]"
                 >
-                  Diffuser dans l&apos;application
+                  Diffuser maintenant
                 </button>
               </div>
             </form>
