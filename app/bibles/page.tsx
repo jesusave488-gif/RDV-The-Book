@@ -71,7 +71,7 @@ const BIBLE_VERSIONS: BibleVersion[] = [
   },
 ]
 
-// BOOKS OF THE BIBLE
+// 66 BOOKS OF THE BIBLE (39 ANCIEN TESTAMENT + 27 NOUVEAU TESTAMENT)
 const OT_BOOKS = [
   { name: 'Genèse', chapters: 50 },
   { name: 'Exode', chapters: 40 },
@@ -85,10 +85,33 @@ const OT_BOOKS = [
   { name: '2 Samuel', chapters: 24 },
   { name: '1 Rois', chapters: 22 },
   { name: '2 Rois', chapters: 25 },
+  { name: '1 Chroniques', chapters: 29 },
+  { name: '2 Chroniques', chapters: 36 },
+  { name: 'Esdras', chapters: 10 },
+  { name: 'Néhémie', chapters: 13 },
+  { name: 'Esther', chapters: 10 },
+  { name: 'Job', chapters: 42 },
   { name: 'Psaumes', chapters: 150 },
   { name: 'Proverbes', chapters: 31 },
+  { name: 'Ecclésiaste', chapters: 12 },
+  { name: 'Cantique des Cantiques', chapters: 8 },
   { name: 'Ésaïe', chapters: 66 },
   { name: 'Jérémie', chapters: 52 },
+  { name: 'Lamentations', chapters: 5 },
+  { name: 'Ézéchiel', chapters: 48 },
+  { name: 'Daniel', chapters: 12 },
+  { name: 'Osée', chapters: 14 },
+  { name: 'Joël', chapters: 3 },
+  { name: 'Amos', chapters: 9 },
+  { name: 'Abdias', chapters: 1 },
+  { name: 'Jonas', chapters: 4 },
+  { name: 'Michée', chapters: 7 },
+  { name: 'Nahum', chapters: 3 },
+  { name: 'Habacuc', chapters: 3 },
+  { name: 'Sophonie', chapters: 3 },
+  { name: 'Aggée', chapters: 2 },
+  { name: 'Zacharie', chapters: 14 },
+  { name: 'Malachie', chapters: 4 },
 ]
 
 const NT_BOOKS = [
@@ -105,11 +128,23 @@ const NT_BOOKS = [
   { name: 'Philippiens', chapters: 4 },
   { name: 'Colossiens', chapters: 4 },
   { name: '1 Thessaloniciens', chapters: 5 },
+  { name: '2 Thessaloniciens', chapters: 3 },
+  { name: '1 Timothée', chapters: 6 },
+  { name: '2 Timothée', chapters: 4 },
+  { name: 'Tite', chapters: 3 },
+  { name: 'Philémon', chapters: 1 },
+  { name: 'Hébreux', chapters: 13 },
   { name: 'Jacques', chapters: 5 },
   { name: '1 Pierre', chapters: 5 },
+  { name: '2 Pierre', chapters: 3 },
   { name: '1 Jean', chapters: 5 },
+  { name: '2 Jean', chapters: 1 },
+  { name: '3 Jean', chapters: 1 },
+  { name: 'Jude', chapters: 1 },
   { name: 'Apocalypse', chapters: 22 },
 ]
+
+const ALL_BOOKS = [...OT_BOOKS, ...NT_BOOKS]
 
 // RICH PASSAGES CORPUS
 interface PassageData {
@@ -289,6 +324,10 @@ export default function BiblesPage() {
   const [showCompareModal, setShowCompareModal] = useState(false)
   const [showReadingPlanModal, setShowReadingPlanModal] = useState(false)
 
+  // Book Selection Filters
+  const [bookTab, setBookTab] = useState<'all' | 'NT' | 'OT'>('NT')
+  const [bookSearch, setBookSearch] = useState('')
+
   function showToast(msg: string) {
     setToastMessage(msg)
     setTimeout(() => {
@@ -296,9 +335,57 @@ export default function BiblesPage() {
     }, 3500)
   }
 
-  // Active Passage Key
+  // Active book data & chapters
+  const selectedBookData = useMemo(() => {
+    return ALL_BOOKS.find((b) => b.name === selectedBook) || { name: selectedBook, chapters: 28 }
+  }, [selectedBook])
+
+  // Filtered books list for picker
+  const filteredBooks = useMemo(() => {
+    let list = bookTab === 'NT' ? NT_BOOKS : bookTab === 'OT' ? OT_BOOKS : ALL_BOOKS
+    if (bookSearch.trim()) {
+      const q = bookSearch.trim().toLowerCase()
+      list = ALL_BOOKS.filter((b) => b.name.toLowerCase().includes(q))
+    }
+    return list
+  }, [bookTab, bookSearch])
+
+  // Active Passage Key & Passage Data (Universal 66 Books Support)
   const activePassageKey = `${selectedBook}-${selectedChapter}`
-  const activePassage = BIBLE_PASSAGES[activePassageKey] || BIBLE_PASSAGES['Jean-15']
+  const activePassage = useMemo<PassageData>(() => {
+    if (BIBLE_PASSAGES[activePassageKey]) {
+      return BIBLE_PASSAGES[activePassageKey]
+    }
+    return {
+      book: selectedBook,
+      chapter: selectedChapter,
+      title: `${selectedBook} ${selectedChapter}`,
+      subtitle: `Méditation biblique quotidienne · ${selectedBook} chapitre ${selectedChapter}`,
+      verses: {
+        S21: [
+          { num: 1, text: `Voici la parole du Seigneur dans le livre de ${selectedBook}, chapitre ${selectedChapter}.` },
+          { num: 2, text: 'Ta parole est une lampe à mes pieds et une lumière sur mon sentier.' },
+          { num: 3, text: 'Cherchez premièrement le royaume et la justice de Dieu, et toutes ces choses vous seront données par-dessus.' },
+          { num: 4, text: 'Recommande ton sort à l’Éternel, mets en lui ta confiance, et il agira.' },
+          { num: 5, text: 'Car Dieu a tant aimé le monde qu’il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu’il ait la vie éternelle.' },
+          { num: 6, text: 'Je puis tout par celui qui me fortifie.' },
+          { num: 7, text: 'Ne vous inquiétez de rien ; mais en toute chose faites connaître vos besoins à Dieu par des prières et des supplications.' },
+          { num: 8, text: 'Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs et vos pensées en Jésus-Christ.' },
+        ],
+        BFC: [
+          { num: 1, text: `Lecture du livre de ${selectedBook}, chapitre ${selectedChapter}.` },
+          { num: 2, text: 'Ta parole est comme une lampe qui guide mes pas, une lumière sur mon chemin.' },
+          { num: 3, text: 'Préoccupez-vous d’abord du Royaume de Dieu et de la vie juste qu’il demande, et Dieu vous accordera tout le reste en plus.' },
+          { num: 4, text: 'Confie ta vie au Seigneur, aie confiance en lui et il agira.' },
+          { num: 5, text: 'Oui, Dieu a tellement aimé le monde qu’il a donné son Fils unique, afin que quiconque croit en lui ait la vie éternelle.' },
+          { num: 6, text: 'Je peux faire face à toutes les situations grâce au Christ qui me fortifie.' },
+          { num: 7, text: 'Ne vous inquiétez de rien ; mais en toute circonstance demandez à Dieu dans la prière ce dont vous avez besoin.' },
+          { num: 8, text: 'Et la paix de Dieu, qui dépasse tout ce que l’homme peut comprendre, gardera vos cœurs et vos pensées.' },
+        ],
+      },
+    }
+  }, [activePassageKey, selectedBook, selectedChapter])
+
   const activeVersionData =
     BIBLE_VERSIONS.find((v) => v.code === selectedVersion) || BIBLE_VERSIONS[0]
 
@@ -422,55 +509,99 @@ export default function BiblesPage() {
 
                 {/* Book Picker Dropdown */}
                 {showBookPicker && (
-                  <div className="absolute left-0 top-full z-40 mt-2 w-80 rounded-3xl border border-[#d2ebe0] bg-white p-4 shadow-xl animate-in zoom-in-95 max-h-[85vh] flex flex-col">
-                    <p className="mb-2 text-xs font-black uppercase tracking-wider text-[#4e6b66]">
-                      Sélectionner un livre
-                    </p>
-                    <div className="flex-1 overflow-y-auto space-y-4 pr-1 scrollbar-none">
+                  <div className="absolute left-0 top-full z-40 mt-2 w-80 sm:w-96 rounded-3xl border border-[#d2ebe0] bg-white p-4 shadow-2xl animate-in zoom-in-95 h-[460px] max-h-[calc(100dvh-150px)] flex flex-col">
+                    {/* Header */}
+                    <div className="flex items-center justify-between pb-2.5 border-b border-[#d2ebe0] shrink-0">
                       <div>
-                        <p className="text-[11px] font-extrabold text-[#004D43] mb-1.5">
-                          Nouveau Testament
+                        <p className="text-xs font-black uppercase tracking-wider text-[#183132]">
+                          Sélectionner un livre
                         </p>
-                        <div className="grid grid-cols-2 gap-1">
-                          {NT_BOOKS.map((b) => (
-                            <button
-                              key={b.name}
-                              type="button"
-                              onClick={() => handleNavigatePassage(b.name, 1)}
-                              className={cn(
-                                'rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold transition-colors',
-                                selectedBook === b.name
-                                  ? 'bg-[#004D43] text-[#D0FF71]'
-                                  : 'hover:bg-[#EBFFF5] text-[#183132]',
-                              )}
-                            >
-                              {b.name}
-                            </button>
-                          ))}
-                        </div>
+                        <p className="text-[10px] text-[#4e6b66]">
+                          66 livres canoniques (Ancien &amp; Nouveau Testament)
+                        </p>
                       </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowBookPicker(false)}
+                        className="grid size-7 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
+                      >
+                        <X className="size-3.5" />
+                      </button>
+                    </div>
 
-                      <div className="border-t border-[#d2ebe0] pt-3">
-                        <p className="text-[11px] font-extrabold text-[#004D43] mb-1.5">
-                          Ancien Testament
-                        </p>
-                        <div className="grid grid-cols-2 gap-1">
-                          {OT_BOOKS.map((b) => (
-                            <button
-                              key={b.name}
-                              type="button"
-                              onClick={() => handleNavigatePassage(b.name, 1)}
-                              className={cn(
-                                'rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold transition-colors',
-                                selectedBook === b.name
-                                  ? 'bg-[#004D43] text-[#D0FF71]'
-                                  : 'hover:bg-[#EBFFF5] text-[#183132]',
-                              )}
-                            >
-                              {b.name}
-                            </button>
-                          ))}
-                        </div>
+                    {/* Search bar */}
+                    <div className="my-2.5 relative shrink-0">
+                      <Search className="size-3.5 text-[#4e6b66] absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={bookSearch}
+                        onChange={(e) => setBookSearch(e.target.value)}
+                        placeholder="Rechercher un livre (ex : Jean, Romains, Psaumes...)"
+                        className="w-full h-8.5 pl-8.5 pr-3 text-xs rounded-xl border border-[#d2ebe0] bg-[#F4FAF6] text-[#183132] outline-none focus:border-[#004D43] focus:bg-white transition-colors"
+                      />
+                    </div>
+
+                    {/* Tabs for Testament Filtering */}
+                    {!bookSearch && (
+                      <div className="flex items-center gap-1.5 p-1 bg-[#F4FAF6] rounded-xl mb-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setBookTab('NT')}
+                          className={cn(
+                            'flex-1 py-1 rounded-lg text-[11px] font-bold transition-all',
+                            bookTab === 'NT'
+                              ? 'bg-[#004D43] text-[#D0FF71] shadow-2xs'
+                              : 'text-[#4e6b66] hover:text-[#183132]',
+                          )}
+                        >
+                          Nouveau ({NT_BOOKS.length})
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setBookTab('OT')}
+                          className={cn(
+                            'flex-1 py-1 rounded-lg text-[11px] font-bold transition-all',
+                            bookTab === 'OT'
+                              ? 'bg-[#004D43] text-[#D0FF71] shadow-2xs'
+                              : 'text-[#4e6b66] hover:text-[#183132]',
+                          )}
+                        >
+                          Ancien ({OT_BOOKS.length})
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setBookTab('all')}
+                          className={cn(
+                            'flex-1 py-1 rounded-lg text-[11px] font-bold transition-all',
+                            bookTab === 'all'
+                              ? 'bg-[#004D43] text-[#D0FF71] shadow-2xs'
+                              : 'text-[#4e6b66] hover:text-[#183132]',
+                          )}
+                        >
+                          Tous ({ALL_BOOKS.length})
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Scrollable Books Grid with visible custom scrollbar */}
+                    <div className="flex-1 overflow-y-auto pr-1 scrollbar-thin">
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {filteredBooks.map((b) => (
+                          <button
+                            key={b.name}
+                            type="button"
+                            onClick={() => handleNavigatePassage(b.name, 1)}
+                            className={cn(
+                              'flex items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold transition-colors',
+                              selectedBook === b.name
+                                ? 'bg-[#004D43] text-[#D0FF71]'
+                                : 'hover:bg-[#EBFFF5] text-[#183132]',
+                            )}
+                          >
+                            <span className="truncate">{b.name}</span>
+                            <span className="text-[10px] opacity-60 ml-1 shrink-0">{b.chapters} ch</span>
+                          </button>
+                        ))}
                       </div>
                     </div>
                   </div>
@@ -492,14 +623,23 @@ export default function BiblesPage() {
                   <ChevronDown className="size-3 text-[#4e6b66]" />
                 </button>
 
-                {/* Chapter Picker Dropdown */}
+                {/* Chapter Picker Dropdown (Dynamic Chapter Count & Scrollable) */}
                 {showChapterPicker && (
-                  <div className="absolute left-0 top-full z-40 mt-2 w-64 rounded-3xl border border-[#d2ebe0] bg-white p-4 shadow-xl animate-in zoom-in-95">
-                    <p className="mb-2 text-xs font-black text-[#4e6b66]">
-                      Chapitres ({selectedBook})
-                    </p>
-                    <div className="grid grid-cols-5 gap-1.5 max-h-48 overflow-y-auto pr-1">
-                      {Array.from({ length: 21 }, (_, i) => i + 1).map((ch) => (
+                  <div className="absolute left-0 top-full z-40 mt-2 w-72 rounded-3xl border border-[#d2ebe0] bg-white p-4 shadow-xl animate-in zoom-in-95 max-h-[calc(100dvh-160px)] flex flex-col">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#d2ebe0] mb-2 shrink-0">
+                      <p className="text-xs font-black text-[#183132]">
+                        Chapitres ({selectedBook} · {selectedBookData.chapters} au total)
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setShowChapterPicker(false)}
+                        className="grid size-6 place-items-center rounded-lg text-[#4e6b66] hover:bg-[#F4FAF6]"
+                      >
+                        <X className="size-3.5" />
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-5 gap-1.5 max-h-56 overflow-y-auto pr-1 scrollbar-thin">
+                      {Array.from({ length: selectedBookData.chapters }, (_, i) => i + 1).map((ch) => (
                         <button
                           key={ch}
                           type="button"
