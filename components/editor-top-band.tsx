@@ -9,6 +9,8 @@ import {
   FileText,
   Check,
   ImageIcon,
+  Calendar,
+  Sparkles,
 } from 'lucide-react'
 import { MiniCalendar } from '@/components/mini-calendar'
 
@@ -50,142 +52,122 @@ export function EditorTopBand({
   onPublish,
 }: EditorTopBandProps) {
   return (
-    <div className="rounded-3xl border border-border/80 bg-card p-5 shadow-[0_2px_8px_rgba(31,42,27,0.04)]">
-      <div className="flex flex-col lg:flex-row items-stretch gap-6">
-        {/* AREA 1: LEFT (~38%) — Meditation info */}
-        <div className="flex w-full lg:w-[38%] flex-col justify-between space-y-3">
-          {/* Title */}
-          <div>
-            <label
-              htmlFor="med-title-input"
-              className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
-            >
-              TITRE DE LA MÉDITATION
-            </label>
-            <input
-              id="med-title-input"
-              value={title}
-              onChange={(e) => onTitleChange(e.target.value)}
-              placeholder="Sans titre…"
-              aria-label="Titre de la méditation"
-              className="w-full rounded-xl bg-transparent text-2xl font-extrabold tracking-tight text-foreground outline-none transition-all placeholder:text-muted-foreground/40 focus:bg-muted/40 focus:px-2.5 focus:ring-2 focus:ring-rdv-green/25 sm:text-3xl"
-            />
+    <div className="rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+      <div className="flex flex-col lg:flex-row items-start justify-between gap-6">
+        {/* LEFT & CENTER: Spacious Title & Teaser Input */}
+        <div className="flex-1 w-full space-y-4">
+          {/* Top Kicker Label */}
+          <div className="flex items-center gap-2">
+            <span className="text-[10.5px] font-black uppercase tracking-widest text-[#004D43] bg-[#EBFFF5] px-3 py-0.5 rounded-md border border-[#27EAA6]/30">
+              Titre de la méditation
+            </span>
+            <span className="text-xs text-[#4e6b66]">· Édition officielle RDV</span>
           </div>
 
-          {/* Teaser */}
+          {/* Large Aeonik Title Input */}
+          <input
+            value={title}
+            onChange={(e) => onTitleChange(e.target.value)}
+            placeholder="Saisissez le titre de la méditation…"
+            aria-label="Titre de la méditation"
+            className="w-full text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#183132] placeholder:text-[#4e6b66]/30 outline-none border-none bg-transparent p-0"
+          />
+
+          {/* Teaser Description Input */}
           <div>
             <label
               htmlFor="med-teaser-input"
-              className="mb-1 block text-[10.5px] font-semibold text-muted-foreground"
+              className="mb-1.5 block text-xs font-bold text-[#183132]"
             >
-              Teaser / description d&apos;accroche
+              Phrase d&apos;accroche / Teaser (court résumé pour l&apos;application mobile)
             </label>
             <textarea
               id="med-teaser-input"
               value={teaser}
               onChange={(e) => onTeaserChange(e.target.value)}
-              rows={3}
-              placeholder="Une phrase d'accroche pour interpeller le jeune lecteur…"
+              rows={2}
+              placeholder="Une phrase d'accroche pour interpeller le jeune lecteur dès l'ouverture…"
               aria-label="Teaser de la méditation"
-              className="w-full min-h-[76px] resize-none rounded-xl border border-border/80 bg-background/80 px-3.5 py-2.5 text-xs leading-relaxed text-foreground outline-none transition-all placeholder:text-muted-foreground/50 focus:border-rdv-green focus:bg-card focus:ring-2 focus:ring-rdv-green/20"
+              className="w-full resize-none rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]/40 p-3.5 text-xs sm:text-sm leading-relaxed text-[#183132] outline-none transition-all placeholder:text-[#4e6b66]/40 focus:border-[#004D43] focus:bg-white focus:ring-2 focus:ring-[#004D43]/15"
             />
           </div>
 
-          {/* Meta line */}
-          <div className="flex items-center gap-2 border-t border-border/50 pt-2 text-[11px] text-muted-foreground">
-            <span className="flex items-center gap-1 font-medium">
-              <FileText className="size-3 text-rdv-green" />
-              {totalWords} mots (~2 min)
-            </span>
-            <span className="text-border">•</span>
-            <span className="flex items-center gap-1 font-medium text-rdv-green">
-              <Check className="size-3" />
-              Auto-sauvegardé ✓
-            </span>
+          {/* Metadata Pill Strip */}
+          <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-[#4e6b66]">
+            {/* Publication Date Badge */}
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#d2ebe0] bg-[#F4FAF6] px-3.5 py-1.5 font-bold text-[#183132]">
+              <Calendar className="size-3.5 text-[#004D43]" />
+              <span>Diffusion : {publishDate}</span>
+            </div>
+
+            {/* Word count */}
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#d2ebe0] bg-[#F4FAF6] px-3.5 py-1.5 font-semibold text-[#183132]">
+              <FileText className="size-3.5 text-[#004D43]" />
+              <span>{totalWords} mots (~{Math.max(1, Math.round(totalWords / 120))} min)</span>
+            </div>
+
+            {/* Auto-saved indicator */}
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#27EAA6]/40 bg-[#EBFFF5] px-3.5 py-1.5 font-bold text-[#004D43]">
+              <span className="size-2 rounded-full bg-[#27EAA6] animate-pulse" />
+              <span>Sauvegardé automatiquement</span>
+            </div>
           </div>
         </div>
 
-        {/* AREA 2: CENTER (~32%) — Publication date */}
-        <div className="w-full lg:w-[32%] flex flex-col">
-          <MiniCalendar
-            selectedDay={selectedDay}
-            selectedMonth={selectedMonth}
-            selectedYear={selectedYear}
-            onSelectDate={onSelectDate}
-          />
-        </div>
-
-        {/* AREA 3: RIGHT (~30%) — Featured image + actions */}
-        <div className="flex w-full lg:w-[30%] flex-col justify-between gap-3">
-          {/* Top of right: SQUARE 1:1 image thumbnail card + label */}
-          <div className="flex items-center gap-3 rounded-2xl border border-border/80 bg-background/60 p-2.5 shadow-2xs">
-            {/* Square 1:1 thumbnail */}
-            <div
-              onClick={onOpenImageModal}
-              title="Modifier l'image à la une"
-              className="group relative size-20 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-border bg-muted/50 transition-all hover:border-rdv-green hover:shadow-xs"
-            >
+        {/* RIGHT: Image thumbnail & Clean Primary CTA Buttons */}
+        <div className="w-full lg:w-80 flex flex-col justify-between gap-4 border-t lg:border-t-0 lg:border-l border-[#d2ebe0] pt-4 lg:pt-0 lg:pl-6 shrink-0">
+          {/* Featured Image Row */}
+          <div
+            onClick={onOpenImageModal}
+            className="group flex cursor-pointer items-center gap-3 rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]/60 p-2.5 transition-all hover:border-[#004D43]/40 hover:bg-[#EBFFF5]"
+            title="Modifier l'image à la une"
+          >
+            <div className="relative size-16 shrink-0 overflow-hidden rounded-xl border border-[#d2ebe0] bg-white">
               <Image
                 src={featuredImage || '/meditation-featured.png'}
                 alt="Image à la une"
                 fill
-                sizes="80px"
+                sizes="64px"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
                 <UploadCloud className="size-4 text-white" />
               </div>
             </div>
-
-            {/* Image description & trigger */}
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                Image à la une
+              <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#4e6b66]">
+                Visuel à la une
               </p>
-              <p className="text-xs font-semibold text-foreground truncate">
+              <p className="text-xs font-bold text-[#183132] truncate">
                 {title || 'Méditation'}.png
               </p>
-              <button
-                type="button"
-                onClick={onOpenImageModal}
-                className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-rdv-green hover:underline"
-              >
-                <UploadCloud className="size-3" />
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#004D43] group-hover:underline mt-0.5">
+                <UploadCloud className="size-3 text-[#004D43]" />
                 Remplacer l&apos;image
-              </button>
+              </span>
             </div>
           </div>
 
-          {/* Action buttons in a clean vertical stack */}
-          <div className="flex flex-col gap-2">
-            {/* Enregistrer (Green, Primary) */}
-            <button
-              type="button"
-              onClick={onSave}
-              className="inline-flex h-9.5 w-full items-center justify-center gap-2 rounded-xl bg-rdv-green px-4 text-xs font-semibold text-white shadow-xs transition-all hover:bg-rdv-green/90 active:scale-[0.99]"
-            >
-              <Save className="size-3.5" />
-              <span>Enregistrer</span>
-            </button>
-
-            {/* Enregistrer et fermer (Green outline) */}
-            <button
-              type="button"
-              onClick={onSaveAndClose}
-              className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-rdv-green/40 bg-rdv-green-soft px-4 text-xs font-semibold text-rdv-green transition-all hover:bg-rdv-green-soft/80 active:scale-[0.99]"
-            >
-              <FileCheck className="size-3.5" />
-              <span>Enregistrer et fermer</span>
-            </button>
-
-            {/* Publier la méditation (Orange, Prominent) */}
+          {/* Action Buttons */}
+          <div className="flex flex-col gap-2.5">
+            {/* Primary Publish CTA */}
             <button
               type="button"
               onClick={onPublish}
-              className="inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-xl bg-rdv-orange px-4 text-xs font-bold text-white shadow-[0_3px_12px_rgba(232,99,26,0.3)] transition-all hover:bg-rdv-orange/90 hover:shadow-[0_4px_16px_rgba(232,99,26,0.4)] active:scale-[0.99]"
+              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#004D43] px-5 text-xs sm:text-sm font-bold text-[#D0FF71] shadow-md shadow-[#004D43]/20 transition-all duration-200 hover:bg-[#183132] hover:shadow-lg active:scale-[0.99]"
             >
-              <Send className="size-3.5" />
-              <span>Publier la méditation</span>
+              <Send className="size-4 text-[#D0FF71] transition-transform group-hover:translate-x-0.5" />
+              <span>Publier pour le {selectedDay} {selectedMonth.toLowerCase()}</span>
+            </button>
+
+            {/* Save Draft Button */}
+            <button
+              type="button"
+              onClick={onSave}
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#d2ebe0] bg-white px-4 text-xs font-bold text-[#183132] shadow-2xs transition-all hover:bg-[#EBFFF5] hover:border-[#004D43]/30 hover:text-[#004D43] active:scale-[0.99]"
+            >
+              <Save className="size-3.5 text-[#004D43]" />
+              <span>Enregistrer le brouillon</span>
             </button>
           </div>
         </div>

@@ -1,8 +1,8 @@
 import {
   Hand,
   BookOpen,
-  Lightbulb,
-  ArrowRight,
+  Compass,
+  Send,
   Type,
   ImageIcon,
   BookText,
@@ -38,6 +38,7 @@ export interface StepPalette {
   accentText: string
   accentBorder: string
   badgeBg: string
+  stepNumberColor: string
 }
 
 export interface Step {
@@ -49,6 +50,7 @@ export interface Step {
   accentText: string
   accentBorder: string
   badgeBg: string
+  stepNumberColor: string
   blocks: Block[]
 }
 
@@ -57,85 +59,89 @@ export const BLOCK_META: Record<
   { label: string; icon: LucideIcon; placeholder: string; helper: string; badgeColor: string }
 > = {
   text: {
-    label: 'Texte',
+    label: 'Texte d’éclairage',
     icon: Type,
-    placeholder: 'Rédigez le texte d’accompagnement ou d’introduction…',
-    helper: 'Paragraphe standard',
-    badgeColor: 'bg-muted text-foreground',
+    placeholder: 'Rédigez le texte d’accompagnement ou la réflexion pour le lecteur…',
+    helper: 'Paragraphe de réflexion',
+    badgeColor: 'bg-[#F4FAF6] text-[#183132]',
   },
   'book-bridge': {
     label: 'Passerelle Livre RDV',
     icon: Bookmark,
     placeholder: '« Ouvre ton guide RDV pour découvrir ce que le vigneron fait concrètement… »',
-    helper: 'Renvoi vers le commentaire du livre papier',
-    badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
+    helper: 'Renvoi vers le commentaire papier',
+    badgeColor: 'bg-[#FFF8E7] text-[#B45309] border-amber-200',
   },
   audio: {
-    label: 'Audio / Silence guidé',
+    label: 'Silence & Prière',
     icon: Music,
-    placeholder: 'Temps de silence guidé 1 minute ou URL audio...',
-    helper: 'Musique douce ou silence de recueillement',
-    badgeColor: 'bg-rose-50 text-[#D1477A] border-rose-200',
+    placeholder: 'Temps de silence guidé 1 minute ou instruction de prière...',
+    helper: 'Prière ou recueillement intérieur',
+    badgeColor: 'bg-[#F0F1FF] text-[#5c60d8] border-[#D3D6FF]',
   },
   bible: {
-    label: 'Texte biblique',
+    label: 'Texte des Écritures',
     icon: BookText,
     placeholder: 'Jean 15.1-8 (Segond 21) — « Moi, je suis le vrai cep, et mon Père est le vigneron... »',
     helper: 'Passage biblique et référence',
-    badgeColor: 'bg-[#E8F2E2] text-[#3F8A2E] border-emerald-200',
+    badgeColor: 'bg-[#EBFFF5] text-[#004D43] border-[#B8F5D8]',
   },
   question: {
     label: 'Question Journal',
     icon: HelpCircle,
-    placeholder: 'Question de réflexion pour le journal spirituel personnel du jeune…',
-    helper: 'Le jeune pourra y répondre dans son application',
-    badgeColor: 'bg-[#E4EEFB] text-[#2F74C0] border-blue-200',
+    placeholder: 'Question de réflexion personnelle pour le carnet du jeune…',
+    helper: 'Réflexion personnelle',
+    badgeColor: 'bg-[#E6FCF5] text-[#00705a] border-[#A2F4D7]',
   },
   exercice: {
     label: 'Défi concret du jour',
     icon: CheckCircle2,
     placeholder: 'Décrivez l’action concrète à appliquer dans la journée (déclenche le rappel de 14h)…',
-    helper: 'Défi pratique du jour',
-    badgeColor: 'bg-[#FDEADD] text-[#E8631A] border-orange-200',
+    helper: 'Défi pratique pour la vie quotidienne',
+    badgeColor: 'bg-[#F5FFDF] text-[#183132] border-[#E0FFA6]',
   },
   media: {
-    label: 'Média 16:9',
+    label: 'Image ou Illustration',
     icon: ImageIcon,
     placeholder: 'https://... ou légende du visuel',
     helper: 'Illustration d’étape',
-    badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    badgeColor: 'bg-[#F4FAF6] text-[#4e6b66] border-[#d2ebe0]',
   },
 }
 
-// 4 standard palettes for the 4 core columns of RDV The App
+// 4 Chiron/Aeonik Palettes for the 4 core steps
 export const STANDARD_STEP_PALETTES: StepPalette[] = [
   {
     icon: Hand,
-    headerBg: 'bg-[#FCE7EF]',
-    accentText: 'text-[#D1477A]',
-    accentBorder: 'border-[#F7D3E1]',
-    badgeBg: 'bg-[#D1477A]',
+    headerBg: 'bg-[#F0F1FF]/80',
+    accentText: 'text-[#5c60d8]',
+    accentBorder: 'border-[#D3D6FF]',
+    badgeBg: 'bg-[#8F93FF]',
+    stepNumberColor: 'text-[#8F93FF]',
   },
   {
     icon: BookOpen,
-    headerBg: 'bg-[#E8F2E2]',
-    accentText: 'text-[#3F8A2E]',
-    accentBorder: 'border-[#D3E5CA]',
-    badgeBg: 'bg-[#3F8A2E]',
+    headerBg: 'bg-[#EBFFF5]/90',
+    accentText: 'text-[#004D43]',
+    accentBorder: 'border-[#B8F5D8]',
+    badgeBg: 'bg-[#004D43]',
+    stepNumberColor: 'text-[#004D43]',
   },
   {
-    icon: Lightbulb,
-    headerBg: 'bg-[#E4EEFB]',
-    accentText: 'text-[#2F74C0]',
-    accentBorder: 'border-[#CDE0F7]',
-    badgeBg: 'bg-[#2F74C0]',
+    icon: Compass,
+    headerBg: 'bg-[#E6FCF5]/90',
+    accentText: 'text-[#00705a]',
+    accentBorder: 'border-[#A2F4D7]',
+    badgeBg: 'bg-[#27EAA6]',
+    stepNumberColor: 'text-[#00705a]',
   },
   {
-    icon: ArrowRight,
-    headerBg: 'bg-[#FDEADD]',
-    accentText: 'text-[#E8631A]',
-    accentBorder: 'border-[#F9D7C2]',
-    badgeBg: 'bg-[#E8631A]',
+    icon: Send,
+    headerBg: 'bg-[#F5FFDF]/90',
+    accentText: 'text-[#183132]',
+    accentBorder: 'border-[#E0FFA6]',
+    badgeBg: 'bg-[#183132]',
+    stepNumberColor: 'text-[#183132]',
   },
 ]
 
@@ -145,12 +151,52 @@ export function uid(prefix = 'id'): string {
   return `${prefix}-${Date.now().toString(36)}-${idCounter}`
 }
 
-export function createStandard4Steps(): Step[] {
+/**
+ * Creates 4 pristine, empty steps (for "Composer aujourd'hui" / New meditation).
+ * No pre-filled blocks, totally blank canvas.
+ */
+export function createEmpty4Steps(): Step[] {
   return [
     {
       id: uid('step-pause'),
       title: 'Fais une pause',
-      subtitle: 'Calme et recueillement',
+      subtitle: 'Calme & Recueillement',
+      ...STANDARD_STEP_PALETTES[0],
+      blocks: [],
+    },
+    {
+      id: uid('step-bible'),
+      title: 'Lis la Bible',
+      subtitle: 'Passage des Écritures',
+      ...STANDARD_STEP_PALETTES[1],
+      blocks: [],
+    },
+    {
+      id: uid('step-meditate'),
+      title: 'Médite',
+      subtitle: 'Éclairage & Pont Livre',
+      ...STANDARD_STEP_PALETTES[2],
+      blocks: [],
+    },
+    {
+      id: uid('step-live'),
+      title: 'Vis-le',
+      subtitle: 'Action concrète',
+      ...STANDARD_STEP_PALETTES[3],
+      blocks: [],
+    },
+  ]
+}
+
+/**
+ * Creates filled steps for existing meditations (e.g. from the dashboard).
+ */
+export function createStandard4Steps(title = 'Choix radical', day = 31): Step[] {
+  return [
+    {
+      id: uid('step-pause'),
+      title: 'Fais une pause',
+      subtitle: 'Calme & Recueillement',
       ...STANDARD_STEP_PALETTES[0],
       blocks: [
         {
@@ -169,7 +215,7 @@ export function createStandard4Steps(): Step[] {
     {
       id: uid('step-bible'),
       title: 'Lis la Bible',
-      subtitle: 'Parole de Dieu',
+      subtitle: 'Passage des Écritures',
       ...STANDARD_STEP_PALETTES[1],
       blocks: [
         {
@@ -190,7 +236,7 @@ export function createStandard4Steps(): Step[] {
     {
       id: uid('step-meditate'),
       title: 'Médite',
-      subtitle: 'Réflexion & Pont Livre',
+      subtitle: 'Éclairage & Pont Livre',
       ...STANDARD_STEP_PALETTES[2],
       blocks: [
         {
@@ -202,7 +248,7 @@ export function createStandard4Steps(): Step[] {
         {
           id: uid('block'),
           kind: 'book-bridge',
-          pageNumber: 'Page 248 · Méditation du 31 août',
+          pageNumber: `Page ${day * 8} · Méditation du ${day} août`,
           value:
             'Ouvre maintenant ton guide RDV The Book pour découvrir l’éclairage approfondi du commentaire du jour sur le travail du vigneron.',
         },
@@ -211,7 +257,7 @@ export function createStandard4Steps(): Step[] {
     {
       id: uid('step-live'),
       title: 'Vis-le',
-      subtitle: 'Mise en pratique',
+      subtitle: 'Action concrète',
       ...STANDARD_STEP_PALETTES[3],
       blocks: [
         {
@@ -232,5 +278,5 @@ export function createStandard4Steps(): Step[] {
 }
 
 export function createInitialSteps(): Step[] {
-  return createStandard4Steps()
+  return createEmpty4Steps()
 }

@@ -13,9 +13,6 @@ import {
   Type,
   Bookmark,
   Music,
-  BookOpen,
-  Quote,
-  Sparkles,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { BlockKind } from '@/lib/meditation'
@@ -51,40 +48,45 @@ export function ContentBlock({
   const meta = BLOCK_META[kind] || BLOCK_META.text
   const IconComponent = meta.icon
 
-  // Auto-resize textarea according to content
+  // Auto-resize textarea smoothly according to content
   useEffect(() => {
     const el = textareaRef.current
     if (!el) return
     el.style.height = 'auto'
-    el.style.height = `${Math.max(el.scrollHeight, 44)}px`
+    el.style.height = `${Math.max(el.scrollHeight, 48)}px`
   }, [value])
 
   return (
     <div
       className={cn(
-        'group relative rounded-xl border bg-card p-3 transition-all duration-150',
+        'group relative rounded-2xl border bg-white p-3.5 sm:p-4 transition-all duration-200 shadow-2xs',
         isFocused
-          ? 'border-rdv-green shadow-xs ring-2 ring-rdv-green/15'
-          : 'border-border/80 shadow-2xs hover:border-border hover:shadow-xs',
-        kind === 'book-bridge' && 'border-amber-200/90 bg-amber-50/30',
-        kind === 'bible' && 'border-emerald-200/80 bg-emerald-50/20',
+          ? 'border-[#004D43] shadow-sm ring-2 ring-[#004D43]/15'
+          : 'border-[#d2ebe0] hover:border-[#004D43]/40 hover:shadow-xs',
+        kind === 'book-bridge' && 'border-amber-200 bg-[#FFFDF5]',
+        kind === 'bible' && 'border-[#B8F5D8] bg-[#F7FDF9]',
+        kind === 'audio' && 'border-[#D3D6FF] bg-[#F9F9FF]',
+        kind === 'exercice' && 'border-[#E0FFA6] bg-[#FCFFF5]',
+        kind === 'question' && 'border-[#A2F4D7] bg-[#F4FEFA]',
       )}
     >
       {/* Header of Block: Minimalist badge & controls */}
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
-          <IconComponent className="size-3.5 text-foreground/70" aria-hidden />
-          <span className="text-[11px] font-bold text-foreground/80">{meta.label}</span>
+      <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-[#d2ebe0]/50 pb-2">
+        <div className="flex items-center gap-2 text-xs font-bold text-[#183132]">
+          <IconComponent className="size-4 text-[#004D43]" aria-hidden />
+          <span className="text-[11px] font-extrabold uppercase tracking-wide text-[#183132]/80">
+            {meta.label}
+          </span>
         </div>
 
         {/* Action icons (reorder, delete) */}
-        <div className="flex items-center gap-0.5 opacity-30 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+        <div className="flex items-center gap-1 opacity-40 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
           {onMoveUp && !isFirst && (
             <button
               type="button"
               onClick={onMoveUp}
               title="Monter"
-              className="grid size-5.5 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="grid size-6 place-items-center rounded-lg text-[#4e6b66] hover:bg-[#F4FAF6] hover:text-[#183132]"
             >
               <ChevronUp className="size-3.5" aria-hidden />
             </button>
@@ -95,7 +97,7 @@ export function ContentBlock({
               type="button"
               onClick={onMoveDown}
               title="Descendre"
-              className="grid size-5.5 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="grid size-6 place-items-center rounded-lg text-[#4e6b66] hover:bg-[#F4FAF6] hover:text-[#183132]"
             >
               <ChevronDown className="size-3.5" aria-hidden />
             </button>
@@ -103,7 +105,7 @@ export function ContentBlock({
 
           <span
             title="Glisser pour réorganiser"
-            className="grid size-5.5 cursor-grab place-items-center rounded text-muted-foreground hover:bg-muted active:cursor-grabbing"
+            className="grid size-6 cursor-grab place-items-center rounded-lg text-[#4e6b66] hover:bg-[#F4FAF6] active:cursor-grabbing"
           >
             <GripVertical className="size-3.5" aria-hidden />
           </span>
@@ -112,7 +114,7 @@ export function ContentBlock({
             type="button"
             onClick={onDelete}
             title="Supprimer ce bloc"
-            className="grid size-5.5 place-items-center rounded text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+            className="grid size-6 place-items-center rounded-lg text-[#4e6b66] hover:bg-rose-50 hover:text-rose-600 transition-colors"
           >
             <Trash2 className="size-3.5" aria-hidden />
           </button>
@@ -121,24 +123,24 @@ export function ContentBlock({
 
       {/* Editor Content Area */}
       {kind === 'book-bridge' ? (
-        /* SPECIAL BOOK BRIDGE BLOCK (Bridge to RDV The Book) */
-        <div className="space-y-2 rounded-lg border border-amber-200/80 bg-white p-3 shadow-2xs">
-          <div className="flex items-center justify-between gap-2 border-b border-amber-100 pb-2">
+        /* SPECIAL BOOK BRIDGE BLOCK */
+        <div className="space-y-2.5 rounded-xl border border-amber-200/80 bg-[#FFF8E7]/50 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/60 pb-2">
             <div className="flex items-center gap-1.5 text-xs font-bold text-amber-950">
               <Bookmark className="size-3.5 text-amber-700" />
               <span>Repère Guide Papier :</span>
             </div>
             <input
               type="text"
-              defaultValue={pageNumber}
+              value={pageNumber}
               onChange={(e) => onPageNumberChange?.(e.target.value)}
               placeholder="Ex : Page 248 · Méditation du 31 août"
-              className="h-6.5 rounded-md border border-amber-200 bg-amber-50/50 px-2 text-[11px] font-bold text-amber-950 outline-none focus:border-amber-500 focus:bg-white"
+              className="h-7 rounded-lg border border-amber-200 bg-white px-2.5 text-xs font-bold text-amber-950 outline-none focus:border-amber-500"
             />
           </div>
 
           <div>
-            <label className="block text-[10.5px] font-semibold text-amber-900 mb-1">
+            <label className="block text-[11px] font-semibold text-amber-900 mb-1">
               Amorce / Invitation à lire le commentaire dans le livre :
             </label>
             <textarea
@@ -149,17 +151,17 @@ export function ContentBlock({
               onBlur={() => setIsFocused(false)}
               placeholder={meta.placeholder}
               rows={2}
-              className="w-full resize-none rounded-md border border-amber-200/60 bg-amber-50/30 p-2 text-xs font-medium leading-relaxed text-amber-950 outline-none focus:border-amber-500 focus:bg-white"
+              className="w-full resize-none rounded-xl border border-amber-200/70 bg-white p-2.5 text-xs font-medium leading-relaxed text-amber-950 outline-none focus:border-amber-500"
             />
           </div>
-          <p className="text-[10px] text-amber-700 italic">
+          <p className="text-[10.5px] text-amber-800 italic">
             📖 L&apos;application invite le jeune à ouvrir son guide pour lire le commentaire approfondi des auteurs.
           </p>
         </div>
       ) : kind === 'audio' ? (
         /* AUDIO / SILENCE BLOCK */
-        <div className="rounded-lg border border-rose-200/80 bg-rose-50/30 p-2.5 space-y-1.5">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#D1477A]">
+        <div className="rounded-xl border border-[#D3D6FF] bg-[#F0F1FF]/40 p-3 space-y-1.5">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#5c60d8]">
             <Music className="size-3.5" />
             <span>Silence guidé ou Chant de louange</span>
           </div>
@@ -171,13 +173,13 @@ export function ContentBlock({
             onBlur={() => setIsFocused(false)}
             placeholder={meta.placeholder}
             rows={1}
-            className="w-full resize-none rounded-md border border-rose-100 bg-white p-2 text-xs font-medium text-foreground outline-none focus:border-[#D1477A]"
+            className="w-full resize-none rounded-xl border border-[#D3D6FF]/60 bg-white p-2.5 text-xs font-medium text-[#183132] outline-none focus:border-[#5c60d8]"
           />
         </div>
       ) : kind === 'media' ? (
         <div className="space-y-2">
           {value && value.startsWith('http') ? (
-            <div className="relative overflow-hidden rounded-lg border border-border bg-muted">
+            <div className="relative overflow-hidden rounded-xl border border-[#d2ebe0] bg-[#F4FAF6]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={value}
@@ -189,9 +191,9 @@ export function ContentBlock({
               />
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-background/60 px-3 py-3 text-center">
-              <ImageIcon className="size-4 text-muted-foreground/60 mb-1" />
-              <p className="text-xs font-medium text-muted-foreground">Illustration visuelle 16:9</p>
+            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#d2ebe0] bg-[#F4FAF6] px-3 py-3 text-center">
+              <ImageIcon className="size-5 text-[#4e6b66]/60 mb-1" />
+              <p className="text-xs font-medium text-[#4e6b66]">Illustration visuelle 16:9</p>
             </div>
           )}
 
@@ -202,11 +204,11 @@ export function ContentBlock({
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             placeholder="URL de l'image (ex: https://...)"
-            className="w-full rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-foreground outline-none focus:border-rdv-green"
+            className="w-full rounded-xl border border-[#d2ebe0] bg-white px-3 py-2 text-xs text-[#183132] outline-none focus:border-[#004D43]"
           />
         </div>
       ) : kind === 'bible' ? (
-        <div className="rounded-lg border-l-3 border-emerald-600 bg-emerald-50/40 p-2.5">
+        <div className="rounded-xl border-l-4 border-[#004D43] bg-[#EBFFF5]/40 p-3">
           <textarea
             ref={textareaRef}
             value={value}
@@ -215,11 +217,11 @@ export function ContentBlock({
             onBlur={() => setIsFocused(false)}
             placeholder={meta.placeholder}
             rows={2}
-            className="w-full resize-none bg-transparent font-serif text-[13px] font-semibold italic leading-relaxed text-emerald-950 outline-none placeholder:font-sans placeholder:not-italic placeholder:text-muted-foreground/50"
+            className="w-full resize-none bg-transparent font-serif text-[13.5px] font-semibold italic leading-relaxed text-[#004D43] outline-none placeholder:font-sans placeholder:not-italic placeholder:text-[#4e6b66]/50"
           />
         </div>
       ) : kind === 'question' ? (
-        <div className="rounded-lg border-l-3 border-[#2F74C0] bg-blue-50/30 p-2.5">
+        <div className="rounded-xl border-l-4 border-[#27EAA6] bg-[#E6FCF5]/40 p-3">
           <textarea
             ref={textareaRef}
             value={value}
@@ -228,11 +230,11 @@ export function ContentBlock({
             onBlur={() => setIsFocused(false)}
             placeholder={meta.placeholder}
             rows={2}
-            className="w-full resize-none bg-transparent text-[13px] font-semibold leading-relaxed text-blue-950 outline-none placeholder:font-normal placeholder:text-muted-foreground/50"
+            className="w-full resize-none bg-transparent text-[13px] font-semibold leading-relaxed text-[#00705a] outline-none placeholder:font-normal placeholder:text-[#4e6b66]/50"
           />
         </div>
       ) : kind === 'exercice' ? (
-        <div className="rounded-lg border-l-3 border-[#E8631A] bg-orange-50/30 p-2.5">
+        <div className="rounded-xl border-l-4 border-[#D0FF71] bg-[#F5FFDF]/40 p-3">
           <textarea
             ref={textareaRef}
             value={value}
@@ -241,7 +243,7 @@ export function ContentBlock({
             onBlur={() => setIsFocused(false)}
             placeholder={meta.placeholder}
             rows={2}
-            className="w-full resize-none bg-transparent text-[13px] font-semibold leading-relaxed text-orange-950 outline-none placeholder:font-normal placeholder:text-muted-foreground/50"
+            className="w-full resize-none bg-transparent text-[13px] font-semibold leading-relaxed text-[#183132] outline-none placeholder:font-normal placeholder:text-[#4e6b66]/50"
           />
         </div>
       ) : (
@@ -253,7 +255,7 @@ export function ContentBlock({
           onBlur={() => setIsFocused(false)}
           placeholder={meta.placeholder}
           rows={2}
-          className="w-full resize-none bg-transparent text-[13px] leading-relaxed text-foreground/90 outline-none placeholder:text-muted-foreground/50"
+          className="w-full resize-none bg-transparent text-[13px] leading-relaxed text-[#183132] outline-none placeholder:text-[#4e6b66]/50"
         />
       )}
     </div>

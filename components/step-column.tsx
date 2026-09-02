@@ -27,6 +27,7 @@ interface StepColumnProps {
   accentText: string
   accentBorder: string
   badgeBg: string
+  stepNumberColor: string
   blocks: Block[]
   onTitleChange: (value: string) => void
   onAddBlock: (kind: BlockKind) => void
@@ -46,6 +47,7 @@ export function StepColumn({
   accentText,
   accentBorder,
   badgeBg,
+  stepNumberColor,
   blocks,
   onTitleChange,
   onAddBlock,
@@ -63,7 +65,7 @@ export function StepColumn({
     index === 1
       ? [
           { label: 'Texte', kind: 'text' as BlockKind, icon: Type },
-          { label: 'Audio / Silence', kind: 'audio' as BlockKind, icon: Music },
+          { label: 'Silence / Audio', kind: 'audio' as BlockKind, icon: Music },
         ]
       : index === 2
       ? [
@@ -77,40 +79,44 @@ export function StepColumn({
         ]
       : [
           { label: 'Défi concret', kind: 'exercice' as BlockKind, icon: CheckCircle2 },
-          { label: 'Prière', kind: 'text' as BlockKind, icon: Type },
+          { label: 'Prière / Texte', kind: 'text' as BlockKind, icon: Type },
         ]
 
   return (
-    <div className="flex h-full min-h-[580px] flex-col rounded-2xl border border-border/80 bg-card shadow-xs transition-shadow hover:shadow-sm">
-      {/* Top Header */}
+    <div className="flex h-full min-h-[560px] flex-col rounded-3xl border border-[#d2ebe0] bg-white shadow-xs transition-shadow hover:shadow-md overflow-hidden">
+      {/* Step Header (Airy & Color-Coded) */}
       <div
         className={cn(
-          'flex items-center justify-between border-b px-4 py-3 rounded-t-2xl',
+          'flex items-center justify-between border-b px-5 py-4 transition-colors',
           headerBg,
           accentBorder,
         )}
       >
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex min-w-0 items-center gap-3">
           <span
             className={cn(
-              'grid size-7.5 shrink-0 place-items-center rounded-lg bg-card text-xs font-black shadow-2xs',
-              accentText,
+              'grid size-9 shrink-0 place-items-center rounded-2xl bg-white text-xs font-black shadow-xs',
+              stepNumberColor,
             )}
           >
             0{index}
           </span>
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#4e6b66]">
                 Étape {index}
               </span>
-              {hasContent && (
+              {hasContent ? (
                 <span
                   title="Section remplie"
-                  className="inline-flex items-center gap-0.5 rounded-full bg-card px-1.5 py-0.2 text-[9px] font-bold text-rdv-green shadow-2xs"
+                  className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[9.5px] font-bold text-[#004D43] shadow-2xs border border-[#27EAA6]/40"
                 >
-                  <Check className="size-2.5" />
-                  Prêt
+                  <Check className="size-2.5 text-[#27EAA6]" />
+                  Rempli
+                </span>
+              ) : (
+                <span className="text-[9.5px] font-bold text-[#4e6b66]/60 bg-white/60 px-1.5 py-0.2 rounded">
+                  Vierge
                 </span>
               )}
             </div>
@@ -119,26 +125,40 @@ export function StepColumn({
               onChange={(e) => onTitleChange(e.target.value)}
               aria-label={`Titre de l'étape ${index}`}
               className={cn(
-                'w-full truncate bg-transparent text-sm font-bold leading-tight outline-none focus:underline',
+                'w-full truncate bg-transparent text-sm sm:text-base font-black tracking-tight leading-tight outline-none focus:underline',
                 accentText,
               )}
             />
           </div>
         </div>
 
-        <span className="ml-2 shrink-0 rounded-md bg-card/90 px-2 py-0.5 text-[11px] font-semibold text-muted-foreground shadow-2xs">
+        <span className="ml-2 shrink-0 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-[#4e6b66] shadow-2xs">
           {blocks.length} {blocks.length > 1 ? 'blocs' : 'bloc'}
         </span>
       </div>
 
       {/* Internal Scrollable Content List */}
-      <div className="flex-1 space-y-3 overflow-y-auto p-3.5 max-h-[calc(100vh-240px)] min-h-[320px] scrollbar-thin">
+      <div className="flex-1 space-y-3.5 overflow-y-auto p-4 sm:p-5 max-h-[calc(100vh-280px)] min-h-[340px] scrollbar-thin">
         {blocks.length === 0 ? (
-          <div className="flex h-44 flex-col items-center justify-center rounded-xl border border-dashed border-border/80 p-4 text-center">
-            <p className="text-xs font-semibold text-muted-foreground">Aucun bloc rédigé</p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground/70">
-              Ajoutez du contenu ci-dessous.
-            </p>
+          /* CLEAN AIRY EMPTY STATE */
+          <div className="flex h-56 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#d2ebe0] bg-[#F4FAF6]/40 p-6 text-center space-y-3">
+            <div className="grid size-10 place-items-center rounded-2xl bg-white border border-[#d2ebe0] text-[#004D43] shadow-2xs">
+              <Icon className="size-5 text-[#004D43]" />
+            </div>
+            <div>
+              <p className="text-xs font-bold text-[#183132]">Étape vierge</p>
+              <p className="mt-0.5 text-[11px] text-[#4e6b66]">
+                Commencez à composer cette étape ci-dessous.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onAddBlock(contextualButtons[0]?.kind || 'text')}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#d2ebe0] px-3 py-1.5 text-xs font-bold text-[#004D43] shadow-2xs hover:bg-[#EBFFF5] hover:border-[#004D43]/30 transition-all"
+            >
+              <Plus className="size-3.5 text-[#004D43]" />
+              <span>Ajouter un bloc</span>
+            </button>
           </div>
         ) : (
           blocks.map((block, idx) => (
@@ -160,17 +180,17 @@ export function StepColumn({
       </div>
 
       {/* Bottom "+ Ajouter" Quick Row */}
-      <div className="mt-auto border-t border-border/70 bg-card p-3 rounded-b-2xl">
-        <div className="flex items-center gap-1.5">
+      <div className="mt-auto border-t border-[#d2ebe0] bg-[#F4FAF6]/60 p-3 sm:p-4">
+        <div className="flex items-center gap-2">
           {contextualButtons.map(({ label, kind, icon: BtnIcon }) => (
             <button
               key={kind}
               type="button"
               onClick={() => onAddBlock(kind)}
               title={`Ajouter ${label}`}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-border/80 bg-background px-2.5 py-2 text-xs font-semibold text-foreground transition-colors hover:border-rdv-green/40 hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3 py-2 text-xs font-bold text-[#183132] transition-colors hover:border-[#004D43]/40 hover:bg-[#EBFFF5] hover:text-[#004D43] shadow-2xs"
             >
-              <BtnIcon className="size-3.5 text-muted-foreground" aria-hidden />
+              <BtnIcon className="size-3.5 text-[#4e6b66]" aria-hidden />
               <span className="truncate">{label}</span>
             </button>
           ))}
@@ -182,47 +202,25 @@ export function StepColumn({
               onClick={() => setShowExtraKinds((prev) => !prev)}
               title="Autres types de blocs"
               className={cn(
-                'grid size-8.5 place-items-center rounded-xl border border-border/80 bg-background text-muted-foreground transition-colors hover:border-rdv-green hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs',
-                showExtraKinds && 'border-rdv-green bg-rdv-green-soft text-rdv-green',
+                'grid size-9 place-items-center rounded-2xl border border-[#d2ebe0] bg-white text-[#4e6b66] transition-colors hover:border-[#004D43] hover:bg-[#EBFFF5] hover:text-[#004D43] shadow-2xs',
+                showExtraKinds && 'border-[#004D43] bg-[#EBFFF5] text-[#004D43]',
               )}
             >
               <MoreHorizontal className="size-4" aria-hidden />
             </button>
 
             {showExtraKinds && (
-              <div className="absolute bottom-full right-0 z-20 mb-2 w-48 rounded-2xl border border-border bg-popover p-1.5 shadow-xl">
+              <div className="absolute bottom-full right-0 z-30 mb-2 w-52 rounded-2xl border border-[#d2ebe0] bg-white p-2 shadow-xl animate-in zoom-in-95">
                 <button
                   type="button"
                   onClick={() => {
                     onAddBlock('text')
                     setShowExtraKinds(false)
                   }}
-                  className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-foreground hover:bg-muted"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-[#183132] hover:bg-[#F4FAF6]"
                 >
-                  <Type className="size-4" />
+                  <Type className="size-4 text-[#004D43]" />
                   <span>Texte standard</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onAddBlock('book-bridge')
-                    setShowExtraKinds(false)
-                  }}
-                  className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-amber-950 hover:bg-amber-50"
-                >
-                  <Bookmark className="size-4 text-amber-700" />
-                  <span>Passerelle Livre RDV</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onAddBlock('audio')
-                    setShowExtraKinds(false)
-                  }}
-                  className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-[#D1477A] hover:bg-rose-50"
-                >
-                  <Music className="size-4" />
-                  <span>Audio / Silence</span>
                 </button>
                 <button
                   type="button"
@@ -230,9 +228,9 @@ export function StepColumn({
                     onAddBlock('bible')
                     setShowExtraKinds(false)
                   }}
-                  className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-emerald-900 hover:bg-emerald-50"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-[#004D43] hover:bg-[#EBFFF5]"
                 >
-                  <BookText className="size-4 text-emerald-600" />
+                  <BookText className="size-4 text-[#004D43]" />
                   <span>Passage biblique</span>
                 </button>
                 <button
@@ -241,9 +239,9 @@ export function StepColumn({
                     onAddBlock('question')
                     setShowExtraKinds(false)
                   }}
-                  className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-blue-900 hover:bg-blue-50"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-[#00705a] hover:bg-[#E6FCF5]"
                 >
-                  <HelpCircle className="size-4 text-blue-600" />
+                  <HelpCircle className="size-4 text-[#27EAA6]" />
                   <span>Question Journal</span>
                 </button>
                 <button
@@ -252,10 +250,32 @@ export function StepColumn({
                     onAddBlock('exercice')
                     setShowExtraKinds(false)
                   }}
-                  className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-orange-950 hover:bg-orange-50"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-[#183132] hover:bg-[#F5FFDF]"
                 >
-                  <CheckCircle2 className="size-4 text-orange-600" />
+                  <CheckCircle2 className="size-4 text-[#004D43]" />
                   <span>Défi concret (Vis-le)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onAddBlock('book-bridge')
+                    setShowExtraKinds(false)
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-[#B45309] hover:bg-[#FFF8E7]"
+                >
+                  <Bookmark className="size-4 text-amber-600" />
+                  <span>Passerelle Livre RDV</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onAddBlock('audio')
+                    setShowExtraKinds(false)
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-[#5c60d8] hover:bg-[#F0F1FF]"
+                >
+                  <Music className="size-4 text-[#8F93FF]" />
+                  <span>Silence / Prière</span>
                 </button>
                 <button
                   type="button"
@@ -263,10 +283,10 @@ export function StepColumn({
                     onAddBlock('media')
                     setShowExtraKinds(false)
                   }}
-                  className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-purple-900 hover:bg-purple-50"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-[#4e6b66] hover:bg-[#F4FAF6]"
                 >
-                  <ImageIcon className="size-4 text-purple-600" />
-                  <span>Image 16:9</span>
+                  <ImageIcon className="size-4" />
+                  <span>Illustration visuelle</span>
                 </button>
               </div>
             )}

@@ -10,11 +10,15 @@ import {
   CheckCircle2,
   X,
   BookOpen,
-  BookText,
+  Sparkles,
+  ArrowRight,
+  ShieldCheck,
+  Calendar as CalendarIcon,
 } from 'lucide-react'
 import { EditorTopBand } from '@/components/editor-top-band'
 import { StepColumn } from '@/components/step-column'
 import {
+  createEmpty4Steps,
   createStandard4Steps,
   uid,
   type Step,
@@ -27,14 +31,18 @@ function EditorContent() {
   const initialTitleParam = searchParams.get('title')
   const isNewParam = searchParams.get('new') === 'true'
   const initialDayParam = searchParams.get('day')
+  const initialMonthParam = searchParams.get('month')
+
+  // If new=true, everything is completely blank (Vierge)
+  const isBlankMode = isNewParam || !initialTitleParam
 
   const [title, setTitle] = useState(() => {
-    if (isNewParam) return ''
-    return initialTitleParam || 'Choix radical'
+    if (isBlankMode) return ''
+    return initialTitleParam || ''
   })
 
   const [teaser, setTeaser] = useState(() => {
-    if (isNewParam) return ''
+    if (isBlankMode) return ''
     return 'Quel est le choix le plus radical que tu aies fait récemment ? Suivre Jésus, c’est parfois tout laisser…'
   })
 
@@ -45,10 +53,22 @@ function EditorContent() {
     return 31
   })
 
-  const [selectedMonth, setSelectedMonth] = useState('Août')
+  const [selectedMonth, setSelectedMonth] = useState(() => {
+    if (initialMonthParam) return initialMonthParam
+    return 'Août'
+  })
+
   const [selectedYear, setSelectedYear] = useState(2026)
   const [featuredImage, setFeaturedImage] = useState('/meditation-featured.png')
-  const [steps, setSteps] = useState<Step[]>(() => createStandard4Steps())
+
+  // Pristine empty steps if blank mode, filled steps if editing existing
+  const [steps, setSteps] = useState<Step[]>(() => {
+    if (isBlankMode) {
+      return createEmpty4Steps()
+    }
+    return createStandard4Steps(initialTitleParam, Number(initialDayParam) || 31)
+  })
+
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [showImageModal, setShowImageModal] = useState(false)
   const [showBibleImportModal, setShowBibleImportModal] = useState(false)
@@ -135,8 +155,8 @@ function EditorContent() {
   }
 
   function handleMoveBlockDown(stepId: string, blockIndex: number) {
+    if (blockIndex >= s.blocks.length - 1) return s
     updateStep(stepId, (s) => {
-      if (blockIndex >= s.blocks.length - 1) return s
       const newBlocks = [...s.blocks]
       const temp = newBlocks[blockIndex]
       newBlocks[blockIndex] = newBlocks[blockIndex + 1]
@@ -165,13 +185,13 @@ function EditorContent() {
     }
   }
 
-  function handleDuplicateLayout() {
-    setSteps(createStandard4Steps())
-    showToast('Mise en page réinitialisée au modèle standard 4 étapes !')
+  function handleResetToEmpty() {
+    setSteps(createEmpty4Steps())
+    showToast('Toutes les étapes ont été remises à zéro (mode vierge).')
   }
 
   function handleSave() {
-    showToast(`Méditation « ${title || 'Sans titre'} » enregistrée avec succès.`)
+    showToast(`Méditation « ${title || 'Sans titre'} » enregistrée en brouillon.`)
   }
 
   function handleSaveAndClose() {
@@ -182,7 +202,7 @@ function EditorContent() {
   }
 
   function handlePublish() {
-    showToast(`🎉 Méditation « ${title || 'Sans titre'} » publiée pour le ${publishDate} !`)
+    showToast(`🎉 Méditation « ${title || 'Sans titre'} » publiée avec succès pour le ${publishDate} !`)
   }
 
   function handleDateChange(day: number, month: string, year: number) {
@@ -193,11 +213,11 @@ function EditorContent() {
   }
 
   return (
-    <div className="min-h-dvh bg-background text-foreground flex flex-col">
-      {/* Toast Feedback */}
+    <div className="min-h-dvh bg-[#F4FAF6] text-[#183132] flex flex-col selection:bg-[#D0FF71] selection:text-[#004D43]">
+      {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-rdv-green/40 bg-card px-5 py-3.5 text-xs font-semibold text-foreground shadow-2xl animate-in fade-in slide-in-from-bottom-3">
-          <CheckCircle2 className="size-4.5 text-rdv-green" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#27EAA6]/50 bg-white px-5 py-3.5 text-xs font-bold text-[#183132] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
+          <CheckCircle2 className="size-4.5 text-[#004D43]" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -205,19 +225,19 @@ function EditorContent() {
       {/* Featured Image Modal */}
       {showImageModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95">
+          <div className="w-full max-w-md rounded-3xl border border-[#d2ebe0] bg-white p-6 shadow-2xl animate-in zoom-in-95">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-base font-bold text-foreground">Image à la une</h3>
+              <h3 className="text-base font-bold text-[#183132]">Visuel à la une</h3>
               <button
                 type="button"
                 onClick={() => setShowImageModal(false)}
-                className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
               >
                 <X className="size-4" />
               </button>
             </div>
 
-            <div className="relative mb-4 overflow-hidden rounded-xl border border-border bg-muted">
+            <div className="relative mb-4 overflow-hidden rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]">
               <Image
                 src={featuredImage || '/meditation-featured.png'}
                 alt="Aperçu image à la une"
@@ -228,20 +248,20 @@ function EditorContent() {
             </div>
 
             <div className="space-y-3">
-              <label className="block text-xs font-semibold text-muted-foreground">
-                URL de l&apos;image ou sélection
+              <label className="block text-xs font-bold text-[#183132]">
+                URL de l&apos;image
               </label>
               <input
                 type="text"
                 value={featuredImage}
                 onChange={(e) => setFeaturedImage(e.target.value)}
                 placeholder="https://..."
-                className="h-10 w-full rounded-xl border border-border bg-background px-3 text-xs text-foreground outline-none focus:border-rdv-green focus:ring-2 focus:ring-rdv-green/20"
+                className="h-11 w-full rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] px-3.5 text-xs text-[#183132] outline-none focus:border-[#004D43] focus:bg-white"
               />
               <button
                 type="button"
                 onClick={() => setShowImageModal(false)}
-                className="h-10 w-full rounded-xl bg-rdv-green text-xs font-bold text-white shadow-xs hover:bg-rdv-green/90"
+                className="h-11 w-full rounded-2xl bg-[#004D43] text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132]"
               >
                 Valider l&apos;image
               </button>
@@ -253,27 +273,27 @@ function EditorContent() {
       {/* Bible Import Modal */}
       {showBibleImportModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95">
-            <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
-              <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-lg bg-rdv-green-soft text-rdv-green">
-                  <BookOpen className="size-4" />
+          <div className="w-full max-w-lg rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
+            <div className="mb-4 flex items-center justify-between border-b border-[#d2ebe0] pb-3">
+              <div className="flex items-center gap-2.5">
+                <span className="grid size-9 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43]">
+                  <BookOpen className="size-4.5" />
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-foreground">Importer depuis Bibles</h3>
-                  <p className="text-[11px] text-muted-foreground">Sélectionnez un passage clé pour l&apos;étape 2</p>
+                  <h3 className="text-base font-bold text-[#183132]">Importer depuis les Bibles</h3>
+                  <p className="text-[11px] text-[#4e6b66]">Sélectionnez un passage biblique pour l&apos;étape 2</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowBibleImportModal(false)}
-                className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
               >
                 <X className="size-4" />
               </button>
             </div>
 
-            <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+            <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
               {[
                 {
                   ref: 'Jean 15:1-8 (Segond 21)',
@@ -295,17 +315,17 @@ function EditorContent() {
                 <div
                   key={i}
                   onClick={() => handleImportBiblePassage(p.ref, p.text)}
-                  className="rounded-xl border border-border bg-background p-3 hover:border-rdv-green hover:bg-rdv-green-soft/40 transition-colors cursor-pointer space-y-1 group"
+                  className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]/60 p-3.5 hover:border-[#004D43] hover:bg-[#EBFFF5] transition-all cursor-pointer space-y-1.5 group"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-foreground group-hover:text-rdv-green">
+                    <span className="text-xs font-bold text-[#183132] group-hover:text-[#004D43]">
                       {p.ref}
                     </span>
-                    <span className="text-[10px] font-bold text-rdv-green bg-card px-2 py-0.5 rounded shadow-2xs">
+                    <span className="text-[10px] font-bold text-[#004D43] bg-white px-2 py-0.5 rounded-md border border-[#27EAA6]/30 shadow-2xs">
                       Insérer +
                     </span>
                   </div>
-                  <p className="text-[11px] text-muted-foreground line-clamp-2 italic font-serif">
+                  <p className="text-xs text-[#4e6b66] line-clamp-2 italic font-serif">
                     « {p.text} »
                   </p>
                 </div>
@@ -315,76 +335,68 @@ function EditorContent() {
         </div>
       )}
 
-      {/* CLEAN TOP BAR */}
-      <header className="sticky top-0 z-30 border-b border-border/80 bg-background/95 backdrop-blur-md shadow-2xs">
-        <div className="w-full px-4 py-2.5 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Left: Back + Brand Title */}
-            <div className="flex items-center gap-3">
-              <Link
-                href="/dashboard"
-                aria-label="Retour aux méditations"
-                className="grid size-8.5 place-items-center rounded-xl border border-border/80 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                <ChevronLeft className="size-4.5" aria-hidden />
-              </Link>
+      {/* TOP NAVIGATION BAR (Spacious, Minimalist, Elegant) */}
+      <header className="sticky top-0 z-40 border-b border-[#d2ebe0] bg-[#F4FAF6]/90 px-4 py-3 sm:px-6 lg:px-8 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-4">
+          {/* Left: Back Link & Breadcrumb */}
+          <div className="flex items-center gap-3">
+            <Link
+              href="/dashboard"
+              aria-label="Retour au tableau de bord"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3 py-1.5 text-xs font-bold text-[#183132] shadow-2xs hover:bg-[#EBFFF5] hover:border-[#004D43]/30 transition-all"
+            >
+              <ChevronLeft className="size-4 text-[#004D43]" />
+              <span>Tableau de bord</span>
+            </Link>
 
-              <div className="flex items-center gap-2.5">
-                <span className="grid size-7.5 place-items-center rounded-xl bg-rdv-green text-xs font-black text-white shadow-xs">
-                  R
-                </span>
-                <div className="leading-none">
-                  <p className="text-xs font-bold text-foreground">RDV The App</p>
-                  <p className="text-[10px] text-muted-foreground font-medium">Éditeur de méditation</p>
-                </div>
-              </div>
+            <span className="text-xs text-[#4e6b66] hidden sm:inline">/</span>
+            <span className="text-xs font-bold text-[#183132] hidden sm:inline">
+              {isBlankMode ? 'Nouvelle composition (Vierge)' : `Édition · ${title || 'Méditation'}`}
+            </span>
+          </div>
+
+          {/* Center: Progress & Status Pill */}
+          <div className="flex items-center gap-3 rounded-full border border-[#d2ebe0] bg-white px-4 py-1.5 shadow-2xs">
+            <span className="text-xs font-bold text-[#183132]">
+              {completedSectionsCount} / {totalSectionsCount} étapes rédigées
+            </span>
+            <div className="h-2 w-20 overflow-hidden rounded-full bg-[#F4FAF6]">
+              <div
+                className="h-full bg-gradient-to-r from-[#27EAA6] to-[#004D43] transition-all duration-300 rounded-full"
+                style={{ width: `${progressPercent}%` }}
+              />
             </div>
+            <span className="text-xs font-black text-[#004D43]">
+              {progressPercent}%
+            </span>
+          </div>
 
-            {/* Center: Progress Pill */}
-            <div className="flex items-center gap-2.5 rounded-full border border-border/80 bg-card px-4 py-1.5 shadow-2xs">
-              <span className="text-[11px] font-bold text-foreground">
-                {completedSectionsCount} / {totalSectionsCount} étapes rédigées
-              </span>
-              <div className="h-2 w-24 overflow-hidden rounded-full bg-muted">
-                <div
-                  className="h-full bg-rdv-green transition-all duration-300 rounded-full"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-              <span className="text-[10.5px] font-extrabold text-rdv-green">
-                ({progressPercent}%)
-              </span>
-            </div>
+          {/* Right: Quick Tools */}
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setShowBibleImportModal(true)}
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3 py-1.5 text-xs font-bold text-[#183132] hover:bg-[#EBFFF5] transition-colors shadow-2xs"
+            >
+              <BookOpen className="size-3.5 text-[#004D43]" />
+              <span className="hidden md:inline">Bibles</span>
+            </button>
 
-            {/* Right: Actions */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setShowBibleImportModal(true)}
-                title="Importer un passage depuis Bibles"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 py-1.5 text-xs font-bold text-foreground transition-colors hover:border-rdv-green hover:bg-rdv-green-soft hover:text-rdv-green shadow-2xs"
-              >
-                <BookOpen className="size-3.5 text-rdv-green" />
-                <span>Bibles</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleDuplicateLayout}
-                title="Réinitialiser au modèle standard 4 étapes"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground shadow-2xs"
-              >
-                <Copy className="size-3.5" />
-                <span className="hidden md:inline">Gabarit</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={handleResetToEmpty}
+              title="Vider toutes les étapes pour repartir de zéro"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3 py-1.5 text-xs font-semibold text-[#4e6b66] hover:bg-rose-50 hover:text-rose-600 transition-colors shadow-2xs"
+            >
+              <span>Vider</span>
+            </button>
           </div>
         </div>
       </header>
 
-      {/* MAIN BODY CONTENT */}
-      <main className="w-full flex-1 px-4 py-5 sm:px-6 lg:px-8 space-y-6">
-        {/* ZONE 1 — TOP BAND (Full width, horizontal row with 3 balanced areas) */}
+      {/* MAIN BODY CONTENT (Airy, Spacious, Breath of Fresh Air) */}
+      <main className="mx-auto w-full max-w-[1560px] flex-1 px-4 py-6 sm:px-6 lg:px-8 space-y-8">
+        {/* ZONE 1 — AIRY TOP COMPOSITION CARD */}
         <EditorTopBand
           title={title}
           teaser={teaser}
@@ -404,18 +416,26 @@ function EditorContent() {
           onPublish={handlePublish}
         />
 
-        {/* ZONE 2 — THE 4 STEP COLUMNS (Full width, 4 equal columns spanning 100%) */}
-        <div>
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-bold text-foreground">
-              Les 4 étapes de la méditation quotidienne
-            </h2>
-            <span className="text-xs text-muted-foreground">
-              Gabarit interactif 4 étapes · Passerelle active vers le livre papier
-            </span>
+        {/* ZONE 2 — THE 4 STEP WORKSPACE (Generous spacing, Chiron Color coding) */}
+        <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#d2ebe0] pb-3">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#183132]">
+                Les 4 Étapes de la Méditation Quotidienne
+              </h2>
+              <p className="text-xs text-[#4e6b66] font-medium mt-0.5">
+                Chaque étape guide le jeune pas à pas, de la prière initiale au défi pratique du jour.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2 text-xs text-[#4e6b66]">
+              <span className="size-2 rounded-full bg-[#27EAA6]" />
+              <span>Format standardisé Ligue pour la Lecture de la Bible</span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2 xl:grid-cols-4 items-stretch w-full">
+          {/* 4 Step Columns Grid */}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4 items-stretch w-full">
             {steps.map((step, i) => (
               <StepColumn
                 key={step.id}
@@ -427,6 +447,7 @@ function EditorContent() {
                 accentText={step.accentText}
                 accentBorder={step.accentBorder}
                 badgeBg={step.badgeBg}
+                stepNumberColor={step.stepNumberColor}
                 blocks={step.blocks}
                 onTitleChange={(val) =>
                   updateStep(step.id, (s) => ({ ...s, title: val }))
@@ -454,7 +475,7 @@ export default function Page() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-dvh flex items-center justify-center bg-background text-sm font-semibold text-muted-foreground">
+        <div className="min-h-dvh flex items-center justify-center bg-[#F4FAF6] text-sm font-semibold text-[#4e6b66]">
           Chargement de l&apos;éditeur…
         </div>
       }
