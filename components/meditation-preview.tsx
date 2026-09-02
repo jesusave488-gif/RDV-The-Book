@@ -203,7 +203,7 @@ export function MeditationPreview({
                                   <BookOpen className="size-3" />
                                   <span>Texte biblique</span>
                                 </div>
-                                <p className="text-xs font-medium italic leading-relaxed text-foreground">
+                                <p className="text-xs font-medium not-italic font-sans leading-relaxed text-[#183132]">
                                   {block.value}
                                 </p>
                               </div>

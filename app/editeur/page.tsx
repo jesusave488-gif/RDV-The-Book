@@ -325,7 +325,7 @@ function EditorContent() {
                       Insérer +
                     </span>
                   </div>
-                  <p className="text-xs text-[#4e6b66] line-clamp-2 italic font-serif">
+                  <p className="text-xs text-[#4e6b66] line-clamp-2 not-italic font-sans leading-relaxed">
                     « {p.text} »
                   </p>
                 </div>

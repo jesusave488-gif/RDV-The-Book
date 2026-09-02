@@ -208,7 +208,7 @@ export function ContentBlock({
           />
         </div>
       ) : kind === 'bible' ? (
-        <div className="rounded-xl border-l-4 border-[#004D43] bg-[#EBFFF5]/40 p-3">
+        <div className="rounded-xl border-l-4 border-[#004D43] bg-[#EBFFF5]/40 p-3.5">
           <textarea
             ref={textareaRef}
             value={value}
@@ -217,7 +217,7 @@ export function ContentBlock({
             onBlur={() => setIsFocused(false)}
             placeholder={meta.placeholder}
             rows={2}
-            className="w-full resize-none bg-transparent font-serif text-[13.5px] font-semibold italic leading-relaxed text-[#004D43] outline-none placeholder:font-sans placeholder:not-italic placeholder:text-[#4e6b66]/50"
+            className="w-full resize-none bg-transparent font-sans text-sm font-medium not-italic leading-relaxed text-[#004D43] outline-none placeholder:text-[#4e6b66]/50"
           />
         </div>
       ) : kind === 'question' ? (
