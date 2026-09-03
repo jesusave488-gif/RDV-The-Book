@@ -115,6 +115,15 @@ const sampleThemes: Record<string, string[]> = {
   ],
 }
 
+const SAMPLE_AUTHORS = [
+  { name: 'Pasteur Marc K.', country: 'CI', flag: '🇨🇮' },
+  { name: 'Dr. Estelle N.', country: 'CM', flag: '🇨🇲' },
+  { name: 'Pasteur David T.', country: 'TG', flag: '🇹🇬' },
+  { name: 'Chantal B.', country: 'BJ', flag: '🇧🇯' },
+  { name: 'Frère Samuel M.', country: 'CD', flag: '🇨🇩' },
+  { name: 'Pasteur Emmanuel D.', country: 'SN', flag: '🇸🇳' },
+]
+
 function generateMonthMeditations(monthId: string, monthName: string, daysCount: number): Meditation[] {
   const titles = sampleThemes[monthId] || [
     'Lumière et vérité',
@@ -133,23 +142,38 @@ function generateMonthMeditations(monthId: string, monthName: string, daysCount:
   for (let i = 0; i < Math.min(daysCount, 16); i++) {
     const dayNum = daysCount - i
     const title = titles[i % titles.length] || `Méditation du jour ${dayNum}`
-    const isDraft = i % 4 === 0 && monthId !== 'janvier' && monthId !== 'juillet'
+    const author = SAMPLE_AUTHORS[i % SAMPLE_AUTHORS.length]
+
+    // Cycle through realistic editorial statuses
+    let status: 'Publié' | 'Brouillon' | 'En relecture' | 'Validé' = 'Publié'
+    if (monthId !== 'janvier' && monthId !== 'juillet') {
+      if (i % 5 === 0) status = 'Brouillon'
+      else if (i % 5 === 1) status = 'En relecture'
+      else if (i % 5 === 2) status = 'Validé'
+    }
+
     results.push({
       day: String(dayNum),
       month: monthShort,
       title,
-      status: isDraft ? 'Brouillon' : 'Publié',
+      status,
       thumb: thumbs[i % thumbs.length],
+      authorName: author.name,
+      countryCode: author.country,
+      countryFlag: author.flag,
     })
   }
   return results
 }
 
-export type StatusFilter = 'all' | 'published' | 'draft'
+import { PANAFRICAN_COUNTRIES } from '@/lib/editorial'
+
+export type StatusFilter = 'all' | 'published' | 'review' | 'validated' | 'draft'
 export type ViewMode = 'grid' | 'calendar'
 
 export default function DashboardPage() {
   const [selectedMonthId, setSelectedMonthId] = useState<string>('aout') // Default current month
+  const [selectedCountryFilter, setSelectedCountryFilter] = useState<string>('ALL')
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [viewMode, setViewMode] = useState<ViewMode>('grid')
@@ -185,16 +209,29 @@ export default function DashboardPage() {
     return generateMonthMeditations(currentMonth.id, currentMonth.name, currentMonth.days)
   }, [currentMonth])
 
-  // Filter for search & status
+  // Filter for search, status & country
   const filteredMeditations = useMemo(() => {
     return monthMeditations.filter((m) => {
+      // Country Filter
+      if (selectedCountryFilter !== 'ALL' && m.countryCode !== selectedCountryFilter) {
+        return false
+      }
+
+      // Status Filter
       if (statusFilter === 'published' && m.status !== 'Publié') return false
+      if (statusFilter === 'validated' && m.status !== 'Validé') return false
+      if (statusFilter === 'review' && m.status !== 'En relecture') return false
       if (statusFilter === 'draft' && m.status !== 'Brouillon') return false
+
       const q = search.toLowerCase().trim()
       if (!q) return true
-      return m.title.toLowerCase().includes(q) || m.day.includes(q)
+      return (
+        m.title.toLowerCase().includes(q) ||
+        m.day.includes(q) ||
+        (m.authorName && m.authorName.toLowerCase().includes(q))
+      )
     })
-  }, [monthMeditations, search, statusFilter])
+  }, [monthMeditations, search, statusFilter, selectedCountryFilter])
 
   // Annual Totals
   const totalPublished = 280
@@ -385,19 +422,38 @@ export default function DashboardPage() {
 
             {/* Right controls */}
             <div className="flex flex-wrap items-center gap-3">
+              {/* Country Selection Pill */}
+              <div className="flex items-center gap-2 rounded-2xl border border-[#d2ebe0] bg-white px-3 py-1.5 shadow-2xs">
+                <Globe2 className="size-3.5 text-[#004D43]" />
+                <span className="text-[11px] font-bold text-[#4e6b66] hidden sm:inline">Pays :</span>
+                <select
+                  value={selectedCountryFilter}
+                  onChange={(e) => setSelectedCountryFilter(e.target.value)}
+                  className="text-xs font-bold text-[#183132] bg-transparent focus:outline-none cursor-pointer"
+                >
+                  {PANAFRICAN_COUNTRIES.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.flag} {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               {/* Status Filter Tabs */}
-              <div className="flex items-center rounded-2xl border border-[#d2ebe0] bg-white p-1 shadow-2xs">
+              <div className="flex items-center rounded-2xl border border-[#d2ebe0] bg-white p-1 shadow-2xs overflow-x-auto">
                 {[
-                  { id: 'all', label: `Toutes (${currentMonth.days})` },
-                  { id: 'published', label: `Publiées (${currentMonth.published})` },
-                  { id: 'draft', label: `Brouillons (${currentMonth.drafts})` },
+                  { id: 'all', label: `Toutes` },
+                  { id: 'published', label: `Publiées` },
+                  { id: 'validated', label: `Validées` },
+                  { id: 'review', label: `En relecture` },
+                  { id: 'draft', label: `Brouillons` },
                 ].map((f) => (
                   <button
                     key={f.id}
                     type="button"
                     onClick={() => setStatusFilter(f.id as StatusFilter)}
                     className={cn(
-                      'rounded-xl px-3 sm:px-4 py-1.5 text-xs font-bold transition-all',
+                      'rounded-xl px-2.5 sm:px-3 py-1 text-xs font-bold transition-all shrink-0',
                       statusFilter === f.id
                         ? 'bg-[#004D43] text-[#D0FF71] shadow-2xs'
                         : 'text-[#4e6b66] hover:text-[#183132]',

@@ -8,15 +8,20 @@ export type Meditation = {
   day: string
   month: string
   title: string
-  status: 'Publié' | 'Brouillon'
+  status: 'Publié' | 'Brouillon' | 'En relecture' | 'Validé'
   thumb: string
+  authorName?: string
+  countryCode?: string
+  countryFlag?: string
 }
 
 export function MeditationCard({ meditation }: { meditation: Meditation }) {
-  const { day, month, title, status, thumb } = meditation
+  const { day, month, title, status, thumb, authorName, countryCode, countryFlag } = meditation
   const published = status === 'Publié'
+  const inReview = status === 'En relecture'
+  const validated = status === 'Validé'
 
-  const editorUrl = `/editeur?title=${encodeURIComponent(title)}&day=${encodeURIComponent(day)}&month=${encodeURIComponent(month)}&status=${encodeURIComponent(status)}`
+  const editorUrl = `/editeur?title=${encodeURIComponent(title)}&day=${encodeURIComponent(day)}&month=${encodeURIComponent(month)}&status=${encodeURIComponent(status)}${authorName ? `&author=${encodeURIComponent(authorName)}` : ''}${countryCode ? `&country=${encodeURIComponent(countryCode)}` : ''}`
 
   return (
     <article className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#d2ebe0] bg-white shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:border-[#004D43]/40 hover:shadow-md">
@@ -37,8 +42,9 @@ export function MeditationCard({ meditation }: { meditation: Meditation }) {
           className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
         {/* Date pill (Chiron Mint & Pine) */}
-        <span className="absolute left-3 top-3 rounded-full bg-[#EBFFF5]/95 px-3 py-1 text-[11px] font-extrabold text-[#004D43] backdrop-blur-xs border border-[#27EAA6]/30 shadow-2xs">
-          {day} {month}
+        <span className="absolute left-3 top-3 rounded-full bg-[#EBFFF5]/95 px-3 py-1 text-[11px] font-extrabold text-[#004D43] backdrop-blur-xs border border-[#27EAA6]/30 shadow-2xs flex items-center gap-1.5">
+          {countryFlag && <span aria-hidden>{countryFlag}</span>}
+          <span>{day} {month}</span>
         </span>
 
         {/* Hover Quick Action Buttons */}
@@ -66,13 +72,17 @@ export function MeditationCard({ meditation }: { meditation: Meditation }) {
       <div className="flex flex-col justify-between flex-1 p-4 sm:p-5">
         <div className="space-y-2">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="text-sm sm:text-base font-bold leading-snug text-[#183132] group-hover:text-[#004D43] transition-colors">
+            <h3 className="text-sm sm:text-base font-bold leading-snug text-[#183132] group-hover:text-[#004D43] transition-colors line-clamp-1">
               {title}
             </h3>
             <span
               className={
                 published
                   ? 'mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#EBFFF5] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#004D43] border border-[#27EAA6]/30'
+                  : validated
+                  ? 'mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#E6FCF5] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#00705a] border border-[#27EAA6]/40'
+                  : inReview
+                  ? 'mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#F0F1FF] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#5c60d8] border border-[#8F93FF]/40'
                   : 'mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FFF8E7] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#B45309] border border-amber-200'
               }
             >
@@ -80,6 +90,10 @@ export function MeditationCard({ meditation }: { meditation: Meditation }) {
                 className={
                   published
                     ? 'size-1.5 rounded-full bg-[#27EAA6] animate-pulse'
+                    : validated
+                    ? 'size-1.5 rounded-full bg-[#00705a]'
+                    : inReview
+                    ? 'size-1.5 rounded-full bg-[#8F93FF]'
                     : 'size-1.5 rounded-full bg-amber-500'
                 }
                 aria-hidden
@@ -88,14 +102,18 @@ export function MeditationCard({ meditation }: { meditation: Meditation }) {
             </span>
           </div>
 
-          <p className="text-xs text-[#4e6b66] line-clamp-1 font-normal">
-            Méditation 4 étapes · Version Segond 21
+          <p className="text-xs text-[#4e6b66] line-clamp-1 font-medium flex items-center gap-1.5">
+            <span>✍️ {authorName || 'Pasteur Marc K.'}</span>
+            <span>·</span>
+            <span>Segond 21</span>
           </p>
         </div>
 
         {/* Footer info */}
         <div className="mt-4 pt-3 border-t border-[#d2ebe0]/70 flex items-center justify-between text-[11px] text-[#4e6b66] font-medium">
-          <span>Prêt pour 14 pays</span>
+          <span className="flex items-center gap-1">
+            <span>Diffusion 14 pays</span>
+          </span>
           <span className="flex items-center gap-1 font-bold text-[#004D43] group-hover:underline">
             <span>Éditer</span>
             <ArrowUpRight className="size-3" />
