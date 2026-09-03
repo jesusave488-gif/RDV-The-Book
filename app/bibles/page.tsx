@@ -442,20 +442,20 @@ export default function BiblesPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F4FAF6] text-[#183132] lg:flex-row selection:bg-[#D0FF71] selection:text-[#004D43]">
+    <div className="flex min-h-dvh flex-col bg-[#ECF9EE] text-[#0D4029] lg:flex-row selection:bg-[#ECF9EE] selection:text-[#008052]">
       <DashboardSidebar />
 
       <div className="flex min-w-0 flex-1 flex-col lg:h-dvh lg:overflow-hidden">
         {/* TOP BAR: Navigation Controls & Actions (Pinned) */}
-        <header className="shrink-0 border-b border-[#d2ebe0] bg-[#F4FAF6]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8 z-30">
+        <header className="shrink-0 border-b border-[#CCF2D2] bg-[#ECF9EE]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8 z-30">
           <div className="flex flex-wrap items-center justify-between gap-4">
             {/* Left: Heading & Badge */}
             <div>
               <div className="flex items-center gap-2.5">
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#183132]">
+                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#0D4029]">
                   Bibles &amp; Versions
                 </h1>
-                <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#004D43]">
+                <span className="rounded-full bg-[#ECF9EE] border border-[#1EC677]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#008052]">
                   Corpus Panafricain LLB
                 </span>
               </div>
@@ -469,16 +469,16 @@ export default function BiblesPage() {
               <button
                 type="button"
                 onClick={() => setShowCompareModal(true)}
-                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3.5 py-2 text-xs font-bold text-[#183132] transition-colors hover:border-[#004D43]/40 hover:bg-[#EBFFF5] shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#CCF2D2] bg-white px-3.5 py-2 text-xs font-bold text-[#0D4029] transition-colors hover:border-[#008052]/40 hover:bg-[#ECF9EE] shadow-2xs"
               >
-                <Columns className="size-3.5 text-[#004D43]" />
+                <Columns className="size-3.5 text-[#008052]" />
                 <span>Comparer 2 versions</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setShowReadingPlanModal(true)}
-                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5] px-3.5 py-2 text-xs font-bold text-[#004D43] transition-all hover:bg-[#EBFFF5]/80 shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#1EC677]/40 bg-[#ECF9EE] px-3.5 py-2 text-xs font-bold text-[#008052] transition-all hover:bg-[#ECF9EE]/80 shadow-2xs"
               >
                 <Calendar className="size-3.5" />
                 <span>Plan de lecture 365j</span>
@@ -488,7 +488,7 @@ export default function BiblesPage() {
         </header>
 
         {/* SUB-HEADER: BOOK, CHAPTER & TRANSLATION SELECTOR (Pinned) */}
-        <div className="shrink-0 border-b border-[#d2ebe0] bg-white px-4 py-3 sm:px-6 lg:px-8 z-20">
+        <div className="shrink-0 border-b border-[#CCF2D2] bg-white px-4 py-3 sm:px-6 lg:px-8 z-20">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
               {/* Book Picker Button */}
@@ -500,20 +500,20 @@ export default function BiblesPage() {
                     setShowChapterPicker(false)
                     setShowVersionPicker(false)
                   }}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] px-3.5 py-2 text-xs font-bold text-[#183132] transition-colors hover:border-[#004D43] hover:bg-[#EBFFF5] shadow-2xs"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3.5 py-2 text-xs font-bold text-[#0D4029] transition-colors hover:border-[#008052] hover:bg-[#ECF9EE] shadow-2xs"
                 >
-                  <BookOpen className="size-3.5 text-[#004D43]" />
+                  <BookOpen className="size-3.5 text-[#008052]" />
                   <span>{selectedBook}</span>
                   <ChevronDown className="size-3 text-[#4e6b66]" />
                 </button>
 
                 {/* Book Picker Dropdown */}
                 {showBookPicker && (
-                  <div className="absolute left-0 top-full z-40 mt-2 w-80 sm:w-96 rounded-3xl border border-[#d2ebe0] bg-white p-4 shadow-2xl animate-in zoom-in-95 h-[460px] max-h-[calc(100dvh-150px)] flex flex-col">
+                  <div className="absolute left-0 top-full z-40 mt-2 w-80 sm:w-96 rounded-3xl border border-[#CCF2D2] bg-white p-4 shadow-2xl animate-in zoom-in-95 h-[460px] max-h-[calc(100dvh-150px)] flex flex-col">
                     {/* Header */}
-                    <div className="flex items-center justify-between pb-2.5 border-b border-[#d2ebe0] shrink-0">
+                    <div className="flex items-center justify-between pb-2.5 border-b border-[#CCF2D2] shrink-0">
                       <div>
-                        <p className="text-xs font-black uppercase tracking-wider text-[#183132]">
+                        <p className="text-xs font-black uppercase tracking-wider text-[#0D4029]">
                           Sélectionner un livre
                         </p>
                         <p className="text-[10px] text-[#4e6b66]">
@@ -523,7 +523,7 @@ export default function BiblesPage() {
                       <button
                         type="button"
                         onClick={() => setShowBookPicker(false)}
-                        className="grid size-7 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
+                        className="grid size-7 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
                       >
                         <X className="size-3.5" />
                       </button>
@@ -537,21 +537,21 @@ export default function BiblesPage() {
                         value={bookSearch}
                         onChange={(e) => setBookSearch(e.target.value)}
                         placeholder="Rechercher un livre (ex : Jean, Romains, Psaumes...)"
-                        className="w-full h-8.5 pl-8.5 pr-3 text-xs rounded-xl border border-[#d2ebe0] bg-[#F4FAF6] text-[#183132] outline-none focus:border-[#004D43] focus:bg-white transition-colors"
+                        className="w-full h-8.5 pl-8.5 pr-3 text-xs rounded-xl border border-[#CCF2D2] bg-[#ECF9EE] text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white transition-colors"
                       />
                     </div>
 
                     {/* Tabs for Testament Filtering */}
                     {!bookSearch && (
-                      <div className="flex items-center gap-1.5 p-1 bg-[#F4FAF6] rounded-xl mb-2 shrink-0">
+                      <div className="flex items-center gap-1.5 p-1 bg-[#ECF9EE] rounded-xl mb-2 shrink-0">
                         <button
                           type="button"
                           onClick={() => setBookTab('NT')}
                           className={cn(
                             'flex-1 py-1 rounded-lg text-[11px] font-bold transition-all',
                             bookTab === 'NT'
-                              ? 'bg-[#004D43] text-[#D0FF71] shadow-2xs'
-                              : 'text-[#4e6b66] hover:text-[#183132]',
+                              ? 'bg-[#008052] text-[#ECF9EE] shadow-2xs'
+                              : 'text-[#4e6b66] hover:text-[#0D4029]',
                           )}
                         >
                           Nouveau ({NT_BOOKS.length})
@@ -562,8 +562,8 @@ export default function BiblesPage() {
                           className={cn(
                             'flex-1 py-1 rounded-lg text-[11px] font-bold transition-all',
                             bookTab === 'OT'
-                              ? 'bg-[#004D43] text-[#D0FF71] shadow-2xs'
-                              : 'text-[#4e6b66] hover:text-[#183132]',
+                              ? 'bg-[#008052] text-[#ECF9EE] shadow-2xs'
+                              : 'text-[#4e6b66] hover:text-[#0D4029]',
                           )}
                         >
                           Ancien ({OT_BOOKS.length})
@@ -574,8 +574,8 @@ export default function BiblesPage() {
                           className={cn(
                             'flex-1 py-1 rounded-lg text-[11px] font-bold transition-all',
                             bookTab === 'all'
-                              ? 'bg-[#004D43] text-[#D0FF71] shadow-2xs'
-                              : 'text-[#4e6b66] hover:text-[#183132]',
+                              ? 'bg-[#008052] text-[#ECF9EE] shadow-2xs'
+                              : 'text-[#4e6b66] hover:text-[#0D4029]',
                           )}
                         >
                           Tous ({ALL_BOOKS.length})
@@ -594,8 +594,8 @@ export default function BiblesPage() {
                             className={cn(
                               'flex items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold transition-colors',
                               selectedBook === b.name
-                                ? 'bg-[#004D43] text-[#D0FF71]'
-                                : 'hover:bg-[#EBFFF5] text-[#183132]',
+                                ? 'bg-[#008052] text-[#ECF9EE]'
+                                : 'hover:bg-[#ECF9EE] text-[#0D4029]',
                             )}
                           >
                             <span className="truncate">{b.name}</span>
@@ -617,7 +617,7 @@ export default function BiblesPage() {
                     setShowBookPicker(false)
                     setShowVersionPicker(false)
                   }}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] px-3.5 py-2 text-xs font-bold text-[#183132] transition-colors hover:border-[#004D43] hover:bg-[#EBFFF5] shadow-2xs"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3.5 py-2 text-xs font-bold text-[#0D4029] transition-colors hover:border-[#008052] hover:bg-[#ECF9EE] shadow-2xs"
                 >
                   <span>Chapitre {selectedChapter}</span>
                   <ChevronDown className="size-3 text-[#4e6b66]" />
@@ -625,15 +625,15 @@ export default function BiblesPage() {
 
                 {/* Chapter Picker Dropdown (Dynamic Chapter Count & Scrollable) */}
                 {showChapterPicker && (
-                  <div className="absolute left-0 top-full z-40 mt-2 w-72 rounded-3xl border border-[#d2ebe0] bg-white p-4 shadow-xl animate-in zoom-in-95 max-h-[calc(100dvh-160px)] flex flex-col">
-                    <div className="flex items-center justify-between pb-2 border-b border-[#d2ebe0] mb-2 shrink-0">
-                      <p className="text-xs font-black text-[#183132]">
+                  <div className="absolute left-0 top-full z-40 mt-2 w-72 rounded-3xl border border-[#CCF2D2] bg-white p-4 shadow-xl animate-in zoom-in-95 max-h-[calc(100dvh-160px)] flex flex-col">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#CCF2D2] mb-2 shrink-0">
+                      <p className="text-xs font-black text-[#0D4029]">
                         Chapitres ({selectedBook} · {selectedBookData.chapters} au total)
                       </p>
                       <button
                         type="button"
                         onClick={() => setShowChapterPicker(false)}
-                        className="grid size-6 place-items-center rounded-lg text-[#4e6b66] hover:bg-[#F4FAF6]"
+                        className="grid size-6 place-items-center rounded-lg text-[#4e6b66] hover:bg-[#ECF9EE]"
                       >
                         <X className="size-3.5" />
                       </button>
@@ -651,8 +651,8 @@ export default function BiblesPage() {
                           className={cn(
                             'grid size-8 place-items-center rounded-xl text-xs font-bold transition-all',
                             selectedChapter === ch
-                              ? 'bg-[#004D43] text-[#D0FF71]'
-                              : 'hover:bg-[#EBFFF5] text-[#183132]',
+                              ? 'bg-[#008052] text-[#ECF9EE]'
+                              : 'hover:bg-[#ECF9EE] text-[#0D4029]',
                           )}
                         >
                           {ch}
@@ -672,7 +672,7 @@ export default function BiblesPage() {
                     setShowBookPicker(false)
                     setShowChapterPicker(false)
                   }}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5] px-3.5 py-2 text-xs font-bold text-[#004D43] shadow-2xs hover:bg-[#EBFFF5]/80"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-[#1EC677]/40 bg-[#ECF9EE] px-3.5 py-2 text-xs font-bold text-[#008052] shadow-2xs hover:bg-[#ECF9EE]/80"
                 >
                   <span>{activeVersionData.name}</span>
                   <ChevronDown className="size-3" />
@@ -680,7 +680,7 @@ export default function BiblesPage() {
 
                 {/* Version Picker Dropdown */}
                 {showVersionPicker && (
-                  <div className="absolute left-0 top-full z-40 mt-2 w-80 rounded-3xl border border-[#d2ebe0] bg-white p-2.5 shadow-xl animate-in zoom-in-95">
+                  <div className="absolute left-0 top-full z-40 mt-2 w-80 rounded-3xl border border-[#CCF2D2] bg-white p-2.5 shadow-xl animate-in zoom-in-95">
                     {BIBLE_VERSIONS.map((v) => (
                       <button
                         key={v.code}
@@ -693,14 +693,14 @@ export default function BiblesPage() {
                         className={cn(
                           'flex w-full flex-col rounded-2xl p-3 text-left transition-colors',
                           selectedVersion === v.code
-                            ? 'bg-[#EBFFF5] text-[#004D43] font-bold border border-[#27EAA6]/30'
-                            : 'hover:bg-[#F4FAF6] text-[#183132]',
+                            ? 'bg-[#ECF9EE] text-[#008052] font-bold border border-[#1EC677]/30'
+                            : 'hover:bg-[#ECF9EE] text-[#0D4029]',
                         )}
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-bold">{v.name}</span>
                           {v.badge && (
-                            <span className="rounded-full bg-[#004D43] px-2 py-0.5 text-[9.5px] font-bold text-[#D0FF71]">
+                            <span className="rounded-full bg-[#008052] px-2 py-0.5 text-[9.5px] font-bold text-[#ECF9EE]">
                               {v.badge}
                             </span>
                           )}
@@ -724,7 +724,7 @@ export default function BiblesPage() {
                   setSelectedVerses([])
                 }}
                 title="Chapitre précédent"
-                className="inline-flex items-center gap-1 rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] px-3 py-1.5 text-xs font-bold text-[#183132] hover:bg-[#EBFFF5] shadow-2xs"
+                className="inline-flex items-center gap-1 rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3 py-1.5 text-xs font-bold text-[#0D4029] hover:bg-[#ECF9EE] shadow-2xs"
               >
                 <ChevronLeft className="size-3.5" />
                 <span className="hidden sm:inline">Précédent</span>
@@ -737,7 +737,7 @@ export default function BiblesPage() {
                   setSelectedVerses([])
                 }}
                 title="Chapitre suivant"
-                className="inline-flex items-center gap-1 rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] px-3 py-1.5 text-xs font-bold text-[#183132] hover:bg-[#EBFFF5] shadow-2xs"
+                className="inline-flex items-center gap-1 rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3 py-1.5 text-xs font-bold text-[#0D4029] hover:bg-[#ECF9EE] shadow-2xs"
               >
                 <span className="hidden sm:inline">Suivant</span>
                 <ChevronRight className="size-3.5" />
@@ -752,19 +752,19 @@ export default function BiblesPage() {
           <main className="flex-1 lg:overflow-y-auto p-6 sm:p-8 lg:p-10 max-w-4xl mx-auto w-full relative scrollbar-thin">
             {/* 🌟 MEDITATION BRIDGE BANNER (Shows exact connection to daily meditation) */}
             {activePassage.linkedMeditation && (
-              <div className="mb-6 rounded-3xl border border-[#27EAA6]/40 bg-[#EBFFF5] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+              <div className="mb-6 rounded-3xl border border-[#1EC677]/40 bg-[#ECF9EE] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-2xl bg-[#004D43] text-sm text-[#D0FF71] shadow-2xs">
+                  <span className="grid size-10 place-items-center rounded-2xl bg-[#008052] text-sm text-[#ECF9EE] shadow-2xs">
                     <BookMarked className="size-5" />
                   </span>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-black uppercase tracking-wider text-[#004D43]">
+                      <span className="text-[11px] font-black uppercase tracking-wider text-[#008052]">
                         Passage Clé RDV The App
                       </span>
-                      <span className="size-1.5 rounded-full bg-[#27EAA6] animate-pulse" />
+                      <span className="size-1.5 rounded-full bg-[#1EC677] animate-pulse" />
                     </div>
-                    <p className="text-xs sm:text-sm font-black text-[#183132]">
+                    <p className="text-xs sm:text-sm font-black text-[#0D4029]">
                       Méditation du {activePassage.linkedMeditation.date} : « {activePassage.linkedMeditation.title} »
                     </p>
                     <p className="text-[11px] text-[#234b45]">
@@ -775,28 +775,28 @@ export default function BiblesPage() {
 
                 <Link
                   href={`/editeur?title=${encodeURIComponent(activePassage.linkedMeditation.title)}&day=31`}
-                  className="inline-flex items-center gap-1.5 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132] shrink-0"
+                  className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-4 py-2 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029] shrink-0"
                 >
                   <span>Ouvrir dans l&apos;Éditeur</span>
-                  <ArrowUpRight className="size-3.5 text-[#D0FF71]" />
+                  <ArrowUpRight className="size-3.5 text-[#ECF9EE]" />
                 </Link>
               </div>
             )}
 
             {/* Passage Header */}
-            <div className="mb-6 border-b border-[#d2ebe0] pb-5">
+            <div className="mb-6 border-b border-[#CCF2D2] pb-5">
               <div className="flex items-center justify-between">
-                <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/30 px-3 py-1 text-xs font-bold text-[#004D43]">
+                <span className="rounded-full bg-[#ECF9EE] border border-[#1EC677]/30 px-3 py-1 text-xs font-bold text-[#008052]">
                   {selectedBook} {selectedChapter} · {activeVersionData.name}
                 </span>
 
                 <div className="flex items-center gap-1.5 text-xs text-[#4e6b66]">
-                  <Volume2 className="size-4 text-[#004D43]" />
+                  <Volume2 className="size-4 text-[#008052]" />
                   <span>Audio disponible en streaming</span>
                 </div>
               </div>
 
-              <h2 className="mt-3 text-2xl sm:text-3xl font-black tracking-tight text-[#183132]">
+              <h2 className="mt-3 text-2xl sm:text-3xl font-black tracking-tight text-[#0D4029]">
                 {activePassage.title}
               </h2>
               <p className="mt-1 text-xs sm:text-sm text-[#4e6b66]">
@@ -805,15 +805,15 @@ export default function BiblesPage() {
             </div>
 
             {/* Instruction Tip */}
-            <div className="mb-6 flex items-center gap-2.5 rounded-2xl bg-white border border-[#d2ebe0] px-4 py-2.5 text-xs text-[#183132] shadow-2xs">
-              <Sparkles className="size-4 text-[#004D43] shrink-0" />
+            <div className="mb-6 flex items-center gap-2.5 rounded-2xl bg-white border border-[#CCF2D2] px-4 py-2.5 text-xs text-[#0D4029] shadow-2xs">
+              <Sparkles className="size-4 text-[#008052] shrink-0" />
               <span>
                 <strong>Interaction directe :</strong> Cliquez sur les versets ci-dessous pour les sélectionner et les insérer en 1 clic dans votre méditation.
               </span>
             </div>
 
             {/* SCRIPTURE VERSES: CLEAN, SIMPLE, NON-SCRIPT, NON-ITALIC SANS-SERIF TYPOGRAPHY */}
-            <div className="space-y-3 font-sans text-base sm:text-lg leading-relaxed text-[#183132] not-italic">
+            <div className="space-y-3 font-sans text-base sm:text-lg leading-relaxed text-[#0D4029] not-italic">
               {currentVerses.map((v) => {
                 const isSelected = selectedVerses.includes(v.num)
 
@@ -824,22 +824,22 @@ export default function BiblesPage() {
                     className={cn(
                       'group flex items-start gap-3 rounded-2xl p-3 sm:p-3.5 transition-all cursor-pointer select-none border',
                       isSelected
-                        ? 'bg-[#EBFFF5] border-[#004D43] shadow-xs'
-                        : 'border-transparent hover:bg-white hover:border-[#d2ebe0]',
+                        ? 'bg-[#ECF9EE] border-[#008052] shadow-xs'
+                        : 'border-transparent hover:bg-white hover:border-[#CCF2D2]',
                     )}
                   >
                     {/* Verse Number in Bold Green */}
                     <span
                       className={cn(
                         'text-xs font-black select-none shrink-0 mt-1',
-                        isSelected ? 'text-[#004D43]' : 'text-[#004D43]/75',
+                        isSelected ? 'text-[#008052]' : 'text-[#008052]/75',
                       )}
                     >
                       {v.num}
                     </span>
 
                     {/* Verse Text (Simple clean sans-serif) */}
-                    <p className="text-sm sm:text-base font-normal leading-relaxed text-[#183132]">
+                    <p className="text-sm sm:text-base font-normal leading-relaxed text-[#0D4029]">
                       {v.text}
                     </p>
                   </div>
@@ -849,12 +849,12 @@ export default function BiblesPage() {
           </main>
 
           {/* RIGHT SIDEBAR: Youth Themes & Reading Plan (FIGÉ / STATIQUE) */}
-          <aside className="w-full xl:w-84 shrink-0 border-t xl:border-t-0 xl:border-l border-[#d2ebe0] bg-white p-5 sm:p-6 space-y-6 xl:overflow-y-auto scrollbar-thin">
+          <aside className="w-full xl:w-84 shrink-0 border-t xl:border-t-0 xl:border-l border-[#CCF2D2] bg-white p-5 sm:p-6 space-y-6 xl:overflow-y-auto scrollbar-thin">
             {/* Youth Themes Section */}
             <div>
               <div className="flex items-center gap-2 mb-2.5">
-                <Flame className="size-4 text-[#004D43]" />
-                <h3 className="text-xs font-black uppercase tracking-wider text-[#183132]">
+                <Flame className="size-4 text-[#008052]" />
+                <h3 className="text-xs font-black uppercase tracking-wider text-[#0D4029]">
                   Thématiques Pédagogiques Jeunesse
                 </h3>
               </div>
@@ -874,18 +874,18 @@ export default function BiblesPage() {
                         handleNavigatePassage(book, Number(ch))
                         showToast(`Passage chargé : ${theme.name}`)
                       }}
-                      className="flex w-full flex-col rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-3.5 text-left transition-all hover:border-[#004D43] hover:bg-[#EBFFF5] group shadow-2xs"
+                      className="flex w-full flex-col rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] p-3.5 text-left transition-all hover:border-[#008052] hover:bg-[#ECF9EE] group shadow-2xs"
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="grid size-7 place-items-center rounded-xl bg-white text-[#004D43] group-hover:bg-[#004D43] group-hover:text-[#D0FF71] transition-colors shadow-2xs">
+                          <span className="grid size-7 place-items-center rounded-xl bg-white text-[#008052] group-hover:bg-[#008052] group-hover:text-[#ECF9EE] transition-colors shadow-2xs">
                             <Icon className="size-3.5" />
                           </span>
-                          <span className="text-xs font-bold text-[#183132] group-hover:text-[#004D43]">
+                          <span className="text-xs font-bold text-[#0D4029] group-hover:text-[#008052]">
                             {theme.name}
                           </span>
                         </div>
-                        <span className="text-xs font-black text-[#004D43]">
+                        <span className="text-xs font-black text-[#008052]">
                           {theme.count} →
                         </span>
                       </div>
@@ -899,18 +899,18 @@ export default function BiblesPage() {
             </div>
 
             {/* Quick Bible Stats for RDV App */}
-            <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-4 space-y-2.5 text-xs">
+            <div className="rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] p-4 space-y-2.5 text-xs">
               <div className="flex items-center justify-between font-semibold">
                 <span className="text-[#4e6b66]">Version de référence :</span>
-                <span className="font-black text-[#004D43]">Segond 21 (S21)</span>
+                <span className="font-black text-[#008052]">Segond 21 (S21)</span>
               </div>
               <div className="flex items-center justify-between font-semibold">
                 <span className="text-[#4e6b66]">Calendrier 365 Jours :</span>
-                <span className="font-bold text-[#183132]">365 passages synchronisés</span>
+                <span className="font-bold text-[#0D4029]">365 passages synchronisés</span>
               </div>
               <div className="flex items-center justify-between font-semibold">
                 <span className="text-[#4e6b66]">Réseau de diffusion :</span>
-                <span className="font-bold text-[#004D43]">14 pays d&apos;Afrique</span>
+                <span className="font-bold text-[#008052]">14 pays d&apos;Afrique</span>
               </div>
             </div>
           </aside>
@@ -918,12 +918,12 @@ export default function BiblesPage() {
 
         {/* FLOATING ACTION TOOLBAR (When Verses are selected) */}
         {selectedVerses.length > 0 && (
-          <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 flex items-center gap-3 rounded-3xl border border-[#27EAA6]/50 bg-white px-5 py-3 shadow-2xl animate-in fade-in slide-in-from-bottom-4">
-            <div className="flex items-center gap-2 border-r border-[#d2ebe0] pr-3">
-              <span className="grid size-6 place-items-center rounded-full bg-[#004D43] text-xs font-black text-[#D0FF71]">
+          <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 flex items-center gap-3 rounded-3xl border border-[#1EC677]/50 bg-white px-5 py-3 shadow-2xl animate-in fade-in slide-in-from-bottom-4">
+            <div className="flex items-center gap-2 border-r border-[#CCF2D2] pr-3">
+              <span className="grid size-6 place-items-center rounded-full bg-[#008052] text-xs font-black text-[#ECF9EE]">
                 {selectedVerses.length}
               </span>
-              <span className="text-xs font-bold text-[#183132]">
+              <span className="text-xs font-bold text-[#0D4029]">
                 {formattedSelectedReference}
               </span>
             </div>
@@ -932,9 +932,9 @@ export default function BiblesPage() {
             <button
               type="button"
               onClick={handleInsertIntoEditor}
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#004D43] px-4 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132]"
+              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-4 py-2 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029]"
             >
-              <Plus className="size-3.5 text-[#D0FF71]" />
+              <Plus className="size-3.5 text-[#ECF9EE]" />
               <span>Insérer dans l&apos;Éditeur (Étape 2)</span>
             </button>
 
@@ -942,9 +942,9 @@ export default function BiblesPage() {
             <button
               type="button"
               onClick={handleCopySelected}
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3.5 py-2 text-xs font-bold text-[#183132] hover:bg-[#EBFFF5]"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#CCF2D2] bg-white px-3.5 py-2 text-xs font-bold text-[#0D4029] hover:bg-[#ECF9EE]"
             >
-              <Copy className="size-3.5 text-[#004D43]" />
+              <Copy className="size-3.5 text-[#008052]" />
               <span className="hidden sm:inline">Copier</span>
             </button>
 
@@ -952,7 +952,7 @@ export default function BiblesPage() {
             <button
               type="button"
               onClick={() => setSelectedVerses([])}
-              className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
+              className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
               title="Tout désélectionner"
             >
               <X className="size-4" />
@@ -963,8 +963,8 @@ export default function BiblesPage() {
 
       {/* TOAST NOTIFICATION */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#27EAA6]/40 bg-white px-5 py-3.5 text-xs font-bold text-[#183132] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
-          <CheckCircle2 className="size-4.5 text-[#004D43]" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#1EC677]/40 bg-white px-5 py-3.5 text-xs font-bold text-[#0D4029] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
+          <CheckCircle2 className="size-4.5 text-[#008052]" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -972,10 +972,10 @@ export default function BiblesPage() {
       {/* 1. MODAL: COMPARER 2 VERSIONS (CÔTE À CÔTE SANS SCRIPT NI ITALIQUE) */}
       {showCompareModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-4xl rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95 max-h-[88vh] flex flex-col">
-            <div className="mb-4 flex items-center justify-between border-b border-[#d2ebe0] pb-3">
+          <div className="w-full max-w-4xl rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95 max-h-[88vh] flex flex-col">
+            <div className="mb-4 flex items-center justify-between border-b border-[#CCF2D2] pb-3">
               <div>
-                <h3 className="text-base font-bold text-[#183132]">
+                <h3 className="text-base font-bold text-[#0D4029]">
                   Comparaison parallèle de versions · {selectedBook} {selectedChapter}
                 </h3>
                 <p className="text-xs text-[#4e6b66]">
@@ -985,7 +985,7 @@ export default function BiblesPage() {
               <button
                 type="button"
                 onClick={() => setShowCompareModal(false)}
-                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
               >
                 <X className="size-4" />
               </button>
@@ -993,14 +993,14 @@ export default function BiblesPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 overflow-y-auto pr-1">
               {/* Left Version: S21 */}
-              <div className="rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5]/40 p-4 space-y-3">
-                <span className="rounded-full bg-[#004D43] px-3 py-1 text-[11px] font-bold text-[#D0FF71]">
+              <div className="rounded-2xl border border-[#1EC677]/40 bg-[#ECF9EE]/40 p-4 space-y-3">
+                <span className="rounded-full bg-[#008052] px-3 py-1 text-[11px] font-bold text-[#ECF9EE]">
                   Segond 21 (S21 - Officielle RDV)
                 </span>
-                <div className="space-y-3 text-xs sm:text-sm leading-relaxed font-sans not-italic text-[#183132]">
+                <div className="space-y-3 text-xs sm:text-sm leading-relaxed font-sans not-italic text-[#0D4029]">
                   {(activePassage.verses['S21'] || []).slice(0, 8).map((v) => (
                     <p key={v.num}>
-                      <strong className="text-[#004D43] font-bold mr-1.5">{v.num}.</strong>
+                      <strong className="text-[#008052] font-bold mr-1.5">{v.num}.</strong>
                       {v.text}
                     </p>
                   ))}
@@ -1008,14 +1008,14 @@ export default function BiblesPage() {
               </div>
 
               {/* Right Version: BFC */}
-              <div className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-4 space-y-3">
-                <span className="rounded-full bg-white border border-[#d2ebe0] px-3 py-1 text-[11px] font-bold text-[#183132]">
+              <div className="rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] p-4 space-y-3">
+                <span className="rounded-full bg-white border border-[#CCF2D2] px-3 py-1 text-[11px] font-bold text-[#0D4029]">
                   Français Courant (BFC - Jeunesse)
                 </span>
-                <div className="space-y-3 text-xs sm:text-sm leading-relaxed font-sans not-italic text-[#183132]">
+                <div className="space-y-3 text-xs sm:text-sm leading-relaxed font-sans not-italic text-[#0D4029]">
                   {(activePassage.verses['BFC'] || activePassage.verses['S21'] || []).slice(0, 8).map((v) => (
                     <p key={v.num}>
-                      <strong className="text-[#004D43] font-bold mr-1.5">{v.num}.</strong>
+                      <strong className="text-[#008052] font-bold mr-1.5">{v.num}.</strong>
                       {v.text}
                     </p>
                   ))}
@@ -1029,10 +1029,10 @@ export default function BiblesPage() {
       {/* 2. MODAL: PLAN DE LECTURE 365 JOURS */}
       {showReadingPlanModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-2xl rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95 max-h-[85vh] flex flex-col">
-            <div className="mb-4 flex items-center justify-between border-b border-[#d2ebe0] pb-3">
+          <div className="w-full max-w-2xl rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95 max-h-[85vh] flex flex-col">
+            <div className="mb-4 flex items-center justify-between border-b border-[#CCF2D2] pb-3">
               <div>
-                <h3 className="text-base font-bold text-[#183132]">
+                <h3 className="text-base font-bold text-[#0D4029]">
                   Plan de Lecture Biblique Annuel (2026)
                 </h3>
                 <p className="text-xs text-[#4e6b66]">
@@ -1042,7 +1042,7 @@ export default function BiblesPage() {
               <button
                 type="button"
                 onClick={() => setShowReadingPlanModal(false)}
-                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
               >
                 <X className="size-4" />
               </button>
@@ -1067,19 +1067,19 @@ export default function BiblesPage() {
                     setShowReadingPlanModal(false)
                     showToast(`Passage du ${plan.date} chargé`)
                   }}
-                  className="flex items-center justify-between rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]/60 p-3.5 text-xs cursor-pointer hover:border-[#004D43] hover:bg-[#EBFFF5] transition-all"
+                  className="flex items-center justify-between rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE]/60 p-3.5 text-xs cursor-pointer hover:border-[#008052] hover:bg-[#ECF9EE] transition-all"
                 >
                   <div>
-                    <span className="font-black text-[#183132]">{plan.date}</span>
+                    <span className="font-black text-[#0D4029]">{plan.date}</span>
                     <p className="text-[#4e6b66] text-[11px] font-medium">{plan.theme}</p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-extrabold text-[#004D43]">{plan.passage}</span>
+                    <span className="font-extrabold text-[#008052]">{plan.passage}</span>
                     <span
                       className={cn(
                         'rounded-full px-2.5 py-0.5 text-[10px] font-bold',
                         plan.status === 'Publié'
-                          ? 'bg-[#EBFFF5] text-[#004D43] border border-[#27EAA6]/30'
+                          ? 'bg-[#ECF9EE] text-[#008052] border border-[#1EC677]/30'
                           : 'bg-[#FFF8E7] text-[#B45309] border border-amber-200',
                       )}
                     >

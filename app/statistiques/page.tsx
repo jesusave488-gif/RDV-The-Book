@@ -92,22 +92,22 @@ export default function StatistiquesPage() {
   }, [selectedCountryCode])
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F4FAF6] text-[#183132] lg:flex-row selection:bg-[#D0FF71] selection:text-[#004D43]">
+    <div className="flex min-h-dvh flex-col bg-[#ECF9EE] text-[#0D4029] lg:flex-row selection:bg-[#ECF9EE] selection:text-[#008052]">
       {/* Sidebar */}
       <DashboardSidebar />
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* TOP BAR */}
-        <header className="sticky top-0 z-30 border-b border-[#d2ebe0] bg-[#F4FAF6]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 border-b border-[#CCF2D2] bg-[#ECF9EE]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             {/* Left Header */}
             <div>
               <div className="flex items-center gap-2.5">
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#183132]">
+                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#0D4029]">
                   Statistiques &amp; Impact Panafricain
                 </h1>
-                <span className="rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#004D43]">
+                <span className="rounded-full bg-[#ECF9EE] border border-[#1EC677]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#008052]">
                   14 pays actifs
                 </span>
               </div>
@@ -119,7 +119,7 @@ export default function StatistiquesPage() {
             {/* Right Controls */}
             <div className="flex flex-wrap items-center gap-2.5">
               {/* Period Selector Tabs */}
-              <div className="flex items-center rounded-2xl border border-[#d2ebe0] bg-white p-1 shadow-2xs">
+              <div className="flex items-center rounded-2xl border border-[#CCF2D2] bg-white p-1 shadow-2xs">
                 {[
                   { key: 'today', label: 'Aujourd’hui' },
                   { key: '7days', label: '7 jours' },
@@ -136,8 +136,8 @@ export default function StatistiquesPage() {
                     className={cn(
                       'rounded-xl px-3 py-1 text-xs font-bold transition-all',
                       period === tab.key
-                        ? 'bg-[#004D43] text-[#D0FF71] shadow-2xs'
-                        : 'text-[#4e6b66] hover:text-[#183132]',
+                        ? 'bg-[#008052] text-[#ECF9EE] shadow-2xs'
+                        : 'text-[#4e6b66] hover:text-[#0D4029]',
                     )}
                   >
                     {tab.label}
@@ -149,7 +149,7 @@ export default function StatistiquesPage() {
               <button
                 type="button"
                 onClick={() => setShowExportModal(true)}
-                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5] px-4 py-2 text-xs font-bold text-[#004D43] hover:bg-[#EBFFF5]/80 shadow-2xs transition-all"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#1EC677]/40 bg-[#ECF9EE] px-4 py-2 text-xs font-bold text-[#008052] hover:bg-[#ECF9EE]/80 shadow-2xs transition-all"
               >
                 <Download className="size-3.5" />
                 <span>Exporter le rapport officiel</span>
@@ -159,7 +159,7 @@ export default function StatistiquesPage() {
         </header>
 
         {/* SUB-HEADER: COUNTRY FILTER BAR */}
-        <div className="border-b border-[#d2ebe0] bg-white px-4 py-2.5 sm:px-6 lg:px-8">
+        <div className="border-b border-[#CCF2D2] bg-white px-4 py-2.5 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
               <button
@@ -168,8 +168,8 @@ export default function StatistiquesPage() {
                 className={cn(
                   'inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-1.5 text-xs font-bold transition-all',
                   selectedCountryCode === 'ALL'
-                    ? 'bg-[#004D43] text-[#D0FF71] shadow-xs'
-                    : 'bg-[#F4FAF6] text-[#183132] hover:bg-[#EBFFF5] border border-[#d2ebe0]',
+                    ? 'bg-[#008052] text-[#ECF9EE] shadow-xs'
+                    : 'bg-[#ECF9EE] text-[#0D4029] hover:bg-[#ECF9EE] border border-[#CCF2D2]',
                 )}
               >
                 <span>🌍 Tous les 14 pays (Consolidé)</span>
@@ -183,8 +183,8 @@ export default function StatistiquesPage() {
                   className={cn(
                     'inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3 py-1.5 text-xs font-bold transition-all',
                     selectedCountryCode === c.code
-                      ? 'bg-[#004D43] text-[#D0FF71] shadow-xs'
-                      : 'bg-[#F4FAF6] text-[#183132] hover:bg-[#EBFFF5] border border-[#d2ebe0]',
+                      ? 'bg-[#008052] text-[#ECF9EE] shadow-xs'
+                      : 'bg-[#ECF9EE] text-[#0D4029] hover:bg-[#ECF9EE] border border-[#CCF2D2]',
                   )}
                 >
                   <span>{c.flag}</span>
@@ -193,7 +193,7 @@ export default function StatistiquesPage() {
               ))}
             </div>
 
-            <span className="text-xs font-bold text-[#004D43] shrink-0 hidden md:inline">
+            <span className="text-xs font-bold text-[#008052] shrink-0 hidden md:inline">
               Données mises à jour en direct
             </span>
           </div>
@@ -204,20 +204,20 @@ export default function StatistiquesPage() {
           {/* TOP 4 KEY IMPACT CARDS */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {/* Card 1: Jeunes actifs quotidiens */}
-            <div className="rounded-3xl border border-[#d2ebe0] bg-white p-5 sm:p-6 shadow-2xs space-y-2">
+            <div className="rounded-3xl border border-[#CCF2D2] bg-white p-5 sm:p-6 shadow-2xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-black uppercase tracking-wider text-[#4e6b66]">
                   {activeCountry ? `Jeunes Actifs (${activeCountry.name})` : 'Jeunes Actifs / Jour'}
                 </span>
-                <span className="grid size-9 place-items-center rounded-2xl bg-[#EBFFF5] text-[#004D43] shadow-2xs">
+                <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF9EE] text-[#008052] shadow-2xs">
                   <Users className="size-4.5" />
                 </span>
               </div>
-              <p className="text-2xl sm:text-3xl font-black text-[#183132]">
+              <p className="text-2xl sm:text-3xl font-black text-[#0D4029]">
                 {activeCountry ? activeCountry.activeUsers.toLocaleString('fr-FR') : '14 850'}
               </p>
-              <div className="flex items-center gap-1.5 text-xs text-[#004D43] font-bold">
-                <TrendingUp className="size-3.5 text-[#27EAA6]" />
+              <div className="flex items-center gap-1.5 text-xs text-[#008052] font-bold">
+                <TrendingUp className="size-3.5 text-[#1EC677]" />
                 <span>+18.4% de croissance ce mois</span>
               </div>
               <p className="text-[11px] text-[#4e6b66]">
@@ -226,20 +226,20 @@ export default function StatistiquesPage() {
             </div>
 
             {/* Card 2: Régularité & Séries (Streaks) */}
-            <div className="rounded-3xl border border-[#d2ebe0] bg-white p-5 sm:p-6 shadow-2xs space-y-2">
+            <div className="rounded-3xl border border-[#CCF2D2] bg-white p-5 sm:p-6 shadow-2xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-black uppercase tracking-wider text-[#4e6b66]">
                   Régularité Spirituelle
                 </span>
-                <span className="grid size-9 place-items-center rounded-2xl bg-[#EBFFF5] text-[#004D43] shadow-2xs">
+                <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF9EE] text-[#008052] shadow-2xs">
                   <Flame className="size-4.5" />
                 </span>
               </div>
-              <p className="text-2xl sm:text-3xl font-black text-[#183132]">
+              <p className="text-2xl sm:text-3xl font-black text-[#0D4029]">
                 {activeCountry ? activeCountry.completionRate : '68.2%'}
               </p>
-              <div className="flex items-center gap-1.5 text-xs text-[#004D43] font-bold">
-                <CheckCircle2 className="size-3.5 text-[#27EAA6]" />
+              <div className="flex items-center gap-1.5 text-xs text-[#008052] font-bold">
+                <CheckCircle2 className="size-3.5 text-[#1EC677]" />
                 <span>Moyenne : 8 jours d&apos;affilée</span>
               </div>
               <p className="text-[11px] text-[#4e6b66]">
@@ -248,20 +248,20 @@ export default function StatistiquesPage() {
             </div>
 
             {/* Card 3: Partages WhatsApp */}
-            <div className="rounded-3xl border border-[#d2ebe0] bg-white p-5 sm:p-6 shadow-2xs space-y-2">
+            <div className="rounded-3xl border border-[#CCF2D2] bg-white p-5 sm:p-6 shadow-2xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-black uppercase tracking-wider text-[#4e6b66]">
                   Diffusion WhatsApp
                 </span>
-                <span className="grid size-9 place-items-center rounded-2xl bg-[#EBFFF5] text-[#004D43] shadow-2xs">
+                <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF9EE] text-[#008052] shadow-2xs">
                   <Share2 className="size-4.5" />
                 </span>
               </div>
-              <p className="text-2xl sm:text-3xl font-black text-[#183132]">
+              <p className="text-2xl sm:text-3xl font-black text-[#0D4029]">
                 {activeCountry ? activeCountry.shareWhatsApp.toLocaleString('fr-FR') : '23 490'}
               </p>
-              <div className="flex items-center gap-1.5 text-xs text-[#004D43] font-bold">
-                <TrendingUp className="size-3.5 text-[#27EAA6]" />
+              <div className="flex items-center gap-1.5 text-xs text-[#008052] font-bold">
+                <TrendingUp className="size-3.5 text-[#1EC677]" />
                 <span>+32% de partages viraux</span>
               </div>
               <p className="text-[11px] text-[#4e6b66]">
@@ -270,20 +270,20 @@ export default function StatistiquesPage() {
             </div>
 
             {/* Card 4: Passerelle Livre Papier / Application */}
-            <div className="rounded-3xl border border-[#d2ebe0] bg-white p-5 sm:p-6 shadow-2xs space-y-2">
+            <div className="rounded-3xl border border-[#CCF2D2] bg-white p-5 sm:p-6 shadow-2xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-black uppercase tracking-wider text-[#4e6b66]">
                   Livre Papier → App
                 </span>
-                <span className="grid size-9 place-items-center rounded-2xl bg-[#EBFFF5] text-[#004D43] shadow-2xs">
+                <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF9EE] text-[#008052] shadow-2xs">
                   <BookOpen className="size-4.5" />
                 </span>
               </div>
-              <p className="text-2xl sm:text-3xl font-black text-[#183132]">
+              <p className="text-2xl sm:text-3xl font-black text-[#0D4029]">
                 34.6%
               </p>
-              <div className="flex items-center gap-1.5 text-xs text-[#004D43] font-bold">
-                <Sparkles className="size-3.5 text-[#27EAA6]" />
+              <div className="flex items-center gap-1.5 text-xs text-[#008052] font-bold">
+                <Sparkles className="size-3.5 text-[#1EC677]" />
                 <span>24 200 sur ~70 000 acheteurs</span>
               </div>
               <p className="text-[11px] text-[#4e6b66]">
@@ -295,13 +295,13 @@ export default function StatistiquesPage() {
           {/* SECTION 2: CHARTS ROW (Fréquentation & 4 Étapes Pédagogiques) */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Chart 1: Fréquentation quotidienne (30 jours) */}
-            <div className="lg:col-span-7 rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xs flex flex-col justify-between">
+            <div className="lg:col-span-7 rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs flex flex-col justify-between">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                  <h2 className="text-base font-black text-[#183132]">
+                  <h2 className="text-base font-black text-[#0D4029]">
                     Fréquentation quotidienne des méditations (Août 2026)
                   </h2>
-                  <span className="text-xs font-bold text-[#004D43] bg-[#EBFFF5] px-3 py-1 rounded-full border border-[#27EAA6]/30">
+                  <span className="text-xs font-bold text-[#008052] bg-[#ECF9EE] px-3 py-1 rounded-full border border-[#1EC677]/30">
                     Pic matinal (6h00 - 8h00)
                   </span>
                 </div>
@@ -310,7 +310,7 @@ export default function StatistiquesPage() {
                 </p>
 
                 {/* Visual Bars chart */}
-                <div className="h-44 flex items-end justify-between gap-1 pt-4 pb-2 border-b border-[#d2ebe0]">
+                <div className="h-44 flex items-end justify-between gap-1 pt-4 pb-2 border-b border-[#CCF2D2]">
                   {[
                     { day: '1', h: 65 },
                     { day: '2', h: 70 },
@@ -345,7 +345,7 @@ export default function StatistiquesPage() {
                   ].map((bar, i) => (
                     <div key={i} className="flex-1 flex flex-col items-center gap-1 group">
                       <div
-                        className="w-full bg-[#004D43] group-hover:bg-[#183132] rounded-t-md transition-all duration-200"
+                        className="w-full bg-[#008052] group-hover:bg-[#0D4029] rounded-t-md transition-all duration-200"
                         style={{ height: `${Math.min(100, bar.h)}%` }}
                         title={`Jour ${bar.day} : ${bar.h * 130} méditations`}
                       />
@@ -355,20 +355,20 @@ export default function StatistiquesPage() {
                 <div className="flex items-center justify-between pt-2.5 text-[11px] text-[#4e6b66] font-bold">
                   <span>1er août</span>
                   <span>15 août</span>
-                  <span className="text-[#004D43]">31 août (Aujourd&apos;hui : 14 850)</span>
+                  <span className="text-[#008052]">31 août (Aujourd&apos;hui : 14 850)</span>
                 </div>
               </div>
 
-              <div className="mt-4 pt-4 border-t border-[#d2ebe0] flex items-center justify-between text-xs">
+              <div className="mt-4 pt-4 border-t border-[#CCF2D2] flex items-center justify-between text-xs">
                 <span className="text-[#4e6b66]">Moyenne quotidienne :</span>
-                <span className="font-black text-[#004D43]">12 420 méditations / jour</span>
+                <span className="font-black text-[#008052]">12 420 méditations / jour</span>
               </div>
             </div>
 
             {/* Chart 2: Taux de complétion des 4 Étapes Pédagogiques */}
-            <div className="lg:col-span-5 rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xs flex flex-col justify-between">
+            <div className="lg:col-span-5 rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs flex flex-col justify-between">
               <div>
-                <h2 className="text-base font-black text-[#183132] mb-1">
+                <h2 className="text-base font-black text-[#0D4029] mb-1">
                   Complétion du parcours des 4 Étapes
                 </h2>
                 <p className="text-xs text-[#4e6b66] mb-5">
@@ -379,10 +379,10 @@ export default function StatistiquesPage() {
                   {/* Step 1: Pause */}
                   <div>
                     <div className="flex items-center justify-between text-xs font-bold mb-1">
-                      <span className="text-[#183132]">1. Fais une pause (Silence &amp; Prière)</span>
-                      <span className="text-[#004D43] font-black">94%</span>
+                      <span className="text-[#0D4029]">1. Fais une pause (Silence &amp; Prière)</span>
+                      <span className="text-[#008052] font-black">94%</span>
                     </div>
-                    <div className="h-2.5 w-full bg-[#F4FAF6] border border-[#d2ebe0] rounded-full overflow-hidden">
+                    <div className="h-2.5 w-full bg-[#ECF9EE] border border-[#CCF2D2] rounded-full overflow-hidden">
                       <div className="h-full bg-[#8F93FF] rounded-full" style={{ width: '94%' }} />
                     </div>
                   </div>
@@ -390,56 +390,56 @@ export default function StatistiquesPage() {
                   {/* Step 2: Lis la Bible */}
                   <div>
                     <div className="flex items-center justify-between text-xs font-bold mb-1">
-                      <span className="text-[#183132]">2. Lis la Bible (Passage complet)</span>
-                      <span className="text-[#004D43] font-black">89%</span>
+                      <span className="text-[#0D4029]">2. Lis la Bible (Passage complet)</span>
+                      <span className="text-[#008052] font-black">89%</span>
                     </div>
-                    <div className="h-2.5 w-full bg-[#F4FAF6] border border-[#d2ebe0] rounded-full overflow-hidden">
-                      <div className="h-full bg-[#004D43] rounded-full" style={{ width: '89%' }} />
+                    <div className="h-2.5 w-full bg-[#ECF9EE] border border-[#CCF2D2] rounded-full overflow-hidden">
+                      <div className="h-full bg-[#008052] rounded-full" style={{ width: '89%' }} />
                     </div>
                   </div>
 
                   {/* Step 3: Médite */}
                   <div>
                     <div className="flex items-center justify-between text-xs font-bold mb-1">
-                      <span className="text-[#183132]">3. Médite (Journal personnel &amp; Réflexion)</span>
-                      <span className="text-[#004D43] font-black">76%</span>
+                      <span className="text-[#0D4029]">3. Médite (Journal personnel &amp; Réflexion)</span>
+                      <span className="text-[#008052] font-black">76%</span>
                     </div>
-                    <div className="h-2.5 w-full bg-[#F4FAF6] border border-[#d2ebe0] rounded-full overflow-hidden">
-                      <div className="h-full bg-[#27EAA6] rounded-full" style={{ width: '76%' }} />
+                    <div className="h-2.5 w-full bg-[#ECF9EE] border border-[#CCF2D2] rounded-full overflow-hidden">
+                      <div className="h-full bg-[#1EC677] rounded-full" style={{ width: '76%' }} />
                     </div>
                   </div>
 
                   {/* Step 4: Vis-le */}
                   <div>
                     <div className="flex items-center justify-between text-xs font-bold mb-1">
-                      <span className="text-[#183132]">4. Vis-le (Défi pratique &amp; Intercession)</span>
-                      <span className="text-[#004D43] font-black">71%</span>
+                      <span className="text-[#0D4029]">4. Vis-le (Défi pratique &amp; Intercession)</span>
+                      <span className="text-[#008052] font-black">71%</span>
                     </div>
-                    <div className="h-2.5 w-full bg-[#F4FAF6] border border-[#d2ebe0] rounded-full overflow-hidden">
+                    <div className="h-2.5 w-full bg-[#ECF9EE] border border-[#CCF2D2] rounded-full overflow-hidden">
                       <div className="h-full bg-[#00705a] rounded-full" style={{ width: '71%' }} />
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-5 rounded-2xl bg-[#EBFFF5] border border-[#27EAA6]/40 p-3.5 text-xs text-[#004D43]">
+              <div className="mt-5 rounded-2xl bg-[#ECF9EE] border border-[#1EC677]/40 p-3.5 text-xs text-[#008052]">
                 <strong>Constat clé :</strong> Plus de 7 jeunes sur 10 écrivent dans leur journal et relèvent le défi pratique jusqu&apos;à la fin !
               </div>
             </div>
           </div>
 
           {/* SECTION 3: LES 14 PAYS DE LA LIGUE AFRIQUE FRANCOPHONE */}
-          <div className="rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d2ebe0] pb-4">
+          <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#CCF2D2] pb-4">
               <div>
-                <h2 className="text-base sm:text-lg font-black text-[#183132]">
+                <h2 className="text-base sm:text-lg font-black text-[#0D4029]">
                   Présence dans les 14 pays de la Ligue Afrique francophone
                 </h2>
                 <p className="text-xs text-[#4e6b66]">
                   Données consolidées d&apos;utilisation, de régularité et d&apos;impact par territoire national.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#004D43] bg-[#EBFFF5] px-3.5 py-1 rounded-full border border-[#27EAA6]/30">
+              <span className="text-xs font-bold text-[#008052] bg-[#ECF9EE] px-3.5 py-1 rounded-full border border-[#1EC677]/30">
                 Couverture 100% opérationnelle
               </span>
             </div>
@@ -448,7 +448,7 @@ export default function StatistiquesPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#d2ebe0] text-[#4e6b66] font-black uppercase tracking-wider text-[10.5px]">
+                  <tr className="border-b border-[#CCF2D2] text-[#4e6b66] font-black uppercase tracking-wider text-[10.5px]">
                     <th className="pb-3 pr-4">Pays</th>
                     <th className="pb-3 px-4">Jeunes Actifs</th>
                     <th className="pb-3 px-4">Partages WhatsApp</th>
@@ -457,7 +457,7 @@ export default function StatistiquesPage() {
                     <th className="pb-3 pl-4 text-right">Statut</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#d2ebe0]/60 font-sans">
+                <tbody className="divide-y divide-[#CCF2D2]/60 font-sans">
                   {COUNTRIES_DATA.map((c) => (
                     <tr
                       key={c.code}
@@ -466,29 +466,29 @@ export default function StatistiquesPage() {
                         showToast(`Filtre activé : ${c.name} ${c.flag}`)
                       }}
                       className={cn(
-                        'cursor-pointer transition-colors hover:bg-[#EBFFF5]/50',
-                        selectedCountryCode === c.code && 'bg-[#EBFFF5]/80 font-bold',
+                        'cursor-pointer transition-colors hover:bg-[#ECF9EE]/50',
+                        selectedCountryCode === c.code && 'bg-[#ECF9EE]/80 font-bold',
                       )}
                     >
-                      <td className="py-3.5 pr-4 font-black text-[#183132] flex items-center gap-2.5">
+                      <td className="py-3.5 pr-4 font-black text-[#0D4029] flex items-center gap-2.5">
                         <span className="text-lg">{c.flag}</span>
                         <span>{c.name}</span>
                       </td>
-                      <td className="py-3.5 px-4 font-black text-[#183132]">
+                      <td className="py-3.5 px-4 font-black text-[#0D4029]">
                         {c.activeUsers.toLocaleString('fr-FR')}
                       </td>
                       <td className="py-3.5 px-4 text-[#4e6b66]">
                         {c.shareWhatsApp.toLocaleString('fr-FR')} partages
                       </td>
-                      <td className="py-3.5 px-4 font-bold text-[#004D43]">
+                      <td className="py-3.5 px-4 font-bold text-[#008052]">
                         {c.completionRate}
                       </td>
                       <td className="py-3.5 px-4 font-bold text-[#00705a]">
                         {c.trend}
                       </td>
                       <td className="py-3.5 pl-4 text-right">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#EBFFF5] border border-[#27EAA6]/40 px-2.5 py-0.5 text-[10.5px] font-bold text-[#004D43]">
-                          <span className="size-1.5 rounded-full bg-[#27EAA6] animate-pulse" />
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#ECF9EE] border border-[#1EC677]/40 px-2.5 py-0.5 text-[10.5px] font-bold text-[#008052]">
+                          <span className="size-1.5 rounded-full bg-[#1EC677] animate-pulse" />
                           Actif
                         </span>
                       </td>
@@ -502,9 +502,9 @@ export default function StatistiquesPage() {
           {/* SECTION 4: TOP MÉDITATIONS & TÉMOIGNAGES */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Top Meditations */}
-            <div className="lg:col-span-7 rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xs space-y-4">
+            <div className="lg:col-span-7 rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-4">
               <div>
-                <h2 className="text-base font-black text-[#183132] mb-1">
+                <h2 className="text-base font-black text-[#0D4029] mb-1">
                   Méditations les plus lues et partagées
                 </h2>
                 <p className="text-xs text-[#4e6b66]">
@@ -516,17 +516,17 @@ export default function StatistiquesPage() {
                 {TOP_MEDITATIONS.map((m, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-3.5 hover:border-[#004D43] transition-colors"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] p-3.5 hover:border-[#008052] transition-colors"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="grid size-6 place-items-center rounded-xl bg-[#004D43] text-white text-[11px] font-black">
+                        <span className="grid size-6 place-items-center rounded-xl bg-[#008052] text-white text-[11px] font-black">
                           {idx + 1}
                         </span>
-                        <span className="text-xs font-black text-[#183132]">{m.title}</span>
+                        <span className="text-xs font-black text-[#0D4029]">{m.title}</span>
                         <span className="text-[11px] text-[#4e6b66]">({m.date})</span>
                       </div>
-                      <p className="text-[11px] text-[#004D43] font-bold mt-0.5 ml-8">
+                      <p className="text-[11px] text-[#008052] font-bold mt-0.5 ml-8">
                         {m.passage}
                       </p>
                     </div>
@@ -534,11 +534,11 @@ export default function StatistiquesPage() {
                     <div className="flex items-center gap-4 text-xs font-semibold">
                       <div>
                         <span className="text-[#4e6b66] text-[11px]">Lectures : </span>
-                        <span className="font-black text-[#183132]">{m.readers}</span>
+                        <span className="font-black text-[#0D4029]">{m.readers}</span>
                       </div>
                       <div>
                         <span className="text-[#4e6b66] text-[11px]">WhatsApp : </span>
-                        <span className="font-black text-[#004D43]">{m.shares}</span>
+                        <span className="font-black text-[#008052]">{m.shares}</span>
                       </div>
                     </div>
                   </div>
@@ -547,11 +547,11 @@ export default function StatistiquesPage() {
             </div>
 
             {/* Spiritual Impact Quotes */}
-            <div className="lg:col-span-5 rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xs flex flex-col justify-between">
+            <div className="lg:col-span-5 rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <Heart className="size-4 text-[#004D43]" />
-                  <h2 className="text-base font-black text-[#183132]">
+                  <Heart className="size-4 text-[#008052]" />
+                  <h2 className="text-base font-black text-[#0D4029]">
                     Échos &amp; Retours Spirituels
                   </h2>
                 </div>
@@ -560,23 +560,23 @@ export default function StatistiquesPage() {
                 </p>
 
                 <div className="space-y-3">
-                  <div className="rounded-2xl bg-[#F4FAF6] border border-[#d2ebe0] p-4 text-xs text-[#183132] leading-relaxed shadow-2xs">
+                  <div className="rounded-2xl bg-[#ECF9EE] border border-[#CCF2D2] p-4 text-xs text-[#0D4029] leading-relaxed shadow-2xs">
                     « L&apos;étape Fais une pause m&apos;aide à calmer mes pensées avant d&apos;aller en cours à Cotonou. Je ne lis plus la Bible à la va-vite. »
-                    <p className="font-bold text-[#004D43] text-[11px] mt-2">
+                    <p className="font-bold text-[#008052] text-[11px] mt-2">
                       — Jeune lectrice (19 ans, Bénin 🇧🇯)
                     </p>
                   </div>
 
-                  <div className="rounded-2xl bg-[#F4FAF6] border border-[#d2ebe0] p-4 text-xs text-[#183132] leading-relaxed shadow-2xs">
+                  <div className="rounded-2xl bg-[#ECF9EE] border border-[#CCF2D2] p-4 text-xs text-[#0D4029] leading-relaxed shadow-2xs">
                     « J&apos;ai partagé le défi du jour sur WhatsApp avec mon groupe de jeunes à Abidjan. On s&apos;est encouragés à pardonner. »
-                    <p className="font-bold text-[#004D43] text-[11px] mt-2">
+                    <p className="font-bold text-[#008052] text-[11px] mt-2">
                       — Marc (22 ans, Côte d’Ivoire 🇨🇮)
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#d2ebe0] text-center">
+              <div className="mt-4 pt-3 border-t border-[#CCF2D2] text-center">
                 <span className="text-[11px] font-bold text-[#4e6b66]">
                   « La communauté vivante est la vraie mission. »
                 </span>
@@ -588,8 +588,8 @@ export default function StatistiquesPage() {
 
       {/* TOAST NOTIFICATION */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#27EAA6]/40 bg-white px-5 py-3.5 text-xs font-bold text-[#183132] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
-          <CheckCircle2 className="size-4.5 text-[#004D43]" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#1EC677]/40 bg-white px-5 py-3.5 text-xs font-bold text-[#0D4029] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
+          <CheckCircle2 className="size-4.5 text-[#008052]" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -597,39 +597,39 @@ export default function StatistiquesPage() {
       {/* MODAL EXPORT RAPPORT */}
       {showExportModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
-            <div className="mb-4 flex items-center justify-between border-b border-[#d2ebe0] pb-3">
+          <div className="w-full max-w-lg rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
+            <div className="mb-4 flex items-center justify-between border-b border-[#CCF2D2] pb-3">
               <div className="flex items-center gap-2.5">
-                <span className="grid size-9 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43]">
+                <span className="grid size-9 place-items-center rounded-xl bg-[#ECF9EE] text-[#008052]">
                   <FileText className="size-4.5" />
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-[#183132]">Rapport d&apos;Impact Officiel 2026</h3>
+                  <h3 className="text-base font-bold text-[#0D4029]">Rapport d&apos;Impact Officiel 2026</h3>
                   <p className="text-[11px] text-[#4e6b66]">Pour la Direction LLB &amp; Ligue Afrique francophone</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowExportModal(false)}
-                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
               >
                 <X className="size-4" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs mb-6">
-              <div className="rounded-2xl bg-[#F4FAF6] border border-[#d2ebe0] p-4 space-y-2">
+              <div className="rounded-2xl bg-[#ECF9EE] border border-[#CCF2D2] p-4 space-y-2">
                 <div className="flex justify-between font-semibold">
                   <span className="text-[#4e6b66]">Période :</span>
-                  <span className="font-bold text-[#183132]">Année 2026 (Consolidé 14 pays)</span>
+                  <span className="font-bold text-[#0D4029]">Année 2026 (Consolidé 14 pays)</span>
                 </div>
                 <div className="flex justify-between font-semibold">
                   <span className="text-[#4e6b66]">Total Jeunes Actifs :</span>
-                  <span className="font-black text-[#004D43]">24 200 méditants</span>
+                  <span className="font-black text-[#008052]">24 200 méditants</span>
                 </div>
                 <div className="flex justify-between font-semibold">
                   <span className="text-[#4e6b66]">Taux de complétion 4 étapes :</span>
-                  <span className="font-bold text-[#183132]">78.2%</span>
+                  <span className="font-bold text-[#0D4029]">78.2%</span>
                 </div>
               </div>
               <p className="text-[11px] text-[#4e6b66] leading-relaxed">
@@ -641,14 +641,14 @@ export default function StatistiquesPage() {
               <button
                 type="button"
                 onClick={() => setShowExportModal(false)}
-                className="rounded-2xl border border-[#d2ebe0] px-4 py-2 text-xs font-bold text-[#4e6b66] hover:bg-[#F4FAF6]"
+                className="rounded-2xl border border-[#CCF2D2] px-4 py-2 text-xs font-bold text-[#4e6b66] hover:bg-[#ECF9EE]"
               >
                 Annuler
               </button>
               <button
                 type="button"
                 onClick={handleExportReport}
-                className="inline-flex items-center gap-1.5 rounded-2xl bg-[#004D43] px-5 py-2 text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132]"
+                className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-5 py-2 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029]"
               >
                 <Download className="size-3.5" />
                 <span>Télécharger le rapport (PDF)</span>

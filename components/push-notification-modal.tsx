@@ -87,15 +87,15 @@ export function PushNotificationModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="relative w-full max-w-3xl rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 my-6">
+      <div className="relative w-full max-w-3xl rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 my-6">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#d2ebe0] pb-4 mb-6">
+        <div className="flex items-center justify-between border-b border-[#CCF2D2] pb-4 mb-6">
           <div className="flex items-center gap-3">
-            <span className="grid size-9 place-items-center rounded-2xl bg-[#EBFFF5] text-[#004D43]">
+            <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF9EE] text-[#008052]">
               <Bell className="size-4.5" />
             </span>
             <div>
-              <h3 className="text-base font-bold text-[#183132]">
+              <h3 className="text-base font-bold text-[#0D4029]">
                 Programmation des Notifications Push &amp; WhatsApp
               </h3>
               <p className="text-xs text-[#4e6b66]">
@@ -106,7 +106,7 @@ export function PushNotificationModal({
           <button
             type="button"
             onClick={onClose}
-            className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
+            className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
           >
             <X className="size-4" />
           </button>
@@ -121,17 +121,17 @@ export function PushNotificationModal({
             className={cn(
               'flex flex-col text-left p-3.5 rounded-2xl border transition-all',
               selectedSlot === 'morning'
-                ? 'border-[#004D43] bg-[#EBFFF5] ring-2 ring-[#004D43]/20 shadow-xs'
-                : 'border-[#d2ebe0] bg-[#F4FAF6] hover:bg-white',
+                ? 'border-[#008052] bg-[#ECF9EE] ring-2 ring-[#008052]/20 shadow-xs'
+                : 'border-[#CCF2D2] bg-[#ECF9EE] hover:bg-white',
             )}
           >
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-black text-[#004D43]">06:00 GMT</span>
-              <span className="text-[10px] font-bold text-[#4e6b66] bg-white px-2 py-0.5 rounded-full border border-[#d2ebe0]">
+              <span className="text-xs font-black text-[#008052]">06:00 GMT</span>
+              <span className="text-[10px] font-bold text-[#4e6b66] bg-white px-2 py-0.5 rounded-full border border-[#CCF2D2]">
                 Matin
               </span>
             </div>
-            <p className="text-xs font-bold text-[#183132]">Réveil &amp; Méditation</p>
+            <p className="text-xs font-bold text-[#0D4029]">Réveil &amp; Méditation</p>
             <p className="text-[10.5px] text-[#4e6b66] mt-0.5">Invitation au culte matinal</p>
           </button>
 
@@ -142,17 +142,17 @@ export function PushNotificationModal({
             className={cn(
               'flex flex-col text-left p-3.5 rounded-2xl border transition-all',
               selectedSlot === 'midday'
-                ? 'border-[#004D43] bg-[#EBFFF5] ring-2 ring-[#004D43]/20 shadow-xs'
-                : 'border-[#d2ebe0] bg-[#F4FAF6] hover:bg-white',
+                ? 'border-[#008052] bg-[#ECF9EE] ring-2 ring-[#008052]/20 shadow-xs'
+                : 'border-[#CCF2D2] bg-[#ECF9EE] hover:bg-white',
             )}
           >
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-black text-[#004D43]">14:00 GMT</span>
-              <span className="text-[10px] font-bold text-[#4e6b66] bg-white px-2 py-0.5 rounded-full border border-[#d2ebe0]">
+              <span className="text-xs font-black text-[#008052]">14:00 GMT</span>
+              <span className="text-[10px] font-bold text-[#4e6b66] bg-white px-2 py-0.5 rounded-full border border-[#CCF2D2]">
                 Après-midi
               </span>
             </div>
-            <p className="text-xs font-bold text-[#183132]">Rappel Défi Concret</p>
+            <p className="text-xs font-bold text-[#0D4029]">Rappel Défi Concret</p>
             <p className="text-[10.5px] text-[#4e6b66] mt-0.5">Mise en pratique du jour</p>
           </button>
 
@@ -163,17 +163,17 @@ export function PushNotificationModal({
             className={cn(
               'flex flex-col text-left p-3.5 rounded-2xl border transition-all',
               selectedSlot === 'evening'
-                ? 'border-[#004D43] bg-[#EBFFF5] ring-2 ring-[#004D43]/20 shadow-xs'
-                : 'border-[#d2ebe0] bg-[#F4FAF6] hover:bg-white',
+                ? 'border-[#008052] bg-[#ECF9EE] ring-2 ring-[#008052]/20 shadow-xs'
+                : 'border-[#CCF2D2] bg-[#ECF9EE] hover:bg-white',
             )}
           >
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-black text-[#004D43]">20:30 GMT</span>
-              <span className="text-[10px] font-bold text-[#4e6b66] bg-white px-2 py-0.5 rounded-full border border-[#d2ebe0]">
+              <span className="text-xs font-black text-[#008052]">20:30 GMT</span>
+              <span className="text-[10px] font-bold text-[#4e6b66] bg-white px-2 py-0.5 rounded-full border border-[#CCF2D2]">
                 Soir
               </span>
             </div>
-            <p className="text-xs font-bold text-[#183132]">Bilan &amp; Journal</p>
+            <p className="text-xs font-bold text-[#0D4029]">Bilan &amp; Journal</p>
             <p className="text-[10.5px] text-[#4e6b66] mt-0.5">Réflexion &amp; Prière du coucher</p>
           </button>
         </div>
@@ -183,10 +183,10 @@ export function PushNotificationModal({
           {/* Left: Message Editor */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-[#183132]">
+              <label className="text-xs font-bold text-[#0D4029]">
                 Contenu du message push ({selectedSlot === 'morning' ? '06h00' : selectedSlot === 'midday' ? '14h00' : '20h30'})
               </label>
-              <span className="text-[11px] font-bold text-[#004D43]">
+              <span className="text-[11px] font-bold text-[#008052]">
                 {activeText.length} caractères
               </span>
             </div>
@@ -195,7 +195,7 @@ export function PushNotificationModal({
               value={activeText}
               onChange={(e) => setActiveText(e.target.value)}
               rows={5}
-              className="w-full rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] p-3.5 text-xs text-[#183132] outline-none focus:border-[#004D43] focus:bg-white transition-colors leading-relaxed"
+              className="w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] p-3.5 text-xs text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white transition-colors leading-relaxed"
             />
 
             {/* Quick Template Tags */}
@@ -204,21 +204,21 @@ export function PushNotificationModal({
               <button
                 type="button"
                 onClick={() => setActiveText((curr) => `${curr} ${meditationTitle}`)}
-                className="rounded-lg border border-[#d2ebe0] bg-white px-2 py-0.5 text-[10px] font-bold text-[#004D43] hover:bg-[#EBFFF5]"
+                className="rounded-lg border border-[#CCF2D2] bg-white px-2 py-0.5 text-[10px] font-bold text-[#008052] hover:bg-[#ECF9EE]"
               >
                 + Titre
               </button>
               <button
                 type="button"
                 onClick={() => setActiveText((curr) => `${curr} (${verseReference})`)}
-                className="rounded-lg border border-[#d2ebe0] bg-white px-2 py-0.5 text-[10px] font-bold text-[#004D43] hover:bg-[#EBFFF5]"
+                className="rounded-lg border border-[#CCF2D2] bg-white px-2 py-0.5 text-[10px] font-bold text-[#008052] hover:bg-[#ECF9EE]"
               >
                 + Verset
               </button>
               <button
                 type="button"
                 onClick={() => setActiveText((curr) => `${curr} Défi : ${challengeText}`)}
-                className="rounded-lg border border-[#d2ebe0] bg-white px-2 py-0.5 text-[10px] font-bold text-[#004D43] hover:bg-[#EBFFF5]"
+                className="rounded-lg border border-[#CCF2D2] bg-white px-2 py-0.5 text-[10px] font-bold text-[#008052] hover:bg-[#ECF9EE]"
               >
                 + Défi
               </button>
@@ -226,10 +226,10 @@ export function PushNotificationModal({
           </div>
 
           {/* Right: Realistic Device Preview */}
-          <div className="rounded-3xl border border-[#d2ebe0] bg-[#183132] p-5 text-white shadow-md space-y-4">
+          <div className="rounded-3xl border border-[#CCF2D2] bg-[#0D4029] p-5 text-white shadow-md space-y-4">
             <div className="flex items-center justify-between border-b border-white/15 pb-2.5">
               <div className="flex items-center gap-2">
-                <Smartphone className="size-4 text-[#D0FF71]" />
+                <Smartphone className="size-4 text-[#ECF9EE]" />
                 <span className="text-xs font-bold text-white">Rendu Écran de Verrouillage</span>
               </div>
               <div className="flex items-center gap-1 bg-white/10 rounded-xl p-0.5">
@@ -238,7 +238,7 @@ export function PushNotificationModal({
                   onClick={() => setDevicePreview('lockscreen')}
                   className={cn(
                     'px-2 py-0.5 rounded-lg text-[10px] font-bold transition-all',
-                    devicePreview === 'lockscreen' ? 'bg-[#004D43] text-[#D0FF71]' : 'text-white/70',
+                    devicePreview === 'lockscreen' ? 'bg-[#008052] text-[#ECF9EE]' : 'text-white/70',
                   )}
                 >
                   Push
@@ -261,7 +261,7 @@ export function PushNotificationModal({
               <div className="rounded-2xl bg-white/15 backdrop-blur-md p-3.5 border border-white/20 shadow-lg space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="grid size-5 place-items-center rounded-md bg-[#004D43] text-[9.5px] font-black text-[#D0FF71]">
+                    <span className="grid size-5 place-items-center rounded-md bg-[#008052] text-[9.5px] font-black text-[#ECF9EE]">
                       R
                     </span>
                     <span className="text-xs font-bold text-white">RDV The App</span>
@@ -270,7 +270,7 @@ export function PushNotificationModal({
                     {selectedSlot === 'morning' ? '06:00' : selectedSlot === 'midday' ? '14:00' : '20:30'}
                   </span>
                 </div>
-                <p className="text-xs text-[#EBFFF5] leading-relaxed line-clamp-3">
+                <p className="text-xs text-[#ECF9EE] leading-relaxed line-clamp-3">
                   {activeText}
                 </p>
               </div>
@@ -291,19 +291,19 @@ export function PushNotificationModal({
 
             <div className="flex items-center justify-between text-[10.5px] text-white/70 pt-1">
               <span>Diffusé dans 14 pays</span>
-              <span className="font-bold text-[#D0FF71]">~45 000 jeunes notifiés</span>
+              <span className="font-bold text-[#ECF9EE]">~45 000 jeunes notifiés</span>
             </div>
           </div>
         </div>
 
         {/* Actions Bottom Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#d2ebe0] pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#CCF2D2] pt-4">
           <button
             type="button"
             onClick={handleSendTest}
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-4 py-2 text-xs font-bold text-[#183132] hover:bg-[#EBFFF5] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-2xl border border-[#CCF2D2] bg-white px-4 py-2 text-xs font-bold text-[#0D4029] hover:bg-[#ECF9EE] transition-colors"
           >
-            <Send className="size-3.5 text-[#004D43]" />
+            <Send className="size-3.5 text-[#008052]" />
             <span>Tester sur mon smartphone</span>
           </button>
 
@@ -321,9 +321,9 @@ export function PushNotificationModal({
               type="button"
               onClick={handleSchedule}
               disabled={isScheduled}
-              className="inline-flex items-center gap-2 rounded-2xl bg-[#004D43] px-6 py-2.5 text-xs font-bold text-[#D0FF71] shadow-md hover:bg-[#183132] transition-all active:scale-95 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[#008052] px-6 py-2.5 text-xs font-bold text-[#ECF9EE] shadow-md hover:bg-[#0D4029] transition-all active:scale-95 disabled:opacity-50"
             >
-              <Zap className="size-3.5 text-[#D0FF71]" />
+              <Zap className="size-3.5 text-[#ECF9EE]" />
               <span>Programmer les 3 rappels</span>
             </button>
           </div>

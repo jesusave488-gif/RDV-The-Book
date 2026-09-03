@@ -8,13 +8,32 @@
   --font-sans: var(--font-sans), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-serif), 'Playfair Display', Georgia, serif;
   
-  /* Chiron / Aeonik Design System Color Tokens */
-  --color-chiron-green: #004D43;
-  --color-chiron-dark: #183132;
-  --color-chiron-mint: #EBFFF5;
-  --color-chiron-radiant: #D0FF71;
-  --color-chiron-neon: #27EAA6;
-  --color-chiron-purple: #8F93FF;
+  /* Chime Design System Color Tokens */
+  --color-chime-white: #FFFFFF;
+  --color-chime-green-50: #ECF9EE;
+  --color-chime-green-300: #CCF2D2;
+  --color-chime-green-500: #1EC677;
+  --color-chime-green: #1EC677;
+  --color-chime-green-700: #008052;
+  --color-chime-green-900: #0D4029;
+  --color-chime-green-1000: #052316;
+
+  /* Accent Pillars */
+  --color-freedom-50: #FDF8CB;
+  --color-freedom-500: #FFD600;
+  --color-freedom-900: #BA4627;
+
+  --color-security-50: #E5FFF9;
+  --color-security-500: #B0E9E5;
+  --color-security-900: #00464F;
+
+  --color-aspiration-50: #FDE8FF;
+  --color-aspiration-500: #F7BDFE;
+  --color-aspiration-900: #250A2D;
+
+  --color-ease-50: #FFE8E8;
+  --color-ease-500: #FFBFBF;
+  --color-ease-900: #450414;
 
   --color-rdv-green: var(--rdv-green);
   --color-rdv-green-soft: var(--rdv-green-soft);
@@ -74,50 +93,68 @@
 
 :root {
   color-scheme: light;
-  --background: #F4FAF6;
-  --foreground: #183132;
+  --background: #ECF9EE;
+  --foreground: #0D4029;
   --card: #ffffff;
-  --card-foreground: #183132;
+  --card-foreground: #0D4029;
   --popover: #ffffff;
-  --popover-foreground: #183132;
-  --primary: #004D43;
-  --primary-foreground: #EBFFF5;
-  --secondary: #EBFFF5;
-  --secondary-foreground: #004D43;
-  --muted: #EBFFF5;
+  --popover-foreground: #0D4029;
+  --primary: #008052;
+  --primary-foreground: #ECF9EE;
+  --secondary: #ECF9EE;
+  --secondary-foreground: #008052;
+  --muted: #ECF9EE;
   --muted-foreground: #4e6b66;
-  --accent: #EBFFF5;
-  --accent-foreground: #004D43;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #d2ebe0;
-  --input: #d2ebe0;
-  --ring: #004D43;
+  --accent: #ECF9EE;
+  --accent-foreground: #008052;
+  --destructive: #BA4627;
+  --border: #CCF2D2;
+  --input: #CCF2D2;
+  --ring: #1EC677;
 
-  /* Chiron System Brand Colors */
-  --chiron-green: #004D43;
-  --chiron-dark: #183132;
-  --chiron-mint: #EBFFF5;
-  --chiron-radiant: #D0FF71;
-  --chiron-neon: #27EAA6;
-  --chiron-purple: #8F93FF;
+  /* Chime Design System Root Variables */
+  --chime-green-50: #ECF9EE;
+  --chime-green-300: #CCF2D2;
+  --chime-green-500: #1EC677;
+  --chime-green-700: #008052;
+  --chime-green-900: #0D4029;
+  --chime-green-1000: #052316;
 
-  --rdv-green: #004D43;
-  --rdv-green-soft: #EBFFF5;
-  --rdv-radiant: #D0FF71;
-  --rdv-neon: #27EAA6;
-  --rdv-dark: #183132;
-  --rdv-purple: #8F93FF;
-  --rdv-orange: #27EAA6;
-  --rdv-orange-soft: #EBFFF5;
+  --freedom-50: #FDF8CB;
+  --freedom-500: #FFD600;
+  --freedom-900: #BA4627;
 
-  --step-pause: #8F93FF;
-  --step-pause-soft: #f0f1ff;
-  --step-bible: #004D43;
-  --step-bible-soft: #EBFFF5;
-  --step-meditate: #27EAA6;
-  --step-meditate-soft: #e6fcf5;
-  --step-live: #004D43;
-  --step-live-soft: #D0FF71;
+  --security-50: #E5FFF9;
+  --security-500: #B0E9E5;
+  --security-900: #00464F;
+
+  --aspiration-50: #FDE8FF;
+  --aspiration-500: #F7BDFE;
+  --aspiration-900: #250A2D;
+
+  --ease-50: #FFE8E8;
+  --ease-500: #FFBFBF;
+  --ease-900: #450414;
+
+  /* RDV Semantic Mapping to Chime Palette */
+  --rdv-green: #008052;
+  --rdv-green-soft: #ECF9EE;
+  --rdv-radiant: #1EC677;
+  --rdv-neon: #1EC677;
+  --rdv-dark: #0D4029;
+  --rdv-purple: #F7BDFE;
+  --rdv-orange: #FFD600;
+  --rdv-orange-soft: #FDF8CB;
+
+  /* 4 Pedagogical Steps Colors (Mapped to Aspiration, Chime Green, Security, Freedom) */
+  --step-pause: #250A2D;
+  --step-pause-soft: #FDE8FF;
+  --step-bible: #008052;
+  --step-bible-soft: #ECF9EE;
+  --step-meditate: #00464F;
+  --step-meditate-soft: #E5FFF9;
+  --step-live: #BA4627;
+  --step-live-soft: #FDF8CB;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

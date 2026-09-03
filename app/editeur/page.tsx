@@ -286,11 +286,11 @@ function EditorContent() {
   }
 
   return (
-    <div className="min-h-dvh bg-[#F4FAF6] text-[#183132] flex flex-col selection:bg-[#D0FF71] selection:text-[#004D43]">
+    <div className="min-h-dvh bg-[#ECF9EE] text-[#0D4029] flex flex-col selection:bg-[#ECF9EE] selection:text-[#008052]">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#27EAA6]/50 bg-white px-5 py-3.5 text-xs font-bold text-[#183132] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
-          <CheckCircle2 className="size-4.5 text-[#004D43]" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#1EC677]/50 bg-white px-5 py-3.5 text-xs font-bold text-[#0D4029] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
+          <CheckCircle2 className="size-4.5 text-[#008052]" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -298,19 +298,19 @@ function EditorContent() {
       {/* Featured Image Modal */}
       {showImageModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-[#d2ebe0] bg-white p-6 shadow-2xl animate-in zoom-in-95">
+          <div className="w-full max-w-md rounded-3xl border border-[#CCF2D2] bg-white p-6 shadow-2xl animate-in zoom-in-95">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#183132]">Visuel à la une</h3>
+              <h3 className="text-base font-bold text-[#0D4029]">Visuel à la une</h3>
               <button
                 type="button"
                 onClick={() => setShowImageModal(false)}
-                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
               >
                 <X className="size-4" />
               </button>
             </div>
 
-            <div className="relative mb-4 overflow-hidden rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]">
+            <div className="relative mb-4 overflow-hidden rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE]">
               <Image
                 src={featuredImage || '/meditation-featured.png'}
                 alt="Aperçu image à la une"
@@ -321,7 +321,7 @@ function EditorContent() {
             </div>
 
             <div className="space-y-3">
-              <label className="block text-xs font-bold text-[#183132]">
+              <label className="block text-xs font-bold text-[#0D4029]">
                 URL de l&apos;image
               </label>
               <input
@@ -329,12 +329,12 @@ function EditorContent() {
                 value={featuredImage}
                 onChange={(e) => setFeaturedImage(e.target.value)}
                 placeholder="https://..."
-                className="h-11 w-full rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6] px-3.5 text-xs text-[#183132] outline-none focus:border-[#004D43] focus:bg-white"
+                className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3.5 text-xs text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
               />
               <button
                 type="button"
                 onClick={() => setShowImageModal(false)}
-                className="h-11 w-full rounded-2xl bg-[#004D43] text-xs font-bold text-[#D0FF71] shadow-xs hover:bg-[#183132]"
+                className="h-11 w-full rounded-2xl bg-[#008052] text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029]"
               >
                 Valider l&apos;image
               </button>
@@ -346,21 +346,21 @@ function EditorContent() {
       {/* Bible Import Modal */}
       {showBibleImportModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
-            <div className="mb-4 flex items-center justify-between border-b border-[#d2ebe0] pb-3">
+          <div className="w-full max-w-lg rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
+            <div className="mb-4 flex items-center justify-between border-b border-[#CCF2D2] pb-3">
               <div className="flex items-center gap-2.5">
-                <span className="grid size-9 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43]">
+                <span className="grid size-9 place-items-center rounded-xl bg-[#ECF9EE] text-[#008052]">
                   <BookOpen className="size-4.5" />
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-[#183132]">Importer depuis les Bibles</h3>
+                  <h3 className="text-base font-bold text-[#0D4029]">Importer depuis les Bibles</h3>
                   <p className="text-[11px] text-[#4e6b66]">Sélectionnez un passage biblique pour l&apos;étape 2</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowBibleImportModal(false)}
-                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
               >
                 <X className="size-4" />
               </button>
@@ -388,13 +388,13 @@ function EditorContent() {
                 <div
                   key={i}
                   onClick={() => handleImportBiblePassage(p.ref, p.text)}
-                  className="rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]/60 p-3.5 hover:border-[#004D43] hover:bg-[#EBFFF5] transition-all cursor-pointer space-y-1.5 group"
+                  className="rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE]/60 p-3.5 hover:border-[#008052] hover:bg-[#ECF9EE] transition-all cursor-pointer space-y-1.5 group"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#183132] group-hover:text-[#004D43]">
+                    <span className="text-xs font-bold text-[#0D4029] group-hover:text-[#008052]">
                       {p.ref}
                     </span>
-                    <span className="text-[10px] font-bold text-[#004D43] bg-white px-2 py-0.5 rounded-md border border-[#27EAA6]/30 shadow-2xs">
+                    <span className="text-[10px] font-bold text-[#008052] bg-white px-2 py-0.5 rounded-md border border-[#1EC677]/30 shadow-2xs">
                       Insérer +
                     </span>
                   </div>
@@ -411,21 +411,21 @@ function EditorContent() {
       {/* MOBILE SMARTPHONE PREVIEW MODAL */}
       {showPreviewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs">
-          <div className="relative w-full max-w-lg rounded-3xl border border-[#d2ebe0] bg-white p-6 shadow-2xl animate-in zoom-in-95 max-h-[92vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#d2ebe0] pb-3 mb-2">
+          <div className="relative w-full max-w-lg rounded-3xl border border-[#CCF2D2] bg-white p-6 shadow-2xl animate-in zoom-in-95 max-h-[92vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#CCF2D2] pb-3 mb-2">
               <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-xl bg-[#EBFFF5] text-[#004D43]">
+                <span className="grid size-8 place-items-center rounded-xl bg-[#ECF9EE] text-[#008052]">
                   <Smartphone className="size-4.5" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-[#183132]">Aperçu Mobile Réel (Smartphone)</h3>
+                  <h3 className="text-sm font-bold text-[#0D4029]">Aperçu Mobile Réel (Smartphone)</h3>
                   <p className="text-[10.5px] text-[#4e6b66]">Rendu exact sur l&apos;application des jeunes</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowPreviewModal(false)}
-                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
               >
                 <X className="size-4" />
               </button>
@@ -454,37 +454,37 @@ function EditorContent() {
       />
 
       {/* TOP NAVIGATION BAR (Spacious, Minimalist, Elegant) */}
-      <header className="sticky top-0 z-40 border-b border-[#d2ebe0] bg-[#F4FAF6]/90 px-4 py-3 sm:px-6 lg:px-8 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#CCF2D2] bg-[#ECF9EE]/90 px-4 py-3 sm:px-6 lg:px-8 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-4">
           {/* Left: Back Link & Breadcrumb */}
           <div className="flex items-center gap-3">
             <Link
               href="/dashboard"
               aria-label="Retour au tableau de bord"
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3 py-1.5 text-xs font-bold text-[#183132] shadow-2xs hover:bg-[#EBFFF5] hover:border-[#004D43]/30 transition-all"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#CCF2D2] bg-white px-3 py-1.5 text-xs font-bold text-[#0D4029] shadow-2xs hover:bg-[#ECF9EE] hover:border-[#008052]/30 transition-all"
             >
-              <ChevronLeft className="size-4 text-[#004D43]" />
+              <ChevronLeft className="size-4 text-[#008052]" />
               <span>Tableau de bord</span>
             </Link>
 
             <span className="text-xs text-[#4e6b66] hidden sm:inline">/</span>
-            <span className="text-xs font-bold text-[#183132] hidden sm:inline">
+            <span className="text-xs font-bold text-[#0D4029] hidden sm:inline">
               {isBlankMode ? 'Nouvelle composition (Vierge)' : `Édition · ${title || 'Méditation'}`}
             </span>
           </div>
 
           {/* Center: Progress & Status Pill */}
-          <div className="flex items-center gap-3 rounded-full border border-[#d2ebe0] bg-white px-4 py-1.5 shadow-2xs">
-            <span className="text-xs font-bold text-[#183132]">
+          <div className="flex items-center gap-3 rounded-full border border-[#CCF2D2] bg-white px-4 py-1.5 shadow-2xs">
+            <span className="text-xs font-bold text-[#0D4029]">
               {completedSectionsCount} / {totalSectionsCount} étapes rédigées
             </span>
-            <div className="h-2 w-20 overflow-hidden rounded-full bg-[#F4FAF6]">
+            <div className="h-2 w-20 overflow-hidden rounded-full bg-[#ECF9EE]">
               <div
-                className="h-full bg-gradient-to-r from-[#27EAA6] to-[#004D43] transition-all duration-300 rounded-full"
+                className="h-full bg-gradient-to-r from-[#1EC677] to-[#008052] transition-all duration-300 rounded-full"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
-            <span className="text-xs font-black text-[#004D43]">
+            <span className="text-xs font-black text-[#008052]">
               {progressPercent}%
             </span>
           </div>
@@ -493,8 +493,8 @@ function EditorContent() {
           <div className="flex items-center gap-2.5">
             {/* Auto-saved indicator */}
             {lastSavedTime && (
-              <span className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-bold text-[#004D43] bg-[#EBFFF5] px-2.5 py-1 rounded-xl border border-[#27EAA6]/40">
-                <span className="size-1.5 rounded-full bg-[#27EAA6] animate-pulse" />
+              <span className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-bold text-[#008052] bg-[#ECF9EE] px-2.5 py-1 rounded-xl border border-[#1EC677]/40">
+                <span className="size-1.5 rounded-full bg-[#1EC677] animate-pulse" />
                 Sauvegardé {lastSavedTime}
               </span>
             )}
@@ -503,9 +503,9 @@ function EditorContent() {
             <button
               type="button"
               onClick={() => setShowPreviewModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#004D43] px-3.5 py-1.5 text-xs font-bold text-[#D0FF71] hover:bg-[#183132] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-3.5 py-1.5 text-xs font-bold text-[#ECF9EE] hover:bg-[#0D4029] transition-colors shadow-2xs"
             >
-              <Smartphone className="size-3.5 text-[#D0FF71]" />
+              <Smartphone className="size-3.5 text-[#ECF9EE]" />
               <span>Aperçu Mobile</span>
             </button>
 
@@ -513,10 +513,10 @@ function EditorContent() {
             <button
               type="button"
               onClick={() => setShowVerseCardModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#27EAA6]/40 bg-[#EBFFF5] px-3 py-1.5 text-xs font-bold text-[#004D43] hover:bg-[#EBFFF5]/80 transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#1EC677]/40 bg-[#ECF9EE] px-3 py-1.5 text-xs font-bold text-[#008052] hover:bg-[#ECF9EE]/80 transition-colors shadow-2xs"
               title="Générer le visuel du verset pour statuts WhatsApp"
             >
-              <Share2 className="size-3.5 text-[#004D43]" />
+              <Share2 className="size-3.5 text-[#008052]" />
               <span className="hidden md:inline">Carte WhatsApp</span>
             </button>
 
@@ -524,9 +524,9 @@ function EditorContent() {
             <button
               type="button"
               onClick={() => setShowBibleImportModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3 py-1.5 text-xs font-bold text-[#183132] hover:bg-[#EBFFF5] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#CCF2D2] bg-white px-3 py-1.5 text-xs font-bold text-[#0D4029] hover:bg-[#ECF9EE] transition-colors shadow-2xs"
             >
-              <BookOpen className="size-3.5 text-[#004D43]" />
+              <BookOpen className="size-3.5 text-[#008052]" />
               <span className="hidden md:inline">Bibles</span>
             </button>
 
@@ -534,7 +534,7 @@ function EditorContent() {
               type="button"
               onClick={handleResetToEmpty}
               title="Vider toutes les étapes pour repartir de zéro"
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#d2ebe0] bg-white px-3 py-1.5 text-xs font-semibold text-[#4e6b66] hover:bg-rose-50 hover:text-rose-600 transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#CCF2D2] bg-white px-3 py-1.5 text-xs font-semibold text-[#4e6b66] hover:bg-rose-50 hover:text-rose-600 transition-colors shadow-2xs"
             >
               <span>Vider</span>
             </button>
@@ -569,9 +569,9 @@ function EditorContent() {
 
         {/* ZONE 2 — THE 4 STEP WORKSPACE (Generous spacing, Chiron Color coding) */}
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#d2ebe0] pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#CCF2D2] pb-3">
             <div>
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#183132]">
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#0D4029]">
                 Les 4 Étapes de la Méditation Quotidienne
               </h2>
               <p className="text-xs text-[#4e6b66] font-medium mt-0.5">
@@ -580,7 +580,7 @@ function EditorContent() {
             </div>
 
             <div className="flex items-center gap-2 text-xs text-[#4e6b66]">
-              <span className="size-2 rounded-full bg-[#27EAA6]" />
+              <span className="size-2 rounded-full bg-[#1EC677]" />
               <span>Format standardisé Ligue pour la Lecture de la Bible</span>
             </div>
           </div>
@@ -626,15 +626,15 @@ function EditorContent() {
       {showPreviewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs overflow-y-auto">
           <div className="relative w-full max-w-lg rounded-3xl bg-white/95 p-4 sm:p-6 shadow-2xl animate-in zoom-in-95 my-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#d2ebe0] mb-2">
+            <div className="flex items-center justify-between pb-3 border-b border-[#CCF2D2] mb-2">
               <div className="flex items-center gap-2">
-                <Smartphone className="size-4 text-[#004D43]" />
-                <span className="text-xs font-bold text-[#183132]">Simulateur Application Mobile RDV</span>
+                <Smartphone className="size-4 text-[#008052]" />
+                <span className="text-xs font-bold text-[#0D4029]">Simulateur Application Mobile RDV</span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowPreviewModal(false)}
-                className="grid size-7 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#F4FAF6]"
+                className="grid size-7 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
               >
                 <X className="size-4" />
               </button>
@@ -689,7 +689,7 @@ export default function Page() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-dvh flex items-center justify-center bg-[#F4FAF6] text-sm font-semibold text-[#4e6b66]">
+        <div className="min-h-dvh flex items-center justify-center bg-[#ECF9EE] text-sm font-semibold text-[#4e6b66]">
           Chargement de l&apos;éditeur…
         </div>
       }
