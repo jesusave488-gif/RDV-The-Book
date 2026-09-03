@@ -16,11 +16,6 @@ import {
   Bell,
 } from 'lucide-react'
 import { MiniCalendar } from '@/components/mini-calendar'
-import {
-  PANAFRICAN_COUNTRIES,
-  DEFAULT_AUTHORS,
-  type EditorialStatus,
-} from '@/lib/editorial'
 
 interface EditorTopBandProps {
   title: string
@@ -31,16 +26,10 @@ interface EditorTopBandProps {
   selectedYear: number
   featuredImage: string
   totalWords: number
-  status?: EditorialStatus
-  authorName?: string
-  countryCode?: string
   onTitleChange: (value: string) => void
   onTeaserChange: (value: string) => void
   onSelectDate: (day: number, month: string, year: number) => void
   onImageChange: (image: string) => void
-  onStatusChange?: (status: EditorialStatus) => void
-  onAuthorChange?: (author: string) => void
-  onCountryChange?: (country: string) => void
   onOpenImageModal: () => void
   onOpenVerseCardModal?: () => void
   onOpenPrintModal?: () => void
@@ -59,16 +48,10 @@ export function EditorTopBand({
   selectedYear,
   featuredImage,
   totalWords,
-  status = 'Brouillon',
-  authorName = 'Pasteur Marc K.',
-  countryCode = 'CI',
   onTitleChange,
   onTeaserChange,
   onSelectDate,
   onImageChange,
-  onStatusChange,
-  onAuthorChange,
-  onCountryChange,
   onOpenImageModal,
   onOpenVerseCardModal,
   onOpenPrintModal,
@@ -77,7 +60,6 @@ export function EditorTopBand({
   onSaveAndClose,
   onPublish,
 }: EditorTopBandProps) {
-  const currentCountry = PANAFRICAN_COUNTRIES.find((c) => c.code === countryCode) || PANAFRICAN_COUNTRIES[7] // CI default
   return (
     <div className="rounded-3xl border border-[#d2ebe0] bg-white p-6 sm:p-8 shadow-xs space-y-6">
       <div className="flex flex-col lg:flex-row items-start justify-between gap-6">
@@ -119,73 +101,8 @@ export function EditorTopBand({
             />
           </div>
 
-          {/* Author, Country & Editorial Workflow Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-2xl border border-[#d2ebe0] bg-[#F4FAF6]/70 p-3.5">
-            {/* 1. Country selection */}
-            <div>
-              <label htmlFor="country-select" className="block text-[10.5px] font-bold uppercase tracking-wider text-[#4e6b66] mb-1">
-                Pays Rédacteur
-              </label>
-              <div className="flex items-center gap-2">
-                <span className="text-base" aria-hidden>{currentCountry?.flag}</span>
-                <select
-                  id="country-select"
-                  value={countryCode}
-                  onChange={(e) => onCountryChange?.(e.target.value)}
-                  className="w-full text-xs font-bold text-[#183132] bg-white border border-[#d2ebe0] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#004D43]"
-                >
-                  {PANAFRICAN_COUNTRIES.filter((c) => c.code !== 'ALL').map((c) => (
-                    <option key={c.code} value={c.code}>
-                      {c.flag} {c.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* 2. Author selection */}
-            <div>
-              <label htmlFor="author-select" className="block text-[10.5px] font-bold uppercase tracking-wider text-[#4e6b66] mb-1">
-                Auteur Assigné
-              </label>
-              <input
-                id="author-select"
-                value={authorName}
-                onChange={(e) => onAuthorChange?.(e.target.value)}
-                placeholder="Nom de l'auteur…"
-                className="w-full text-xs font-bold text-[#183132] bg-white border border-[#d2ebe0] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#004D43]"
-              />
-            </div>
-
-            {/* 3. Status workflow selector */}
-            <div>
-              <label htmlFor="status-select" className="block text-[10.5px] font-bold uppercase tracking-wider text-[#4e6b66] mb-1">
-                Statut Éditorial
-              </label>
-              <select
-                id="status-select"
-                value={status}
-                onChange={(e) => onStatusChange?.(e.target.value as EditorialStatus)}
-                className={`w-full text-xs font-black rounded-xl px-2.5 py-1.5 border focus:outline-none ${
-                  status === 'Publié'
-                    ? 'bg-[#EBFFF5] text-[#004D43] border-[#27EAA6]/50'
-                    : status === 'Validé'
-                    ? 'bg-[#E6FCF5] text-[#00705a] border-[#27EAA6]/40'
-                    : status === 'En relecture'
-                    ? 'bg-[#F0F1FF] text-[#5c60d8] border-[#8F93FF]/40'
-                    : 'bg-[#FFF8E7] text-[#B45309] border-amber-200'
-                }`}
-              >
-                <option value="Brouillon">🟡 Brouillon (En rédaction)</option>
-                <option value="En relecture">🔵 En relecture (Comité national)</option>
-                <option value="Validé">🟢 Validé (Prêt à programmer)</option>
-                <option value="Publié">🚀 Publié (Diffusé sur l'app)</option>
-              </select>
-            </div>
-          </div>
-
           {/* Metadata Pill Strip */}
-          <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-[#4e6b66]">
+          <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-[#4e6b66]">
             {/* Publication Date Badge */}
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#d2ebe0] bg-[#F4FAF6] px-3.5 py-1.5 font-bold text-[#183132]">
               <Calendar className="size-3.5 text-[#004D43]" />
@@ -198,10 +115,10 @@ export function EditorTopBand({
               <span>{totalWords} mots (~{Math.max(1, Math.round(totalWords / 120))} min)</span>
             </div>
 
-            {/* Audit log indicator */}
+            {/* Auto-saved indicator */}
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#27EAA6]/40 bg-[#EBFFF5] px-3.5 py-1.5 font-bold text-[#004D43]">
               <span className="size-2 rounded-full bg-[#27EAA6] animate-pulse" />
-              <span>{authorName} · {currentCountry?.name}</span>
+              <span>Sauvegardé automatiquement</span>
             </div>
           </div>
         </div>

@@ -39,10 +39,6 @@ function EditorContent() {
   const initialDayParam = searchParams.get('day')
   const initialMonthParam = searchParams.get('month')
 
-  const initialStatusParam = (searchParams.get('status') as any) || 'Brouillon'
-  const initialAuthorParam = searchParams.get('author') || 'Pasteur Marc K.'
-  const initialCountryParam = searchParams.get('country') || 'CI'
-
   // If new=true, everything is completely blank (Vierge)
   const isBlankMode = isNewParam || !initialTitleParam
 
@@ -55,10 +51,6 @@ function EditorContent() {
     if (isBlankMode) return ''
     return 'Quel est le choix le plus radical que tu aies fait récemment ? Suivre Jésus, c’est parfois tout laisser…'
   })
-
-  const [authorName, setAuthorName] = useState(initialAuthorParam)
-  const [countryCode, setCountryCode] = useState(initialCountryParam)
-  const [editorialStatus, setEditorialStatus] = useState(initialStatusParam)
 
   const [selectedDay, setSelectedDay] = useState(() => {
     if (initialDayParam && !isNaN(Number(initialDayParam))) {
@@ -562,15 +554,6 @@ function EditorContent() {
           selectedYear={selectedYear}
           featuredImage={featuredImage}
           totalWords={totalWords}
-          status={editorialStatus}
-          authorName={authorName}
-          countryCode={countryCode}
-          onStatusChange={(newStatus) => {
-            setEditorialStatus(newStatus)
-            showToast(`Statut mis à jour : ${newStatus}`)
-          }}
-          onAuthorChange={setAuthorName}
-          onCountryChange={setCountryCode}
           onTitleChange={setTitle}
           onTeaserChange={setTeaser}
           onSelectDate={handleDateChange}
