@@ -443,25 +443,25 @@ export default function CommunautePage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#ECF9EE] text-[#0D4029] lg:flex-row selection:bg-[#ECF9EE] selection:text-[#008052]">
+    <div className="flex min-h-dvh flex-col bg-[#FAF9F5] text-[#351E28] lg:flex-row selection:bg-[#E9F056] selection:text-[#351E28]">
       <DashboardSidebar />
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* STICKY TOP CONTROL PANEL: FIGÉ EN HAUT POUR POUVOIR VOIR ET CHANGER DE PAYS À TOUT MOMENT */}
-        <div className="sticky top-0 z-30 bg-[#ECF9EE]/95 backdrop-blur-md border-b border-[#CCF2D2] shadow-xs">
+        <div className="sticky top-0 z-30 bg-[#FAF9F5]/95 backdrop-blur-md border-b border-[#E8E4DD] shadow-xs">
           {/* 1. TOP BAR */}
-          <header className="px-4 py-3 sm:px-6 lg:px-8 border-b border-[#CCF2D2]/60">
+          <header className="px-4 py-3 sm:px-6 lg:px-8 border-b border-[#E8E4DD]/60">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2.5">
-                  <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#0D4029]">
+                  <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#351E28]">
                     Communautés RDV Nationales
                   </h1>
-                  <span className="rounded-full bg-[#ECF9EE] border border-[#1EC677]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#008052]">
+                  <span className="rounded-full bg-[#E9F056] border border-[#E9F056] px-2.5 py-0.5 text-[11px] font-bold text-[#351E28]">
                     14 Nations Panafricaines
                   </span>
                 </div>
-                <p className="text-xs text-[#4e6b66] font-medium mt-0.5">
+                <p className="text-xs text-[#7A6E75] font-medium mt-0.5">
                   Chaque pays forme une communauté vivante avec ses lecteurs, ses réflexions et son coup de projecteur
                 </p>
               </div>
@@ -471,9 +471,9 @@ export default function CommunautePage() {
                 <button
                   type="button"
                   onClick={() => setShowBroadcastModal(true)}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#008052] px-4 py-2 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029] active:scale-[0.98] transition-all"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-[#FF5C34] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#E04D28] active:scale-[0.98] transition-all"
                 >
-                  <Radio className="size-3.5 text-[#ECF9EE]" />
+                  <Radio className="size-3.5 text-[#E9F056]" />
                   <span>Message pastoral ({activeCommunity.shortName})</span>
                 </button>
               </div>
@@ -481,13 +481,13 @@ export default function CommunautePage() {
           </header>
 
           {/* 2. LE SÉLECTEUR DE COMMUNAUTÉS NATIONALES (HORIZONTAL & IMMÉDIAT) */}
-          <div className="bg-white/95 px-4 py-2.5 sm:px-6 lg:px-8 border-b border-[#CCF2D2]/60">
+          <div className="bg-white/95 px-4 py-2.5 sm:px-6 lg:px-8 border-b border-[#E8E4DD]/60">
             <div className="flex items-center justify-between gap-3 mb-2">
-              <span className="text-xs font-black uppercase tracking-wider text-[#4e6b66] flex items-center gap-1.5">
-                <Globe className="size-3.5 text-[#008052]" />
+              <span className="text-xs font-black uppercase tracking-wider text-[#7A6E75] flex items-center gap-1.5">
+                <Globe className="size-3.5 text-[#FF5C34]" />
                 <span>Sélectionner la Communauté RDV Nationale :</span>
               </span>
-              <span className="text-xs font-bold text-[#008052]">
+              <span className="text-xs font-bold text-[#351E28]">
                 {activeCommunity.name} {activeCommunity.flag}
               </span>
             </div>
@@ -506,8 +506,8 @@ export default function CommunautePage() {
                     className={cn(
                       'inline-flex shrink-0 items-center gap-2 rounded-2xl px-3 py-1.5 text-xs font-bold transition-all',
                       isSelected
-                        ? 'bg-[#008052] text-[#ECF9EE] shadow-xs'
-                        : 'bg-[#ECF9EE] text-[#0D4029] hover:bg-[#ECF9EE] hover:text-[#008052] border border-[#CCF2D2]',
+                        ? 'bg-[#351E28] text-white shadow-xs'
+                        : 'bg-[#FAF9F5] text-[#351E28] hover:bg-[#F5F2EB] border border-[#E8E4DD]',
                     )}
                   >
                     <span className="text-sm">{c.flag}</span>
@@ -515,7 +515,7 @@ export default function CommunautePage() {
                     <span
                       className={cn(
                         'rounded-full px-1.5 py-0.2 text-[10px] font-black',
-                        isSelected ? 'bg-white/20 text-white' : 'bg-white text-[#4e6b66] border border-[#CCF2D2]',
+                        isSelected ? 'bg-[#E9F056] text-[#351E28]' : 'bg-white text-[#7A6E75] border border-[#E8E4DD]',
                       )}
                     >
                       {c.activeYouthToday}
@@ -527,28 +527,28 @@ export default function CommunautePage() {
           </div>
 
           {/* 3. BANDEAU D'ACTIVITÉ LOCALE & DES LECTEURS DU JOUR */}
-          <div className="bg-[#ECF9EE]/90 px-4 py-2 sm:px-6 lg:px-8">
+          <div className="bg-[#FAF9F5]/90 px-4 py-2 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <span className="text-xl">{activeCommunity.flag}</span>
                 <div>
-                  <p className="text-xs sm:text-sm font-black text-[#0D4029]">
+                  <p className="text-xs sm:text-sm font-black text-[#351E28]">
                     {activeCommunity.name} · {activeCommunity.activeYouthToday} jeunes ont médité aujourd&apos;hui
                   </p>
-                  <p className="text-[11px] text-[#234b45]">
+                  <p className="text-[11px] text-[#7A6E75]">
                     Taux de complétion des 4 étapes : <strong>{activeCommunity.completionRate}%</strong> · Référent : {activeCommunity.leadPastor}
                   </p>
                 </div>
               </div>
 
               {/* Villes actives pill strip */}
-              <div className="flex items-center gap-1.5 text-xs text-[#4e6b66]">
-                <span className="font-bold text-[#008052]">Villes connectées :</span>
+              <div className="flex items-center gap-1.5 text-xs text-[#7A6E75]">
+                <span className="font-bold text-[#FF5C34]">Villes connectées :</span>
                 <div className="flex flex-wrap gap-1">
                   {activeCommunity.cities.map((city) => (
                     <span
                       key={city}
-                      className="rounded-lg bg-white border border-[#CCF2D2] px-2 py-0.5 text-[10px] font-bold text-[#0D4029]"
+                      className="rounded-lg bg-white border border-[#E8E4DD] px-2 py-0.5 text-[10px] font-bold text-[#351E28]"
                     >
                       {city}
                     </span>
@@ -564,14 +564,14 @@ export default function CommunautePage() {
           <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-4xl mx-auto w-full">
             {/* 🌟 1. LE COUP DE PROJECTEUR DU JOUR (HERO CARD LÉGÈRE DU PAYS) */}
             {spotlightContribution ? (
-              <div className="rounded-3xl border border-[#1EC677] bg-gradient-to-br from-white to-[#ECF9EE]/60 p-5 sm:p-6 shadow-xs relative overflow-hidden">
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-3 border-b border-[#1EC677]/30 pb-3">
+              <div className="rounded-3xl border border-[#FF5C34]/40 bg-gradient-to-br from-white to-[#FFF5F2] p-5 sm:p-6 shadow-xs relative overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-3 border-b border-[#FF5C34]/20 pb-3">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#008052] px-3 py-1 text-xs font-black text-[#ECF9EE]">
-                      <Star className="size-3.5 fill-[#ECF9EE] text-[#ECF9EE]" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FF5C34] px-3 py-1 text-xs font-black text-white">
+                      <Star className="size-3.5 fill-[#E9F056] text-[#E9F056]" />
                       Coup de Projecteur {activeCommunity.shortName} du Jour
                     </span>
-                    <span className="text-xs font-semibold text-[#4e6b66]">
+                    <span className="text-xs font-semibold text-[#7A6E75]">
                       (En vedette en tête de l&apos;App mobile au {activeCommunity.shortName})
                     </span>
                   </div>
@@ -579,45 +579,45 @@ export default function CommunautePage() {
                   <button
                     type="button"
                     onClick={() => handleToggleSpotlight(spotlightContribution.id, spotlightContribution.author)}
-                    className="text-[11px] font-bold text-[#4e6b66] hover:text-[#008052] underline"
+                    className="text-[11px] font-bold text-[#7A6E75] hover:text-[#FF5C34] underline"
                   >
                     Changer le coup de projecteur
                   </button>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-[#008052] text-base font-black text-[#ECF9EE] shadow-2xs shrink-0">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-[#351E28] text-base font-black text-[#E9F056] shadow-2xs shrink-0">
                     {spotlightContribution.author[0]}
                   </span>
                   <div className="space-y-2 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <span className="text-sm font-black text-[#0D4029]">
+                        <span className="text-sm font-black text-[#351E28]">
                           {spotlightContribution.author}
                         </span>
-                        <span className="text-xs text-[#4e6b66] ml-2">
+                        <span className="text-xs text-[#7A6E75] ml-2">
                           ({spotlightContribution.age} ans · {spotlightContribution.city} {spotlightContribution.flag})
                         </span>
                       </div>
-                      <span className="text-[11px] font-bold text-[#008052] bg-[#ECF9EE] px-2.5 py-0.5 rounded-lg border border-[#1EC677]/30">
+                      <span className="text-[11px] font-bold text-[#1B4965] bg-[#D7EFFF] px-2.5 py-0.5 rounded-lg border border-[#BDDDF4]">
                         {spotlightContribution.stepTitle} · {spotlightContribution.meditationTitle}
                       </span>
                     </div>
 
-                    <p className="text-sm sm:text-base leading-relaxed text-[#0D4029] font-medium not-italic">
+                    <p className="text-sm sm:text-base leading-relaxed text-[#351E28] font-medium not-italic">
                       « {spotlightContribution.content} »
                     </p>
 
                     <div className="flex items-center justify-between pt-2">
-                      <span className="text-[11px] text-[#4e6b66]">
+                      <span className="text-[11px] text-[#7A6E75]">
                         Reçu {spotlightContribution.dateSubmitted}
                       </span>
                       <button
                         type="button"
                         onClick={() => setReplyTarget(spotlightContribution)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#008052] px-3.5 py-1.5 text-xs font-bold text-[#ECF9EE] hover:bg-[#0D4029]"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#FF5C34] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#E04D28] transition-colors"
                       >
-                        <MessageCircle className="size-3.5 text-[#ECF9EE]" />
+                        <MessageCircle className="size-3.5 text-[#E9F056]" />
                         <span>Encourager ce jeune</span>
                       </button>
                     </div>
@@ -625,38 +625,38 @@ export default function CommunautePage() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-3xl border border-dashed border-[#CCF2D2] bg-white p-5 text-center flex items-center justify-between gap-4">
+              <div className="rounded-3xl border border-dashed border-[#E8E4DD] bg-white p-5 text-center flex items-center justify-between gap-4">
                 <div className="text-left">
-                  <p className="text-xs sm:text-sm font-bold text-[#0D4029]">
+                  <p className="text-xs sm:text-sm font-bold text-[#351E28]">
                     Aucun témoignage en coup de projecteur aujourd&apos;hui pour le {activeCommunity.shortName}
                   </p>
-                  <p className="text-[11px] text-[#4e6b66]">
+                  <p className="text-[11px] text-[#7A6E75]">
                     Choisissez une réflexion ci-dessous et cliquez sur « Mettre en avant » pour l&apos;épingler en tête de l&apos;App.
                   </p>
                 </div>
-                <span className="text-xs font-bold text-[#008052] bg-[#ECF9EE] px-3 py-1 rounded-xl">
+                <span className="text-xs font-bold text-[#351E28] bg-[#FAF9F5] border border-[#E8E4DD] px-3 py-1 rounded-xl">
                   {activeCommunity.flag} En attente
                 </span>
               </div>
             )}
 
             {/* 💡 RAPPEL D'ARCHITECTURE : CARNET PRIVÉ vs PARTAGES COMMUNAUTAIRES */}
-            <div className="rounded-2xl border border-[#CCF2D2] bg-white p-3.5 flex items-start gap-3 text-xs">
-              <span className="grid size-8 place-items-center rounded-xl bg-[#ECF9EE] text-[#008052] font-black shrink-0">
+            <div className="rounded-2xl border border-[#E8E4DD] bg-white p-3.5 flex items-start gap-3 text-xs">
+              <span className="grid size-8 place-items-center rounded-xl bg-[#FAF9F5] text-[#FF5C34] border border-[#E8E4DD] font-black shrink-0">
                 📓
               </span>
               <div className="space-y-0.5">
-                <p className="font-bold text-[#0D4029]">
+                <p className="font-bold text-[#351E28]">
                   Carnet Personnel Privé vs Partages Publics
                 </p>
-                <p className="text-[11px] text-[#4e6b66] leading-relaxed">
+                <p className="text-[11px] text-[#7A6E75] leading-relaxed">
                   Plus de <strong>85% des réflexions quotidiennes</strong> restent enregistrées confidentiellement dans les notes personnelles du smartphone du jeune. Seuls les témoignages volontairement soumis avec la mention <em>« Partager avec la communauté »</em> arrivent dans ce sas de validation.
                 </p>
               </div>
             </div>
 
             {/* 🌟 2. SOUS-FILTRE DES 3 TYPES DE CONTENU + SAS MODÉRATION */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#CCF2D2] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8E4DD] pb-3">
               <div className="flex flex-wrap items-center gap-1.5">
                 {[
                   { id: 'all', label: 'Toutes les contributions' },
@@ -674,10 +674,10 @@ export default function CommunautePage() {
                       className={cn(
                         'rounded-2xl px-3 py-1.5 text-xs font-bold transition-all',
                         isSelected
-                          ? 'bg-[#008052] text-[#ECF9EE] shadow-2xs'
+                          ? 'bg-[#351E28] text-white shadow-2xs'
                           : f.highlight
-                          ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                          : 'bg-white text-[#0D4029] hover:bg-[#ECF9EE] border border-[#CCF2D2]',
+                          ? 'bg-[#FF5C34] text-white'
+                          : 'bg-white text-[#351E28] hover:bg-[#FAF9F5] border border-[#E8E4DD]',
                       )}
                     >
                       {f.label}
@@ -688,29 +688,29 @@ export default function CommunautePage() {
 
               {/* Search in this country */}
               <div className="relative w-full sm:w-60">
-                <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-[#4e6b66]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-[#7A6E75]" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={`Rechercher au ${activeCommunity.shortName}…`}
-                  className="h-8.5 w-full rounded-2xl border border-[#CCF2D2] bg-white pl-8 pr-3 text-xs text-[#0D4029] outline-none focus:border-[#008052]"
+                  className="h-8.5 w-full rounded-2xl border border-[#E8E4DD] bg-white pl-8 pr-3 text-xs text-[#351E28] outline-none focus:border-[#FF5C34]"
                 />
               </div>
             </div>
 
             {/* ⚡ BARRE DE VALIDATION GROUPÉE EN LOT (POUR LES GRANDS VOLUMES) */}
             {activeFilter === 'moderation' && pendingCount > 0 && (
-              <div className="rounded-2xl border border-[#1EC677]/40 bg-[#ECF9EE] p-3.5 flex flex-wrap items-center justify-between gap-3 animate-in fade-in">
+              <div className="rounded-2xl border border-[#FF5C34]/30 bg-[#FFF5F2] p-3.5 flex flex-wrap items-center justify-between gap-3 animate-in fade-in">
                 <div className="flex items-center gap-2.5">
-                  <span className="grid size-8 place-items-center rounded-xl bg-[#008052] text-xs font-black text-[#ECF9EE]">
+                  <span className="grid size-8 place-items-center rounded-xl bg-[#FF5C34] text-xs font-black text-white">
                     {pendingCount}
                   </span>
                   <div>
-                    <p className="text-xs font-black text-[#008052]">
+                    <p className="text-xs font-black text-[#FF5C34]">
                       Modération Rapide par Lot · {activeCommunity.shortName}
                     </p>
-                    <p className="text-[11px] text-[#234b45]">
+                    <p className="text-[11px] text-[#7A6E75]">
                       Filtre automatique : 100% des messages ci-dessous sont sans risque détecté.
                     </p>
                   </div>
@@ -720,9 +720,9 @@ export default function CommunautePage() {
                   <button
                     type="button"
                     onClick={handleBatchApproveAll}
-                    className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-4 py-2 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029]"
+                    className="inline-flex items-center gap-1.5 rounded-2xl bg-[#FF5C34] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#E04D28]"
                   >
-                    <Check className="size-3.5 text-[#ECF9EE]" />
+                    <Check className="size-3.5 text-white" />
                     <span>Tout approuver le lot sain ({pendingCount})</span>
                   </button>
                 </div>
@@ -732,12 +732,12 @@ export default function CommunautePage() {
             {/* 🌟 3. LISTE DES CARTES DU PAYS */}
             <div className="space-y-3.5">
               {filteredContributions.length === 0 ? (
-                <div className="rounded-3xl border border-dashed border-[#CCF2D2] bg-white p-10 text-center">
-                  <CheckCircle2 className="size-8 text-[#008052] mx-auto mb-2" />
-                  <p className="text-sm font-bold text-[#0D4029]">
+                <div className="rounded-3xl border border-dashed border-[#E8E4DD] bg-white p-10 text-center">
+                  <CheckCircle2 className="size-8 text-[#FF5C34] mx-auto mb-2" />
+                  <p className="text-sm font-bold text-[#351E28]">
                     Aucune contribution dans cette sélection pour le {activeCommunity.shortName}.
                   </p>
-                  <p className="text-xs text-[#4e6b66] mt-1">
+                  <p className="text-xs text-[#7A6E75] mt-1">
                     Changez de filtre ou sélectionnez un autre pays pour voir ses activités.
                   </p>
                 </div>
@@ -748,35 +748,35 @@ export default function CommunautePage() {
                     className={cn(
                       'rounded-3xl border bg-white p-5 shadow-2xs transition-all space-y-3.5',
                       c.isSpotlight
-                        ? 'border-[#1EC677] bg-[#ECF9EE]/30'
+                        ? 'border-[#FF5C34] bg-[#FFF5F2]/30'
                         : c.status === 'pending'
-                        ? 'border-amber-200 bg-amber-50/15'
-                        : 'border-[#CCF2D2]',
+                        ? 'border-amber-200 bg-amber-50/20'
+                        : 'border-[#E8E4DD]',
                     )}
                   >
                     {/* Header */}
-                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#CCF2D2]/60 pb-3">
+                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E8E4DD]/60 pb-3">
                       <div className="flex items-center gap-3">
-                        <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF9EE] text-xs font-black text-[#008052] shadow-2xs">
+                        <span className="grid size-9 place-items-center rounded-2xl bg-[#351E28] text-xs font-black text-[#E9F056] shadow-2xs">
                           {c.author[0]}
                         </span>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs sm:text-sm font-black text-[#0D4029]">
+                            <span className="text-xs sm:text-sm font-black text-[#351E28]">
                               {c.author}
                             </span>
-                            <span className="text-xs text-[#4e6b66]">
+                            <span className="text-xs text-[#7A6E75]">
                               ({c.age} ans · {c.city} {c.flag})
                             </span>
                             {c.isSpotlight && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-[#008052] px-2 py-0.5 text-[9.5px] font-black text-[#ECF9EE]">
-                                <Star className="size-3 fill-[#ECF9EE] text-[#ECF9EE]" />
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[#FF5C34] px-2 py-0.5 text-[9.5px] font-black text-white">
+                                <Star className="size-3 fill-[#E9F056] text-[#E9F056]" />
                                 Coup de Projecteur
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-[#4e6b66] mt-0.5">
-                            Méditation : <strong>{c.meditationTitle}</strong> ({c.meditationDate}) · <span className="font-bold text-[#008052]">{c.stepTitle}</span> · {c.dateSubmitted}
+                          <p className="text-[11px] text-[#7A6E75] mt-0.5">
+                            Méditation : <strong>{c.meditationTitle}</strong> ({c.meditationDate}) · <span className="font-bold text-[#351E28]">{c.stepTitle}</span> · {c.dateSubmitted}
                           </p>
                         </div>
                       </div>
@@ -784,33 +784,33 @@ export default function CommunautePage() {
                       {/* Kind Badge + AI Safety status */}
                       <div className="flex items-center gap-2">
                         {c.status === 'pending' && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#ECF9EE] border border-[#1EC677]/40 px-2.5 py-0.5 text-[10px] font-bold text-[#008052]">
-                            <ShieldCheck className="size-3 text-[#008052]" />
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF9F5] border border-[#E8E4DD] px-2.5 py-0.5 text-[10px] font-bold text-[#351E28]">
+                            <ShieldCheck className="size-3 text-[#FF5C34]" />
                             Filtre IA : 99% Sain
                           </span>
                         )}
-                        <span className="rounded-full bg-[#ECF9EE] border border-[#CCF2D2] px-2.5 py-0.5 text-[10.5px] font-bold text-[#0D4029]">
+                        <span className="rounded-full bg-[#FAF9F5] border border-[#E8E4DD] px-2.5 py-0.5 text-[10.5px] font-bold text-[#351E28]">
                           {c.kind === 'testimony' ? '✨ Témoignage' : c.kind === 'reflection' ? '💡 Réflexion' : '🙏 Prière'}
                         </span>
                       </div>
                     </div>
 
                     {/* Content: Clean sans-serif typography */}
-                    <p className="text-xs sm:text-sm leading-relaxed text-[#0D4029] font-normal not-italic">
+                    <p className="text-xs sm:text-sm leading-relaxed text-[#351E28] font-normal not-italic">
                       « {c.content} »
                     </p>
 
                     {/* Toolbar Actions */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#CCF2D2]/60 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E8E4DD]/60 text-xs">
                       <div className="flex items-center gap-2">
                         {/* Approve button if pending */}
                         {c.status === 'pending' && (
                           <button
                             type="button"
                             onClick={() => handleApprove(c.id, c.author)}
-                            className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-3.5 py-1.5 text-xs font-bold text-[#ECF9EE] hover:bg-[#0D4029]"
+                            className="inline-flex items-center gap-1.5 rounded-2xl bg-[#FF5C34] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#E04D28] transition-colors"
                           >
-                            <Check className="size-3.5 text-[#ECF9EE]" />
+                            <Check className="size-3.5 text-white" />
                             <span>Approuver pour le {c.country}</span>
                           </button>
                         )}
@@ -823,11 +823,11 @@ export default function CommunautePage() {
                             className={cn(
                               'inline-flex items-center gap-1.5 rounded-2xl border px-3 py-1.5 text-xs font-bold transition-colors',
                               c.isSpotlight
-                                ? 'border-[#008052] bg-[#008052] text-[#ECF9EE]'
-                                : 'border-[#CCF2D2] bg-white hover:bg-[#ECF9EE] text-[#0D4029]',
+                                ? 'border-[#351E28] bg-[#351E28] text-[#E9F056]'
+                                : 'border-[#E8E4DD] bg-white hover:bg-[#FAF9F5] text-[#351E28]',
                             )}
                           >
-                            <Star className={cn('size-3.5', c.isSpotlight && 'fill-[#ECF9EE] text-[#ECF9EE]')} />
+                            <Star className={cn('size-3.5', c.isSpotlight && 'fill-[#E9F056] text-[#E9F056]')} />
                             <span>{c.isSpotlight ? 'En Vedette' : 'Mettre en Coup de Projecteur'}</span>
                           </button>
                         )}
@@ -837,9 +837,9 @@ export default function CommunautePage() {
                           <button
                             type="button"
                             onClick={() => handlePrayFor(c.id, c.author)}
-                            className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-3 py-1.5 text-xs font-bold text-[#ECF9EE] hover:bg-[#0D4029]"
+                            className="inline-flex items-center gap-1.5 rounded-2xl bg-[#351E28] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#25151C] transition-colors"
                           >
-                            <Heart className="size-3.5 fill-[#ECF9EE]" />
+                            <Heart className="size-3.5 fill-[#FF5C34] text-[#FF5C34]" />
                             <span>Prier ({c.prayerCount || 0})</span>
                           </button>
                         )}
@@ -848,9 +848,9 @@ export default function CommunautePage() {
                         <button
                           type="button"
                           onClick={() => setReplyTarget(c)}
-                          className="inline-flex items-center gap-1.5 rounded-2xl border border-[#CCF2D2] bg-white px-3 py-1.5 text-xs font-bold text-[#0D4029] hover:bg-[#ECF9EE]"
+                          className="inline-flex items-center gap-1.5 rounded-2xl border border-[#E8E4DD] bg-white px-3 py-1.5 text-xs font-bold text-[#351E28] hover:bg-[#FAF9F5] transition-colors"
                         >
-                          <MessageCircle className="size-3.5 text-[#008052]" />
+                          <MessageCircle className="size-3.5 text-[#FF5C34]" />
                           <span>Encourager</span>
                         </button>
                       </div>
@@ -859,7 +859,7 @@ export default function CommunautePage() {
                       <button
                         type="button"
                         onClick={() => handleReject(c.id, c.author)}
-                        className="text-[11px] font-bold text-[#4e6b66] hover:text-rose-600 transition-colors"
+                        className="text-[11px] font-bold text-[#7A6E75] hover:text-rose-600 transition-colors"
                       >
                         Retirer
                       </button>
@@ -871,55 +871,55 @@ export default function CommunautePage() {
           </main>
 
           {/* RIGHT SIDEBAR: Community Stats & Pastoral Network (Sticky on Scroll) */}
-          <aside className="w-full xl:w-84 shrink-0 border-t xl:border-t-0 xl:border-l border-[#CCF2D2] bg-white p-5 sm:p-6 space-y-5 xl:sticky xl:top-[175px] xl:self-start xl:max-h-[calc(100vh-185px)] xl:overflow-y-auto scrollbar-none">
+          <aside className="w-full xl:w-84 shrink-0 border-t xl:border-t-0 xl:border-l border-[#E8E4DD] bg-white p-5 sm:p-6 space-y-5 xl:sticky xl:top-[175px] xl:self-start xl:max-h-[calc(100vh-185px)] xl:overflow-y-auto scrollbar-none">
             {/* National Community Card */}
-            <div className="rounded-3xl border border-[#CCF2D2] bg-[#ECF9EE] p-5 space-y-3.5 shadow-2xs">
+            <div className="rounded-3xl border border-[#E8E4DD] bg-[#FAF9F5] p-5 space-y-3.5 shadow-2xs">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <span className="grid size-9 place-items-center rounded-xl bg-[#008052] text-xs font-black text-[#ECF9EE] shadow-2xs">
+                  <span className="grid size-9 place-items-center rounded-xl bg-[#351E28] text-xs font-black text-[#E9F056] shadow-2xs">
                     {activeCommunity.id === 'global' ? '🌍' : activeCommunity.shortName.slice(0, 2).toUpperCase()}
                   </span>
                   <div>
-                    <h3 className="text-sm font-black tracking-wide text-[#0D4029] uppercase">
+                    <h3 className="text-sm font-black tracking-wide text-[#351E28] uppercase">
                       {activeCommunity.shortName}
                     </h3>
-                    <p className="text-[11px] text-[#4e6b66] font-medium">{activeCommunity.flag} Afrique</p>
+                    <p className="text-[11px] text-[#7A6E75] font-medium">{activeCommunity.flag} Afrique</p>
                   </div>
                 </div>
-                <span className="rounded-full bg-[#ECF9EE] border border-[#1EC677]/40 px-2.5 py-0.5 text-[10.5px] font-bold text-[#008052]">
+                <span className="rounded-full bg-[#E9F056] border border-[#E9F056] px-2.5 py-0.5 text-[10.5px] font-bold text-[#351E28]">
                   En direct
                 </span>
               </div>
 
               <div className="space-y-2 text-xs pt-1">
                 <div className="flex justify-between items-center font-semibold">
-                  <span className="text-[#4e6b66]">Lecteurs ce matin :</span>
-                  <span className="font-black text-[#008052] text-sm">{activeCommunity.activeYouthToday} jeunes</span>
+                  <span className="text-[#7A6E75]">Lecteurs ce matin :</span>
+                  <span className="font-black text-[#FF5C34] text-sm">{activeCommunity.activeYouthToday} jeunes</span>
                 </div>
                 <div className="flex justify-between items-center font-semibold">
-                  <span className="text-[#4e6b66]">Méditations complétées :</span>
-                  <span className="font-bold text-[#0D4029]">{activeCommunity.completionRate}%</span>
+                  <span className="text-[#7A6E75]">Méditations complétées :</span>
+                  <span className="font-bold text-[#351E28]">{activeCommunity.completionRate}%</span>
                 </div>
-                <div className="pt-2 border-t border-[#CCF2D2]/60 space-y-0.5">
-                  <span className="text-[#4e6b66] text-[11px] block">Référent pastoral :</span>
-                  <span className="font-bold text-[#008052] block leading-snug">{activeCommunity.leadPastor}</span>
+                <div className="pt-2 border-t border-[#E8E4DD]/60 space-y-0.5">
+                  <span className="text-[#7A6E75] text-[11px] block">Référent pastoral :</span>
+                  <span className="font-bold text-[#351E28] block leading-snug">{activeCommunity.leadPastor}</span>
                 </div>
               </div>
             </div>
 
             {/* Quick Action: Broadcast to this country */}
-            <div className="rounded-3xl border border-[#1EC677]/40 bg-[#ECF9EE] p-5 space-y-3 text-xs text-[#008052]">
-              <p className="font-black flex items-center gap-2 text-sm">
-                <Radio className="size-4 text-[#008052]" />
+            <div className="rounded-3xl border border-[#E8E4DD] bg-[#FAF9F5] p-5 space-y-3 text-xs text-[#351E28]">
+              <p className="font-black flex items-center gap-2 text-sm text-[#351E28]">
+                <Radio className="size-4 text-[#FF5C34]" />
                 <span>Diffusion Ciblée</span>
               </p>
-              <p className="text-[11px] leading-relaxed text-[#234b45]">
+              <p className="text-[11px] leading-relaxed text-[#7A6E75]">
                 Votre pensée pastorale sera envoyée exclusivement aux smartphones des jeunes connectés au <strong>{activeCommunity.name}</strong>.
               </p>
               <button
                 type="button"
                 onClick={() => setShowBroadcastModal(true)}
-                className="w-full mt-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#008052] px-4 py-2.5 font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029] transition-all"
+                className="w-full mt-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FF5C34] px-4 py-2.5 font-bold text-white shadow-xs hover:bg-[#E04D28] transition-all"
               >
                 Diffuser au {activeCommunity.shortName}
               </button>
@@ -930,8 +930,8 @@ export default function CommunautePage() {
 
       {/* TOAST FEEDBACK */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#1EC677]/40 bg-white px-5 py-3.5 text-xs font-bold text-[#0D4029] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
-          <CheckCircle2 className="size-4.5 text-[#008052]" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#E8E4DD] bg-white px-5 py-3.5 text-xs font-bold text-[#351E28] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
+          <CheckCircle2 className="size-4.5 text-[#FF5C34]" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -939,32 +939,32 @@ export default function CommunautePage() {
       {/* MODAL 1: ENCOURAGEMENT INDIVIDUEL */}
       {replyTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-[#CCF2D2] bg-white p-6 shadow-2xl animate-in zoom-in-95">
-            <div className="mb-4 flex items-center justify-between border-b border-[#CCF2D2] pb-3">
+          <div className="w-full max-w-md rounded-3xl border border-[#E8E4DD] bg-white p-6 shadow-2xl animate-in zoom-in-95">
+            <div className="mb-4 flex items-center justify-between border-b border-[#E8E4DD] pb-3">
               <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-xl bg-[#ECF9EE] text-[#008052]">
+                <span className="grid size-8 place-items-center rounded-xl bg-[#FAF9F5] text-[#FF5C34] border border-[#E8E4DD]">
                   <MessageCircle className="size-4" />
                 </span>
-                <h3 className="text-base font-bold text-[#0D4029]">
+                <h3 className="text-base font-bold text-[#351E28]">
                   Encourager {replyTarget.author} ({replyTarget.city}, {replyTarget.country})
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setReplyTarget(null)}
-                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
+                className="grid size-8 place-items-center rounded-xl text-[#7A6E75] hover:bg-[#FAF9F5] transition-colors"
               >
                 <X className="size-4" />
               </button>
             </div>
 
             <form onSubmit={handleSendReply} className="space-y-4 text-xs">
-              <div className="rounded-2xl bg-[#ECF9EE] border border-[#CCF2D2] p-3 text-[11px] text-[#4e6b66]">
+              <div className="rounded-2xl bg-[#FAF9F5] border border-[#E8E4DD] p-3 text-[11px] text-[#7A6E75]">
                 « {replyTarget.content.slice(0, 140)}… »
               </div>
 
               <div>
-                <label className="block font-bold text-[#0D4029] mb-1.5">
+                <label className="block font-bold text-[#351E28] mb-1.5">
                   Votre mot pastoral / verset d&apos;encouragement
                 </label>
                 <textarea
@@ -973,7 +973,7 @@ export default function CommunautePage() {
                   value={replyMessage}
                   onChange={(e) => setReplyMessage(e.target.value)}
                   placeholder="Ex : Sois fortifié, toute l'équipe prie pour toi. Que Philippiens 4:13 t'accompagne !"
-                  className="w-full resize-none rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE]/60 p-3 text-xs text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
+                  className="w-full resize-none rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] p-3 text-xs text-[#351E28] outline-none focus:border-[#FF5C34] focus:bg-white"
                 />
               </div>
 
@@ -981,13 +981,13 @@ export default function CommunautePage() {
                 <button
                   type="button"
                   onClick={() => setReplyTarget(null)}
-                  className="rounded-2xl border border-[#CCF2D2] px-4 py-2 font-bold text-[#4e6b66] hover:bg-[#ECF9EE]"
+                  className="rounded-2xl border border-[#E8E4DD] px-4 py-2 font-bold text-[#7A6E75] hover:bg-[#FAF9F5] transition-colors"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
-                  className="rounded-2xl bg-[#008052] px-4 py-2 font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029]"
+                  className="rounded-2xl bg-[#FF5C34] px-4 py-2 font-bold text-white shadow-xs hover:bg-[#E04D28] transition-colors"
                 >
                   Envoyer sur son smartphone
                 </button>
@@ -1000,17 +1000,17 @@ export default function CommunautePage() {
       {/* MODAL 2: MESSAGE PASTORAL CIBLÉ */}
       {showBroadcastModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-[#CCF2D2] bg-white p-6 shadow-2xl animate-in zoom-in-95">
-            <div className="mb-4 flex items-center justify-between border-b border-[#CCF2D2] pb-3">
+          <div className="w-full max-w-lg rounded-3xl border border-[#E8E4DD] bg-white p-6 shadow-2xl animate-in zoom-in-95">
+            <div className="mb-4 flex items-center justify-between border-b border-[#E8E4DD] pb-3">
               <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-xl bg-[#ECF9EE] text-[#008052]">
+                <span className="grid size-8 place-items-center rounded-xl bg-[#FAF9F5] text-[#FF5C34] border border-[#E8E4DD]">
                   <Radio className="size-4" />
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-[#0D4029]">
+                  <h3 className="text-base font-bold text-[#351E28]">
                     Diffuser au {activeCommunity.name} {activeCommunity.flag}
                   </h3>
-                  <p className="text-[11px] text-[#4e6b66]">
+                  <p className="text-[11px] text-[#7A6E75]">
                     Notification envoyée aux {activeCommunity.activeYouthToday} jeunes connectés dans ce pays
                   </p>
                 </div>
@@ -1018,7 +1018,7 @@ export default function CommunautePage() {
               <button
                 type="button"
                 onClick={() => setShowBroadcastModal(false)}
-                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
+                className="grid size-8 place-items-center rounded-xl text-[#7A6E75] hover:bg-[#FAF9F5] transition-colors"
               >
                 <X className="size-4" />
               </button>
@@ -1026,7 +1026,7 @@ export default function CommunautePage() {
 
             <form onSubmit={handleBroadcast} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-[#0D4029] mb-1.5">
+                <label className="block font-bold text-[#351E28] mb-1.5">
                   Message ou verset d&apos;édification
                 </label>
                 <textarea
@@ -1034,11 +1034,11 @@ export default function CommunautePage() {
                   required
                   value={broadcastMessage}
                   onChange={(e) => setBroadcastMessage(e.target.value)}
-                  className="w-full resize-none rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE]/60 p-3 text-xs text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
+                  className="w-full resize-none rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] p-3 text-xs text-[#351E28] outline-none focus:border-[#FF5C34] focus:bg-white"
                 />
               </div>
 
-              <div className="rounded-2xl border border-[#1EC677]/40 bg-[#ECF9EE] p-3 text-[11px] text-[#008052]">
+              <div className="rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] p-3 text-[11px] text-[#351E28]">
                 Ce message s&apos;affichera en tête de l&apos;application pour tous les utilisateurs du {activeCommunity.shortName}.
               </div>
 
@@ -1046,13 +1046,13 @@ export default function CommunautePage() {
                 <button
                   type="button"
                   onClick={() => setShowBroadcastModal(false)}
-                  className="rounded-2xl border border-[#CCF2D2] px-4 py-2 font-bold text-[#4e6b66] hover:bg-[#ECF9EE]"
+                  className="rounded-2xl border border-[#E8E4DD] px-4 py-2 font-bold text-[#7A6E75] hover:bg-[#FAF9F5] transition-colors"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
-                  className="rounded-2xl bg-[#008052] px-5 py-2 font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029]"
+                  className="rounded-2xl bg-[#FF5C34] px-5 py-2 font-bold text-white shadow-xs hover:bg-[#E04D28] transition-colors"
                 >
                   Diffuser maintenant
                 </button>

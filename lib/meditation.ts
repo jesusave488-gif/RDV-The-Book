@@ -64,89 +64,89 @@ export const BLOCK_META: Record<
     icon: Type,
     placeholder: 'Rédigez le texte d’accompagnement ou la réflexion pour le lecteur…',
     helper: 'Paragraphe de réflexion',
-    badgeColor: 'bg-[#ECF9EE] text-[#0D4029]',
+    badgeColor: 'bg-[#FAF9F5] text-[#351E28] border-[#E8E4DD]',
   },
   'book-bridge': {
     label: 'Passerelle Livre RDV',
     icon: Bookmark,
     placeholder: '« Ouvre ton guide RDV pour découvrir ce que le vigneron fait concrètement… »',
     helper: 'Renvoi vers le commentaire papier',
-    badgeColor: 'bg-[#FDF8CB] text-[#BA4627] border-[#FFD600]/40',
+    badgeColor: 'bg-[#FFF2EE] text-[#FF5C34] border-[#FF5C34]/40',
   },
   audio: {
     label: 'Silence & Prière',
     icon: Music,
     placeholder: 'Temps de silence guidé 1 minute ou instruction de prière...',
     helper: 'Prière ou recueillement intérieur',
-    badgeColor: 'bg-[#FDE8FF] text-[#250A2D] border-[#F7BDFE]',
+    badgeColor: 'bg-[#F7EFF3] text-[#351E28] border-[#351E28]/30',
   },
   bible: {
     label: 'Texte des Écritures',
     icon: BookText,
     placeholder: 'Jean 15.1-8 (Segond 21) — « Moi, je suis le vrai cep, et mon Père est le vigneron... »',
     helper: 'Passage biblique et référence',
-    badgeColor: 'bg-[#ECF9EE] text-[#008052] border-[#CCF2D2]',
+    badgeColor: 'bg-[#F3F6F0] text-[#47533B] border-[#AEB8A0]',
   },
   question: {
     label: 'Question Journal',
     icon: HelpCircle,
     placeholder: 'Question de réflexion personnelle pour le carnet du jeune…',
     helper: 'Réflexion personnelle',
-    badgeColor: 'bg-[#E5FFF9] text-[#00464F] border-[#B0E9E5]',
+    badgeColor: 'bg-[#F0F8FF] text-[#1B4965] border-[#D7EFFF]',
   },
   exercice: {
     label: 'Défi concret du jour',
     icon: CheckCircle2,
     placeholder: 'Décrivez l’action concrète à appliquer dans la journée (déclenche le rappel de 14h)…',
     helper: 'Défi pratique pour la vie quotidienne',
-    badgeColor: 'bg-[#FDF8CB] text-[#BA4627] border-[#FFD600]',
+    badgeColor: 'bg-[#FFF2EE] text-[#FF5C34] border-[#FF5C34]',
   },
   media: {
     label: 'Image ou Illustration',
     icon: ImageIcon,
     placeholder: 'https://... ou légende du visuel',
     helper: 'Illustration d’étape',
-    badgeColor: 'bg-[#ECF9EE] text-[#008052] border-[#CCF2D2]',
+    badgeColor: 'bg-[#FBFDEB] text-[#351E28] border-[#E9F056]',
   },
 }
 
-// 4 Pedagogical Steps aligned with Chime Design System
-// Step 1: Aspiration (Prière & Silence)
-// Step 2: Chime Green (Bible & Parole)
-// Step 3: Security (Méditation & Éclairage)
-// Step 4: Freedom (Défi Concret & Action)
+// 4 Pedagogical Steps aligned with Pinterest 2026 Design System
+// Step 1: Cassis (Prière & Silence)
+// Step 2: Vert Sauge (Bible & Parole)
+// Step 3: Cool Blue (Méditation & Éclairage)
+// Step 4: Orange Topaze (Défi Concret & Action)
 export const STANDARD_STEP_PALETTES: StepPalette[] = [
   {
     icon: Hand,
-    headerBg: 'bg-[#FDE8FF]/90',
-    accentText: 'text-[#250A2D]',
-    accentBorder: 'border-[#F7BDFE]',
-    badgeBg: 'bg-[#250A2D]',
-    stepNumberColor: 'text-[#250A2D]',
+    headerBg: 'bg-[#F7EFF3]',
+    accentText: 'text-[#351E28]',
+    accentBorder: 'border-[#351E28]/25',
+    badgeBg: 'bg-[#351E28]',
+    stepNumberColor: 'text-[#E9F056]',
   },
   {
     icon: BookOpen,
-    headerBg: 'bg-[#ECF9EE]/95',
-    accentText: 'text-[#008052]',
-    accentBorder: 'border-[#CCF2D2]',
-    badgeBg: 'bg-[#008052]',
-    stepNumberColor: 'text-[#008052]',
+    headerBg: 'bg-[#F3F6F0]',
+    accentText: 'text-[#47533B]',
+    accentBorder: 'border-[#AEB8A0]',
+    badgeBg: 'bg-[#47533B]',
+    stepNumberColor: 'text-[#E9F056]',
   },
   {
     icon: Compass,
-    headerBg: 'bg-[#E5FFF9]/95',
-    accentText: 'text-[#00464F]',
-    accentBorder: 'border-[#B0E9E5]',
-    badgeBg: 'bg-[#00464F]',
-    stepNumberColor: 'text-[#00464F]',
+    headerBg: 'bg-[#F0F8FF]',
+    accentText: 'text-[#1B4965]',
+    accentBorder: 'border-[#D7EFFF]',
+    badgeBg: 'bg-[#1B4965]',
+    stepNumberColor: 'text-[#D7EFFF]',
   },
   {
     icon: Send,
-    headerBg: 'bg-[#FDF8CB]/95',
-    accentText: 'text-[#BA4627]',
-    accentBorder: 'border-[#FFD600]',
-    badgeBg: 'bg-[#BA4627]',
-    stepNumberColor: 'text-[#BA4627]',
+    headerBg: 'bg-[#FFF2EE]',
+    accentText: 'text-[#FF5C34]',
+    accentBorder: 'border-[#FF5C34]/40',
+    badgeBg: 'bg-[#FF5C34]',
+    stepNumberColor: 'text-white',
   },
 ]
 

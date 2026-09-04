@@ -23,12 +23,12 @@ export function MiniCalendar({
   onSelectDate,
 }: MiniCalendarProps) {
   return (
-    <div className="flex h-full w-full flex-col justify-between rounded-2xl border border-border/80 bg-background/60 p-3 shadow-2xs">
+    <div className="flex h-full w-full flex-col justify-between rounded-2xl border border-[#E8E4DD] bg-white p-3 shadow-xs">
       {/* Calendar Header */}
       <div className="mb-1.5 flex items-center justify-between">
         <div className="flex items-center gap-1.5">
-          <CalendarIcon className="size-3.5 text-rdv-green" />
-          <span className="text-xs font-bold text-foreground">
+          <CalendarIcon className="size-3.5 text-[#FF5C34]" />
+          <span className="text-xs font-black text-[#351E28]">
             {selectedMonth} {selectedYear}
           </span>
         </div>
@@ -38,18 +38,18 @@ export function MiniCalendar({
             type="button"
             onClick={() => onSelectDate(Math.max(1, selectedDay - 1), selectedMonth, selectedYear)}
             title="Jour précédent"
-            className="grid size-6 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="grid size-6 place-items-center rounded-md text-[#6B5F64] transition-colors hover:bg-[#FAF9F5] hover:text-[#351E28]"
           >
             <ChevronLeft className="size-3.5" />
           </button>
-          <span className="text-[10px] font-bold text-rdv-green bg-rdv-green-soft px-1.5 py-0.5 rounded">
+          <span className="text-[10px] font-black text-[#351E28] bg-[#E9F056] px-1.5 py-0.5 rounded">
             {selectedDay} {selectedMonth.slice(0, 4)}.
           </span>
           <button
             type="button"
             onClick={() => onSelectDate(Math.min(31, selectedDay + 1), selectedMonth, selectedYear)}
             title="Jour suivant"
-            className="grid size-6 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="grid size-6 place-items-center rounded-md text-[#6B5F64] transition-colors hover:bg-[#FAF9F5] hover:text-[#351E28]"
           >
             <ChevronRight className="size-3.5" />
           </button>
@@ -57,9 +57,9 @@ export function MiniCalendar({
       </div>
 
       {/* Weekdays */}
-      <div className="grid grid-cols-7 gap-1 text-center border-b border-border/40 pb-1">
+      <div className="grid grid-cols-7 gap-1 text-center border-b border-[#E8E4DD] pb-1">
         {DAYS_OF_WEEK.map((d, i) => (
-          <span key={i} className="text-[9.5px] font-bold text-muted-foreground/70">
+          <span key={i} className="text-[9.5px] font-black text-[#6B5F64]/80">
             {d}
           </span>
         ))}
@@ -84,9 +84,9 @@ export function MiniCalendar({
               className={cn(
                 'flex h-5.5 w-full items-center justify-center rounded-md text-[10.5px] font-semibold transition-all',
                 isSelected
-                  ? 'bg-rdv-green font-bold text-white shadow-xs scale-105'
-                  : 'text-foreground/80 hover:bg-rdv-green-soft hover:text-rdv-green',
-                isToday && !isSelected && 'border border-rdv-green/40 font-bold text-rdv-green',
+                  ? 'bg-[#351E28] font-black text-white shadow-xs scale-105'
+                  : 'text-[#351E28]/80 hover:bg-[#FBFDEB] hover:text-[#351E28]',
+                isToday && !isSelected && 'border border-[#FF5C34] font-black text-[#FF5C34]',
               )}
             >
               {day}
@@ -96,16 +96,16 @@ export function MiniCalendar({
       </div>
 
       {/* Below the calendar: Publication date & Brouillon status pill */}
-      <div className="flex items-center justify-between border-t border-border/50 pt-1.5 text-[10.5px]">
-        <div className="flex items-center gap-1 text-muted-foreground font-medium">
+      <div className="flex items-center justify-between border-t border-[#E8E4DD] pt-1.5 text-[10.5px]">
+        <div className="flex items-center gap-1 text-[#6B5F64] font-medium">
           <span>Publication :</span>
-          <span className="font-bold text-foreground">
+          <span className="font-bold text-[#351E28]">
             {selectedDay} {selectedMonth.toLowerCase()} {selectedYear}
           </span>
         </div>
 
-        <span className="inline-flex items-center gap-1 rounded-full bg-rdv-orange-soft px-2 py-0.5 text-[10px] font-bold text-rdv-orange">
-          <span className="size-1.5 rounded-full bg-rdv-orange animate-pulse" />
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF2EE] px-2 py-0.5 text-[10px] font-black text-[#FF5C34] border border-[#FF5C34]/30">
+          <span className="size-1.5 rounded-full bg-[#FF5C34] animate-pulse" />
           Brouillon
         </span>
       </div>
