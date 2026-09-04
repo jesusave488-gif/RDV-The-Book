@@ -28,6 +28,7 @@ import {
   Compass,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
+import { PrintStatisticsReportModal } from '@/components/print-statistics-report-modal'
 import { cn } from '@/lib/utils'
 
 type TimePeriod = 'today' | '7days' | '30days' | 'year'
@@ -594,69 +595,21 @@ export default function StatistiquesPage() {
         </div>
       )}
 
-      {/* MODAL EXPORT RAPPORT */}
-      {showExportModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
-            <div className="mb-4 flex items-center justify-between border-b border-[#CCF2D2] pb-3">
-              <div className="flex items-center gap-2.5">
-                <span className="grid size-9 place-items-center rounded-xl bg-[#ECF9EE] text-[#008052]">
-                  <FileText className="size-4.5" />
-                </span>
-                <div>
-                  <h3 className="text-base font-bold text-[#0D4029]">Rapport d&apos;Impact Officiel 2026</h3>
-                  <p className="text-[11px] text-[#4e6b66]">Pour la Direction LLB &amp; Ligue Afrique francophone</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowExportModal(false)}
-                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-
-            <div className="space-y-3 text-xs mb-6">
-              <div className="rounded-2xl bg-[#ECF9EE] border border-[#CCF2D2] p-4 space-y-2">
-                <div className="flex justify-between font-semibold">
-                  <span className="text-[#4e6b66]">Période :</span>
-                  <span className="font-bold text-[#0D4029]">Année 2026 (Consolidé 14 pays)</span>
-                </div>
-                <div className="flex justify-between font-semibold">
-                  <span className="text-[#4e6b66]">Total Jeunes Actifs :</span>
-                  <span className="font-black text-[#008052]">24 200 méditants</span>
-                </div>
-                <div className="flex justify-between font-semibold">
-                  <span className="text-[#4e6b66]">Taux de complétion 4 étapes :</span>
-                  <span className="font-bold text-[#0D4029]">78.2%</span>
-                </div>
-              </div>
-              <p className="text-[11px] text-[#4e6b66] leading-relaxed">
-                Ce rapport contient l&apos;analyse complète des usages, la cartographie détaillée des 14 pays et les indicateurs de fidélisation pour les partenaires et la hiérarchie.
-              </p>
-            </div>
-
-            <div className="flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setShowExportModal(false)}
-                className="rounded-2xl border border-[#CCF2D2] px-4 py-2 text-xs font-bold text-[#4e6b66] hover:bg-[#ECF9EE]"
-              >
-                Annuler
-              </button>
-              <button
-                type="button"
-                onClick={handleExportReport}
-                className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-5 py-2 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029]"
-              >
-                <Download className="size-3.5" />
-                <span>Télécharger le rapport (PDF)</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* MODAL EXPORT RAPPORT OFFICIEL A4 / PDF */}
+      <PrintStatisticsReportModal
+        isOpen={showExportModal}
+        onClose={() => setShowExportModal(false)}
+        countries={COUNTRIES_DATA}
+        periodLabel={
+          period === 'today'
+            ? 'Aujourd’hui (En direct)'
+            : period === '7days'
+            ? '7 derniers jours'
+            : period === '30days'
+            ? '30 derniers jours'
+            : 'Année 2026 (Consolidé 14 Pays)'
+        }
+      />
     </div>
   )
 }
