@@ -8,7 +8,7 @@ export type Meditation = {
   day: string
   month: string
   title: string
-  status: 'Publié' | 'Brouillon'
+  status: 'Publié' | 'Brouillon' | 'À composer'
   thumb: string
 }
 
@@ -71,16 +71,20 @@ export function MeditationCard({ meditation }: { meditation: Meditation }) {
             </h3>
             <span
               className={
-                published
+                status === 'Publié'
                   ? 'mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#ECF9EE] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#008052] border border-[#CCF2D2]'
-                  : 'mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FDF8CB] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#BA4627] border border-[#FFD600]/40'
+                  : status === 'Brouillon'
+                  ? 'mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FDF8CB] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#BA4627] border border-[#FFD600]/40'
+                  : 'mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#ECF9EE] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#4e6b66] border border-[#CCF2D2]'
               }
             >
               <span
                 className={
-                  published
+                  status === 'Publié'
                     ? 'size-1.5 rounded-full bg-[#1EC677] animate-pulse'
-                    : 'size-1.5 rounded-full bg-[#FFD600]'
+                    : status === 'Brouillon'
+                    ? 'size-1.5 rounded-full bg-[#FFD600]'
+                    : 'size-1.5 rounded-full bg-[#4e6b66]'
                 }
                 aria-hidden
               />

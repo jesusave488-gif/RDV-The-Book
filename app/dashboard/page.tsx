@@ -145,7 +145,7 @@ function generateMonthMeditations(monthId: string, monthName: string, daysCount:
   return results
 }
 
-export type StatusFilter = 'all' | 'published' | 'draft'
+export type StatusFilter = 'all' | 'published' | 'draft' | 'missing'
 export type ViewMode = 'grid' | 'calendar'
 
 export default function DashboardPage() {
@@ -185,8 +185,35 @@ export default function DashboardPage() {
     return generateMonthMeditations(currentMonth.id, currentMonth.name, currentMonth.days)
   }, [currentMonth])
 
+  // Covered & Missing days in current month
+  const coveredDaysCount = currentMonth.published + currentMonth.drafts
+  const missingDaysCount = Math.max(0, currentMonth.days - coveredDaysCount)
+  const missingDaysList = useMemo(() => {
+    const list: number[] = []
+    for (let day = coveredDaysCount + 1; day <= currentMonth.days; day++) {
+      list.push(day)
+    }
+    return list
+  }, [coveredDaysCount, currentMonth.days])
+
+  const missingDayCards: Meditation[] = useMemo(() => {
+    return missingDaysList.map((day) => ({
+      day: String(day),
+      month: currentMonth.name.split(' ')[0].toLowerCase().slice(0, 4) + '.',
+      title: `Méditation du jour ${day} à composer`,
+      status: 'À composer' as const,
+      thumb: thumbs[day % thumbs.length],
+    }))
+  }, [missingDaysList, currentMonth])
+
   // Filter for search & status
   const filteredMeditations = useMemo(() => {
+    if (statusFilter === 'missing') {
+      const q = search.toLowerCase().trim()
+      if (!q) return missingDayCards
+      return missingDayCards.filter((m) => m.title.toLowerCase().includes(q) || m.day.includes(q))
+    }
+
     return monthMeditations.filter((m) => {
       if (statusFilter === 'published' && m.status !== 'Publié') return false
       if (statusFilter === 'draft' && m.status !== 'Brouillon') return false
@@ -194,7 +221,7 @@ export default function DashboardPage() {
       if (!q) return true
       return m.title.toLowerCase().includes(q) || m.day.includes(q)
     })
-  }, [monthMeditations, search, statusFilter])
+  }, [monthMeditations, search, statusFilter, missingDayCards])
 
   // Annual Totals
   const totalPublished = 280
@@ -217,9 +244,16 @@ export default function DashboardPage() {
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
-                <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1EC677] backdrop-blur-md">
-                  <span className="size-1.5 rounded-full bg-[#1EC677] animate-pulse" />
-                  <span>Calendrier Panafricain 365 Jours</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1EC677] backdrop-blur-md">
+                    <span className="size-1.5 rounded-full bg-[#1EC677] animate-pulse" />
+                    <span>Calendrier Panafricain 365 Jours</span>
+                  </div>
+
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD600]/20 border border-[#FFD600]/40 px-3 py-1 text-[11px] font-black text-[#FFD600] backdrop-blur-md">
+                    <Clock className="size-3 text-[#FFD600]" />
+                    <span>Lancement ferme : 1er Janvier 2027</span>
+                  </div>
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight">
@@ -228,7 +262,7 @@ export default function DashboardPage() {
 
                 <p className="text-xs sm:text-sm text-[#ECF9EE]/75 leading-relaxed font-normal">
                   Suivi de production des 365 méditations quotidiennes distribuées auprès des jeunes de
-                  14 pays francophones.
+                  14 pays francophones. Objectif : zéro trou dans le calendrier au 1er janvier 2027.
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-bold">
@@ -391,15 +425,18 @@ export default function DashboardPage() {
                   { id: 'all', label: `Toutes (${currentMonth.days})` },
                   { id: 'published', label: `Publiées (${currentMonth.published})` },
                   { id: 'draft', label: `Brouillons (${currentMonth.drafts})` },
+                  { id: 'missing', label: `À composer (${missingDaysCount})` },
                 ].map((f) => (
                   <button
                     key={f.id}
                     type="button"
                     onClick={() => setStatusFilter(f.id as StatusFilter)}
                     className={cn(
-                      'rounded-xl px-3 sm:px-4 py-1.5 text-xs font-bold transition-all',
+                      'rounded-xl px-2.5 sm:px-3.5 py-1.5 text-xs font-bold transition-all',
                       statusFilter === f.id
                         ? 'bg-[#008052] text-[#ECF9EE] shadow-2xs'
+                        : f.id === 'missing' && missingDaysCount > 0
+                        ? 'text-[#BA4627] hover:bg-[#FFE8E8]/60 font-black'
                         : 'text-[#4e6b66] hover:text-[#0D4029]',
                     )}
                   >
@@ -439,6 +476,56 @@ export default function DashboardPage() {
               </div>
             </div>
           </div>
+
+          {/* 🛡️ CONTRÔLE QUALITÉ & CONTINUITÉ ÉDITORIALE BANNER */}
+          {missingDaysCount === 0 ? (
+            <div className="flex items-center justify-between rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] p-4 text-xs font-bold text-[#008052] shadow-2xs">
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 className="size-4 text-[#1EC677]" />
+                <span>
+                  Continuité assurée : 100% des {currentMonth.days} jours de {currentMonth.name} sont couverts !
+                </span>
+              </div>
+              <span className="hidden sm:inline-block rounded-full bg-white px-3 py-1 text-[11px] font-black text-[#008052] border border-[#CCF2D2]">
+                Zéro trou détecté
+              </span>
+            </div>
+          ) : (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#FFD600] bg-[#FDF8CB]/70 p-4 text-xs shadow-2xs">
+              <div className="flex items-start sm:items-center gap-2.5">
+                <span className="grid size-6 place-items-center rounded-xl bg-[#BA4627] text-white shrink-0 mt-0.5 sm:mt-0 font-black text-[11px]">
+                  !
+                </span>
+                <div>
+                  <p className="font-black text-[#BA4627]">
+                    Contrôle de continuité : {missingDaysCount} jour(s) sans méditation détecté(s) en {currentMonth.name}
+                  </p>
+                  <p className="text-[11px] text-[#BA4627]/80 mt-0.5">
+                    Jours à rédiger : {missingDaysList.slice(0, 8).map((d) => `Jour ${d}`).join(', ')}
+                    {missingDaysList.length > 8 ? '...' : ''}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setStatusFilter('missing')}
+                  className="rounded-xl border border-[#BA4627]/40 bg-white px-3 py-1.5 text-xs font-bold text-[#BA4627] hover:bg-[#FFE8E8] transition-colors"
+                >
+                  Filtrer les trous ({missingDaysCount})
+                </button>
+                <Link
+                  href={`/editeur?new=true&day=${missingDaysList[0] || 1}&month=${encodeURIComponent(
+                    currentMonth.short,
+                  )}`}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#008052] px-3.5 py-1.5 text-xs font-bold text-[#ECF9EE] hover:bg-[#0D4029] transition-colors shadow-xs"
+                >
+                  <Plus className="size-3.5" />
+                  <span>Rédiger Jour {missingDaysList[0] || 1}</span>
+                </Link>
+              </div>
+            </div>
+          )}
 
           {/* VIEW 1: GRID MODE (Displays ONLY the selected month) */}
           {viewMode === 'grid' && (
