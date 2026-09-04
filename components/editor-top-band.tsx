@@ -34,6 +34,7 @@ interface EditorTopBandProps {
   onOpenVerseCardModal?: () => void
   onOpenPrintModal?: () => void
   onOpenPushModal?: () => void
+  onOpenBookImportModal?: () => void
   onSave: () => void
   onSaveAndClose: () => void
   onPublish: () => void
@@ -56,6 +57,7 @@ export function EditorTopBand({
   onOpenVerseCardModal,
   onOpenPrintModal,
   onOpenPushModal,
+  onOpenBookImportModal,
   onSave,
   onSaveAndClose,
   onPublish,
@@ -66,11 +68,24 @@ export function EditorTopBand({
         {/* LEFT & CENTER: Spacious Title & Teaser Input */}
         <div className="flex-1 w-full space-y-4">
           {/* Top Kicker Label */}
-          <div className="flex items-center gap-2">
-            <span className="text-[10.5px] font-black uppercase tracking-widest text-[#008052] bg-[#ECF9EE] px-3 py-0.5 rounded-md border border-[#CCF2D2]">
-              Titre de la méditation
-            </span>
-            <span className="text-xs text-[#4e6b66]">· Édition officielle RDV</span>
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <span className="text-[10.5px] font-black uppercase tracking-widest text-[#008052] bg-[#ECF9EE] px-3 py-0.5 rounded-md border border-[#CCF2D2]">
+                Titre de la méditation
+              </span>
+              <span className="text-xs text-[#4e6b66]">· Édition officielle RDV</span>
+            </div>
+
+            {onOpenBookImportModal && (
+              <button
+                type="button"
+                onClick={onOpenBookImportModal}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#1EC677] bg-[#ECF9EE] px-3 py-1 text-xs font-bold text-[#008052] shadow-2xs transition-all hover:bg-[#008052] hover:text-white"
+              >
+                <Sparkles className="size-3.5 text-[#1EC677]" />
+                <span>Import rapide Livre</span>
+              </button>
+            )}
           </div>
 
           {/* Large Aeonik Title Input */}
@@ -178,6 +193,18 @@ export function EditorTopBand({
               <Save className="size-3.5 text-[#008052]" />
               <span>Enregistrer le brouillon</span>
             </button>
+
+            {/* Quick Import from Book */}
+            {onOpenBookImportModal && (
+              <button
+                type="button"
+                onClick={onOpenBookImportModal}
+                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-2xl border border-[#1EC677] bg-[#ECF9EE] px-4 text-xs font-bold text-[#008052] transition-all hover:bg-[#CCF2D2] active:scale-[0.99]"
+              >
+                <Sparkles className="size-3.5 text-[#008052]" />
+                <span>Importer depuis le Livre RDV</span>
+              </button>
+            )}
 
             {/* Generate WhatsApp Verse Card */}
             {onOpenVerseCardModal && (

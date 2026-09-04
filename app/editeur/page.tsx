@@ -23,6 +23,7 @@ import { MeditationPreview } from '@/components/meditation-preview'
 import { VerseCardModal } from '@/components/verse-card-modal'
 import { PrintMeditationModal } from '@/components/print-meditation-modal'
 import { PushNotificationModal } from '@/components/push-notification-modal'
+import { BookImportModal } from '@/components/book-import-modal'
 import {
   createEmpty4Steps,
   createStandard4Steps,
@@ -82,6 +83,7 @@ function EditorContent() {
   const [showVerseCardModal, setShowVerseCardModal] = useState(false)
   const [showPrintModal, setShowPrintModal] = useState(false)
   const [showPushModal, setShowPushModal] = useState(false)
+  const [showBookImportModal, setShowBookImportModal] = useState(false)
   const [lastSavedTime, setLastSavedTime] = useState<string | null>(null)
 
   const publishDate = `${selectedDay} ${selectedMonth.toLowerCase()} ${selectedYear}`
@@ -244,6 +246,14 @@ function EditorContent() {
       setShowBibleImportModal(false)
       showToast(`Passage biblique et audio « ${refText} » insérés dans l'étape 2 !`)
     }
+  }
+
+  function handleBookImport(data: { title: string; teaser: string; steps: Step[] }) {
+    setTitle(data.title)
+    setTeaser(data.teaser)
+    setSteps(data.steps)
+    setShowBookImportModal(false)
+    showToast('Méditation du livre importée et découpée en 4 étapes avec succès !')
   }
 
   function handleResetToEmpty() {
@@ -562,6 +572,7 @@ function EditorContent() {
           onOpenVerseCardModal={() => setShowVerseCardModal(true)}
           onOpenPrintModal={() => setShowPrintModal(true)}
           onOpenPushModal={() => setShowPushModal(true)}
+          onOpenBookImportModal={() => setShowBookImportModal(true)}
           onSave={handleSave}
           onSaveAndClose={handleSaveAndClose}
           onPublish={handlePublish}
@@ -680,6 +691,13 @@ function EditorContent() {
         challengeText={steps[3]?.blocks[0]?.value}
         publishDate={publishDate}
         onToast={showToast}
+      />
+
+      {/* 5. Modal Import Rapide depuis le Livre RDV */}
+      <BookImportModal
+        isOpen={showBookImportModal}
+        onClose={() => setShowBookImportModal(false)}
+        onImport={handleBookImport}
       />
     </div>
   )
