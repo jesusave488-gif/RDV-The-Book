@@ -6,7 +6,6 @@ import type { LucideIcon } from 'lucide-react'
 import {
   BookMarked,
   Image as ImageIcon,
-  BookOpen,
   MessageSquareHeart,
   BarChart3,
   Settings,
@@ -25,7 +24,6 @@ type NavItem = {
 const navItems: NavItem[] = [
   { label: 'Méditations', href: '/dashboard', icon: BookMarked, badge: '365' },
   { label: 'Médias', href: '/medias', icon: ImageIcon },
-  { label: 'Bibles & Versions', href: '/bibles', icon: BookOpen },
   { label: 'Communauté', href: '/communaute', icon: MessageSquareHeart },
   { label: 'Statistiques', href: '/statistiques', icon: BarChart3 },
   { label: 'Paramètres', href: '/parametres', icon: Settings },
