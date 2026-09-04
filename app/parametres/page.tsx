@@ -178,26 +178,26 @@ export default function ParametresPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#FAF9F5] text-[#351E28] lg:flex-row selection:bg-[#E9F056] selection:text-[#351E28]">
+    <div className="flex min-h-dvh flex-col bg-[#ECF9EE] text-[#0D4029] lg:flex-row selection:bg-[#ECF9EE] selection:text-[#008052]">
       {/* Sidebar */}
       <DashboardSidebar />
 
       {/* Main Content Column */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* TOP BAR */}
-        <header className="sticky top-0 z-30 border-b border-[#E8E4DD] bg-[#FAF9F5]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 border-b border-[#CCF2D2] bg-[#ECF9EE]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             {/* Left Title */}
             <div>
               <div className="flex items-center gap-2.5">
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#351E28]">
+                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#0D4029]">
                   Paramètres &amp; Configuration
                 </h1>
-                <span className="rounded-full bg-[#E9F056] border border-[#351E28]/15 px-2.5 py-0.5 text-[11px] font-black text-[#351E28]">
+                <span className="rounded-full bg-[#ECF9EE] border border-[#1EC677]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#008052]">
                   Édition 2026
                 </span>
               </div>
-              <p className="text-xs text-[#7A6E75] font-medium mt-0.5">
+              <p className="text-xs text-[#4e6b66] font-medium mt-0.5">
                 Configuration de la plateforme, gestion de l&apos;équipe des 14 pays et réglages mobiles
               </p>
             </div>
@@ -207,7 +207,7 @@ export default function ParametresPage() {
               type="button"
               disabled={isSaving}
               onClick={handleSaveAll}
-              className="inline-flex items-center gap-2 rounded-2xl bg-[#FF5C34] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-all hover:bg-[#e04820] active:scale-[0.98] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[#008052] px-5 py-2.5 text-xs font-bold text-[#ECF9EE] shadow-xs transition-all hover:bg-[#0D4029] active:scale-[0.98] disabled:opacity-60"
             >
               <Save className="size-3.5" />
               <span>{isSaving ? 'Enregistrement…' : 'Enregistrer les modifications'}</span>
@@ -218,8 +218,8 @@ export default function ParametresPage() {
         {/* MAIN BODY: Vertical Navigation / Tabs + Content */}
         <div className="flex-1 flex flex-col md:flex-row">
           {/* Secondary Settings Sidebar */}
-          <aside className="w-full md:w-68 shrink-0 border-b md:border-b-0 md:border-r border-[#E8E4DD] bg-white p-4">
-            <p className="mb-3 text-[10.5px] font-black uppercase tracking-wider text-[#7A6E75] px-2">
+          <aside className="w-full md:w-68 shrink-0 border-b md:border-b-0 md:border-r border-[#CCF2D2] bg-white p-4">
+            <p className="mb-3 text-[10.5px] font-black uppercase tracking-wider text-[#4e6b66] px-2">
               Sections de Réglages
             </p>
 
@@ -243,8 +243,8 @@ export default function ParametresPage() {
                     className={cn(
                       'flex shrink-0 items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-xs font-bold transition-all text-left',
                       isSelected
-                        ? 'bg-[#351E28] text-white shadow-xs'
-                        : 'text-[#7A6E75] hover:bg-[#FAF9F5] hover:text-[#351E28]',
+                        ? 'bg-[#008052] text-[#ECF9EE] shadow-xs'
+                        : 'text-[#4e6b66] hover:bg-[#ECF9EE] hover:text-[#008052]',
                     )}
                   >
                     <Icon className="size-4 shrink-0" />
@@ -255,16 +255,16 @@ export default function ParametresPage() {
             </nav>
 
             {/* Support Box */}
-            <div className="mt-8 hidden md:block rounded-3xl border border-[#E8E4DD] bg-[#FAF9F5] p-4 text-xs text-[#7A6E75] space-y-2">
-              <div className="flex items-center gap-2 font-black text-[#351E28]">
-                <HelpCircle className="size-4 text-[#FF5C34]" />
+            <div className="mt-8 hidden md:block rounded-3xl border border-[#CCF2D2] bg-[#ECF9EE] p-4 text-xs text-[#4e6b66] space-y-2">
+              <div className="flex items-center gap-2 font-black text-[#0D4029]">
+                <HelpCircle className="size-4 text-[#008052]" />
                 <span>Assistance &amp; Ligue</span>
               </div>
               <p className="text-[11px] leading-relaxed">
                 Besoin d&apos;aide pour la configuration ? Contactez le support technique panafricain de la Ligue pour la Lecture de la Bible.
               </p>
               <div className="pt-1">
-                <span className="text-[10px] font-bold text-[#351E28] bg-white px-2.5 py-1 rounded-xl border border-[#E8E4DD]">
+                <span className="text-[10px] font-bold text-[#008052] bg-[#ECF9EE] px-2.5 py-1 rounded-xl border border-[#1EC677]/40">
                   support@llb-afrique.org
                 </span>
               </div>
@@ -277,69 +277,69 @@ export default function ParametresPage() {
             {activeTab === 'general' && (
               <div className="space-y-6 animate-in fade-in duration-200">
                 <div>
-                  <h2 className="text-base sm:text-lg font-black text-[#351E28]">
+                  <h2 className="text-base sm:text-lg font-black text-[#0D4029]">
                     Profil de l&apos;Administrateur Éditorial
                   </h2>
-                  <p className="text-xs text-[#7A6E75]">
+                  <p className="text-xs text-[#4e6b66]">
                     Vos coordonnées de contact et informations d&apos;organisation pour la plateforme.
                   </p>
                 </div>
 
-                <div className="rounded-3xl border border-[#E8E4DD] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
+                <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
                   <div>
-                    <label className="block text-xs font-bold text-[#351E28] mb-2">
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
                       Nom complet de l&apos;éditeur
                     </label>
                     <input
                       type="text"
                       value={adminName}
                       onChange={(e) => setAdminName(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-4 text-xs text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white transition-all"
+                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#351E28] mb-2">
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
                       Adresse e-mail professionnelle
                     </label>
                     <input
                       type="email"
                       value={adminEmail}
                       onChange={(e) => setAdminEmail(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-4 text-xs text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white transition-all"
+                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#351E28] mb-2">
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
                       Organisation &amp; Territoire
                     </label>
                     <input
                       type="text"
                       value={adminOrganization}
                       onChange={(e) => setAdminOrganization(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-4 text-xs text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white transition-all"
+                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white transition-all"
                     />
                   </div>
                 </div>
 
-                <div className="rounded-3xl border border-[#E8E4DD] bg-white p-6 sm:p-7 shadow-2xs space-y-3">
+                <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-3">
                   <div className="flex items-center gap-2">
-                    <Shield className="size-4 text-[#FF5C34]" />
-                    <h3 className="text-sm font-bold text-[#351E28]">
+                    <Shield className="size-4 text-[#008052]" />
+                    <h3 className="text-sm font-bold text-[#0D4029]">
                       Sécurité &amp; Accès
                     </h3>
                   </div>
-                  <p className="text-xs text-[#7A6E75] leading-relaxed">
+                  <p className="text-xs text-[#4e6b66] leading-relaxed">
                     Votre mot de passe est chiffré et sécurisé. Vous pouvez envoyer un lien de réinitialisation sécurisé à votre adresse e-mail.
                   </p>
                   <div className="pt-1">
                     <button
                       type="button"
                       onClick={() => showToast('Lien de réinitialisation envoyé à votre adresse e-mail.')}
-                      className="inline-flex items-center gap-2 rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-4 py-2 text-xs font-bold text-[#351E28] hover:bg-white hover:border-[#351E28]/40 transition-colors"
+                      className="inline-flex items-center gap-2 rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 py-2 text-xs font-bold text-[#0D4029] hover:bg-[#ECF9EE] hover:text-[#008052] transition-colors"
                     >
-                      <Lock className="size-3.5 text-[#FF5C34]" />
+                      <Lock className="size-3.5 text-[#008052]" />
                       <span>Modifier mon mot de passe</span>
                     </button>
                   </div>
@@ -352,10 +352,10 @@ export default function ParametresPage() {
               <div className="space-y-6 animate-in fade-in duration-200">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-base sm:text-lg font-black text-[#351E28]">
+                    <h2 className="text-base sm:text-lg font-black text-[#0D4029]">
                       Membres de l&apos;Équipe Éditoriale Panafricaine
                     </h2>
-                    <p className="text-xs text-[#7A6E75]">
+                    <p className="text-xs text-[#4e6b66]">
                       Gestion des accès pour les auteurs, relecteurs et pasteurs référents des 14 pays.
                     </p>
                   </div>
@@ -363,30 +363,30 @@ export default function ParametresPage() {
                   <button
                     type="button"
                     onClick={() => setShowInviteModal(true)}
-                    className="inline-flex items-center gap-1.5 rounded-2xl bg-[#FF5C34] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#e04820] transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-4 py-2 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029] transition-colors"
                   >
                     <Plus className="size-3.5" />
                     <span>Inviter un collaborateur</span>
                   </button>
                 </div>
 
-                <div className="rounded-3xl border border-[#E8E4DD] bg-white shadow-2xs overflow-hidden">
-                  <div className="divide-y divide-[#E8E4DD]/70">
+                <div className="rounded-3xl border border-[#CCF2D2] bg-white shadow-2xs overflow-hidden">
+                  <div className="divide-y divide-[#CCF2D2]/70">
                     {teamMembers.map((member) => (
                       <div
                         key={member.id}
-                        className="flex items-center justify-between p-4 sm:p-5 hover:bg-[#FAF9F5] transition-colors"
+                        className="flex items-center justify-between p-4 sm:p-5 hover:bg-[#ECF9EE]/30 transition-colors"
                       >
                         <div className="flex items-center gap-3.5">
-                          <span className="grid size-10 place-items-center rounded-2xl bg-[#FAF9F5] text-xs font-black text-[#351E28] border border-[#E8E4DD] shadow-2xs">
+                          <span className="grid size-10 place-items-center rounded-2xl bg-[#ECF9EE] text-xs font-black text-[#008052] shadow-2xs">
                             {member.avatar}
                           </span>
                           <div>
                             <div className="flex items-center gap-2">
-                              <p className="text-xs sm:text-sm font-black text-[#351E28]">{member.name}</p>
-                              <span className="text-[11px] text-[#7A6E75]">({member.country})</span>
+                              <p className="text-xs sm:text-sm font-black text-[#0D4029]">{member.name}</p>
+                              <span className="text-[11px] text-[#4e6b66]">({member.country})</span>
                             </div>
-                            <p className="text-[11px] text-[#7A6E75] mt-0.5">{member.email}</p>
+                            <p className="text-[11px] text-[#4e6b66] mt-0.5">{member.email}</p>
                           </div>
                         </div>
 
@@ -395,10 +395,10 @@ export default function ParametresPage() {
                             className={cn(
                               'rounded-full px-3 py-1 text-[11px] font-bold border',
                               member.role === 'Administrateur'
-                                ? 'bg-[#351E28] text-white border-transparent'
+                                ? 'bg-[#008052] text-[#ECF9EE] border-transparent'
                                 : member.role === 'Rédacteur'
-                                ? 'bg-[#E9F056]/40 text-[#351E28] border-[#E9F056]'
-                                : 'bg-[#FAF9F5] text-[#351E28] border-[#E8E4DD]',
+                                ? 'bg-[#ECF9EE] text-[#008052] border-[#1EC677]/40'
+                                : 'bg-[#ECF9EE] text-[#0D4029] border-[#CCF2D2]',
                             )}
                           >
                             {member.role}
@@ -407,7 +407,7 @@ export default function ParametresPage() {
                           <button
                             type="button"
                             onClick={() => handleDeleteMember(member.id, member.name)}
-                            className="grid size-8 place-items-center rounded-xl text-[#7A6E75] hover:bg-rose-50 hover:text-rose-600 transition-colors"
+                            className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-rose-50 hover:text-rose-600 transition-colors"
                             title="Retirer le collaborateur"
                           >
                             <Trash2 className="size-3.5" />
@@ -424,23 +424,23 @@ export default function ParametresPage() {
             {activeTab === 'publication' && (
               <div className="space-y-6 animate-in fade-in duration-200">
                 <div>
-                  <h2 className="text-base sm:text-lg font-black text-[#351E28]">
+                  <h2 className="text-base sm:text-lg font-black text-[#0D4029]">
                     Règles de Publication &amp; Bibles
                   </h2>
-                  <p className="text-xs text-[#7A6E75]">
+                  <p className="text-xs text-[#4e6b66]">
                     Paramétrage des cycles de diffusion annuelle et choix des textes bibliques par défaut.
                   </p>
                 </div>
 
-                <div className="rounded-3xl border border-[#E8E4DD] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
+                <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
                   <div>
-                    <label className="block text-xs font-bold text-[#351E28] mb-2">
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
                       Année active du guide (RDV The Book)
                     </label>
                     <select
                       value={activeYear}
                       onChange={(e) => setActiveYear(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-4 text-xs font-bold text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white"
+                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                     >
                       <option value="2026">2026 (En cours de diffusion panafricaine)</option>
                       <option value="2027">2027 (Préparation du nouveau cycle éditorial)</option>
@@ -448,28 +448,28 @@ export default function ParametresPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#351E28] mb-2">
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
                       Heure de mise en ligne quotidienne (GMT)
                     </label>
                     <input
                       type="time"
                       value={publishHour}
                       onChange={(e) => setPublishHour(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-4 text-xs font-bold text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white"
+                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                     />
-                    <p className="mt-1.5 text-[11px] text-[#7A6E75]">
+                    <p className="mt-1.5 text-[11px] text-[#4e6b66]">
                       Recommandé : 04:00 GMT pour que la méditation soit prête dès l&apos;aube dans les 14 pays (du Sénégal au Tchad).
                     </p>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#351E28] mb-2">
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
                       Traduction biblique par défaut pour les jeunes lecteurs
                     </label>
                     <select
                       value={defaultBibleVersion}
                       onChange={(e) => setDefaultBibleVersion(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-4 text-xs font-bold text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white"
+                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                     >
                       <option value="S21">Segond 21 / S21 (Moderne, fidèle, vocabulaire accessible)</option>
                       <option value="BFC">Français Courant / BFC (Langage fluide pour ados &amp; nouveaux lecteurs)</option>
@@ -478,11 +478,11 @@ export default function ParametresPage() {
                     </select>
                   </div>
 
-                  <div className="pt-3 border-t border-[#E8E4DD]">
+                  <div className="pt-3 border-t border-[#CCF2D2]">
                     <label className="flex items-center justify-between cursor-pointer">
                       <div>
-                        <p className="text-xs font-bold text-[#351E28]">Sas de modération obligatoire</p>
-                        <p className="text-[11px] text-[#7A6E75]">
+                        <p className="text-xs font-bold text-[#0D4029]">Sas de modération obligatoire</p>
+                        <p className="text-[11px] text-[#4e6b66]">
                           Exiger une validation pastorale avant que les partages des jeunes soient visibles sur le mur communautaire.
                         </p>
                       </div>
@@ -490,7 +490,7 @@ export default function ParametresPage() {
                         type="checkbox"
                         checked={autoModerate}
                         onChange={(e) => setAutoModerate(e.target.checked)}
-                        className="size-5 rounded-lg text-[#FF5C34] accent-[#FF5C34] cursor-pointer"
+                        className="size-5 rounded-lg text-[#008052] accent-[#008052] cursor-pointer"
                       />
                     </label>
                   </div>
@@ -502,47 +502,47 @@ export default function ParametresPage() {
             {activeTab === 'mobile' && (
               <div className="space-y-6 animate-in fade-in duration-200">
                 <div>
-                  <h2 className="text-base sm:text-lg font-black text-[#351E28]">
+                  <h2 className="text-base sm:text-lg font-black text-[#0D4029]">
                     Application Mobile &amp; Notifications Push
                   </h2>
-                  <p className="text-xs text-[#7A6E75]">
+                  <p className="text-xs text-[#4e6b66]">
                     Réglages par défaut de l&apos;application installée sur les téléphones des jeunes.
                   </p>
                 </div>
 
-                <div className="rounded-3xl border border-[#E8E4DD] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
+                <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
                   <div>
-                    <label className="block text-xs font-bold text-[#351E28] mb-2">
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
                       Heure du rappel matinal par défaut
                     </label>
                     <input
                       type="time"
                       value={dailyNotificationTime}
                       onChange={(e) => setDailyNotificationTime(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-4 text-xs font-bold text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white"
+                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#351E28] mb-2">
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
                       Texte de la notification douce du matin
                     </label>
                     <textarea
                       rows={2}
                       value={dailyNotificationText}
                       onChange={(e) => setDailyNotificationText(e.target.value)}
-                      className="w-full resize-none rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] p-4 text-xs font-medium text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white"
+                      className="w-full resize-none rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] p-4 text-xs font-medium text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#351E28] mb-2">
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
                       Méditations pré-enregistrées en cache hors-ligne
                     </label>
                     <select
                       value={offlineDaysCache}
                       onChange={(e) => setOfflineDaysCache(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-4 text-xs font-bold text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white"
+                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                     >
                       <option value="3">3 jours (Ultra-léger ~5 Mo, idéal téléphones d&apos;entrée de gamme)</option>
                       <option value="7">7 jours (Recommandé ~12 Mo, synchronisation hebdomadaire au culte)</option>
@@ -550,11 +550,11 @@ export default function ParametresPage() {
                     </select>
                   </div>
 
-                  <div className="pt-3 border-t border-[#E8E4DD]">
+                  <div className="pt-3 border-t border-[#CCF2D2]">
                     <label className="flex items-center justify-between cursor-pointer">
                       <div>
-                        <p className="text-xs font-bold text-[#351E28]">Rappel d&apos;après-midi pour le défi pratique « Vis-le »</p>
-                        <p className="text-[11px] text-[#7A6E75]">
+                        <p className="text-xs font-bold text-[#0D4029]">Rappel d&apos;après-midi pour le défi pratique « Vis-le »</p>
+                        <p className="text-[11px] text-[#4e6b66]">
                           Notification amicale à 14h30 : « As-tu pu relever ton défi concret aujourd&apos;hui ? »
                         </p>
                       </div>
@@ -562,24 +562,24 @@ export default function ParametresPage() {
                         type="checkbox"
                         checked={afternoonReminder}
                         onChange={(e) => setAfternoonReminder(e.target.checked)}
-                        className="size-5 rounded-lg text-[#FF5C34] accent-[#FF5C34] cursor-pointer"
+                        className="size-5 rounded-lg text-[#008052] accent-[#008052] cursor-pointer"
                       />
                     </label>
                   </div>
 
-                  <div className="pt-4 border-t border-[#E8E4DD] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                  <div className="pt-4 border-t border-[#CCF2D2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs font-bold text-[#351E28]">Simulateur de Notifications &amp; Diffusion</p>
-                      <p className="text-[11px] text-[#7A6E75]">
+                      <p className="text-xs font-bold text-[#0D4029]">Simulateur de Notifications &amp; Diffusion</p>
+                      <p className="text-[11px] text-[#4e6b66]">
                         Prévisualisez en direct le rendu sur écran de verrouillage et canal WhatsApp (06h, 14h, 20h30)
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowPushModal(true)}
-                      className="inline-flex items-center gap-2 rounded-2xl bg-[#351E28] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#FF5C34] transition-colors shadow-xs active:scale-95 shrink-0"
+                      className="inline-flex items-center gap-2 rounded-2xl bg-[#008052] px-4 py-2.5 text-xs font-bold text-[#ECF9EE] hover:bg-[#0D4029] transition-colors shadow-xs active:scale-95 shrink-0"
                     >
-                      <Bell className="size-3.5 text-[#E9F056]" />
+                      <Bell className="size-3.5 text-[#ECF9EE]" />
                       <span>Ouvrir le simulateur</span>
                     </button>
                   </div>
@@ -591,48 +591,48 @@ export default function ParametresPage() {
             {activeTab === 'social' && (
               <div className="space-y-6 animate-in fade-in duration-200">
                 <div>
-                  <h2 className="text-base sm:text-lg font-black text-[#351E28]">
+                  <h2 className="text-base sm:text-lg font-black text-[#0D4029]">
                     Canaux WhatsApp &amp; Présence Réseaux
                   </h2>
-                  <p className="text-xs text-[#7A6E75]">
+                  <p className="text-xs text-[#4e6b66]">
                     Coordination des lignes d&apos;écoute, contact pastoral et portails officiels.
                   </p>
                 </div>
 
-                <div className="rounded-3xl border border-[#E8E4DD] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
+                <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
                   <div>
-                    <label className="block text-xs font-bold text-[#351E28] mb-2">
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
                       Numéro WhatsApp officiel (Ligne d&apos;écoute &amp; Pastorale)
                     </label>
                     <input
                       type="text"
                       value={whatsappContact}
                       onChange={(e) => setWhatsappContact(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-4 text-xs font-bold text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white"
+                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#351E28] mb-2">
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
                       Compte Instagram officiel (Vitrine Jeunesse)
                     </label>
                     <input
                       type="text"
                       value={instagramAccount}
                       onChange={(e) => setInstagramAccount(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-4 text-xs font-bold text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white"
+                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#351E28] mb-2">
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
                       Site web / Portail officiel LLB
                     </label>
                     <input
                       type="url"
                       value={websiteDomain}
                       onChange={(e) => setWebsiteDomain(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-4 text-xs font-bold text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white"
+                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                     />
                   </div>
                 </div>
@@ -643,56 +643,56 @@ export default function ParametresPage() {
             {activeTab === 'backup' && (
               <div className="space-y-6 animate-in fade-in duration-200">
                 <div>
-                  <h2 className="text-base sm:text-lg font-black text-[#351E28]">
+                  <h2 className="text-base sm:text-lg font-black text-[#0D4029]">
                     Infrastructure Cloud &amp; Sauvegardes
                   </h2>
-                  <p className="text-xs text-[#7A6E75]">
+                  <p className="text-xs text-[#4e6b66]">
                     Surveillance de la base de données et exportations des 365 méditations.
                   </p>
                 </div>
 
                 {/* Cloud Status */}
-                <div className="rounded-3xl border border-[#E8E4DD] bg-white p-6 sm:p-7 shadow-2xs space-y-4">
-                  <div className="flex items-center justify-between border-b border-[#E8E4DD] pb-3">
+                <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-4">
+                  <div className="flex items-center justify-between border-b border-[#CCF2D2] pb-3">
                     <div className="flex items-center gap-2.5">
-                      <span className="grid size-9 place-items-center rounded-2xl bg-[#FAF9F5] text-[#351E28] border border-[#E8E4DD]">
-                        <Database className="size-4.5 text-[#FF5C34]" />
+                      <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF9EE] text-[#008052]">
+                        <Database className="size-4.5" />
                       </span>
                       <div>
-                        <p className="text-xs font-bold text-[#351E28]">Base de Données Cloud Panafricaine</p>
-                        <p className="text-[11px] text-[#7A6E75]">Serveurs hébergés avec réplication multi-régions</p>
+                        <p className="text-xs font-bold text-[#0D4029]">Base de Données Cloud Panafricaine</p>
+                        <p className="text-[11px] text-[#4e6b66]">Serveurs hébergés avec réplication multi-régions</p>
                       </div>
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF9F5] border border-[#E8E4DD] px-3 py-1 text-[11px] font-bold text-[#351E28]">
-                      <span className="size-1.5 rounded-full bg-[#E9F056]" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECF9EE] border border-[#1EC677]/40 px-3 py-1 text-[11px] font-bold text-[#008052]">
+                      <span className="size-1.5 rounded-full bg-[#1EC677] animate-pulse" />
                       Opérationnel (99.99%)
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                    <div className="rounded-2xl bg-[#FAF9F5] border border-[#E8E4DD] p-3.5">
-                      <p className="text-[10.5px] text-[#7A6E75]">Méditations en ligne</p>
-                      <p className="text-sm font-black text-[#351E28] mt-0.5">365 jours complets</p>
+                    <div className="rounded-2xl bg-[#ECF9EE] border border-[#CCF2D2] p-3.5">
+                      <p className="text-[10.5px] text-[#4e6b66]">Méditations en ligne</p>
+                      <p className="text-sm font-black text-[#0D4029] mt-0.5">365 jours complets</p>
                     </div>
-                    <div className="rounded-2xl bg-[#FAF9F5] border border-[#E8E4DD] p-3.5">
-                      <p className="text-[10.5px] text-[#7A6E75]">Dernier backup auto</p>
-                      <p className="text-sm font-black text-[#FF5C34] mt-0.5">Aujourd&apos;hui 04:00 GMT</p>
+                    <div className="rounded-2xl bg-[#ECF9EE] border border-[#CCF2D2] p-3.5">
+                      <p className="text-[10.5px] text-[#4e6b66]">Dernier backup auto</p>
+                      <p className="text-sm font-black text-[#008052] mt-0.5">Aujourd&apos;hui 04:00 GMT</p>
                     </div>
-                    <div className="rounded-2xl bg-[#FAF9F5] border border-[#E8E4DD] p-3.5 col-span-2 sm:col-span-1">
-                      <p className="text-[10.5px] text-[#7A6E75]">Volume de données</p>
-                      <p className="text-sm font-black text-[#351E28] mt-0.5">1.2 Go / 10 Go</p>
+                    <div className="rounded-2xl bg-[#ECF9EE] border border-[#CCF2D2] p-3.5 col-span-2 sm:col-span-1">
+                      <p className="text-[10.5px] text-[#4e6b66]">Volume de données</p>
+                      <p className="text-sm font-black text-[#0D4029] mt-0.5">1.2 Go / 10 Go</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Export Data */}
-                <div className="rounded-3xl border border-[#E8E4DD] bg-white p-6 sm:p-7 shadow-2xs space-y-4">
+                <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-4">
                   <div>
-                    <h3 className="text-sm font-bold text-[#351E28] mb-1">
+                    <h3 className="text-sm font-bold text-[#0D4029] mb-1">
                       Exportation &amp; Souveraineté des Données de la Ligue
                     </h3>
-                    <p className="text-xs text-[#7A6E75] leading-relaxed">
+                    <p className="text-xs text-[#4e6b66] leading-relaxed">
                       La Ligue pour la Lecture de la Bible reste propriétaire exclusive de tous ses textes. Vous pouvez exporter l&apos;intégralité des méditations à tout moment.
                     </p>
                   </div>
@@ -701,7 +701,7 @@ export default function ParametresPage() {
                     <button
                       type="button"
                       onClick={() => showToast('Export JSON des 365 méditations généré.')}
-                      className="inline-flex items-center gap-2 rounded-2xl bg-[#351E28] px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#FF5C34] transition-colors"
+                      className="inline-flex items-center gap-2 rounded-2xl bg-[#008052] px-4 py-2.5 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029] transition-colors"
                     >
                       <Download className="size-3.5" />
                       <span>Exporter les méditations (JSON)</span>
@@ -710,9 +710,9 @@ export default function ParametresPage() {
                     <button
                       type="button"
                       onClick={() => showToast('Export Excel / CSV des statistiques généré.')}
-                      className="inline-flex items-center gap-2 rounded-2xl border border-[#E8E4DD] bg-white px-4 py-2.5 text-xs font-bold text-[#351E28] hover:bg-[#FAF9F5] transition-colors"
+                      className="inline-flex items-center gap-2 rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 py-2.5 text-xs font-bold text-[#0D4029] hover:bg-[#ECF9EE] hover:text-[#008052] transition-colors"
                     >
-                      <Download className="size-3.5 text-[#FF5C34]" />
+                      <Download className="size-3.5 text-[#008052]" />
                       <span>Exporter les données (CSV / Excel)</span>
                     </button>
                   </div>
@@ -725,8 +725,8 @@ export default function ParametresPage() {
 
       {/* TOAST NOTIFICATION */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#E8E4DD] bg-white px-5 py-3.5 text-xs font-bold text-[#351E28] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
-          <CheckCircle2 className="size-4.5 text-[#FF5C34]" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#1EC677]/40 bg-white px-5 py-3.5 text-xs font-bold text-[#0D4029] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
+          <CheckCircle2 className="size-4.5 text-[#008052]" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -734,18 +734,18 @@ export default function ParametresPage() {
       {/* MODAL: INVITER UN MEMBRE */}
       {showInviteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-[#E8E4DD] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
-            <div className="mb-4 flex items-center justify-between border-b border-[#E8E4DD] pb-3">
+          <div className="w-full max-w-md rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
+            <div className="mb-4 flex items-center justify-between border-b border-[#CCF2D2] pb-3">
               <div className="flex items-center gap-2.5">
-                <span className="grid size-9 place-items-center rounded-2xl bg-[#FAF9F5] text-[#351E28] border border-[#E8E4DD]">
-                  <Users className="size-4.5 text-[#FF5C34]" />
+                <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF9EE] text-[#008052]">
+                  <Users className="size-4.5" />
                 </span>
-                <h3 className="text-base font-bold text-[#351E28]">Inviter un collaborateur</h3>
+                <h3 className="text-base font-bold text-[#0D4029]">Inviter un collaborateur</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowInviteModal(false)}
-                className="grid size-8 place-items-center rounded-xl text-[#7A6E75] hover:bg-[#FAF9F5]"
+                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
               >
                 <X className="size-4" />
               </button>
@@ -753,7 +753,7 @@ export default function ParametresPage() {
 
             <form onSubmit={handleInviteMember} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#351E28] mb-1.5">
+                <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
                   Nom et prénom
                 </label>
                 <input
@@ -762,12 +762,12 @@ export default function ParametresPage() {
                   value={inviteName}
                   onChange={(e) => setInviteName(e.target.value)}
                   placeholder="Ex : Samuel Agossou"
-                  className="h-10.5 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-3.5 text-xs text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white"
+                  className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3.5 text-xs text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#351E28] mb-1.5">
+                <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
                   Adresse e-mail
                 </label>
                 <input
@@ -776,19 +776,19 @@ export default function ParametresPage() {
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="nom@llb-afrique.org"
-                  className="h-10.5 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-3.5 text-xs text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white"
+                  className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3.5 text-xs text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#351E28] mb-1.5">
+                  <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
                     Rôle
                   </label>
                   <select
                     value={inviteRole}
                     onChange={(e) => setInviteRole(e.target.value as any)}
-                    className="h-10.5 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-3 text-xs font-bold text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white"
+                    className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                   >
                     <option value="Rédacteur">Rédacteur</option>
                     <option value="Relecteur">Relecteur</option>
@@ -797,13 +797,13 @@ export default function ParametresPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#351E28] mb-1.5">
+                  <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
                     Pays / Territoire
                   </label>
                   <select
                     value={inviteCountry}
                     onChange={(e) => setInviteCountry(e.target.value)}
-                    className="h-10.5 w-full rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] px-3 text-xs font-bold text-[#351E28] outline-none focus:border-[#351E28] focus:bg-white"
+                    className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                   >
                     <option value="Bénin 🇧🇯">Bénin 🇧🇯</option>
                     <option value="Togo 🇹🇬">Togo 🇹🇬</option>
@@ -821,13 +821,13 @@ export default function ParametresPage() {
                 <button
                   type="button"
                   onClick={() => setShowInviteModal(false)}
-                  className="rounded-2xl border border-[#E8E4DD] px-4 py-2 text-xs font-bold text-[#7A6E75] hover:bg-[#FAF9F5]"
+                  className="rounded-2xl border border-[#CCF2D2] px-4 py-2 text-xs font-bold text-[#4e6b66] hover:bg-[#ECF9EE]"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
-                  className="rounded-2xl bg-[#FF5C34] px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#e04820] transition-colors"
+                  className="rounded-2xl bg-[#008052] px-5 py-2 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029]"
                 >
                   Envoyer l&apos;invitation
                 </button>

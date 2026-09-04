@@ -11,7 +11,11 @@ import {
   FileCheck,
   ChevronLeft,
   ChevronRight,
+  CheckCircle2,
+  Clock,
+  Sparkles,
 } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 interface EditorSidebarProps {
   publishDate: string
@@ -45,11 +49,11 @@ export function EditorSidebar({
   return (
     <aside className="flex w-full flex-col gap-5 lg:sticky lg:top-20 lg:w-[320px] lg:shrink-0 lg:self-start">
       {/* 1. Statut & Publication */}
-      <div className="rounded-3xl border border-[#E8E4DD] bg-white p-5 shadow-xs space-y-4">
-        <div className="flex items-center justify-between border-b border-[#E8E4DD] pb-3">
-          <h3 className="text-sm font-black text-[#351E28]">Publication</h3>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF2EE] px-2.5 py-1 text-[11px] font-black text-[#FF5C34] border border-[#FF5C34]/30">
-            <span className="size-1.5 rounded-full bg-[#FF5C34] animate-pulse" aria-hidden />
+      <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_1px_3px_rgba(31,42,27,0.04)] space-y-4">
+        <div className="flex items-center justify-between border-b border-border/60 pb-3">
+          <h3 className="text-sm font-bold text-foreground">Publication</h3>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-rdv-orange-soft px-2.5 py-1 text-[11px] font-bold text-rdv-orange">
+            <span className="size-1.5 rounded-full bg-rdv-orange animate-pulse" aria-hidden />
             Brouillon
           </span>
         </div>
@@ -57,36 +61,36 @@ export function EditorSidebar({
         {/* Date de publication */}
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <label className="text-xs font-bold text-[#351E28]">
+            <label className="text-xs font-semibold text-foreground">
               Date de publication
             </label>
-            <span className="text-[10.5px] font-black text-[#351E28] bg-[#E9F056] px-2 py-0.5 rounded-md">
+            <span className="text-[10.5px] font-semibold text-rdv-green bg-rdv-green-soft px-2 py-0.5 rounded-md">
               Jour 243 / 365
             </span>
           </div>
 
           <div className="flex items-center gap-1.5">
             <div className="relative flex-1">
-              <Calendar className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-[#FF5C34]" />
+              <Calendar className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-rdv-green" />
               <input
                 type="text"
                 value={publishDate}
                 onChange={(e) => onDateChange(e.target.value)}
                 placeholder="Ex: 31 août 2026"
-                className="h-10 w-full rounded-xl border border-[#E8E4DD] bg-[#FAF9F5] pl-8.5 pr-2.5 text-xs font-medium text-[#351E28] outline-none transition-colors focus:border-[#FF5C34] focus:ring-2 focus:ring-[#FF5C34]/20"
+                className="h-10 w-full rounded-xl border border-border bg-background pl-8.5 pr-2.5 text-xs font-medium text-foreground outline-none transition-colors focus:border-rdv-green focus:ring-2 focus:ring-rdv-green/20"
               />
             </div>
             <button
               type="button"
               title="Jour précédent"
-              className="grid size-10 place-items-center rounded-xl border border-[#E8E4DD] bg-[#FAF9F5] text-[#6B5F64] transition-colors hover:border-[#FF5C34] hover:text-[#351E28]"
+              className="grid size-10 place-items-center rounded-xl border border-border bg-background text-muted-foreground transition-colors hover:border-rdv-green/40 hover:text-foreground"
             >
               <ChevronLeft className="size-4" />
             </button>
             <button
               type="button"
               title="Jour suivant"
-              className="grid size-10 place-items-center rounded-xl border border-[#E8E4DD] bg-[#FAF9F5] text-[#6B5F64] transition-colors hover:border-[#FF5C34] hover:text-[#351E28]"
+              className="grid size-10 place-items-center rounded-xl border border-border bg-background text-muted-foreground transition-colors hover:border-rdv-green/40 hover:text-foreground"
             >
               <ChevronRight className="size-4" />
             </button>
@@ -96,13 +100,13 @@ export function EditorSidebar({
         {/* Image à la une */}
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <label className="text-xs font-bold text-[#351E28]">
+            <label className="text-xs font-semibold text-foreground">
               Image à la une
             </label>
-            <span className="text-[11px] text-[#6B5F64]">Format 16:9</span>
+            <span className="text-[11px] text-muted-foreground">Format 16:9</span>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] transition-all hover:border-[#FF5C34]">
+          <div className="group relative overflow-hidden rounded-xl border border-border bg-muted/40 transition-all hover:border-rdv-green/40">
             <Image
               src={featuredImage || '/meditation-featured.png'}
               alt="Image à la une de la méditation"
@@ -113,9 +117,9 @@ export function EditorSidebar({
             <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
               <button
                 type="button"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-[#351E28] shadow-md transition-colors hover:bg-[#FAF9F5]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-card px-3 py-1.5 text-xs font-semibold text-foreground shadow-md transition-colors hover:bg-muted"
               >
-                <UploadCloud className="size-3.5 text-[#FF5C34]" />
+                <UploadCloud className="size-3.5 text-rdv-green" />
                 Remplacer l&apos;image
               </button>
             </div>
@@ -123,33 +127,33 @@ export function EditorSidebar({
         </div>
 
         {/* Résumé de progression */}
-        <div className="rounded-2xl bg-[#FAF9F5] p-3 border border-[#E8E4DD] space-y-2">
+        <div className="rounded-xl bg-background p-3 border border-border/60 space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-[#6B5F64]">Sections complétées</span>
-            <span className="font-black text-[#351E28]">
+            <span className="font-medium text-muted-foreground">Sections complétées</span>
+            <span className="font-bold text-foreground">
               {completedSectionsCount} sur {totalSectionsCount} ({progressPercent}%)
             </span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-[#E8E4DD]">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
             <div
-              className="h-full bg-gradient-to-r from-[#FF5C34] to-[#E9F056] transition-all duration-300 rounded-full"
+              className="h-full bg-rdv-green transition-all duration-300 rounded-full"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
-          <div className="flex items-center justify-between text-[11px] text-[#6B5F64] pt-1">
+          <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1">
             <span>Longueur totale</span>
-            <span className="font-black text-[#351E28]">{totalWords} mots (~2 min)</span>
+            <span className="font-semibold text-foreground">{totalWords} mots (~2 min)</span>
           </div>
         </div>
       </div>
 
       {/* 2. Actions Principales */}
-      <div className="flex flex-col gap-2.5 rounded-3xl border border-[#E8E4DD] bg-white p-5 shadow-xs">
+      <div className="flex flex-col gap-2.5 rounded-2xl border border-border/80 bg-card p-5 shadow-[0_1px_3px_rgba(31,42,27,0.04)]">
         {/* Enregistrer */}
         <button
           type="button"
           onClick={onSave}
-          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#351E28] text-sm font-black text-white shadow-xs transition-colors hover:bg-[#201018] active:scale-[0.99]"
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-rdv-green text-sm font-semibold text-white shadow-xs transition-colors hover:bg-rdv-green/90 active:scale-[0.99]"
         >
           <Save className="size-4" aria-hidden />
           Enregistrer les modifications
@@ -159,9 +163,9 @@ export function EditorSidebar({
         <button
           type="button"
           onClick={onSaveAndClose}
-          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-2xl border border-[#AEB8A0] bg-[#FAF9F5] text-sm font-bold text-[#351E28] transition-colors hover:bg-[#F3F6F0]"
+          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-rdv-green/40 bg-rdv-green-soft text-sm font-semibold text-rdv-green transition-colors hover:bg-rdv-green-soft/80"
         >
-          <FileCheck className="size-4 text-[#47533B]" />
+          <FileCheck className="size-4" aria-hidden />
           Enregistrer et fermer
         </button>
 
@@ -169,16 +173,16 @@ export function EditorSidebar({
         <button
           type="button"
           onClick={onPublish}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#FF5C34] text-sm font-black text-white shadow-lg shadow-[#FF5C34]/25 transition-all hover:bg-[#E84920] active:scale-[0.99]"
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-rdv-orange text-sm font-bold text-white shadow-[0_4px_16px_rgba(232,99,26,0.3)] transition-all hover:bg-rdv-orange/90 active:scale-[0.99]"
         >
-          <Send className="size-4.5 text-[#E9F056]" aria-hidden />
+          <Send className="size-4.5" aria-hidden />
           Publier la méditation
         </button>
 
         {/* Fermer */}
         <Link
-          href="/dashboard"
-          className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-2xl text-xs font-bold text-[#6B5F64] transition-colors hover:bg-[#FAF9F5] hover:text-[#351E28]"
+          href="/"
+          className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-xl text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <X className="size-3.5" aria-hidden />
           Fermer sans enregistrer

@@ -47,18 +47,18 @@ export function PrintMeditationModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="relative w-full max-w-4xl rounded-3xl border border-[#E8E4DD] bg-white p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 my-8">
+      <div className="relative w-full max-w-4xl rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 my-8">
         {/* Modal Controls (Hidden when printing) */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#E8E4DD] pb-4 print:hidden">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#CCF2D2] pb-4 print:hidden">
           <div className="flex items-center gap-3">
-            <span className="grid size-9 place-items-center rounded-2xl bg-[#FAF9F5] text-[#FF5C34] border border-[#E8E4DD]">
+            <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF9EE] text-[#008052]">
               <Printer className="size-4.5" />
             </span>
             <div>
-              <h3 className="text-base font-bold text-[#351E28]">
+              <h3 className="text-base font-bold text-[#0D4029]">
                 Fiche Imprimable A4 &amp; Export PDF
               </h3>
-              <p className="text-xs text-[#7A6E75]">
+              <p className="text-xs text-[#4e6b66]">
                 Format optimisé pour les animateurs de groupe, camps et cultes jeunesse
               </p>
             </div>
@@ -68,15 +68,15 @@ export function PrintMeditationModal({
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 rounded-2xl bg-[#FF5C34] px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#E04D28] transition-colors active:scale-95"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[#008052] px-5 py-2.5 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029] transition-colors active:scale-95"
             >
-              <Printer className="size-3.5 text-white" />
+              <Printer className="size-3.5 text-[#ECF9EE]" />
               <span>Imprimer / Sauvegarder en PDF</span>
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="grid size-9 place-items-center rounded-2xl text-[#7A6E75] hover:bg-[#FAF9F5] transition-colors"
+              className="grid size-9 place-items-center rounded-2xl text-[#4e6b66] hover:bg-[#ECF9EE] transition-colors"
             >
               <X className="size-4" />
             </button>
@@ -86,33 +86,33 @@ export function PrintMeditationModal({
         {/* PRINTABLE A4 SHEET PREVIEW */}
         <div
           ref={printableRef}
-          className="mx-auto bg-white border border-[#E8E4DD] p-8 sm:p-10 rounded-2xl shadow-xs text-[#351E28] font-sans print:border-none print:p-0 print:shadow-none print:m-0"
+          className="mx-auto bg-white border border-[#CCF2D2] p-8 sm:p-10 rounded-2xl shadow-xs text-[#0D4029] font-sans print:border-none print:p-0 print:shadow-none print:m-0"
           style={{ maxWidth: '210mm', minHeight: '297mm' }}
         >
           {/* Header of the Sheet */}
-          <div className="flex items-start justify-between border-b-2 border-[#351E28] pb-4 mb-6">
+          <div className="flex items-start justify-between border-b-2 border-[#008052] pb-4 mb-6">
             <div>
               <div className="flex items-center gap-2">
-                <span className="grid size-7 place-items-center rounded-lg bg-[#351E28] text-xs font-black text-[#E9F056]">
+                <span className="grid size-7 place-items-center rounded-lg bg-[#008052] text-xs font-black text-[#ECF9EE]">
                   R
                 </span>
-                <span className="text-xs font-black tracking-wider uppercase text-[#351E28]">
+                <span className="text-xs font-black tracking-wider uppercase text-[#008052]">
                   RDV The App · Ligue pour la Lecture de la Bible
                 </span>
               </div>
-              <h1 className="text-2xl font-black tracking-tight text-[#351E28] mt-1.5">
+              <h1 className="text-2xl font-black tracking-tight text-[#0D4029] mt-1.5">
                 {title || 'Méditation Quotidienne'}
               </h1>
-              <p className="text-xs text-[#7A6E75] font-medium mt-0.5">
+              <p className="text-xs text-[#4e6b66] font-medium mt-0.5">
                 {teaser || 'Un temps privilégié avec Dieu pour éclairer ta journée.'}
               </p>
             </div>
 
             <div className="text-right">
-              <span className="inline-block rounded-full bg-[#FAF9F5] border border-[#E8E4DD] px-3 py-1 text-[11px] font-bold text-[#351E28]">
+              <span className="inline-block rounded-full bg-[#ECF9EE] border border-[#1EC677]/40 px-3 py-1 text-[11px] font-bold text-[#008052]">
                 {publishDate}
               </span>
-              <p className="text-[10px] text-[#7A6E75] mt-1 font-semibold">
+              <p className="text-[10px] text-[#4e6b66] mt-1 font-semibold">
                 Passage : {passageRef}
               </p>
             </div>
@@ -121,82 +121,82 @@ export function PrintMeditationModal({
           {/* 4 Steps Grid */}
           <div className="space-y-6 text-xs">
             {/* Étape 1 : Fais une pause */}
-            <div className="rounded-2xl border border-[#E8E4DD] bg-[#FAF9F5] p-4 space-y-1.5">
+            <div className="rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE]/60 p-4 space-y-1.5">
               <div className="flex items-center gap-2">
-                <span className="grid size-6 place-items-center rounded-lg bg-[#351E28] text-white text-[11px] font-black">
+                <span className="grid size-6 place-items-center rounded-lg bg-[#008052] text-white text-[11px] font-black">
                   1
                 </span>
-                <h4 className="text-xs font-black uppercase tracking-wider text-[#351E28]">
+                <h4 className="text-xs font-black uppercase tracking-wider text-[#008052]">
                   Étape 1 : Fais une pause (Calme &amp; Recueillement)
                 </h4>
               </div>
-              <p className="text-[11.5px] leading-relaxed text-[#7A6E75] pl-8">
+              <p className="text-[11.5px] leading-relaxed text-[#4e6b66] pl-8">
                 Avant de commencer, arrête toute activité. Respire profondément, fais le silence dans ton cœur pendant 1 minute et invite l&apos;Esprit de Dieu à t&apos;éclairer.
               </p>
             </div>
 
             {/* Étape 2 : Lis la Bible */}
-            <div className="rounded-2xl border border-[#AEB8A0] bg-[#FAF9F5] p-4 space-y-2">
+            <div className="rounded-2xl border border-[#B8F5D8] bg-[#ECF9EE]/40 p-4 space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="grid size-6 place-items-center rounded-lg bg-[#47533B] text-white text-[11px] font-black">
+                  <span className="grid size-6 place-items-center rounded-lg bg-[#008052] text-white text-[11px] font-black">
                     2
                   </span>
-                  <h4 className="text-xs font-black uppercase tracking-wider text-[#47533B]">
+                  <h4 className="text-xs font-black uppercase tracking-wider text-[#008052]">
                     Étape 2 : Lis la Bible ({passageRef})
                   </h4>
                 </div>
-                <span className="text-[10px] font-bold text-[#7A6E75]">Version Segond 21</span>
+                <span className="text-[10px] font-bold text-[#4e6b66]">Version Segond 21</span>
               </div>
               <div className="pl-8">
-                <p className="text-xs leading-relaxed text-[#351E28] font-medium bg-white p-3 rounded-xl border border-[#AEB8A0]/50">
+                <p className="text-xs leading-relaxed text-[#0D4029] font-medium bg-white p-3 rounded-xl border border-[#1EC677]/30">
                   « {bibleText} »
                 </p>
               </div>
             </div>
 
             {/* Étape 3 : Médite */}
-            <div className="rounded-2xl border border-[#BDDDF4] bg-[#D7EFFF]/20 p-4 space-y-3">
+            <div className="rounded-2xl border border-[#CCF2D2] p-4 space-y-3">
               <div className="flex items-center gap-2">
-                <span className="grid size-6 place-items-center rounded-lg bg-[#1B4965] text-white text-[11px] font-black">
+                <span className="grid size-6 place-items-center rounded-lg bg-[#008052] text-white text-[11px] font-black">
                   3
                 </span>
-                <h4 className="text-xs font-black uppercase tracking-wider text-[#1B4965]">
+                <h4 className="text-xs font-black uppercase tracking-wider text-[#008052]">
                   Étape 3 : Médite (Comprends &amp; Réfléchis)
                 </h4>
               </div>
               <div className="pl-8 space-y-2">
-                <p className="text-xs font-bold text-[#351E28]">
+                <p className="text-xs font-bold text-[#0D4029]">
                   💡 Question de réflexion pour ton carnet personnel :
                 </p>
-                <p className="text-xs text-[#7A6E75] italic">
+                <p className="text-xs text-[#4e6b66] italic">
                   {questionText}
                 </p>
                 {/* Lined Writing Area for Pen */}
                 <div className="mt-2 space-y-3 pt-1">
-                  <div className="border-b border-[#BDDDF4] h-5" />
-                  <div className="border-b border-[#BDDDF4] h-5" />
-                  <div className="border-b border-[#BDDDF4] h-5" />
+                  <div className="border-b border-[#CCF2D2] h-5" />
+                  <div className="border-b border-[#CCF2D2] h-5" />
+                  <div className="border-b border-[#CCF2D2] h-5" />
                 </div>
               </div>
             </div>
 
             {/* Étape 4 : Vis-le */}
-            <div className="rounded-2xl border-2 border-[#FF5C34] bg-[#FFF5F2] p-4 space-y-2">
+            <div className="rounded-2xl border-2 border-[#008052] bg-[#ECF9EE]/30 p-4 space-y-2">
               <div className="flex items-center gap-2">
-                <span className="grid size-6 place-items-center rounded-lg bg-[#FF5C34] text-white text-[11px] font-black">
+                <span className="grid size-6 place-items-center rounded-lg bg-[#008052] text-[#ECF9EE] text-[11px] font-black">
                   4
                 </span>
-                <h4 className="text-xs font-black uppercase tracking-wider text-[#FF5C34]">
+                <h4 className="text-xs font-black uppercase tracking-wider text-[#008052]">
                   Étape 4 : Vis-le (Défi pratique &amp; Prière)
                 </h4>
               </div>
               <div className="pl-8 space-y-2">
-                <div className="flex items-start gap-2 bg-white p-3 rounded-xl border border-[#FF5C34]/30">
-                  <div className="size-4 border-2 border-[#FF5C34] rounded-md mt-0.5 shrink-0" />
+                <div className="flex items-start gap-2 bg-white p-3 rounded-xl border border-[#1EC677]/40">
+                  <div className="size-4 border-2 border-[#008052] rounded-md mt-0.5 shrink-0" />
                   <div>
-                    <span className="text-xs font-bold text-[#FF5C34]">Défi du jour : </span>
-                    <span className="text-xs text-[#351E28] font-medium">{challengeText}</span>
+                    <span className="text-xs font-bold text-[#008052]">Défi du jour : </span>
+                    <span className="text-xs text-[#0D4029] font-medium">{challengeText}</span>
                   </div>
                 </div>
               </div>
@@ -204,14 +204,14 @@ export function PrintMeditationModal({
           </div>
 
           {/* Footer of the Printable Sheet */}
-          <div className="mt-8 pt-4 border-t border-[#E8E4DD] flex flex-wrap items-center justify-between gap-4 text-[10px] text-[#7A6E75]">
+          <div className="mt-8 pt-4 border-t border-[#CCF2D2] flex flex-wrap items-center justify-between gap-4 text-[10px] text-[#4e6b66]">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="size-4 text-[#351E28]" />
+              <ShieldCheck className="size-4 text-[#008052]" />
               <span>
                 Texte biblique : Segond 21 © Société Biblique de Genève. Diffusé par la Ligue pour la Lecture de la Bible dans 14 pays d&apos;Afrique.
               </span>
             </div>
-            <div className="flex items-center gap-2 font-bold text-[#351E28]">
+            <div className="flex items-center gap-2 font-bold text-[#008052]">
               <span>Application mobile : RDV The App</span>
               <span>·</span>
               <span>www.laligue.org</span>

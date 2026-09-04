@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#FF5C34',
+  themeColor: '#3f8a2e',
 }
 
 export default function RootLayout({
@@ -37,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className={`light ${plusJakartaSans.variable} ${playfairDisplay.variable} bg-background font-sans`}>
-      <body className="font-sans antialiased selection:bg-[#E9F056] selection:text-[#351E28]">
+      <body className="font-sans antialiased selection:bg-rdv-green-soft selection:text-rdv-green">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
