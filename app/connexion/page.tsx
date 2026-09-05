@@ -11,7 +11,6 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
-  Sparkles,
   ArrowLeft,
   Globe2,
 } from 'lucide-react'
@@ -33,27 +32,27 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-dvh w-full grid grid-cols-1 lg:grid-cols-12 bg-white text-[#0D4029] selection:bg-[#CCF2D2] selection:text-[#008052] overflow-x-hidden">
-      {/* LEFT HALF: Full-Screen Atmospheric Brand Showcase (Desktop: edge-to-edge full height, Mobile: top header) */}
-      <div className="lg:col-span-5 xl:col-span-5 relative bg-[#0D4029] text-white p-6 sm:p-10 lg:p-14 xl:p-18 flex flex-col justify-between overflow-hidden isolate min-h-[300px] sm:min-h-[360px] lg:min-h-dvh border-b lg:border-b-0 lg:border-r border-[#CCF2D2]/30">
-        {/* Luminous Chime Atmospheric Background & Orbs */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#008052] via-[#0D4029] to-[#052316]" />
-        <div className="absolute -top-16 -right-16 size-80 sm:size-96 rounded-full bg-[#1EC677]/25 blur-3xl pointer-events-none animate-pulse" />
-        <div className="absolute top-1/2 -left-20 size-80 sm:size-96 rounded-full bg-[#CCF2D2]/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-20 right-0 size-96 rounded-full bg-[#00464F]/30 blur-3xl pointer-events-none" />
+    <div className="min-h-dvh w-full grid grid-cols-1 lg:grid-cols-12 bg-white text-[#082253] selection:bg-[#ECF1FE] selection:text-[#3C76F1] overflow-x-hidden">
+      {/* LEFT HALF: Atmospheric Brand Showcase (Deep Navy #082253 with Cobalt #3C76F1 & Teal #10CFC9 glows) */}
+      <div className="lg:col-span-5 xl:col-span-5 relative bg-[#082253] text-white p-6 sm:p-10 lg:p-14 xl:p-18 flex flex-col justify-between overflow-hidden isolate min-h-[300px] sm:min-h-[360px] lg:min-h-dvh border-b lg:border-b-0 lg:border-r border-[#CED3DD]/30">
+        {/* Luminous Atmospheric Background & Orbs */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#082253] via-[#213864] to-[#04112A]" />
+        <div className="absolute -top-16 -right-16 size-80 sm:size-96 rounded-full bg-[#3C76F1]/25 blur-3xl pointer-events-none animate-pulse" />
+        <div className="absolute top-1/2 -left-20 size-80 sm:size-96 rounded-full bg-[#10CFC9]/20 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-20 right-0 size-96 rounded-full bg-[#305EC1]/20 blur-3xl pointer-events-none" />
 
         {/* Top Header Row: Brand Logo + Back Button */}
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-3 group">
-              <span className="grid size-10 place-items-center rounded-xl bg-[#1EC677] text-xs sm:text-sm font-black text-[#052316] shadow-xs transition-transform duration-200 group-hover:scale-105">
+              <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#3C76F1] to-[#305EC1] text-xs sm:text-sm font-black text-white shadow-soft transition-transform duration-200 group-hover:scale-105">
                 R
               </span>
               <div className="leading-tight">
                 <span className="text-base sm:text-lg font-extrabold tracking-tight text-white block">
                   RDV The App
                 </span>
-                <span className="text-[11px] text-[#ECF9EE]/70 font-medium">
+                <span className="text-[11px] text-[#CED3DD] font-medium">
                   Ligue pour la Lecture de la Bible
                 </span>
               </div>
@@ -61,7 +60,7 @@ export default function LoginPage() {
 
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#ECF9EE] backdrop-blur-md transition-all hover:bg-white/25 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#ECF1FE] backdrop-blur-md transition-all hover:bg-white/25 hover:text-white"
             >
               <ArrowLeft className="size-3.5" />
               <span>Accueil</span>
@@ -71,70 +70,70 @@ export default function LoginPage() {
 
         {/* Middle / Bottom Editorial Highlight */}
         <div className="my-8 lg:my-auto space-y-5 lg:space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1EC677] backdrop-blur-md">
-            <span className="size-2 rounded-full bg-[#1EC677] animate-pulse" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#10CFC9] backdrop-blur-md border border-white/10">
+            <span className="size-2 rounded-full bg-[#10CFC9] animate-pulse" />
             <span>Plateforme Éditoriale Panafricaine</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tight text-white leading-[1.08]">
             Donnez vie à la méditation quotidienne pour{' '}
-            <span className="text-[#1EC677]">14 pays d&apos;Afrique.</span>
+            <span className="text-[#10CFC9]">14 pays d&apos;Afrique.</span>
           </h2>
 
-          <p className="text-xs sm:text-sm lg:text-base text-[#ECF9EE]/80 leading-relaxed font-normal max-w-lg">
+          <p className="text-xs sm:text-sm lg:text-base text-[#CED3DD] leading-relaxed font-normal max-w-lg">
             Un espace unifié, sécurisé et collaboratif pour composer les 4 étapes du jour,
             programmer le calendrier 365 et synchroniser la Parole avec des milliers de jeunes.
           </p>
 
           {/* Quick Metrics Strip */}
           <div className="pt-3 grid grid-cols-2 gap-3 sm:gap-4 max-w-md">
-            <div className="rounded-2xl bg-white/10 p-3 sm:p-3.5 backdrop-blur-md border border-white/10">
-              <p className="text-xs text-[#ECF9EE]/70 font-medium flex items-center gap-1.5">
-                <Globe2 className="size-3.5 text-[#1EC677]" />
+            <div className="rounded-2xl bg-white/10 p-3 sm:p-3.5 backdrop-blur-md border border-white/15">
+              <p className="text-xs text-[#CED3DD] font-medium flex items-center gap-1.5">
+                <Globe2 className="size-3.5 text-[#10CFC9]" />
                 Présence
               </p>
               <p className="text-lg sm:text-xl font-black text-white mt-1">14 Pays</p>
             </div>
 
-            <div className="rounded-2xl bg-white/10 p-3 sm:p-3.5 backdrop-blur-md border border-white/10">
-              <p className="text-xs text-[#ECF9EE]/70 font-medium flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#1EC677]" />
+            <div className="rounded-2xl bg-white/10 p-3 sm:p-3.5 backdrop-blur-md border border-white/15">
+              <p className="text-xs text-[#CED3DD] font-medium flex items-center gap-1.5">
+                <CheckCircle2 className="size-3.5 text-[#00C781]" />
                 Parcours
               </p>
-              <p className="text-lg sm:text-xl font-black text-[#1EC677] mt-1">365 Jours</p>
+              <p className="text-lg sm:text-xl font-black text-[#10CFC9] mt-1">365 Jours</p>
             </div>
           </div>
         </div>
 
         {/* Footer Brand Info on Left Panel */}
-        <div className="pt-6 border-t border-white/15 hidden lg:flex items-center justify-between text-xs text-[#ECF9EE]/60 font-medium">
+        <div className="pt-6 border-t border-white/15 hidden lg:flex items-center justify-between text-xs text-[#CED3DD] font-medium">
           <span>Édition LLB Afrique Francophone</span>
-          <span className="flex items-center gap-1 text-[#1EC677]">
+          <span className="flex items-center gap-1 text-[#10CFC9]">
             <ShieldCheck className="size-3.5" />
             Accès sécurisé
           </span>
         </div>
       </div>
 
-      {/* RIGHT HALF: Full-Height Clean Form Area (Centered with edge-to-edge breathing room) */}
-      <div className="lg:col-span-7 xl:col-span-7 bg-[#ECF9EE]/50 flex flex-col justify-between p-6 sm:p-10 md:p-12 lg:p-16 xl:p-20 min-h-dvh">
+      {/* RIGHT HALF: Full-Height Clean White-Dominant Form Area */}
+      <div className="lg:col-span-7 xl:col-span-7 bg-[#F5F8FA] flex flex-col justify-between p-6 sm:p-10 md:p-12 lg:p-16 xl:p-20 min-h-dvh">
         <div className="max-w-md xl:max-w-lg w-full mx-auto my-auto py-6">
-          {/* Chime Star Icon Header */}
+          {/* Star Icon Header */}
           <div className="mb-6 flex items-center gap-2.5">
-            <span className="text-[#1EC677] font-black text-2xl sm:text-3xl leading-none select-none">
+            <span className="text-[#3C76F1] font-black text-2xl sm:text-3xl leading-none select-none">
               ✦
             </span>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#008052] bg-white px-3 py-1 rounded-lg border border-[#CCF2D2]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#3C76F1] bg-white px-3 py-1 rounded-lg border border-[#CED3DD] shadow-soft">
               Espace Rédacteurs
             </span>
           </div>
 
           {/* Form Title & Subtitle */}
           <div className="mb-7 sm:mb-9">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0D4029]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#082253]">
               Connexion
             </h1>
-            <p className="mt-2 text-xs sm:text-sm lg:text-base text-[#4e6b66] leading-relaxed">
+            <p className="mt-2 text-xs sm:text-sm lg:text-base text-[#6B7A98] leading-relaxed">
               Accédez à vos méditations en cours, au calendrier éditorial et aux outils de diffusion.
             </p>
           </div>
@@ -145,12 +144,12 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="login-email"
-                className="mb-2 block text-xs sm:text-sm font-bold text-[#0D4029]"
+                className="mb-2 block text-xs sm:text-sm font-bold text-[#082253]"
               >
                 Votre adresse e-mail
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#4e6b66]/60" />
+                <Mail className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#6B7A98]" />
                 <input
                   id="login-email"
                   type="email"
@@ -158,7 +157,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="redacteur@rdv-app.org"
-                  className="h-12 sm:h-13 w-full rounded-2xl border border-[#CCF2D2] bg-white pl-11 pr-4 text-xs sm:text-sm text-[#0D4029] outline-none transition-all placeholder:text-[#4e6b66]/40 focus:border-[#008052] focus:ring-2 focus:ring-[#008052]/15 shadow-2xs"
+                  className="h-12 sm:h-13 w-full rounded-2xl border border-[#CED3DD] bg-white pl-11 pr-4 text-xs sm:text-sm text-[#082253] outline-none transition-all placeholder:text-[#CED3DD] focus:border-[#3C76F1] focus:ring-2 focus:ring-[#3C76F1]/15 shadow-soft"
                 />
               </div>
             </div>
@@ -167,12 +166,12 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="login-password"
-                className="mb-2 block text-xs sm:text-sm font-bold text-[#0D4029]"
+                className="mb-2 block text-xs sm:text-sm font-bold text-[#082253]"
               >
                 Mot de passe
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#4e6b66]/60" />
+                <Lock className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#6B7A98]" />
                 <input
                   id="login-password"
                   type={showPassword ? 'text' : 'password'}
@@ -180,12 +179,12 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="h-12 sm:h-13 w-full rounded-2xl border border-[#CCF2D2] bg-white pl-11 pr-12 text-xs sm:text-sm text-[#0D4029] outline-none transition-all placeholder:text-[#4e6b66]/40 focus:border-[#008052] focus:ring-2 focus:ring-[#008052]/15 shadow-2xs"
+                  className="h-12 sm:h-13 w-full rounded-2xl border border-[#CED3DD] bg-white pl-11 pr-12 text-xs sm:text-sm text-[#082253] outline-none transition-all placeholder:text-[#CED3DD] focus:border-[#3C76F1] focus:ring-2 focus:ring-[#3C76F1]/15 shadow-soft"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#4e6b66]/70 hover:text-[#0D4029] p-1.5 rounded-lg transition-colors"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6B7A98] hover:text-[#082253] p-1.5 rounded-lg transition-colors"
                   aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
                 >
                   {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -200,9 +199,9 @@ export default function LoginPage() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="size-4 rounded border-[#CCF2D2] text-[#008052] focus:ring-[#008052]/30 accent-[#008052]"
+                  className="size-4 rounded border-[#CED3DD] text-[#3C76F1] focus:ring-[#3C76F1]/30 accent-[#3C76F1]"
                 />
-                <span className="font-medium text-[#4e6b66]">
+                <span className="font-medium text-[#6B7A98]">
                   Se souvenir de moi
                 </span>
               </label>
@@ -211,9 +210,9 @@ export default function LoginPage() {
                 href="#"
                 onClick={(e) => {
                   e.preventDefault()
-                  alert('Veuillez contacter le responsable de l&apos;équipe LLB pour réinitialiser votre accès.')
+                  alert('Veuillez contacter le responsable de l\'équipe LLB pour réinitialiser votre accès.')
                 }}
-                className="font-bold text-[#008052] hover:underline"
+                className="font-bold text-[#3C76F1] hover:underline"
               >
                 Mot de passe oublié ?
               </a>
@@ -224,7 +223,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="group relative inline-flex h-12 sm:h-13 w-full items-center justify-center gap-2.5 rounded-2xl bg-[#008052] text-sm sm:text-base font-bold text-[#ECF9EE] shadow-md shadow-[#008052]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0D4029] hover:shadow-lg hover:shadow-[#008052]/30 active:translate-y-0 active:scale-[0.99] disabled:opacity-75"
+                className="group relative inline-flex h-12 sm:h-13 w-full items-center justify-center gap-2.5 rounded-2xl bg-[#3C76F1] text-sm sm:text-base font-bold text-white shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#305EC1] hover:shadow-medium active:translate-y-0 active:scale-[0.99] disabled:opacity-75"
               >
                 {isLoading ? (
                   <span className="inline-flex items-center gap-2 text-white">
@@ -234,7 +233,7 @@ export default function LoginPage() {
                 ) : (
                   <>
                     <span>Se connecter</span>
-                    <ArrowRight className="size-4 text-[#1EC677] transition-transform duration-200 group-hover:translate-x-1" />
+                    <ArrowRight className="size-4 text-white transition-transform duration-200 group-hover:translate-x-1" />
                   </>
                 )}
               </button>
@@ -244,9 +243,9 @@ export default function LoginPage() {
           {/* Divider "ou continuer avec" */}
           <div className="relative my-7 text-center">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[#CCF2D2]" />
+              <div className="w-full border-t border-[#CED3DD]" />
             </div>
-            <span className="relative bg-[#ECF9EE] px-4 text-xs font-medium text-[#4e6b66]/80">
+            <span className="relative bg-[#F5F8FA] px-4 text-xs font-medium text-[#6B7A98]">
               ou continuer avec
             </span>
           </div>
@@ -260,10 +259,10 @@ export default function LoginPage() {
                 setIsLoading(true)
                 setTimeout(() => router.push('/dashboard'), 500)
               }}
-              className="inline-flex h-12 items-center justify-center rounded-2xl border border-[#CCF2D2] bg-white text-xs font-bold text-[#0D4029] shadow-2xs transition-all hover:border-[#008052]/30 hover:bg-[#ECF9EE] active:scale-95"
+              className="inline-flex h-12 items-center justify-center rounded-2xl border border-[#CED3DD] bg-white text-xs font-bold text-[#082253] shadow-soft transition-all hover:border-[#3C76F1]/30 hover:bg-[#ECF1FE] active:scale-95"
               title="Connexion Google Workspace"
             >
-              <span className="font-black text-sm">G</span>
+              <span className="font-black text-sm text-[#3C76F1]">G</span>
             </button>
 
             {/* LLB ID / SSO */}
@@ -273,7 +272,7 @@ export default function LoginPage() {
                 setIsLoading(true)
                 setTimeout(() => router.push('/dashboard'), 500)
               }}
-              className="inline-flex h-12 items-center justify-center rounded-2xl border border-[#CCF2D2] bg-white text-xs font-bold text-[#0D4029] shadow-2xs transition-all hover:border-[#008052]/30 hover:bg-[#ECF9EE] active:scale-95"
+              className="inline-flex h-12 items-center justify-center rounded-2xl border border-[#CED3DD] bg-white text-xs font-bold text-[#082253] shadow-soft transition-all hover:border-[#3C76F1]/30 hover:bg-[#ECF1FE] active:scale-95"
               title="Connexion Compte LLB"
             >
               <span className="font-bold text-xs">LLB ID</span>
@@ -286,37 +285,38 @@ export default function LoginPage() {
                 setIsLoading(true)
                 setTimeout(() => router.push('/dashboard'), 500)
               }}
-              className="inline-flex h-12 items-center justify-center rounded-2xl border border-[#CCF2D2] bg-white text-xs font-bold text-[#0D4029] shadow-2xs transition-all hover:border-[#008052]/30 hover:bg-[#ECF9EE] active:scale-95"
+              className="inline-flex h-12 items-center justify-center rounded-2xl border border-[#CED3DD] bg-white text-xs font-bold text-[#082253] shadow-soft transition-all hover:border-[#3C76F1]/30 hover:bg-[#ECF1FE] active:scale-95"
               title="Lien magique par e-mail"
             >
-              <Mail className="size-4 text-[#0D4029]" />
+              <Mail className="size-4 text-[#3C76F1]" />
             </button>
           </div>
+
           {/* Dedicated portal for National Ligues */}
-          <div className="mt-6 rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE]/70 p-4 text-center space-y-2.5">
-            <p className="text-xs font-black text-[#0D4029] flex items-center justify-center gap-1.5">
+          <div className="mt-6 rounded-2xl border border-[#C5D6FB] bg-white p-4 text-center space-y-2.5 shadow-soft">
+            <p className="text-xs font-black text-[#082253] flex items-center justify-center gap-1.5">
               <span>🌍</span>
               <span>Vous représentez une Ligue Nationale LLB ?</span>
             </p>
-            <p className="text-[11px] text-[#4e6b66] leading-relaxed">
+            <p className="text-[11px] text-[#6B7A98] leading-relaxed">
               Consultez les requêtes de prière des jeunes de votre pays (Bénin, Côte d&apos;Ivoire, RDC, Togo…) avec votre code PIN à 4 chiffres.
             </p>
             <Link
               href="/ligue"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#008052] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#0D4029] transition-all"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#3C76F1] px-4 py-2 text-xs font-bold text-white shadow-soft hover:bg-[#305EC1] transition-all"
             >
               <span>Accéder au Portail Pays (Code PIN)</span>
-              <ArrowRight className="size-3.5 text-[#1EC677]" />
+              <ArrowRight className="size-3.5 text-white" />
             </Link>
           </div>
         </div>
 
         {/* Bottom Helper Line */}
-        <div className="pt-6 text-center text-xs text-[#4e6b66] border-t border-[#CCF2D2]/60">
+        <div className="pt-6 text-center text-xs text-[#6B7A98] border-t border-[#CED3DD]">
           <span>Pas encore membre de l&apos;équipe de rédaction ? </span>
           <a
             href="mailto:contact@rdv-app.org"
-            className="font-bold text-[#008052] underline hover:text-[#0D4029]"
+            className="font-bold text-[#3C76F1] underline hover:text-[#082253]"
           >
             Demander un accès
           </a>

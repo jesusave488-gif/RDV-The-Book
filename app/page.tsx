@@ -237,10 +237,10 @@ export default function LandingPage() {
               {/* Floating Phone Container */}
               <div className="relative w-full max-w-[270px] xs:max-w-[310px] sm:max-w-[360px] lg:max-w-[420px] xl:max-w-[450px] flex items-center justify-center">
                 {/* Floating UI Badge 1: Top-Left "Publié ✓" */}
-                <div className="absolute top-6 -left-1 sm:top-10 sm:-left-4 z-20 inline-flex items-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl bg-white px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold text-[#008052] shadow-soft border border-[#66DDB3]/50 backdrop-blur-md">
+                <div className="absolute top-6 -left-1 sm:top-10 sm:-left-4 z-20 inline-flex items-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl bg-white px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold text-[#3C76F1] shadow-soft border border-[#66DDB3]/50 backdrop-blur-md">
                   <span className="flex size-2 rounded-full bg-[#00C781] animate-pulse" />
                   <span>Publié</span>
-                  <span className="font-black text-xs sm:text-sm text-[#008052]">✓</span>
+                  <span className="font-black text-xs sm:text-sm text-[#3C76F1]">✓</span>
                 </div>
 
                 {/* Floating UI Badge 2: Bottom-Right "31 août" */}
@@ -483,7 +483,7 @@ export default function LandingPage() {
                   <span className="grid size-9 place-items-center rounded-2xl bg-[#00C781] text-sm font-black text-white shadow-soft transition-transform duration-200 group-hover:scale-110">
                     4
                   </span>
-                  <span className="rounded-full bg-[#66DDB3]/20 px-3 py-1 text-xs font-extrabold text-[#008052] border border-[#66DDB3]/40 shadow-2xs">
+                  <span className="rounded-full bg-[#66DDB3]/20 px-3 py-1 text-xs font-extrabold text-[#3C76F1] border border-[#66DDB3]/40 shadow-2xs">
                     Vis-le
                   </span>
                 </div>

@@ -72,7 +72,7 @@ export function MeditationCard({ meditation }: { meditation: Meditation }) {
             <span
               className={
                 status === 'Publié'
-                  ? 'mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#66DDB3]/20 px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#008052] border border-[#66DDB3]/50'
+                  ? 'mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#66DDB3]/20 px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#00C781] border border-[#66DDB3]/50'
                   : status === 'Brouillon'
                   ? 'mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FFD688]/25 px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#E6A832] border border-[#FFD688]/60'
                   : 'mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#CED3DD]/30 px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#6B7A98] border border-[#CED3DD]'

@@ -153,7 +153,7 @@ export function MeditationPreview({
     <div className="flex flex-col items-center justify-center py-1 select-none">
       {/* Top Controls: Quick Step Selector + Size Toggle */}
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-1.5 w-full max-w-[340px]">
-        <div className="flex items-center gap-0.5 rounded-2xl border border-[#CCF2D2] bg-white p-0.5 shadow-2xs">
+        <div className="flex items-center gap-0.5 rounded-2xl border border-[#CED3DD] bg-white p-0.5 shadow-2xs">
           {[
             { id: 1 as const, label: '1. Pause' },
             { id: 2 as const, label: '2. Bible' },
@@ -168,8 +168,8 @@ export function MeditationPreview({
               className={cn(
                 'rounded-xl px-2 py-0.5 text-[10px] font-bold transition-all',
                 currentStep === tab.id
-                  ? 'bg-[#008052] text-[#ECF9EE] shadow-2xs'
-                  : 'text-[#4e6b66] hover:text-[#0D4029]',
+                  ? 'bg-[#3C76F1] text-[#ECF1FE] shadow-2xs'
+                  : 'text-[#6B7A98] hover:text-[#082253]',
               )}
             >
               {tab.label}
@@ -178,13 +178,13 @@ export function MeditationPreview({
         </div>
 
         {/* Size switcher */}
-        <div className="flex items-center rounded-xl border border-[#CCF2D2] bg-white p-0.5 text-[9px] font-bold shadow-2xs">
+        <div className="flex items-center rounded-xl border border-[#CED3DD] bg-white p-0.5 text-[9px] font-bold shadow-2xs">
           <button
             type="button"
             onClick={() => setSizeMode('compact')}
             className={cn(
               'rounded-lg px-2 py-0.5 transition-colors',
-              sizeMode === 'compact' ? 'bg-[#008052] text-white' : 'text-[#4e6b66] hover:text-[#0D4029]',
+              sizeMode === 'compact' ? 'bg-[#3C76F1] text-white' : 'text-[#6B7A98] hover:text-[#082253]',
             )}
             title="Format compact pour écran d'ordinateur"
           >
@@ -195,7 +195,7 @@ export function MeditationPreview({
             onClick={() => setSizeMode('standard')}
             className={cn(
               'rounded-lg px-2 py-0.5 transition-colors',
-              sizeMode === 'standard' ? 'bg-[#008052] text-white' : 'text-[#4e6b66] hover:text-[#0D4029]',
+              sizeMode === 'standard' ? 'bg-[#3C76F1] text-white' : 'text-[#6B7A98] hover:text-[#082253]',
             )}
             title="Format réel de smartphone"
           >
@@ -204,19 +204,19 @@ export function MeditationPreview({
         </div>
       </div>
 
-      {/* Realistic Smartphone Shell (Dark Forest Green #052316) */}
+      {/* Realistic Smartphone Shell (Dark Forest Green #04112A) */}
       <div
         className={cn(
-          'relative overflow-hidden transition-all duration-300 shadow-[0_20px_50px_rgba(0,128,82,0.25)] bg-[#031E11] text-[#ECF9EE]',
+          'relative overflow-hidden transition-all duration-300 shadow-[0_20px_50px_rgba(0,128,82,0.25)] bg-[#082253] text-[#ECF1FE]',
           sizeMode === 'compact'
-            ? 'w-full max-w-[310px] rounded-[2rem] border-[6px] border-[#052316]'
-            : 'w-full max-w-[360px] rounded-[2.6rem] border-[8px] border-[#052316]',
+            ? 'w-full max-w-[310px] rounded-[2rem] border-[6px] border-[#04112A]'
+            : 'w-full max-w-[360px] rounded-[2.6rem] border-[8px] border-[#04112A]',
         )}
       >
         {/* Dynamic Island / Top Notch */}
         <div
           className={cn(
-            'relative flex items-center justify-between px-5 bg-[#031E11] text-white font-semibold border-b border-[#0D3823]/60 transition-all',
+            'relative flex items-center justify-between px-5 bg-[#082253] text-white font-semibold border-b border-[#0D3823]/60 transition-all',
             sizeMode === 'compact' ? 'h-6 text-[9.5px]' : 'h-7 text-[10.5px]',
           )}
         >
@@ -238,17 +238,17 @@ export function MeditationPreview({
         {/* Scrollable Mobile App Body */}
         <div
           className={cn(
-            'flex flex-col overflow-y-auto scrollbar-none bg-[#031E11] text-[#ECF9EE] transition-all',
+            'flex flex-col overflow-y-auto scrollbar-none bg-[#082253] text-[#ECF1FE] transition-all',
             sizeMode === 'compact' ? 'h-[470px]' : 'h-[580px]',
           )}
         >
           {/* STICKY TOP APP HEADER */}
-          <div className="sticky top-0 z-20 bg-[#031E11]/95 backdrop-blur-md px-3.5 py-2 border-b border-[#0D3823] flex items-center justify-between">
+          <div className="sticky top-0 z-20 bg-[#082253]/95 backdrop-blur-md px-3.5 py-2 border-b border-[#0D3823] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setCurrentStep(1)}
-                className="text-[#ECF9EE]/70 hover:text-white"
+                className="text-[#ECF1FE]/70 hover:text-white"
                 title="Fermer"
               >
                 <X className="size-3.5" />
@@ -256,7 +256,7 @@ export function MeditationPreview({
               <div className="truncate">
                 <p className="text-[11.5px] font-black text-white truncate max-w-[150px]">
                   {title || 'Choix radical'}{' '}
-                  <span className="text-[#a3d9b8] font-normal text-[10px]">
+                  <span className="text-[#CED3DD] font-normal text-[10px]">
                     ({bibleReference})
                   </span>
                 </p>
@@ -270,9 +270,9 @@ export function MeditationPreview({
                   if (onOpenVerseCard) onOpenVerseCard()
                   else showInAppToast('🎨 Génération de carte WhatsApp ouverte')
                 }}
-                className="inline-flex items-center gap-1 rounded-full bg-[#0D3823] border border-[#1EC677]/40 px-2.5 py-1 text-[10px] font-bold text-[#1EC677] hover:bg-[#134933] transition-colors"
+                className="inline-flex items-center gap-1 rounded-full bg-[#0D3823] border border-[#10CFC9]/40 px-2.5 py-1 text-[10px] font-bold text-[#10CFC9] hover:bg-[#134933] transition-colors"
               >
-                <Palette className="size-3 text-[#1EC677]" />
+                <Palette className="size-3 text-[#10CFC9]" />
                 <span>Partager en image</span>
               </button>
 
@@ -282,8 +282,8 @@ export function MeditationPreview({
                 className={cn(
                   'grid size-7 place-items-center rounded-full border transition-colors',
                   soundEnabled
-                    ? 'border-[#1EC677]/40 text-[#1EC677] bg-[#0D3823]'
-                    : 'border-[#0D3823] text-white/40 bg-[#052316]',
+                    ? 'border-[#10CFC9]/40 text-[#10CFC9] bg-[#0D3823]'
+                    : 'border-[#0D3823] text-white/40 bg-[#04112A]',
                 )}
                 title="Son d'ambiance"
               >
@@ -295,7 +295,7 @@ export function MeditationPreview({
           {/* 4-SEGMENT PROGRESS STEPPER (when not in victory screen) */}
           {currentStep !== 'victory' && (
             <div className="px-4 pt-2.5 pb-1 space-y-1.5 border-b border-[#0D3823]/50">
-              <div className="flex items-center justify-between text-[10.5px] font-extrabold uppercase tracking-wider text-[#1EC677]">
+              <div className="flex items-center justify-between text-[10.5px] font-extrabold uppercase tracking-wider text-[#10CFC9]">
                 <span>ÉTAPE {currentStep} SUR 4</span>
                 <span className="text-white/80 font-bold">
                   {currentStep === 1
@@ -313,7 +313,7 @@ export function MeditationPreview({
                     key={seg}
                     className={cn(
                       'h-full rounded-full transition-all duration-300',
-                      seg <= currentStep ? 'bg-[#1EC677]' : 'bg-[#0D3823]',
+                      seg <= currentStep ? 'bg-[#10CFC9]' : 'bg-[#0D3823]',
                     )}
                   />
                 ))}
@@ -331,14 +331,14 @@ export function MeditationPreview({
                 {/* Top Duration & Volume Pill */}
                 <div className="flex items-center justify-between bg-[#082819] rounded-2xl p-2 border border-[#0D3823]">
                   <div className="flex items-center gap-1.5">
-                    <Sparkles className="size-3 text-[#1EC677]" />
+                    <Sparkles className="size-3 text-[#10CFC9]" />
                     <span className="text-[10.5px] font-bold text-white">
                       ÉTAPE 1 SUR 4 · Fais une pause
                     </span>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <div className="flex items-center rounded-xl bg-[#031E11] p-0.5 border border-[#0D3823]">
+                    <div className="flex items-center rounded-xl bg-[#082253] p-0.5 border border-[#0D3823]">
                       <button
                         type="button"
                         onClick={() => {
@@ -348,7 +348,7 @@ export function MeditationPreview({
                         className={cn(
                           'rounded-lg px-2 py-0.5 text-[10px] font-bold transition-colors',
                           pauseDuration === '1'
-                            ? 'bg-[#1EC677] text-[#052316]'
+                            ? 'bg-[#10CFC9] text-[#04112A]'
                             : 'text-white/60',
                         )}
                       >
@@ -363,7 +363,7 @@ export function MeditationPreview({
                         className={cn(
                           'rounded-lg px-2 py-0.5 text-[10px] font-bold transition-colors',
                           pauseDuration === '2'
-                            ? 'bg-[#1EC677] text-[#052316]'
+                            ? 'bg-[#10CFC9] text-[#04112A]'
                             : 'text-white/60',
                         )}
                       >
@@ -383,7 +383,7 @@ export function MeditationPreview({
                   <h2 className="text-xl font-black text-white tracking-tight">
                     Fais une pause
                   </h2>
-                  <p className="text-[11px] leading-relaxed text-[#ECF9EE]/75 px-3">
+                  <p className="text-[11px] leading-relaxed text-[#ECF1FE]/75 px-3">
                     Prends une inspiration profonde. Éloigne les notifications et le bruit
                     ambiant. Ce rendez-vous est entre toi et le Créateur de l&apos;univers.
                   </p>
@@ -393,14 +393,14 @@ export function MeditationPreview({
                 <div className="flex flex-col items-center justify-center py-2">
                   <div
                     onClick={toggleTimer}
-                    className="relative grid size-36 place-items-center rounded-full border-4 border-[#0D3823] bg-[#052316] shadow-[0_0_30px_rgba(30,198,119,0.15)] cursor-pointer active:scale-95 transition-transform"
+                    className="relative grid size-36 place-items-center rounded-full border-4 border-[#0D3823] bg-[#04112A] shadow-[0_0_30px_rgba(30,198,119,0.15)] cursor-pointer active:scale-95 transition-transform"
                   >
-                    <div className="absolute inset-1 rounded-full border-2 border-dashed border-[#1EC677]/30" />
+                    <div className="absolute inset-1 rounded-full border-2 border-dashed border-[#10CFC9]/30" />
                     <div className="text-center space-y-0.5">
-                      <p className="text-2xl font-black font-mono tracking-tight text-[#1EC677]">
+                      <p className="text-2xl font-black font-mono tracking-tight text-[#10CFC9]">
                         {formatTimer(timerSecondsLeft)}
                       </p>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-[#a3d9b8]">
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-[#CED3DD]">
                         {pauseDuration} MIN
                       </p>
                     </div>
@@ -413,7 +413,7 @@ export function MeditationPreview({
                 {/* Ambiance d'adoration (5 univers) */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-[11px] font-bold">
-                    <span className="text-[#1EC677] flex items-center gap-1.5">
+                    <span className="text-[#10CFC9] flex items-center gap-1.5">
                       <Music className="size-3" />
                       AMBIANCE D&apos;ADORATION • 5 UNIVERS
                     </span>
@@ -427,14 +427,14 @@ export function MeditationPreview({
                       className={cn(
                         'rounded-2xl border p-2.5 text-left transition-all space-y-1',
                         activeAmbiance === 'piano'
-                          ? 'border-[#1EC677] bg-[#082819] ring-1 ring-[#1EC677]'
-                          : 'border-[#0D3823] bg-[#052316] opacity-70',
+                          ? 'border-[#10CFC9] bg-[#082819] ring-1 ring-[#10CFC9]'
+                          : 'border-[#0D3823] bg-[#04112A] opacity-70',
                       )}
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-base">🎹</span>
                         {activeAmbiance === 'piano' && (
-                          <span className="rounded-full bg-[#1EC677] px-1.5 py-0.2 text-[9px] font-black text-[#052316]">
+                          <span className="rounded-full bg-[#10CFC9] px-1.5 py-0.2 text-[9px] font-black text-[#04112A]">
                             ACTIF
                           </span>
                         )}
@@ -451,14 +451,14 @@ export function MeditationPreview({
                       className={cn(
                         'rounded-2xl border p-2.5 text-left transition-all space-y-1',
                         activeAmbiance === 'guitare'
-                          ? 'border-[#1EC677] bg-[#082819] ring-1 ring-[#1EC677]'
-                          : 'border-[#0D3823] bg-[#052316] opacity-70',
+                          ? 'border-[#10CFC9] bg-[#082819] ring-1 ring-[#10CFC9]'
+                          : 'border-[#0D3823] bg-[#04112A] opacity-70',
                       )}
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-base">🎸</span>
                         {activeAmbiance === 'guitare' && (
-                          <span className="rounded-full bg-[#1EC677] px-1.5 py-0.2 text-[9px] font-black text-[#052316]">
+                          <span className="rounded-full bg-[#10CFC9] px-1.5 py-0.2 text-[9px] font-black text-[#04112A]">
                             ACTIF
                           </span>
                         )}
@@ -475,7 +475,7 @@ export function MeditationPreview({
                 <button
                   type="button"
                   onClick={toggleTimer}
-                  className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#008052] py-3 text-xs font-black text-white hover:bg-[#1EC677] hover:text-[#052316] transition-colors shadow-md"
+                  className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#3C76F1] py-3 text-xs font-black text-white hover:bg-[#10CFC9] hover:text-[#04112A] transition-colors shadow-md"
                 >
                   {isTimerRunning ? (
                     <>
@@ -494,15 +494,15 @@ export function MeditationPreview({
                   <button
                     type="button"
                     onClick={() => setCurrentStep(2)}
-                    className="text-[11px] font-bold text-[#1EC677] hover:underline"
+                    className="text-[11px] font-bold text-[#10CFC9] hover:underline"
                   >
                     Je suis déjà prêt(e) • Aller au texte biblique →
                   </button>
                 </div>
 
                 {/* Prière pour commencer card */}
-                <div className="rounded-2xl border border-[#0D3823] bg-[#052316] p-3.5 space-y-1.5">
-                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#1EC677]">
+                <div className="rounded-2xl border border-[#0D3823] bg-[#04112A] p-3.5 space-y-1.5">
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#10CFC9]">
                     Prière pour commencer
                   </p>
                   <p className="text-[11px] leading-relaxed italic text-white/90">
@@ -521,12 +521,12 @@ export function MeditationPreview({
             {currentStep === 2 && (
               <div className="space-y-4 animate-in fade-in duration-200">
                 {/* Reference Card with Version & Font size */}
-                <div className="rounded-2xl border border-[#0D3823] bg-[#052316] p-3.5 space-y-3">
+                <div className="rounded-2xl border border-[#0D3823] bg-[#04112A] p-3.5 space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="text-base font-black text-white">{bibleReference}</h3>
-                        <span className="rounded-full bg-[#008052] px-2 py-0.2 text-[9.5px] font-black text-[#ECF9EE]">
+                        <span className="rounded-full bg-[#3C76F1] px-2 py-0.2 text-[9.5px] font-black text-[#ECF1FE]">
                           SEGOND 21
                         </span>
                       </div>
@@ -536,13 +536,13 @@ export function MeditationPreview({
                     </div>
 
                     {/* Font size picker */}
-                    <div className="flex items-center rounded-xl bg-[#031E11] p-0.5 border border-[#0D3823] text-[10px] font-bold">
+                    <div className="flex items-center rounded-xl bg-[#082253] p-0.5 border border-[#0D3823] text-[10px] font-bold">
                       <button
                         type="button"
                         onClick={() => setFontSizeLevel('sm')}
                         className={cn(
                           'px-2 py-0.5 rounded-lg',
-                          fontSizeLevel === 'sm' ? 'bg-[#008052] text-white' : 'text-white/60',
+                          fontSizeLevel === 'sm' ? 'bg-[#3C76F1] text-white' : 'text-white/60',
                         )}
                       >
                         A-
@@ -552,7 +552,7 @@ export function MeditationPreview({
                         onClick={() => setFontSizeLevel('base')}
                         className={cn(
                           'px-2 py-0.5 rounded-lg',
-                          fontSizeLevel === 'base' ? 'bg-[#008052] text-white' : 'text-white/60',
+                          fontSizeLevel === 'base' ? 'bg-[#3C76F1] text-white' : 'text-white/60',
                         )}
                       >
                         A
@@ -562,7 +562,7 @@ export function MeditationPreview({
                         onClick={() => setFontSizeLevel('lg')}
                         className={cn(
                           'px-2 py-0.5 rounded-lg',
-                          fontSizeLevel === 'lg' ? 'bg-[#008052] text-white' : 'text-white/60',
+                          fontSizeLevel === 'lg' ? 'bg-[#3C76F1] text-white' : 'text-white/60',
                         )}
                       >
                         A+
@@ -571,13 +571,13 @@ export function MeditationPreview({
                   </div>
 
                   {/* Context in 15 seconds Accordion */}
-                  <div className="rounded-xl border border-[#0D3823] bg-[#031E11] p-2.5 transition-all">
+                  <div className="rounded-xl border border-[#0D3823] bg-[#082253] p-2.5 transition-all">
                     <button
                       type="button"
                       onClick={() => setIsContextOpen(!isContextOpen)}
                       className="w-full flex items-center justify-between text-[11px] font-bold text-white"
                     >
-                      <span className="flex items-center gap-1.5 text-[#1EC677]">
+                      <span className="flex items-center gap-1.5 text-[#10CFC9]">
                         <span>💡</span>
                         <span>Le contexte en 15 secondes</span>
                       </span>
@@ -591,7 +591,7 @@ export function MeditationPreview({
                       </span>
                     </button>
                     {isContextOpen && (
-                      <p className="mt-2 text-[11px] leading-relaxed text-[#ECF9EE]/85 pt-2 border-t border-[#0D3823]">
+                      <p className="mt-2 text-[11px] leading-relaxed text-[#ECF1FE]/85 pt-2 border-t border-[#0D3823]">
                         {contextBlock?.value ||
                           'Jésus partage ses toutes dernières recommandations à ses disciples avant d’aller à la croix. Pour leur faire comprendre le secret de la persévérance, il utilise la métaphore viticole du cep et des sarments, bien familière en Israël.'}
                       </p>
@@ -600,12 +600,12 @@ export function MeditationPreview({
                 </div>
 
                 {/* Audio Player Pill */}
-                <div className="rounded-2xl border border-[#0D3823] bg-[#052316] p-3 flex items-center justify-between">
+                <div className="rounded-2xl border border-[#0D3823] bg-[#04112A] p-3 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <button
                       type="button"
                       onClick={() => setIsPlayingBibleAudio(!isPlayingBibleAudio)}
-                      className="grid size-9 place-items-center rounded-xl bg-[#008052] text-white hover:bg-[#1EC677] hover:text-[#052316] transition-colors"
+                      className="grid size-9 place-items-center rounded-xl bg-[#3C76F1] text-white hover:bg-[#10CFC9] hover:text-[#04112A] transition-colors"
                     >
                       {isPlayingBibleAudio ? (
                         <Pause className="size-4 fill-current" />
@@ -615,7 +615,7 @@ export function MeditationPreview({
                     </button>
                     <div>
                       <p className="text-[11px] font-bold text-white flex items-center gap-1.5">
-                        <Headphones className="size-3 text-[#1EC677]" />
+                        <Headphones className="size-3 text-[#10CFC9]" />
                         <span>Écouter le passage</span>
                       </p>
                       <p className="text-[9.5px] text-white/60">
@@ -630,10 +630,10 @@ export function MeditationPreview({
                 {/* Verses reader helper */}
                 <div className="flex items-center justify-between text-[10.5px] text-white/60 border-b border-[#0D3823] pb-1.5">
                   <span className="flex items-center gap-1">
-                    <Bookmark className="size-3 text-[#1EC677]" />
+                    <Bookmark className="size-3 text-[#10CFC9]" />
                     <span>Touche un verset pour choisir un surlignage</span>
                   </span>
-                  <span className="text-[#1EC677] font-bold">
+                  <span className="text-[#10CFC9] font-bold">
                     {highlightedVerses.length} surligné(s)
                   </span>
                 </div>
@@ -641,7 +641,7 @@ export function MeditationPreview({
                 {/* Biblical Verses List */}
                 <div
                   className={cn(
-                    'space-y-3 font-serif leading-relaxed text-[#ECF9EE]',
+                    'space-y-3 font-serif leading-relaxed text-[#ECF1FE]',
                     fontSizeLevel === 'sm' && 'text-xs',
                     fontSizeLevel === 'base' && 'text-[13px]',
                     fontSizeLevel === 'lg' && 'text-[15px]',
@@ -663,10 +663,10 @@ export function MeditationPreview({
                         }}
                         className={cn(
                           'p-2 rounded-xl transition-colors cursor-pointer',
-                          isHighlighted ? 'bg-[#008052]/30 border-l-2 border-[#1EC677]' : 'hover:bg-[#052316]',
+                          isHighlighted ? 'bg-[#3C76F1]/30 border-l-2 border-[#10CFC9]' : 'hover:bg-[#04112A]',
                         )}
                       >
-                        <span className="font-sans text-[10px] font-black text-[#1EC677] mr-2">
+                        <span className="font-sans text-[10px] font-black text-[#10CFC9] mr-2">
                           {verseNum}
                         </span>
                         {/* Interactive Keywords with dotted underlines */}
@@ -679,8 +679,8 @@ export function MeditationPreview({
                 </div>
 
                 {/* Lexicon Tip */}
-                <div className="rounded-2xl border border-[#0D3823] bg-[#052316] p-3 text-[10.5px] text-white/70 flex items-start gap-2">
-                  <span className="text-[#1EC677]">💡</span>
+                <div className="rounded-2xl border border-[#0D3823] bg-[#04112A] p-3 text-[10.5px] text-white/70 flex items-start gap-2">
+                  <span className="text-[#10CFC9]">💡</span>
                   <span>
                     <strong>Astuce vocabulaire :</strong> Les mots soulignés de pointillés (ex: <em>cep, sarment</em>) peuvent être touchés pour ouvrir le lexique jeune !
                   </span>
@@ -697,7 +697,7 @@ export function MeditationPreview({
                   <h2 className="text-lg font-black text-white tracking-tight leading-snug">
                     Que dit ce texte à ton cœur aujourd&apos;hui ?
                   </h2>
-                  <p className="text-[11px] leading-relaxed text-[#ECF9EE]/75">
+                  <p className="text-[11px] leading-relaxed text-[#ECF1FE]/75">
                     Prends un instant pour laisser résonner la Parole de Dieu à travers le
                     miroir spirituel en 3 regards.
                   </p>
@@ -705,7 +705,7 @@ export function MeditationPreview({
 
                 {/* LE MIROIR SPIRITUEL (3 REGARDS) */}
                 <div className="space-y-2">
-                  <p className="text-[10px] font-black uppercase tracking-wider text-[#1EC677] flex items-center gap-1.5">
+                  <p className="text-[10px] font-black uppercase tracking-wider text-[#10CFC9] flex items-center gap-1.5">
                     <span>🪞</span>
                     <span>LE MIROIR SPIRITUEL (CHOISIS UN REGARD) · 3 angles</span>
                   </p>
@@ -723,8 +723,8 @@ export function MeditationPreview({
                         className={cn(
                           'rounded-2xl border p-2 text-center transition-all',
                           mirrorAngle === tab.id
-                            ? 'border-[#1EC677] bg-[#082819] ring-1 ring-[#1EC677]'
-                            : 'border-[#0D3823] bg-[#052316] opacity-70',
+                            ? 'border-[#10CFC9] bg-[#082819] ring-1 ring-[#10CFC9]'
+                            : 'border-[#0D3823] bg-[#04112A] opacity-70',
                         )}
                       >
                         <span className="text-sm">{tab.icon}</span>
@@ -736,9 +736,9 @@ export function MeditationPreview({
                 </div>
 
                 {/* Active Spiritual Angle Card */}
-                <div className="rounded-2xl border border-[#0D3823] bg-[#052316] p-3.5 space-y-2.5">
+                <div className="rounded-2xl border border-[#0D3823] bg-[#04112A] p-3.5 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-[#008052] px-2.5 py-0.5 text-[9.5px] font-black text-white">
+                    <span className="rounded-full bg-[#3C76F1] px-2.5 py-0.5 text-[9.5px] font-black text-white">
                       {mirrorAngle === 'god'
                         ? '👑 REGARD SUR DIEU'
                         : mirrorAngle === 'me'
@@ -756,12 +756,12 @@ export function MeditationPreview({
                       : '« Comment vais-je demeurer concrètement attaché à Jésus dans mes études ou mon travail ? »'}
                   </p>
 
-                  <div className="rounded-xl bg-[#031E11] p-3 border border-[#0D3823] space-y-1">
-                    <span className="text-[10px] font-bold text-[#1EC677] flex items-center gap-1">
+                  <div className="rounded-xl bg-[#082253] p-3 border border-[#0D3823] space-y-1">
+                    <span className="text-[10px] font-bold text-[#10CFC9] flex items-center gap-1">
                       <span>💡</span>
                       <span>Clé pour aujourd&apos;hui :</span>
                     </span>
-                    <p className="text-[11px] text-[#ECF9EE]/85 leading-relaxed">
+                    <p className="text-[11px] text-[#ECF1FE]/85 leading-relaxed">
                       {mirrorBlock?.todayKey ||
                         'Dieu n’est pas un juge distant : Il est le bon Vigneron et Jésus est le cep fidèle. Il ne t’attend pas au tournant, Il t’invite à demeurer branché à Sa source de vie.'}
                     </p>
@@ -769,13 +769,13 @@ export function MeditationPreview({
                 </div>
 
                 {/* Mon Espace d'expression (Journal) */}
-                <div className="rounded-2xl border border-[#0D3823] bg-[#052316] p-3.5 space-y-2">
+                <div className="rounded-2xl border border-[#0D3823] bg-[#04112A] p-3.5 space-y-2">
                   <div className="flex items-center justify-between text-[10.5px]">
                     <span className="font-bold text-white flex items-center gap-1.5">
-                      <MessageCircle className="size-3 text-[#1EC677]" />
+                      <MessageCircle className="size-3 text-[#10CFC9]" />
                       <span>Mon espace d&apos;expression</span>
                     </span>
-                    <span className="text-[#1EC677] font-bold text-[10px]">
+                    <span className="text-[#10CFC9] font-bold text-[10px]">
                       • ✓ Sauvegardé dans ton Journal
                     </span>
                   </div>
@@ -788,14 +788,14 @@ export function MeditationPreview({
                       questionBlock?.value ||
                       '• Pense à une situation récente où tu as manqué de patience ou agi par tes propres forces…'
                     }
-                    className="w-full rounded-xl border border-[#0D3823] bg-[#031E11] p-2.5 text-xs text-white placeholder:text-white/40 outline-none focus:border-[#1EC677]"
+                    className="w-full rounded-xl border border-[#0D3823] bg-[#082253] p-2.5 text-xs text-white placeholder:text-white/40 outline-none focus:border-[#10CFC9]"
                   />
 
                   <div className="flex items-center justify-between pt-1">
                     <button
                       type="button"
                       onClick={() => showInAppToast('💡 Piste : Jésus est la vigne véritable.')}
-                      className="inline-flex items-center gap-1 rounded-xl bg-[#082819] px-2.5 py-1 text-[10px] font-bold text-[#FFD600] border border-[#FFD600]/30"
+                      className="inline-flex items-center gap-1 rounded-xl bg-[#082819] px-2.5 py-1 text-[10px] font-bold text-[#FFBB38] border border-[#FFBB38]/30"
                     >
                       <span>💡 ✨ Besoin d&apos;une piste ?</span>
                     </button>
@@ -812,7 +812,7 @@ export function MeditationPreview({
                         'inline-flex items-center gap-1 rounded-xl px-2.5 py-1 text-[10px] font-bold border transition-colors',
                         isRecordingVoice
                           ? 'bg-rose-950/70 border-rose-500 text-rose-300 animate-pulse'
-                          : 'bg-[#082819] border-[#0D3823] text-[#1EC677]',
+                          : 'bg-[#082819] border-[#0D3823] text-[#10CFC9]',
                       )}
                     >
                       <Mic className="size-3" />
@@ -822,13 +822,13 @@ export function MeditationPreview({
                 </div>
 
                 {/* Éclairage de l'Auteur RDV (Guide papier LLB) */}
-                <div className="rounded-2xl border border-[#BA4627]/40 bg-[#2b160e]/50 p-3.5 space-y-2">
+                <div className="rounded-2xl border border-[#FF4040]/40 bg-[#2b160e]/50 p-3.5 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-[#FFD600] flex items-center gap-1">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-[#FFBB38] flex items-center gap-1">
                       <span>📖</span>
                       <span>L&apos;ÉCLAIRAGE DE L&apos;AUTEUR RDV</span>
                     </span>
-                    <span className="rounded-full bg-[#BA4627] px-2 py-0.2 text-[9px] font-bold text-white">
+                    <span className="rounded-full bg-[#FF4040] px-2 py-0.2 text-[9px] font-bold text-white">
                       Guide papier LLB
                     </span>
                   </div>
@@ -838,7 +838,7 @@ export function MeditationPreview({
                       '« Le secret d’une vie féconde n’est pas l’activisme fébrile, mais la fidélité de la communion. »'} »
                   </p>
 
-                  <div className="text-[10px] text-[#FFD600] font-bold flex items-center gap-1.5">
+                  <div className="text-[10px] text-[#FFBB38] font-bold flex items-center gap-1.5">
                     <span>📌</span>
                     <span>
                       Envie d&apos;aller plus loin ? Ouvre ton guide papier RDV à la{' '}
@@ -850,7 +850,7 @@ export function MeditationPreview({
                   <button
                     type="button"
                     onClick={() => setIsAuthorCommentOpen(!isAuthorCommentOpen)}
-                    className="w-full flex items-center justify-between pt-2 border-t border-[#BA4627]/30 text-[10px] font-bold text-white/80"
+                    className="w-full flex items-center justify-between pt-2 border-t border-[#FF4040]/30 text-[10px] font-bold text-white/80"
                   >
                     <span>Lire le commentaire complet de l&apos;auteur</span>
                     {isAuthorCommentOpen ? (
@@ -877,7 +877,7 @@ export function MeditationPreview({
               <div className="space-y-4 animate-in fade-in duration-200">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-[#008052] px-2.5 py-0.5 text-[10px] font-bold text-[#ECF9EE]">
+                    <span className="rounded-full bg-[#3C76F1] px-2.5 py-0.5 text-[10px] font-bold text-[#ECF1FE]">
                       ✨ 4/4 • VIS-LE
                     </span>
                     <span className="text-[10px] text-white/60 font-medium">
@@ -887,18 +887,18 @@ export function MeditationPreview({
                   <h2 className="text-lg font-black text-white tracking-tight leading-snug">
                     Passe à l&apos;action aujourd&apos;hui
                   </h2>
-                  <p className="text-[11px] leading-relaxed text-[#ECF9EE]/75">
+                  <p className="text-[11px] leading-relaxed text-[#ECF1FE]/75">
                     La Parole de Dieu prend racine lorsqu&apos;elle transforme tes attitudes, tes
                     paroles et tes actes concrets.
                   </p>
                 </div>
 
                 {/* Mon défi concret du jour */}
-                <div className="rounded-2xl border border-[#1EC677]/60 bg-[#052316] p-4 space-y-3">
+                <div className="rounded-2xl border border-[#10CFC9]/60 bg-[#04112A] p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="grid size-7 place-items-center rounded-xl bg-[#008052] text-white">
-                        <Target className="size-3.5 text-[#1EC677]" />
+                      <span className="grid size-7 place-items-center rounded-xl bg-[#3C76F1] text-white">
+                        <Target className="size-3.5 text-[#10CFC9]" />
                       </span>
                       <div>
                         <p className="text-xs font-black text-white">
@@ -910,7 +910,7 @@ export function MeditationPreview({
                     <span className="text-base">🎯</span>
                   </div>
 
-                  <p className="text-xs font-medium text-white leading-relaxed bg-[#031E11] p-3 rounded-xl border border-[#0D3823]">
+                  <p className="text-xs font-medium text-white leading-relaxed bg-[#082253] p-3 rounded-xl border border-[#0D3823]">
                     {defiBlock?.value ||
                       'Aujourd’hui, identifie une activité ou une conversation où tu as l’habitude d’agir en pilote automatique. Avant de t’y engager, murmure une courte prière de 5 secondes : « Jésus, je reste branché à toi dans cette situation. »'}
                   </p>
@@ -927,8 +927,8 @@ export function MeditationPreview({
                       className={cn(
                         'w-full flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition-all shadow-xs',
                         isDefiAccepted
-                          ? 'bg-[#1EC677] text-[#052316]'
-                          : 'bg-[#008052] text-white hover:bg-[#1EC677] hover:text-[#052316]',
+                          ? 'bg-[#10CFC9] text-[#04112A]'
+                          : 'bg-[#3C76F1] text-white hover:bg-[#10CFC9] hover:text-[#04112A]',
                       )}
                     >
                       <Check className="size-3.5" />
@@ -948,11 +948,11 @@ export function MeditationPreview({
                       className={cn(
                         'w-full flex items-center justify-center gap-2 rounded-xl border py-2 text-[11px] font-bold transition-colors',
                         isReminderSet
-                          ? 'border-[#FFD600] text-[#FFD600] bg-[#FFD600]/10'
+                          ? 'border-[#FFBB38] text-[#FFBB38] bg-[#FFBB38]/10'
                           : 'border-[#0D3823] text-white/70 hover:text-white',
                       )}
                     >
-                      <Bell className="size-3 text-[#FFD600]" />
+                      <Bell className="size-3 text-[#FFBB38]" />
                       <span>
                         {isReminderSet ? 'Rappel fixé à 14h00 ✓' : '🔔 ⏰ Me rappeler ce défi à 14h00'}
                       </span>
@@ -961,16 +961,16 @@ export function MeditationPreview({
                 </div>
 
                 {/* Prions ensemble (Prière finale guidée) */}
-                <div className="rounded-2xl border border-[#0D3823] bg-[#052316] p-4 space-y-2.5">
+                <div className="rounded-2xl border border-[#0D3823] bg-[#04112A] p-4 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10.5px] font-black uppercase tracking-wider text-[#1EC677] flex items-center gap-1.5">
+                    <span className="text-[10.5px] font-black uppercase tracking-wider text-[#10CFC9] flex items-center gap-1.5">
                       <span>🙏</span>
                       <span>PRIONS ENSEMBLE</span>
                     </span>
                     <span className="text-[9.5px] text-white/60">Recueillement</span>
                   </div>
 
-                  <p className="text-xs leading-relaxed italic text-white/95 bg-[#031E11] p-3.5 rounded-xl border border-[#0D3823]">
+                  <p className="text-xs leading-relaxed italic text-white/95 bg-[#082253] p-3.5 rounded-xl border border-[#0D3823]">
                     «{' '}
                     {finalPrayerBlock?.value ||
                       '« Père céleste, merci d’être le sage Vigneron de ma vie. Même quand la taille est inconfortable, je choisis de te faire confiance. Jésus, je veux demeurer en toi aujourd’hui : à l’école, à l’université, au bureau et dans ma famille. Que ma vie porte un fruit d’amour et de paix. Amen. »'}{' '}
@@ -987,10 +987,10 @@ export function MeditationPreview({
               <div className="space-y-4 animate-in zoom-in-95 duration-300">
                 {/* Celebration Icon */}
                 <div className="flex flex-col items-center justify-center pt-3 text-center space-y-2">
-                  <div className="grid size-16 place-items-center rounded-full bg-[#052316] border-2 border-[#1EC677] shadow-[0_0_35px_rgba(30,198,119,0.3)]">
+                  <div className="grid size-16 place-items-center rounded-full bg-[#04112A] border-2 border-[#10CFC9] shadow-[0_0_35px_rgba(30,198,119,0.3)]">
                     <span className="text-2xl">🎉</span>
                   </div>
-                  <span className="rounded-full bg-[#008052] px-3 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                  <span className="rounded-full bg-[#3C76F1] px-3 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
                     ✨ Victoire Spirituelle
                   </span>
                   <h2 className="text-lg font-black text-white leading-tight">
@@ -1003,12 +1003,12 @@ export function MeditationPreview({
                 </div>
 
                 {/* Streak Card (🔥 Série de 9 jours) */}
-                <div className="rounded-2xl border border-[#FFD600]/40 bg-gradient-to-r from-[#2b1c05] to-[#1a1102] p-3.5 flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-xl bg-[#FFD600]/20 text-lg text-[#FFD600]">
+                <div className="rounded-2xl border border-[#FFBB38]/40 bg-gradient-to-r from-[#2b1c05] to-[#1a1102] p-3.5 flex items-center gap-3">
+                  <span className="grid size-10 place-items-center rounded-xl bg-[#FFBB38]/20 text-lg text-[#FFBB38]">
                     🔥
                   </span>
                   <div>
-                    <p className="text-xs font-black text-[#FFD600]">
+                    <p className="text-xs font-black text-[#FFBB38]">
                       Série de 9 jours consécutifs
                     </p>
                     <p className="text-[10px] text-white/80">
@@ -1018,8 +1018,8 @@ export function MeditationPreview({
                 </div>
 
                 {/* Community Presence Card */}
-                <div className="rounded-2xl border border-[#0D3823] bg-[#052316] p-3.5 flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-xl bg-[#008052] text-white">
+                <div className="rounded-2xl border border-[#0D3823] bg-[#04112A] p-3.5 flex items-center gap-3">
+                  <span className="grid size-10 place-items-center rounded-xl bg-[#3C76F1] text-white">
                     <Heart className="size-4 fill-white text-white" />
                   </span>
                   <div>
@@ -1027,7 +1027,7 @@ export function MeditationPreview({
                       14 850 jeunes ont médité aujourd&apos;hui avec toi à travers l&apos;Afrique
                       francophone
                     </p>
-                    <p className="text-[10px] text-[#a3d9b8]">
+                    <p className="text-[10px] text-[#CED3DD]">
                       Unis dans la même foi et la prière de Dakar à Abidjan et Kinshasa 🌍
                     </p>
                   </div>
@@ -1036,7 +1036,7 @@ export function MeditationPreview({
                 {/* WhatsApp Status Card Section */}
                 <div className="space-y-2 pt-1">
                   <div className="flex items-center justify-between text-[10.5px]">
-                    <span className="font-black text-[#1EC677] flex items-center gap-1">
+                    <span className="font-black text-[#10CFC9] flex items-center gap-1">
                       <BookOpen className="size-3" />
                       <span>VISUEL STATUT WHATSAPP</span>
                     </span>
@@ -1044,8 +1044,8 @@ export function MeditationPreview({
                   </div>
 
                   {/* Embedded Card Preview */}
-                  <div className="rounded-2xl border border-[#0D3823] bg-[#052316] p-4 text-center space-y-3">
-                    <span className="inline-block rounded-full bg-[#031E11] px-3 py-1 text-[9.5px] font-black tracking-wider text-[#1EC677] border border-[#0D3823]">
+                  <div className="rounded-2xl border border-[#0D3823] bg-[#04112A] p-4 text-center space-y-3">
+                    <span className="inline-block rounded-full bg-[#082253] px-3 py-1 text-[9.5px] font-black tracking-wider text-[#10CFC9] border border-[#0D3823]">
                       RDV • LIGUE POUR LA LECTURE DE LA BIBLE
                     </span>
 
@@ -1054,7 +1054,7 @@ export function MeditationPreview({
                       demeure porte beaucoup de fruit, car sans moi vous ne pouvez rien faire. »
                     </p>
 
-                    <p className="text-[11px] font-black text-[#1EC677] tracking-widest">
+                    <p className="text-[11px] font-black text-[#10CFC9] tracking-widest">
                       — JEAN 15.5
                     </p>
 
@@ -1072,7 +1072,7 @@ export function MeditationPreview({
                         if (onOpenVerseCard) onOpenVerseCard()
                         else showInAppToast('🎨 Verse Card Modal ouvert !')
                       }}
-                      className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#008052] py-2.5 text-xs font-black text-white hover:bg-[#1EC677] hover:text-[#052316] transition-colors shadow-md"
+                      className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#3C76F1] py-2.5 text-xs font-black text-white hover:bg-[#10CFC9] hover:text-[#04112A] transition-colors shadow-md"
                     >
                       <Palette className="size-3.5" />
                       <span>Personnaliser &amp; Partager en image (9:16 &amp; Thèmes)</span>
@@ -1084,9 +1084,9 @@ export function MeditationPreview({
                       )}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#1EC677] py-2.5 text-xs font-black text-[#052316] hover:bg-[#19b068] transition-colors"
+                      className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#10CFC9] py-2.5 text-xs font-black text-[#04112A] hover:bg-[#19b068] transition-colors"
                     >
-                      <MessageCircle className="size-3.5 fill-[#052316]" />
+                      <MessageCircle className="size-3.5 fill-[#04112A]" />
                       <span>Partager sur mon statut WhatsApp</span>
                     </a>
 
@@ -1108,7 +1108,7 @@ export function MeditationPreview({
 
           {/* STICKY BOTTOM NAVIGATION BAR (when not in victory screen) */}
           {currentStep !== 'victory' && (
-            <div className="sticky bottom-0 z-20 bg-[#031E11]/95 backdrop-blur-md p-3 border-t border-[#0D3823] flex items-center justify-between gap-2">
+            <div className="sticky bottom-0 z-20 bg-[#082253]/95 backdrop-blur-md p-3 border-t border-[#0D3823] flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => {
@@ -1128,7 +1128,7 @@ export function MeditationPreview({
                   else if (currentStep === 3) setCurrentStep(4)
                   else if (currentStep === 4) setCurrentStep('victory')
                 }}
-                className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-4 py-2 text-xs font-black text-white hover:bg-[#1EC677] hover:text-[#052316] transition-colors shadow-md"
+                className="inline-flex items-center gap-1.5 rounded-2xl bg-[#3C76F1] px-4 py-2 text-xs font-black text-white hover:bg-[#10CFC9] hover:text-[#04112A] transition-colors shadow-md"
               >
                 <span>
                   {currentStep === 1
@@ -1147,7 +1147,7 @@ export function MeditationPreview({
 
         {/* Floating in-app simulation toast */}
         {inAppToast && (
-          <div className="absolute bottom-16 left-4 right-4 z-50 rounded-2xl bg-[#1EC677] px-3.5 py-2 text-center text-xs font-black text-[#052316] shadow-xl animate-in fade-in slide-in-from-bottom-2">
+          <div className="absolute bottom-16 left-4 right-4 z-50 rounded-2xl bg-[#10CFC9] px-3.5 py-2 text-center text-xs font-black text-[#04112A] shadow-xl animate-in fade-in slide-in-from-bottom-2">
             {inAppToast}
           </div>
         )}

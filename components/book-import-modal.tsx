@@ -286,22 +286,22 @@ export function BookImportModal({ isOpen, onClose, onImport }: BookImportModalPr
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
       <div
-        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#CCF2D2] bg-white shadow-2xl animate-in fade-in zoom-in-95 duration-200"
+        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#CED3DD] bg-white shadow-2xl animate-in fade-in zoom-in-95 duration-200"
         role="dialog"
         aria-modal="true"
         aria-labelledby="import-modal-title"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#CCF2D2] bg-[#ECF9EE]/80 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-[#CED3DD] bg-[#ECF1FE]/80 px-6 py-4">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-2xl bg-[#008052] text-[#ECF9EE] shadow-xs">
-              <Sparkles className="size-5 text-[#1EC677]" />
+            <span className="grid size-10 place-items-center rounded-2xl bg-[#3C76F1] text-[#ECF1FE] shadow-xs">
+              <Sparkles className="size-5 text-[#10CFC9]" />
             </span>
             <div>
-              <h2 id="import-modal-title" className="text-base sm:text-lg font-black text-[#0D4029]">
+              <h2 id="import-modal-title" className="text-base sm:text-lg font-black text-[#082253]">
                 Import Rapide depuis le Livre RDV
               </h2>
-              <p className="text-xs text-[#4e6b66]">
+              <p className="text-xs text-[#6B7A98]">
                 Collez le texte d’un jour du guide papier : il sera découpé automatiquement dans les 4 étapes.
               </p>
             </div>
@@ -309,7 +309,7 @@ export function BookImportModal({ isOpen, onClose, onImport }: BookImportModalPr
           <button
             type="button"
             onClick={onClose}
-            className="grid size-9 place-items-center rounded-xl text-[#4e6b66] transition-colors hover:bg-white hover:text-[#0D4029]"
+            className="grid size-9 place-items-center rounded-xl text-[#6B7A98] transition-colors hover:bg-white hover:text-[#082253]"
             aria-label="Fermer"
           >
             <X className="size-5" />
@@ -322,13 +322,13 @@ export function BookImportModal({ isOpen, onClose, onImport }: BookImportModalPr
           <div className="lg:col-span-7 flex flex-col gap-4">
             {/* Presets buttons */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold text-[#4e6b66]">Exemples prêts :</span>
+              <span className="text-[11px] font-bold text-[#6B7A98]">Exemples prêts :</span>
               {PRESET_EXAMPLES.map((preset, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => handleSelectPreset(preset.raw)}
-                  className="rounded-xl border border-[#CCF2D2] bg-[#ECF9EE] px-3 py-1 text-xs font-semibold text-[#008052] transition-colors hover:bg-[#CCF2D2]"
+                  className="rounded-xl border border-[#CED3DD] bg-[#ECF1FE] px-3 py-1 text-xs font-semibold text-[#3C76F1] transition-colors hover:bg-[#CED3DD]"
                 >
                   {preset.label}
                 </button>
@@ -338,10 +338,10 @@ export function BookImportModal({ isOpen, onClose, onImport }: BookImportModalPr
             {/* Textarea */}
             <div className="flex-1 flex flex-col">
               <div className="flex items-center justify-between pb-1.5">
-                <label htmlFor="raw-book-text" className="text-xs font-bold text-[#0D4029]">
+                <label htmlFor="raw-book-text" className="text-xs font-bold text-[#082253]">
                   Texte brut à analyser (balises Titre:, Passage:, Pause:, etc.)
                 </label>
-                <span className="text-[11px] text-[#4e6b66]">
+                <span className="text-[11px] text-[#6B7A98]">
                   {rawText.length} caractères
                 </span>
               </div>
@@ -350,36 +350,36 @@ export function BookImportModal({ isOpen, onClose, onImport }: BookImportModalPr
                 value={rawText}
                 onChange={(e) => handleRawChange(e.target.value)}
                 placeholder="Collez ici le texte copié du document du livre..."
-                className="h-80 w-full resize-none rounded-2xl border border-[#CCF2D2] bg-[#FAFDF9] p-4 text-xs font-mono leading-relaxed text-[#0D4029] outline-none transition-all placeholder:text-[#4e6b66]/40 focus:border-[#008052] focus:bg-white focus:ring-2 focus:ring-[#008052]/15"
+                className="h-80 w-full resize-none rounded-2xl border border-[#CED3DD] bg-[#F5F8FA] p-4 text-xs font-mono leading-relaxed text-[#082253] outline-none transition-all placeholder:text-[#6B7A98]/40 focus:border-[#3C76F1] focus:bg-white focus:ring-2 focus:ring-[#3C76F1]/15"
               />
             </div>
 
             {/* Helper Hint */}
-            <div className="rounded-2xl border border-[#CCF2D2]/80 bg-[#ECF9EE]/50 p-3.5 text-xs text-[#4e6b66] leading-relaxed">
-              <p className="font-bold text-[#008052] mb-1">💡 Astuce de saisie rapide :</p>
-              Le parseur détecte automatiquement les lignes commençant par <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#CCF2D2]">Titre :</code>, <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#CCF2D2]">Passage :</code>, <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#CCF2D2]">Pause :</code>, <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#CCF2D2]">Médite :</code>, <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#CCF2D2]">Page :</code> et <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#CCF2D2]">Vis-le :</code>.
+            <div className="rounded-2xl border border-[#CED3DD]/80 bg-[#ECF1FE]/50 p-3.5 text-xs text-[#6B7A98] leading-relaxed">
+              <p className="font-bold text-[#3C76F1] mb-1">💡 Astuce de saisie rapide :</p>
+              Le parseur détecte automatiquement les lignes commençant par <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#CED3DD]">Titre :</code>, <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#CED3DD]">Passage :</code>, <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#CED3DD]">Pause :</code>, <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#CED3DD]">Médite :</code>, <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#CED3DD]">Page :</code> et <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#CED3DD]">Vis-le :</code>.
             </div>
           </div>
 
           {/* RIGHT: Live Parsed 4-Step Preview (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-3.5 border-t lg:border-t-0 lg:border-l border-[#CCF2D2] pt-4 lg:pt-0 lg:pl-6">
+          <div className="lg:col-span-5 flex flex-col gap-3.5 border-t lg:border-t-0 lg:border-l border-[#CED3DD] pt-4 lg:pt-0 lg:pl-6">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-black uppercase tracking-wider text-[#008052]">
+              <span className="text-xs font-black uppercase tracking-wider text-[#3C76F1]">
                 Découpage en direct
               </span>
-              <span className="rounded-full bg-[#1EC677]/20 text-[#008052] px-2.5 py-0.5 text-[10px] font-bold">
+              <span className="rounded-full bg-[#10CFC9]/20 text-[#3C76F1] px-2.5 py-0.5 text-[10px] font-bold">
                 4 étapes reconnues
               </span>
             </div>
 
             {/* Parsed Title & Teaser */}
-            <div className="rounded-2xl border border-[#CCF2D2] bg-white p-3.5 space-y-1 shadow-2xs">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase text-[#4e6b66]">
-                <FileText className="size-3 text-[#008052]" />
+            <div className="rounded-2xl border border-[#CED3DD] bg-white p-3.5 space-y-1 shadow-2xs">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase text-[#6B7A98]">
+                <FileText className="size-3 text-[#3C76F1]" />
                 <span>Titre & Accroche</span>
               </div>
-              <p className="text-sm font-black text-[#0D4029]">{parsed.title || '—'}</p>
-              <p className="text-xs text-[#4e6b66] line-clamp-2">{parsed.teaser || '—'}</p>
+              <p className="text-sm font-black text-[#082253]">{parsed.title || '—'}</p>
+              <p className="text-xs text-[#6B7A98] line-clamp-2">{parsed.teaser || '—'}</p>
             </div>
 
             {/* Step 1 Preview */}
@@ -392,65 +392,65 @@ export function BookImportModal({ isOpen, onClose, onImport }: BookImportModalPr
             </div>
 
             {/* Step 2 Preview */}
-            <div className="rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE]/70 p-3 space-y-1">
-              <div className="flex items-center justify-between text-[10.5px] font-bold text-[#008052]">
+            <div className="rounded-2xl border border-[#CED3DD] bg-[#ECF1FE]/70 p-3 space-y-1">
+              <div className="flex items-center justify-between text-[10.5px] font-bold text-[#3C76F1]">
                 <span className="flex items-center gap-1.5">
                   <BookOpen className="size-3.5" />
                   <span>2. Lis la Bible</span>
                 </span>
-                <span className="font-mono text-[10px] bg-white px-2 py-0.5 rounded border border-[#CCF2D2]">
+                <span className="font-mono text-[10px] bg-white px-2 py-0.5 rounded border border-[#CED3DD]">
                   {parsed.reference}
                 </span>
               </div>
-              <p className="text-xs text-[#0D4029]/80 line-clamp-2 italic">
+              <p className="text-xs text-[#082253]/80 line-clamp-2 italic">
                 « {parsed.bibleText || 'Texte du passage...'} »
               </p>
             </div>
 
             {/* Step 3 Preview */}
             <div className="rounded-2xl border border-[#B0E9E5] bg-[#E5FFF9]/70 p-3 space-y-1">
-              <div className="flex items-center justify-between text-[10.5px] font-bold text-[#00464F]">
+              <div className="flex items-center justify-between text-[10.5px] font-bold text-[#213864]">
                 <span className="flex items-center gap-1.5">
                   <Compass className="size-3.5" />
                   <span>3. Médite</span>
                 </span>
-                <span className="text-[10px] font-bold text-[#00464F] bg-white px-2 py-0.5 rounded border border-[#B0E9E5]">
+                <span className="text-[10px] font-bold text-[#213864] bg-white px-2 py-0.5 rounded border border-[#B0E9E5]">
                   {parsed.bookPage}
                 </span>
               </div>
-              <p className="text-xs text-[#00464F]/80 line-clamp-2">{parsed.questionText || '—'}</p>
+              <p className="text-xs text-[#213864]/80 line-clamp-2">{parsed.questionText || '—'}</p>
             </div>
 
             {/* Step 4 Preview */}
-            <div className="rounded-2xl border border-[#FFD600]/80 bg-[#FDF8CB]/70 p-3 space-y-1">
-              <div className="flex items-center gap-1.5 text-[10.5px] font-bold text-[#BA4627]">
+            <div className="rounded-2xl border border-[#FFBB38]/80 bg-[#FFD688]/70 p-3 space-y-1">
+              <div className="flex items-center gap-1.5 text-[10.5px] font-bold text-[#FF4040]">
                 <Send className="size-3.5" />
                 <span>4. Vis-le (Prière & Défi)</span>
               </div>
-              <p className="text-xs text-[#BA4627]/80 line-clamp-2">{parsed.liveDefi || '—'}</p>
+              <p className="text-xs text-[#FF4040]/80 line-clamp-2">{parsed.liveDefi || '—'}</p>
             </div>
           </div>
         </div>
 
         {/* Footer Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#CCF2D2] bg-white px-6 py-4">
-          <div className="text-xs text-[#4e6b66]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#CED3DD] bg-white px-6 py-4">
+          <div className="text-xs text-[#6B7A98]">
             Cette opération remplacera les blocs existants de la méditation en cours.
           </div>
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 sm:flex-none rounded-2xl border border-[#CCF2D2] bg-white px-5 py-2.5 text-xs font-bold text-[#4e6b66] transition-colors hover:bg-[#ECF9EE] hover:text-[#0D4029]"
+              className="flex-1 sm:flex-none rounded-2xl border border-[#CED3DD] bg-white px-5 py-2.5 text-xs font-bold text-[#6B7A98] transition-colors hover:bg-[#ECF1FE] hover:text-[#082253]"
             >
               Annuler
             </button>
             <button
               type="button"
               onClick={handleApply}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-2xl bg-[#008052] px-6 py-2.5 text-xs font-bold text-[#ECF9EE] shadow-md shadow-[#008052]/20 transition-all hover:bg-[#0D4029] active:scale-[0.98]"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-2xl bg-[#3C76F1] px-6 py-2.5 text-xs font-bold text-[#ECF1FE] shadow-md shadow-[#3C76F1]/20 transition-all hover:bg-[#082253] active:scale-[0.98]"
             >
-              <Check className="size-4 text-[#1EC677]" />
+              <Check className="size-4 text-[#10CFC9]" />
               <span>Appliquer à la méditation</span>
             </button>
           </div>

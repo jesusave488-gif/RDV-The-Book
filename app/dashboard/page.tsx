@@ -252,7 +252,7 @@ export default function DashboardPage() {
   const progressPercent = Math.round(((totalPublished + totalDrafts) / totalYearGoal) * 100)
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#ECF9EE] text-[#0D4029] lg:flex-row selection:bg-[#1EC677] selection:text-[#052316]">
+    <div className="flex min-h-dvh flex-col bg-[#F5F8FA] text-[#082253] lg:flex-row selection:bg-[#ECF1FE] selection:text-[#3C76F1]">
       <DashboardSidebar />
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -260,47 +260,47 @@ export default function DashboardPage() {
 
         <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 sm:py-8 space-y-6 lg:space-y-8">
           {/* ANNUAL MASTER PROGRESS BANNER */}
-          <div className="relative overflow-hidden rounded-3xl bg-[#0D4029] p-6 sm:p-8 lg:p-10 text-white shadow-xl isolate">
-            <div className="absolute -top-10 -right-10 size-72 rounded-full bg-[#1EC677]/20 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-10 -left-10 size-72 rounded-full bg-[#FFD600]/15 blur-3xl pointer-events-none" />
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#082253] via-[#213864] to-[#04112A] p-6 sm:p-8 lg:p-10 text-white shadow-xl isolate">
+            <div className="absolute -top-10 -right-10 size-72 rounded-full bg-[#3C76F1]/20 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-10 -left-10 size-72 rounded-full bg-[#10CFC9]/15 blur-3xl pointer-events-none" />
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1EC677] backdrop-blur-md">
-                    <span className="size-1.5 rounded-full bg-[#1EC677] animate-pulse" />
+                  <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#10CFC9] backdrop-blur-md border border-white/10">
+                    <span className="size-1.5 rounded-full bg-[#10CFC9] animate-pulse" />
                     <span>Calendrier Panafricain 365 Jours</span>
                   </div>
 
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD600]/20 border border-[#FFD600]/40 px-3 py-1 text-[11px] font-black text-[#FFD600] backdrop-blur-md">
-                    <Clock className="size-3 text-[#FFD600]" />
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFBB38]/20 border border-[#FFBB38]/40 px-3 py-1 text-[11px] font-black text-[#FFBB38] backdrop-blur-md">
+                    <Clock className="size-3 text-[#FFBB38]" />
                     <span>Lancement ferme : 1er Janvier 2027</span>
                   </div>
 
-                  <span className="text-xs text-white/70 tracking-widest hidden sm:inline">
+                  <span className="text-xs text-[#CED3DD] tracking-widest hidden sm:inline">
                     🇧🇯 🇨🇮 🇨🇩 🇨🇲 🇹🇬 🇸🇳 🇧🇫 🇬🇳 🇬🇦 🇨🇬 🇲🇱 🇹🇩 🇨🇫 🇳🇪
                   </span>
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight">
-                  Collection Annuelle <span className="text-[#1EC677]">2026 / 2027</span>
+                  Collection Annuelle <span className="text-[#10CFC9]">2026 / 2027</span>
                 </h1>
 
-                <p className="text-xs sm:text-sm text-[#ECF9EE]/75 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-[#CED3DD] leading-relaxed font-normal">
                   Suivi de production des 365 méditations quotidiennes distribuées auprès des jeunes de
                   14 pays francophones. Objectif : zéro trou dans le calendrier au 1er janvier 2027.
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-bold">
                   <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5 text-white">
-                    <CheckCircle2 className="size-3.5 text-[#1EC677]" />
-                    <strong className="text-[#1EC677]">{totalPublished}</strong> publiées
+                    <CheckCircle2 className="size-3.5 text-[#00C781]" />
+                    <strong className="text-[#00C781]">{totalPublished}</strong> publiées
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5 text-white">
-                    <Clock className="size-3.5 text-[#FFD600]" />
-                    <strong className="text-[#FFD600]">{totalDrafts}</strong> brouillons
+                    <Clock className="size-3.5 text-[#FFBB38]" />
+                    <strong className="text-[#FFBB38]">{totalDrafts}</strong> brouillons
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5 text-[#ECF9EE]/80">
+                  <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5 text-[#CED3DD]">
                     <strong>{totalMissing}</strong> à composer
                   </span>
                 </div>
@@ -309,18 +309,18 @@ export default function DashboardPage() {
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
                 <Link
                   href="/editeur?new=true"
-                  className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-2xl bg-[#1EC677] px-6 text-sm font-black text-[#052316] shadow-md transition-all duration-200 hover:bg-[#19b068] active:scale-[0.98]"
+                  className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#3C76F1] to-[#305EC1] px-6 text-sm font-black text-white shadow-soft transition-all duration-200 hover:shadow-medium hover-lift active:scale-[0.98]"
                 >
-                  <Plus className="size-4 text-[#052316]" />
+                  <Plus className="size-4 text-white" />
                   <span>Composer aujourd&apos;hui</span>
                 </Link>
 
                 <button
                   type="button"
                   onClick={() => setShowPushModal(true)}
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 text-xs font-bold text-[#ECF9EE] backdrop-blur-md transition-colors hover:bg-white/20 active:scale-95"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 text-xs font-bold text-[#CED3DD] backdrop-blur-md transition-colors hover:bg-white/20 active:scale-95"
                 >
-                  <Bell className="size-3.5 text-[#1EC677]" />
+                  <Bell className="size-3.5 text-[#10CFC9]" />
                   <span>Rappels Push</span>
                 </button>
               </div>
@@ -328,15 +328,15 @@ export default function DashboardPage() {
 
             {/* Glowing Master Progress Bar */}
             <div className="mt-6 pt-5 border-t border-white/15 space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold text-[#ECF9EE]/80">
+              <div className="flex items-center justify-between text-xs font-bold text-[#CED3DD]">
                 <span>Avancement global de la production annuelle</span>
-                <span className="text-[#1EC677]">
+                <span className="text-[#10CFC9]">
                   {progressPercent}% complété ({totalPublished + totalDrafts} / {totalYearGoal} jours)
                 </span>
               </div>
               <div className="h-3 w-full overflow-hidden rounded-full bg-white/15 p-0.5">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#008052] to-[#1EC677] transition-all duration-500 shadow-xs"
+                  className="h-full rounded-full bg-gradient-to-r from-[#3C76F1] via-[#10CFC9] to-[#00C781] transition-all duration-500 shadow-soft"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
@@ -344,11 +344,11 @@ export default function DashboardPage() {
           </div>
 
           {/* 🌟 12-MONTH HORIZONTAL SWITCHER BAR (Select month with 1 click) */}
-          <div className="rounded-3xl border border-[#CCF2D2] bg-white p-3 sm:p-4 shadow-2xs">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#CCF2D2]/60">
+          <div className="rounded-3xl border border-[#CED3DD]/80 bg-white p-3 sm:p-4 shadow-soft">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#CED3DD]/60">
               <div className="flex items-center gap-2">
-                <CalendarIcon className="size-4 text-[#008052]" />
-                <span className="text-xs sm:text-sm font-black text-[#0D4029]">
+                <CalendarIcon className="size-4 text-[#3C76F1]" />
+                <span className="text-xs sm:text-sm font-black text-[#082253]">
                   Sélectionner un mois de l&apos;année 2026 :
                 </span>
               </div>
@@ -359,7 +359,7 @@ export default function DashboardPage() {
                   type="button"
                   onClick={handlePrevMonth}
                   disabled={currentMonthIndex === 0}
-                  className="inline-flex items-center gap-1 rounded-xl border border-[#CCF2D2] bg-[#ECF9EE] px-2.5 py-1.5 font-bold text-[#0D4029] hover:bg-[#CCF2D2]/60 disabled:opacity-40 transition-colors"
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#CED3DD] bg-[#F5F8FA] px-2.5 py-1.5 font-bold text-[#082253] hover:bg-white disabled:opacity-40 transition-colors shadow-2xs"
                 >
                   <ChevronLeft className="size-3.5" />
                   <span className="hidden xs:inline">Précédent</span>
@@ -371,8 +371,8 @@ export default function DashboardPage() {
                   className={cn(
                     'rounded-xl px-3 py-1.5 font-bold transition-all',
                     selectedMonthId === 'aout'
-                      ? 'bg-[#008052] text-[#ECF9EE] shadow-2xs'
-                      : 'border border-[#CCF2D2] bg-white text-[#008052] hover:bg-[#ECF9EE]',
+                      ? 'bg-[#3C76F1] text-white shadow-soft'
+                      : 'border border-[#CED3DD] bg-white text-[#3C76F1] hover:bg-[#ECF1FE]',
                   )}
                 >
                   Ce mois-ci (Août)
@@ -382,7 +382,7 @@ export default function DashboardPage() {
                   type="button"
                   onClick={handleNextMonth}
                   disabled={currentMonthIndex === monthsData.length - 1}
-                  className="inline-flex items-center gap-1 rounded-xl border border-[#CCF2D2] bg-[#ECF9EE] px-2.5 py-1.5 font-bold text-[#0D4029] hover:bg-[#CCF2D2]/60 disabled:opacity-40 transition-colors"
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#CED3DD] bg-[#F5F8FA] px-2.5 py-1.5 font-bold text-[#082253] hover:bg-white disabled:opacity-40 transition-colors shadow-2xs"
                 >
                   <span className="hidden xs:inline">Suivant</span>
                   <ChevronRight className="size-3.5" />
@@ -415,7 +415,7 @@ export default function DashboardPage() {
                         isSelected
                           ? 'bg-white/25 text-white'
                           : isComplete
-                          ? 'bg-[#66DDB3]/25 text-[#008052]'
+                          ? 'bg-[#E7FAFA] text-[#00C781]'
                           : 'bg-[#F5F8FA] text-[#6B7A98]',
                       )}
                     >
@@ -512,12 +512,12 @@ export default function DashboardPage() {
                   Continuité assurée : 100% des {currentMonth.days} jours de {currentMonth.name} sont couverts !
                 </span>
               </div>
-              <span className="hidden sm:inline-block rounded-full bg-[#66DDB3]/20 px-3 py-1 text-[11px] font-black text-[#008052] border border-[#66DDB3]/40">
+              <span className="hidden sm:inline-block rounded-full bg-[#E7FAFA] px-3 py-1 text-[11px] font-black text-[#00C781] border border-[#66DDB3]/40">
                 Zéro trou détecté
               </span>
             </div>
           ) : (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#FFBB38]/60 bg-[#FFD688]/15 p-4 text-xs shadow-soft">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#FFBB38]/60 bg-[#FFBB38]/10 p-4 text-xs shadow-soft">
               <div className="flex items-start sm:items-center gap-2.5">
                 <span className="grid size-6 place-items-center rounded-xl bg-[#FF4040] text-white shrink-0 mt-0.5 sm:mt-0 font-black text-[11px]">
                   !
@@ -563,11 +563,11 @@ export default function DashboardPage() {
                   ))}
                 </div>
               ) : (
-                <div className="rounded-3xl border border-dashed border-[#CCF2D2] bg-white p-12 text-center">
-                  <p className="text-sm font-bold text-[#0D4029]">
+                <div className="rounded-3xl border border-dashed border-[#CED3DD] bg-white p-12 text-center shadow-soft">
+                  <p className="text-sm font-bold text-[#082253]">
                     Aucune méditation trouvée pour « {search} » en {currentMonth.name}
                   </p>
-                  <p className="mt-1 text-xs text-[#4e6b66]">
+                  <p className="mt-1 text-xs text-[#6B7A98]">
                     Essayez un autre mot-clé ou réinitialisez les filtres.
                   </p>
                   <button
@@ -576,7 +576,7 @@ export default function DashboardPage() {
                       setSearch('')
                       setStatusFilter('all')
                     }}
-                    className="mt-4 inline-flex items-center rounded-2xl bg-[#008052] px-4 py-2 text-xs font-bold text-[#ECF9EE]"
+                    className="mt-4 inline-flex items-center rounded-2xl bg-[#3C76F1] px-4 py-2 text-xs font-bold text-white shadow-soft hover:bg-[#305EC1] transition-all"
                   >
                     Réinitialiser les filtres
                   </button>
@@ -587,13 +587,13 @@ export default function DashboardPage() {
 
           {/* VIEW 2: CALENDAR 365 DAYS MODE (Displays the calendar grid of the selected month) */}
           {viewMode === 'calendar' && (
-            <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-8 shadow-2xs space-y-6 animate-in fade-in duration-300">
+            <div className="rounded-3xl border border-[#CED3DD]/80 bg-white p-6 sm:p-8 shadow-soft space-y-6 animate-in fade-in duration-300">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <h3 className="text-lg sm:text-xl font-black text-[#0D4029]">
+                  <h3 className="text-lg sm:text-xl font-black text-[#082253]">
                     Grille Calendrier · {currentMonth.name}
                   </h3>
-                  <span className="rounded-full bg-[#ECF9EE] border border-[#CCF2D2] px-3 py-0.5 text-xs font-bold text-[#008052]">
+                  <span className="rounded-full bg-[#ECF1FE] border border-[#C5D6FB] px-3 py-0.5 text-xs font-bold text-[#3C76F1]">
                     {currentMonth.days} jours programmés
                   </span>
                 </div>
@@ -604,17 +604,17 @@ export default function DashboardPage() {
                     type="button"
                     onClick={handlePrevMonth}
                     disabled={currentMonthIndex === 0}
-                    className="grid size-9 place-items-center rounded-2xl border border-[#CCF2D2] text-[#0D4029] hover:bg-[#ECF9EE] disabled:opacity-40 transition-colors"
+                    className="grid size-9 place-items-center rounded-2xl border border-[#CED3DD] text-[#082253] hover:bg-[#ECF1FE] disabled:opacity-40 transition-colors shadow-2xs"
                     title="Mois précédent"
                   >
                     <ChevronLeft className="size-4" />
                   </button>
-                  <span className="text-xs font-bold text-[#0D4029] px-2">{currentMonth.name}</span>
+                  <span className="text-xs font-bold text-[#082253] px-2">{currentMonth.name}</span>
                   <button
                     type="button"
                     onClick={handleNextMonth}
                     disabled={currentMonthIndex === monthsData.length - 1}
-                    className="grid size-9 place-items-center rounded-2xl border border-[#CCF2D2] text-[#0D4029] hover:bg-[#ECF9EE] disabled:opacity-40 transition-colors"
+                    className="grid size-9 place-items-center rounded-2xl border border-[#CED3DD] text-[#082253] hover:bg-[#ECF1FE] disabled:opacity-40 transition-colors shadow-2xs"
                     title="Mois suivant"
                   >
                     <ChevronRight className="size-4" />
@@ -623,17 +623,17 @@ export default function DashboardPage() {
               </div>
 
               {/* Legend */}
-              <div className="flex flex-wrap items-center gap-4 text-xs font-semibold border-b border-[#CCF2D2] pb-3 text-[#4e6b66]">
+              <div className="flex flex-wrap items-center gap-4 text-xs font-semibold border-b border-[#CED3DD]/60 pb-3 text-[#6B7A98]">
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2.5 rounded-full bg-[#1EC677]" />
-                  <span className="text-[#0D4029]">Publié &amp; Validé (Prêt)</span>
+                  <span className="size-2.5 rounded-full bg-[#00C781]" />
+                  <span className="text-[#082253]">Publié &amp; Validé (Prêt)</span>
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2.5 rounded-full bg-[#FFD600]" />
-                  <span className="text-[#0D4029]">Brouillon en cours</span>
+                  <span className="size-2.5 rounded-full bg-[#FFBB38]" />
+                  <span className="text-[#082253]">Brouillon en cours</span>
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2.5 rounded-full bg-[#CCF2D2]" />
+                  <span className="size-2.5 rounded-full bg-[#CED3DD]" />
                   <span>À composer</span>
                 </span>
               </div>
@@ -641,7 +641,7 @@ export default function DashboardPage() {
               {/* Month Days Grid */}
               <div className="grid grid-cols-7 gap-2 sm:gap-3 text-center">
                 {['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map((d) => (
-                  <div key={d} className="text-xs font-bold text-[#4e6b66] py-1 uppercase tracking-wider">
+                  <div key={d} className="text-xs font-bold text-[#6B7A98] py-1 uppercase tracking-wider">
                     {d}
                   </div>
                 ))}
@@ -667,12 +667,12 @@ export default function DashboardPage() {
                         foundMed?.title || `Méditation du ${day} ${currentMonth.short}`,
                       )}`}
                       className={cn(
-                        'group rounded-2xl border p-2.5 sm:p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs min-h-[84px] flex flex-col justify-between',
+                        'group rounded-2xl border p-2.5 sm:p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-soft min-h-[84px] flex flex-col justify-between',
                         isPublished
-                          ? 'border-[#CCF2D2] bg-[#ECF9EE]/70 text-[#008052] hover:border-[#008052]'
+                          ? 'border-[#C5D6FB] bg-white text-[#3C76F1] hover:border-[#3C76F1]'
                           : isDraft
-                          ? 'border-[#FFD600]/50 bg-[#FDF8CB] text-[#BA4627] hover:border-[#FFD600]'
-                          : 'border-[#CCF2D2] bg-[#ECF9EE]/30 text-[#4e6b66] hover:bg-white',
+                          ? 'border-[#FFBB38]/50 bg-[#FFBB38]/10 text-[#E6A832] hover:border-[#FFBB38]'
+                          : 'border-[#CED3DD]/80 bg-[#F5F8FA] text-[#6B7A98] hover:bg-white hover:border-[#3C76F1]/50',
                       )}
                     >
                       <div className="flex justify-between items-start">
@@ -681,10 +681,10 @@ export default function DashboardPage() {
                           className={cn(
                             'size-2 rounded-full',
                             isPublished
-                              ? 'bg-[#1EC677]'
+                              ? 'bg-[#00C781]'
                               : isDraft
-                              ? 'bg-[#FFD600]'
-                              : 'bg-[#CCF2D2]',
+                              ? 'bg-[#FFBB38]'
+                              : 'bg-[#CED3DD]',
                           )}
                         />
                       </div>
@@ -712,7 +712,7 @@ export default function DashboardPage() {
 
       {/* Floating Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 rounded-2xl bg-[#008052] px-5 py-3 text-xs font-bold text-[#ECF9EE] shadow-xl animate-in fade-in slide-in-from-bottom-2">
+        <div className="fixed bottom-6 right-6 z-50 rounded-2xl bg-[#082253] border border-[#3C76F1]/30 px-5 py-3 text-xs font-bold text-white shadow-medium animate-in fade-in slide-in-from-bottom-2">
           {toastMessage}
         </div>
       )}

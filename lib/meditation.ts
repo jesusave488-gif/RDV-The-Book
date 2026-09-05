@@ -128,7 +128,7 @@ export const BLOCK_META: Record<
     icon: Hand,
     placeholder: '« Seigneur, me voici devant toi ce matin. Calme mon esprit agité et... »',
     helper: 'Prière pour commencer ou prière finale',
-    badgeColor: 'bg-[#66DDB3]/15 text-[#008052] border-[#66DDB3]/40',
+    badgeColor: 'bg-[#66DDB3]/15 text-[#00C781] border-[#66DDB3]/40',
   },
   media: {
     label: 'Image ou Illustration',
@@ -172,7 +172,7 @@ export const STANDARD_STEP_PALETTES: StepPalette[] = [
   {
     icon: Send,
     headerBg: 'bg-[#66DDB3]/15',
-    accentText: 'text-[#008052]',
+    accentText: 'text-[#00C781]',
     accentBorder: 'border-[#66DDB3]/40',
     badgeBg: 'bg-[#00C781]',
     stepNumberColor: 'text-[#00B374]',

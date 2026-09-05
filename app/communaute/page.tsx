@@ -552,7 +552,7 @@ export default function CommunautePage() {
                             className={cn(
                               'rounded-full px-2.5 py-0.5 text-[10px] font-bold border',
                               req.transmittedToNationalLigue
-                                ? 'bg-[#66DDB3]/15 text-[#008052] border-[#66DDB3]/40'
+                                ? 'bg-[#66DDB3]/15 text-[#3C76F1] border-[#66DDB3]/40'
                                 : 'bg-[#FFD688]/20 text-[#E6A832] border-[#FFBB38]/40',
                             )}
                           >
@@ -706,7 +706,7 @@ export default function CommunautePage() {
                             className={cn(
                               'rounded-full px-2 py-0.5 text-[10px] font-bold',
                               c.status === 'approved'
-                                ? 'bg-[#66DDB3]/20 text-[#008052]'
+                                ? 'bg-[#66DDB3]/20 text-[#3C76F1]'
                                 : 'bg-[#FFD688]/25 text-[#E6A832]',
                             )}
                           >

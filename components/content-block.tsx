@@ -341,7 +341,7 @@ export function ContentBlock({
         </div>
       ) : kind === 'prayer' ? (
         <div className="rounded-xl border border-[#66DDB3]/50 bg-white p-3.5 space-y-2 shadow-2xs">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#008052]">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#00C781]">
             <span>🙏</span>
             <span>Prière guidée (Prière pour commencer ou Prions ensemble)</span>
           </div>

@@ -118,7 +118,7 @@ export function StepColumn({
               {hasContent ? (
                 <span
                   title="Section remplie"
-                  className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[9.5px] font-bold text-[#008052] shadow-2xs border border-[#66DDB3]/40"
+                  className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[9.5px] font-bold text-[#00C781] shadow-2xs border border-[#66DDB3]/40"
                 >
                   <Check className="size-2.5 text-[#00C781]" />
                   Rempli

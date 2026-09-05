@@ -88,23 +88,38 @@ export function EditorTopBand({
             )}
           </div>
 
-          {/* Large Title Input */}
-          <input
-            value={title}
-            onChange={(e) => onTitleChange(e.target.value)}
-            placeholder="Saisissez le titre de la méditation…"
-            aria-label="Titre de la méditation"
-            className="w-full text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#082253] placeholder:text-[#6B7A98]/40 outline-none border-none bg-transparent p-0"
-          />
+          {/* Soft Light-Blue Container for Title & Teaser */}
+          <div className="rounded-2xl border border-[#C5D6FB] bg-gradient-to-b from-[#ECF1FE] to-[#ECF1FE]/50 p-4 sm:p-5 shadow-soft space-y-3 transition-all focus-within:border-[#3C76F1] focus-within:ring-2 focus-within:ring-[#3C76F1]/15">
+            {/* Large Title Input */}
+            <div>
+              <label htmlFor="meditation-title-input" className="block text-[10.5px] font-extrabold uppercase tracking-wider text-[#3C76F1] mb-1">
+                Titre principal
+              </label>
+              <input
+                id="meditation-title-input"
+                value={title}
+                onChange={(e) => onTitleChange(e.target.value)}
+                placeholder="Saisissez le titre de la méditation…"
+                aria-label="Titre de la méditation"
+                className="w-full text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#082253] placeholder:text-[#6B7A98]/60 outline-none bg-transparent p-0"
+              />
+            </div>
 
-          {/* Teaser Description Input */}
-          <textarea
-            value={teaser}
-            onChange={(e) => onTeaserChange(e.target.value)}
-            placeholder="Écrivez une phrase d'accroche percutante pour interpeller le jeune aujourd'hui…"
-            rows={2}
-            className="w-full resize-none text-xs sm:text-sm leading-relaxed text-[#394E75] placeholder:text-[#6B7A98]/40 outline-none border border-[#CED3DD]/60 rounded-2xl p-3 bg-[#F5F8FA] focus:bg-white focus:border-[#3C76F1] transition-all"
-          />
+            {/* Teaser Description Input */}
+            <div>
+              <label htmlFor="meditation-teaser-input" className="block text-[10.5px] font-bold text-[#394E75] mb-1">
+                Phrase d&apos;accroche (teaser)
+              </label>
+              <textarea
+                id="meditation-teaser-input"
+                value={teaser}
+                onChange={(e) => onTeaserChange(e.target.value)}
+                placeholder="Écrivez une phrase d'accroche percutante pour interpeller le jeune aujourd'hui…"
+                rows={2}
+                className="w-full resize-none text-xs sm:text-sm leading-relaxed text-[#082253] placeholder:text-[#6B7A98]/60 outline-none border border-[#C5D6FB] rounded-xl p-3 bg-white/90 focus:bg-white focus:border-[#3C76F1] transition-all shadow-2xs"
+              />
+            </div>
+          </div>
 
           {/* Meta Indicators */}
           <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-[#6B7A98]">
