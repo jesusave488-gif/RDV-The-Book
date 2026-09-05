@@ -22,6 +22,11 @@ import {
   ChevronRight,
   Share2,
   BookOpen,
+  Printer,
+  Download,
+  X,
+  FileText,
+  CheckSquare,
 } from 'lucide-react'
 import {
   NATIONAL_COMMUNITIES,
@@ -51,11 +56,19 @@ function LiguePortalContent() {
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
 
+  const [showPrintModal, setShowPrintModal] = useState<boolean>(false)
+
   function showToast(msg: string) {
     setToastMessage(msg)
     setTimeout(() => {
       setToastMessage((c) => (c === msg ? null : c))
     }, 3200)
+  }
+
+  function handlePrint() {
+    if (typeof window !== 'undefined') {
+      window.print()
+    }
   }
 
   // Active country object
@@ -412,15 +425,27 @@ ${countryRequests
                 </button>
               </div>
 
-              <button
-                type="button"
-                onClick={copyAllPrayersForToday}
-                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#1EC677]/40 bg-[#052316] px-3 py-1.5 text-[10.5px] font-bold text-[#1EC677] hover:bg-[#0D3823] transition-colors"
-                title="Copier tout le pack pour le groupe de prière"
-              >
-                <Copy className="size-3 text-[#1EC677]" />
-                <span>Copier tout le pack</span>
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowPrintModal(true)}
+                  className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-3 py-1.5 text-[10.5px] font-black text-white shadow-xs hover:bg-[#1EC677] hover:text-[#052316] transition-all active:scale-[0.98]"
+                  title="Imprimer ou télécharger la fiche d'intercession en PDF"
+                >
+                  <Printer className="size-3" />
+                  <span>Imprimer / PDF</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={copyAllPrayersForToday}
+                  className="inline-flex items-center gap-1.5 rounded-2xl border border-[#1EC677]/40 bg-[#052316] px-2.5 py-1.5 text-[10.5px] font-bold text-[#1EC677] hover:bg-[#0D3823] transition-colors"
+                  title="Copier tout le pack pour le groupe de prière"
+                >
+                  <Copy className="size-3 text-[#1EC677]" />
+                  <span className="hidden sm:inline">Copier</span>
+                </button>
+              </div>
             </div>
 
             {/* Prayer Requests Cards List */}
@@ -559,6 +584,220 @@ ${countryRequests
           </div>
         )}
       </main>
+
+      {/* ================================================================ */}
+      {/* MODAL IMPRESSION / TÉLÉCHARGEMENT PDF (COMPACTE ET ÉLÉGANTE)    */}
+      {/* ================================================================ */}
+      {showPrintModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="relative w-full max-w-xl max-h-[85vh] flex flex-col rounded-3xl border border-[#0D3823] bg-[#052316] text-[#ECF9EE] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+            {/* Modal Top Header */}
+            <div className="flex items-center justify-between border-b border-[#0D3823] px-5 py-3.5 bg-[#031E11]">
+              <div className="flex items-center gap-2.5">
+                <span className="grid size-8 place-items-center rounded-xl bg-[#008052] text-white shadow-xs">
+                  <Printer className="size-4" />
+                </span>
+                <div>
+                  <p className="text-xs font-black text-white">
+                    Fiche d&apos;Intercession • {activeCountry.name} {activeCountry.flag}
+                  </p>
+                  <p className="text-[10px] text-[#a3d9b8]">
+                    Format A4 prêt à imprimer ou à enregistrer en PDF
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowPrintModal(false)}
+                className="grid size-7 place-items-center rounded-xl text-white/60 hover:bg-[#0D3823] hover:text-white transition-colors"
+                title="Fermer"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            {/* Scrollable Document Preview (White sheet A4 styling) */}
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#031E11]/90 scrollbar-none">
+              <div
+                id="printable-prayer-bulletin"
+                className="mx-auto max-w-[500px] bg-white text-[#0D4029] p-6 sm:p-7 rounded-2xl shadow-lg border border-gray-200 space-y-4 font-sans text-xs"
+              >
+                {/* Printable Header */}
+                <div className="flex items-start justify-between border-b-2 border-[#008052] pb-3">
+                  <div>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-[#008052]">
+                      Ligue pour la Lecture de la Bible
+                    </span>
+                    <h2 className="text-base font-black text-[#0D4029] leading-tight">
+                      {activeCountry.name} {activeCountry.flag}
+                    </h2>
+                    <p className="text-[10px] text-[#4e6b66]">{activeCountry.nationalTeamName}</p>
+                  </div>
+
+                  <div className="text-right">
+                    <span className="inline-block rounded-md bg-[#ECF9EE] px-2 py-0.5 text-[9px] font-black uppercase text-[#008052] border border-[#CCF2D2]">
+                      FICHE D&apos;INTERCESSION
+                    </span>
+                    <p className="text-[10px] font-bold text-[#0D4029] mt-1">
+                      {new Date().toLocaleDateString('fr-FR', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                      })}
+                    </p>
+                    <p className="text-[9px] text-[#4e6b66]">Édition pastorale</p>
+                  </div>
+                </div>
+
+                {/* Biblical Banner */}
+                <div className="rounded-xl bg-[#ECF9EE] border border-[#CCF2D2] p-3 text-center">
+                  <p className="text-[11px] italic font-serif text-[#0D4029] leading-relaxed">
+                    « Priez les uns pour les autres afin que vous soyez guéris. La prière fervente du
+                    juste a une grande efficace. »
+                  </p>
+                  <p className="text-[9.5px] font-black text-[#008052] tracking-wider mt-0.5">
+                    — JACQUES 5.16
+                  </p>
+                </div>
+
+                {/* Meta summary strip */}
+                <div className="flex items-center justify-between text-[10px] text-[#4e6b66] border-b border-gray-200 pb-2">
+                  <span>
+                    Total des requêtes :{' '}
+                    <strong className="text-[#0D4029]">{countryRequests.length}</strong>
+                  </span>
+                  <span>
+                    Jeunes connectés aujourd&apos;hui :{' '}
+                    <strong className="text-[#0D4029]">{activeCountry.activeYouthToday}</strong>
+                  </span>
+                </div>
+
+                {/* List of Prayer Requests */}
+                {countryRequests.length === 0 ? (
+                  <p className="py-6 text-center text-xs text-[#4e6b66] italic">
+                    Aucune requête de prière enregistrée pour aujourd&apos;hui.
+                  </p>
+                ) : (
+                  <div className="space-y-3.5">
+                    {countryRequests.map((req, idx) => (
+                      <div
+                        key={req.id}
+                        className="rounded-xl border border-gray-200 p-3.5 bg-gray-50/70 space-y-2 break-inside-avoid"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="grid size-5 place-items-center rounded-md bg-[#008052] text-[10px] font-black text-white">
+                              {idx + 1}
+                            </span>
+                            <span className="font-bold text-[#0D4029] text-xs">
+                              {req.author}
+                            </span>
+                            <span className="text-[10px] text-[#4e6b66]">
+                              ({req.age} ans · {req.city})
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] font-mono text-[#008052]">
+                              {req.phone}
+                            </span>
+                            <span className="text-[10px] border border-gray-300 rounded px-1.5 py-0.2 text-gray-600">
+                              [ {req.prayedByTeam ? '✓' : ' '} ] Prié
+                            </span>
+                          </div>
+                        </div>
+
+                        <p className="text-[11px] leading-relaxed italic text-gray-800 bg-white p-2.5 rounded-lg border border-gray-200">
+                          « {req.subject} »
+                        </p>
+
+                        <div className="pt-1 text-[9.5px] text-gray-400 border-t border-dashed border-gray-200 flex items-center justify-between">
+                          <span>Notes &amp; suivi pastoral : _____________________________________</span>
+                          <span>{req.dateSubmitted}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Official Bulletin Footer */}
+                <div className="border-t-2 border-gray-200 pt-3 text-center space-y-1 text-[9.5px] text-[#4e6b66]">
+                  <p className="font-bold text-[#0D4029]">
+                    Ligue pour la Lecture de la Bible ({activeCountry.shortName}) • WhatsApp officiel :{' '}
+                    <span className="font-mono text-[#008052]">{activeCountry.whatsappNumber}</span>
+                  </p>
+                  <p className="text-[9px] text-gray-400">
+                    Document confidentiel réservé aux pasteurs, cellules de prière et équipes d&apos;intercession.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Bottom Actions */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0D3823] px-5 py-3.5 bg-[#031E11]">
+              <span className="text-[11px] text-[#a3d9b8]">
+                {countryRequests.length} requête(s) prête(s) pour votre réunion
+              </span>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowPrintModal(false)}
+                  className="rounded-xl border border-[#0D3823] px-3.5 py-2 text-xs font-bold text-white/70 hover:bg-[#052316] hover:text-white transition-colors"
+                >
+                  Fermer
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handlePrint}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#008052] px-4 py-2 text-xs font-black text-white shadow-md hover:bg-[#1EC677] hover:text-[#052316] transition-all active:scale-[0.98]"
+                >
+                  <Printer className="size-3.5" />
+                  <span>Imprimer / Enregistrer en PDF</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Global CSS for Print Media */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+        @media print {
+          body {
+            background: #ffffff !important;
+            color: #000000 !important;
+          }
+          header, nav, button, .no-print {
+            display: none !important;
+          }
+          body * {
+            visibility: hidden;
+          }
+          #printable-prayer-bulletin, #printable-prayer-bulletin * {
+            visibility: visible;
+          }
+          #printable-prayer-bulletin {
+            position: absolute !important;
+            left: 0 !important;
+            top: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 16px !important;
+            background: white !important;
+            color: #0d4029 !important;
+            box-shadow: none !important;
+            border: none !important;
+          }
+        }
+      `,
+        }}
+      />
 
       {/* Floating Toast Notification */}
       {toastMessage && (
