@@ -29,6 +29,13 @@ import {
   ExternalLink,
   Shield,
   Key,
+  MapPin,
+  CreditCard,
+  Phone,
+  ShoppingBag,
+  Search,
+  Sparkles,
+  Edit3,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
 import { PushNotificationModal } from '@/components/push-notification-modal'
@@ -36,6 +43,7 @@ import { cn } from '@/lib/utils'
 
 type SettingsTab =
   | 'general'
+  | 'offices'
   | 'team'
   | 'publication'
   | 'mobile'
@@ -51,8 +59,24 @@ interface TeamMember {
   avatar: string
 }
 
+interface NationalOffice {
+  id: string
+  country: string
+  flag: string
+  code: string
+  city: string
+  address: string
+  whatsapp: string
+  contactPerson: string
+  bookPrice: string
+  currency: string
+  mobileMoneyProvider: string
+  mobileMoneyNumber: string
+  active: boolean
+}
+
 export default function ParametresPage() {
-  const [activeTab, setActiveTab] = useState<SettingsTab>('general')
+  const [activeTab, setActiveTab] = useState<SettingsTab>('offices')
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
   const [showPushModal, setShowPushModal] = useState(false)
@@ -64,24 +88,249 @@ export default function ParametresPage() {
     'Ligue pour la Lecture de la Bible — Bénin & Afrique francophone',
   )
 
+  // RDV The Book - Guide Papier Annuel
+  const [bookTitle, setBookTitle] = useState('RDV The Book 2026 — 365 Méditations')
+  const [bookSubtitle, setBookSubtitle] = useState(
+    'Le compagnon quotidien officiel de la jeunesse d\'Afrique francophone',
+  )
+  const [bookCoverImage, setBookCoverImage] = useState('/hero-warm-dawn.jpg')
+  const [bookYear, setBookYear] = useState('2026')
+  const [bookPages, setBookPages] = useState('384 pages')
+  const [bookIsAvailable, setBookIsAvailable] = useState(true)
+
+  // 14 National Offices of LLB
+  const [officesSearch, setOfficesSearch] = useState('')
+  const [selectedOfficeId, setSelectedOfficeId] = useState<string>('benin')
+  const [offices, setOffices] = useState<NationalOffice[]>([
+    {
+      id: 'benin',
+      country: 'Bénin',
+      flag: '🇧🇯',
+      code: '+229',
+      city: 'Cotonou',
+      address: 'Siège LLB Bénin, Rue du Gouverneur Bayol, Quartier Haie Vive',
+      whatsapp: '+229 97 00 12 34',
+      contactPerson: 'Pasteur Éric D. (Coordination Jeunesse)',
+      bookPrice: '2 500',
+      currency: 'FCFA',
+      mobileMoneyProvider: 'MTN MoMo & Moov Money',
+      mobileMoneyNumber: '+229 97 00 12 34',
+      active: true,
+    },
+    {
+      id: 'cote-ivoire',
+      country: 'Côte d’Ivoire',
+      flag: '🇨🇮',
+      code: '+225',
+      city: 'Abidjan',
+      address: 'Bureau National LLB, Cocody Angré 8e Tranche',
+      whatsapp: '+225 07 48 00 00',
+      contactPerson: 'Pasteur Kouamé B. (Ligue Jeunesse CI)',
+      bookPrice: '2 500',
+      currency: 'FCFA',
+      mobileMoneyProvider: 'Wave & Orange Money',
+      mobileMoneyNumber: '+225 07 48 00 00',
+      active: true,
+    },
+    {
+      id: 'cameroun',
+      country: 'Cameroun',
+      flag: '🇨🇲',
+      code: '+237',
+      city: 'Yaoundé / Douala',
+      address: 'Librairie LLB Bastos (Yaoundé) & Akwa (Douala)',
+      whatsapp: '+237 6 77 00 00 00',
+      contactPerson: 'Solange M. (Secrétariat Édition Cameroun)',
+      bookPrice: '2 500',
+      currency: 'FCFA',
+      mobileMoneyProvider: 'MTN MoMo & Orange Money',
+      mobileMoneyNumber: '+237 6 77 00 00 00',
+      active: true,
+    },
+    {
+      id: 'rdc',
+      country: 'RDC',
+      flag: '🇨🇩',
+      code: '+243',
+      city: 'Kinshasa',
+      address: 'Centre LLB Kinshasa, Commune de la Gombe',
+      whatsapp: '+243 81 50 00 00',
+      contactPerson: 'Frère Christian M. (Aumônerie Scolaire RDC)',
+      bookPrice: '10 000',
+      currency: 'FC',
+      mobileMoneyProvider: 'M-Pesa & Airtel Money',
+      mobileMoneyNumber: '+243 81 50 00 00',
+      active: true,
+    },
+    {
+      id: 'togo',
+      country: 'Togo',
+      flag: '🇹🇬',
+      code: '+228',
+      city: 'Lomé',
+      address: 'Siège LLB Togo, Boulevard Circulaire, Tokoin',
+      whatsapp: '+228 90 20 00 00',
+      contactPerson: 'Pasteur Messan A. (Secrétaire Général Togo)',
+      bookPrice: '2 500',
+      currency: 'FCFA',
+      mobileMoneyProvider: 'T-Money & Moov Money',
+      mobileMoneyNumber: '+228 90 20 00 00',
+      active: true,
+    },
+    {
+      id: 'senegal',
+      country: 'Sénégal',
+      flag: '🇸🇳',
+      code: '+221',
+      city: 'Dakar',
+      address: 'Bureau LLB Sénégal, Point E / Fann',
+      whatsapp: '+221 77 10 00 00',
+      contactPerson: 'David S. (Ligue Étudiante Dakar)',
+      bookPrice: '2 500',
+      currency: 'FCFA',
+      mobileMoneyProvider: 'Wave & Orange Money',
+      mobileMoneyNumber: '+221 77 10 00 00',
+      active: true,
+    },
+    {
+      id: 'burkina',
+      country: 'Burkina Faso',
+      flag: '🇧🇫',
+      code: '+226',
+      city: 'Ouagadougou',
+      address: 'Librairie de la Ligue, Secteur 28, Dassasgho',
+      whatsapp: '+226 70 30 00 00',
+      contactPerson: 'Clarisse O. (Coordination Jeunesse Ouaga)',
+      bookPrice: '2 500',
+      currency: 'FCFA',
+      mobileMoneyProvider: 'Orange Money & Moov Money',
+      mobileMoneyNumber: '+226 70 30 00 00',
+      active: true,
+    },
+    {
+      id: 'guinee',
+      country: 'Guinée',
+      flag: '🇬🇳',
+      code: '+224',
+      city: 'Conakry',
+      address: 'Bureau LLB Guinée, Dixinn Gare',
+      whatsapp: '+224 62 20 00 00',
+      contactPerson: 'Pasteur Paul C. (Coordination Conakry)',
+      bookPrice: '35 000',
+      currency: 'GNF',
+      mobileMoneyProvider: 'Orange Money Guinée',
+      mobileMoneyNumber: '+224 62 20 00 00',
+      active: true,
+    },
+    {
+      id: 'gabon',
+      country: 'Gabon',
+      flag: '🇬🇦',
+      code: '+241',
+      city: 'Libreville',
+      address: 'Ligue pour la Lecture de la Bible, Quartier Glass',
+      whatsapp: '+241 77 40 00 00',
+      contactPerson: 'Marc N. (Équipe Pastorale Libreville)',
+      bookPrice: '3 000',
+      currency: 'FCFA',
+      mobileMoneyProvider: 'Airtel Money Gabon',
+      mobileMoneyNumber: '+241 77 40 00 00',
+      active: true,
+    },
+    {
+      id: 'congo',
+      country: 'Congo-Brazzaville',
+      flag: '🇨🇬',
+      code: '+242',
+      city: 'Brazzaville',
+      address: 'Siège LLB Congo, Bacongo / Centre-ville',
+      whatsapp: '+242 06 60 00 00',
+      contactPerson: 'Pasteur Rodrigue M. (Brazzaville)',
+      bookPrice: '2 500',
+      currency: 'FCFA',
+      mobileMoneyProvider: 'MTN MoMo & Airtel Money',
+      mobileMoneyNumber: '+242 06 60 00 00',
+      active: true,
+    },
+    {
+      id: 'mali',
+      country: 'Mali',
+      flag: '🇲🇱',
+      code: '+223',
+      city: 'Bamako',
+      address: 'Bureau LLB Mali, Badalabougou',
+      whatsapp: '+223 76 50 00 00',
+      contactPerson: 'Seydou K. (Liaison Jeunesse Bamako)',
+      bookPrice: '2 500',
+      currency: 'FCFA',
+      mobileMoneyProvider: 'Orange Money Mali',
+      mobileMoneyNumber: '+223 76 50 00 00',
+      active: true,
+    },
+    {
+      id: 'tchad',
+      country: 'Tchad',
+      flag: '🇹🇩',
+      code: '+235',
+      city: 'N’Djamena',
+      address: 'Siège LLB Tchad, Quartier Moursal',
+      whatsapp: '+235 66 70 00 00',
+      contactPerson: 'Djimet T. (Coordination Tchad)',
+      bookPrice: '2 500',
+      currency: 'FCFA',
+      mobileMoneyProvider: 'Airtel Money & Moov Tchad',
+      mobileMoneyNumber: '+235 66 70 00 00',
+      active: true,
+    },
+    {
+      id: 'centrafrique',
+      country: 'Centrafrique',
+      flag: '🇨🇫',
+      code: '+236',
+      city: 'Bangui',
+      address: 'Centre LLB Bangui, Lakouanga',
+      whatsapp: '+236 75 80 00 00',
+      contactPerson: 'Jean-Paul B. (Secrétaire LLB Bangui)',
+      bookPrice: '2 500',
+      currency: 'FCFA',
+      mobileMoneyProvider: 'Orange Money & Telecel',
+      mobileMoneyNumber: '+236 75 80 00 00',
+      active: true,
+    },
+    {
+      id: 'niger',
+      country: 'Niger',
+      flag: '🇳🇪',
+      code: '+227',
+      city: 'Niamey',
+      address: 'Ligue pour la Lecture de la Bible, Quartier Plateau',
+      whatsapp: '+227 96 90 00 00',
+      contactPerson: 'Ibrahim M. (Coordination Niamey)',
+      bookPrice: '2 500',
+      currency: 'FCFA',
+      mobileMoneyProvider: 'Airtel Money Niger',
+      mobileMoneyNumber: '+227 96 90 00 00',
+      active: true,
+    },
+  ])
+
   // Publication Settings State
   const [activeYear, setActiveYear] = useState('2026')
   const [publishHour, setPublishHour] = useState('04:00')
   const [defaultBibleVersion, setDefaultBibleVersion] = useState('S21')
   const [autoModerate, setAutoModerate] = useState(true)
 
-  // Mobile App Settings State
+  // Mobile App Settings State (Cleaned of legacy offline cache)
   const [dailyNotificationTime, setDailyNotificationTime] = useState('06:30')
   const [dailyNotificationText, setDailyNotificationText] = useState(
     'Ton rendez-vous du jour t\'attend 🌿 Prends un moment pour te poser avec la Parole.',
   )
   const [afternoonReminder, setAfternoonReminder] = useState(true)
-  const [offlineDaysCache, setOfflineDaysCache] = useState('7')
 
-  // Social & Integration State
-  const [whatsappContact, setWhatsappContact] = useState('+229 97 00 00 00')
+  // Social & Global Integration State
   const [instagramAccount, setInstagramAccount] = useState('@rdv_theapp')
   const [websiteDomain, setWebsiteDomain] = useState('https://rdv-app.org')
+  const [youtubeChannel, setYoutubeChannel] = useState('Ligue pour la Lecture de la Bible Afrique')
 
   // Team Members
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([
@@ -128,6 +377,15 @@ export default function ParametresPage() {
   )
   const [inviteCountry, setInviteCountry] = useState('Bénin 🇧🇯')
 
+  const currentSelectedOffice =
+    offices.find((o) => o.id === selectedOfficeId) || offices[0]
+
+  const filteredOffices = offices.filter(
+    (o) =>
+      o.country.toLowerCase().includes(officesSearch.toLowerCase()) ||
+      o.city.toLowerCase().includes(officesSearch.toLowerCase()),
+  )
+
   function showToast(msg: string) {
     setToastMessage(msg)
     setTimeout(() => {
@@ -139,8 +397,14 @@ export default function ParametresPage() {
     setIsSaving(true)
     setTimeout(() => {
       setIsSaving(false)
-      showToast('✅ Tous les paramètres ont été enregistrés avec succès.')
+      showToast('✅ Tous les paramètres et coordonnées des 14 pays ont été enregistrés avec succès.')
     }, 600)
+  }
+
+  function handleUpdateCurrentOffice(field: keyof NationalOffice, value: any) {
+    setOffices((prev) =>
+      prev.map((o) => (o.id === selectedOfficeId ? { ...o, [field]: value } : o)),
+    )
   }
 
   function handleInviteMember(e: React.FormEvent) {
@@ -191,14 +455,14 @@ export default function ParametresPage() {
             <div>
               <div className="flex items-center gap-2.5">
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#0D4029]">
-                  Paramètres &amp; Configuration
+                  Paramètres &amp; Configuration Panafricaine
                 </h1>
                 <span className="rounded-full bg-[#ECF9EE] border border-[#1EC677]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#008052]">
-                  Édition 2026
+                  14 Pays LLB
                 </span>
               </div>
               <p className="text-xs text-[#4e6b66] font-medium mt-0.5">
-                Configuration de la plateforme, gestion de l&apos;équipe des 14 pays et réglages mobiles
+                Centre de contrôle de la plateforme, gestion des 14 ligues nationales et synchronisation mobile
               </p>
             </div>
 
@@ -218,18 +482,24 @@ export default function ParametresPage() {
         {/* MAIN BODY: Vertical Navigation / Tabs + Content */}
         <div className="flex-1 flex flex-col md:flex-row">
           {/* Secondary Settings Sidebar */}
-          <aside className="w-full md:w-68 shrink-0 border-b md:border-b-0 md:border-r border-[#CCF2D2] bg-white p-4">
+          <aside className="w-full md:w-72 shrink-0 border-b md:border-b-0 md:border-r border-[#CCF2D2] bg-white p-4">
             <p className="mb-3 text-[10.5px] font-black uppercase tracking-wider text-[#4e6b66] px-2">
               Sections de Réglages
             </p>
 
             <nav className="flex flex-row md:flex-col gap-1.5 overflow-x-auto md:overflow-visible pb-2 md:pb-0 scrollbar-none">
               {[
-                { id: 'general', label: 'Général & Profil', icon: User },
-                { id: 'team', label: 'Équipe & Rôles (14 pays)', icon: Users },
-                { id: 'publication', label: 'Publication & Bibles', icon: BookOpen },
+                {
+                  id: 'offices',
+                  label: '14 Pays LLB & Guide Papier',
+                  badge: 'Vitrine Mobile',
+                  icon: MapPin,
+                },
                 { id: 'mobile', label: 'App Mobile & Rappels', icon: Bell },
-                { id: 'social', label: 'WhatsApp & Réseaux', icon: Globe },
+                { id: 'general', label: 'Général & Profil', icon: User },
+                { id: 'team', label: 'Équipe & Rôles Panafricains', icon: Users },
+                { id: 'publication', label: 'Publication & Bibles', icon: BookOpen },
+                { id: 'social', label: 'Portails & Réseaux Globaux', icon: Globe },
                 { id: 'backup', label: 'Sauvegardes & Cloud', icon: Database },
               ].map((tab) => {
                 const Icon = tab.icon
@@ -241,14 +511,28 @@ export default function ParametresPage() {
                     type="button"
                     onClick={() => setActiveTab(tab.id as SettingsTab)}
                     className={cn(
-                      'flex shrink-0 items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-xs font-bold transition-all text-left',
+                      'flex shrink-0 items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs font-bold transition-all text-left',
                       isSelected
                         ? 'bg-[#008052] text-[#ECF9EE] shadow-xs'
                         : 'text-[#4e6b66] hover:bg-[#ECF9EE] hover:text-[#008052]',
                     )}
                   >
-                    <Icon className="size-4 shrink-0" />
-                    <span>{tab.label}</span>
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Icon className="size-4 shrink-0" />
+                      <span className="truncate">{tab.label}</span>
+                    </div>
+                    {tab.badge && (
+                      <span
+                        className={cn(
+                          'hidden sm:inline-block rounded-full px-1.5 py-0.5 text-[9px] font-extrabold uppercase',
+                          isSelected
+                            ? 'bg-[#1EC677] text-[#0D4029]'
+                            : 'bg-[#ECF9EE] text-[#008052]',
+                        )}
+                      >
+                        {tab.badge}
+                      </span>
+                    )}
                   </button>
                 )
               })}
@@ -258,13 +542,13 @@ export default function ParametresPage() {
             <div className="mt-8 hidden md:block rounded-3xl border border-[#CCF2D2] bg-[#ECF9EE] p-4 text-xs text-[#4e6b66] space-y-2">
               <div className="flex items-center gap-2 font-black text-[#0D4029]">
                 <HelpCircle className="size-4 text-[#008052]" />
-                <span>Assistance &amp; Ligue</span>
+                <span>Assistance Panafricaine</span>
               </div>
               <p className="text-[11px] leading-relaxed">
-                Besoin d&apos;aide pour la configuration ? Contactez le support technique panafricain de la Ligue pour la Lecture de la Bible.
+                Les coordonnées des 14 pays sont diffusées en temps réel dans l&apos;application mobile des jeunes.
               </p>
               <div className="pt-1">
-                <span className="text-[10px] font-bold text-[#008052] bg-[#ECF9EE] px-2.5 py-1 rounded-xl border border-[#1EC677]/40">
+                <span className="text-[10px] font-bold text-[#008052] bg-white px-2.5 py-1 rounded-xl border border-[#CCF2D2]">
                   support@llb-afrique.org
                 </span>
               </div>
@@ -272,8 +556,416 @@ export default function ParametresPage() {
           </aside>
 
           {/* Settings Panels Area */}
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-4xl">
-            {/* 1. SECTION: GÉNÉRAL & PROFIL */}
+          <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl">
+            {/* ============================================================ */}
+            {/* 1. NOUVEAU PILIER MAJEUR : 14 PAYS LLB & GUIDE PAPIER (LA CUISINE POUR L'APPLICATION) */}
+            {/* ============================================================ */}
+            {activeTab === 'offices' && (
+              <div className="space-y-8 animate-in fade-in duration-200">
+                {/* Header Section */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#CCF2D2] pb-4">
+                  <div>
+                    <h2 className="text-lg sm:text-xl font-black text-[#0D4029]">
+                      Bureaux Nationaux des 14 Pays &amp; Vente du Guide Papier
+                    </h2>
+                    <p className="text-xs text-[#4e6b66] mt-0.5">
+                      Ces informations alimentent directement l&apos;écran Profil de l&apos;application mobile (WhatsApp local, commande Mobile Money, pastorale).
+                    </p>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 rounded-2xl bg-white border border-[#CCF2D2] px-3 py-1.5 text-xs font-bold text-[#008052] shadow-2xs self-start sm:self-auto">
+                    <Sparkles className="size-3.5 text-[#1EC677]" />
+                    <span>Synchronisé avec l&apos;App Mobile</span>
+                  </div>
+                </div>
+
+                {/* SOUS-BLOC 1 : LE GUIDE PAPIER ANNUEL "RDV THE BOOK" */}
+                <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#CCF2D2] pb-4">
+                    <div className="flex items-center gap-3">
+                      <span className="grid size-10 place-items-center rounded-2xl bg-[#ECF9EE] text-[#008052]">
+                        <ShoppingBag className="size-5" />
+                      </span>
+                      <div>
+                        <h3 className="text-base font-bold text-[#0D4029]">
+                          Le Guide Papier Officiel « RDV The Book »
+                        </h3>
+                        <p className="text-xs text-[#4e6b66]">
+                          Le livre physique annuel vendu par les librairies de la Ligue pour accompagner la jeunesse
+                        </p>
+                      </div>
+                    </div>
+                    <label className="flex items-center gap-2 cursor-pointer self-start sm:self-auto">
+                      <span className="text-xs font-bold text-[#0D4029]">
+                        {bookIsAvailable ? 'En vente active' : 'Indisponible'}
+                      </span>
+                      <input
+                        type="checkbox"
+                        checked={bookIsAvailable}
+                        onChange={(e) => setBookIsAvailable(e.target.checked)}
+                        className="size-5 rounded-lg text-[#008052] accent-[#008052] cursor-pointer"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    {/* Visual Mockup of the Book Cover */}
+                    <div className="lg:col-span-4 flex flex-col items-center justify-center p-5 rounded-3xl bg-[#ECF9EE] border border-[#CCF2D2] text-center">
+                      <div className="relative w-44 aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-2 border-white group transition-transform hover:scale-[1.02]">
+                        <Image
+                          src={bookCoverImage}
+                          alt="Couverture officielle RDV The Book"
+                          fill
+                          className="object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-end p-3 text-left">
+                          <span className="inline-block rounded-md bg-[#1EC677] px-1.5 py-0.5 text-[8px] font-black uppercase text-[#0D4029] self-start mb-1">
+                            Édition {bookYear}
+                          </span>
+                          <p className="text-xs font-black text-white leading-tight">
+                            {bookTitle}
+                          </p>
+                          <p className="text-[9px] text-white/80 mt-0.5">
+                            Ligue pour la Lecture de la Bible
+                          </p>
+                        </div>
+                      </div>
+                      <p className="text-[11px] font-bold text-[#0D4029] mt-3">
+                        Aperçu du livre dans l&apos;App mobile
+                      </p>
+                      <p className="text-[10px] text-[#4e6b66]">{bookPages} · Reliure soignée</p>
+                    </div>
+
+                    {/* Book Metadata Form */}
+                    <div className="lg:col-span-8 space-y-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
+                            Titre officiel du guide papier
+                          </label>
+                          <input
+                            type="text"
+                            value={bookTitle}
+                            onChange={(e) => setBookTitle(e.target.value)}
+                            className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3.5 text-xs text-[#0D4029] font-bold outline-none focus:border-[#008052] focus:bg-white"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
+                            Année de publication / Millésime
+                          </label>
+                          <input
+                            type="text"
+                            value={bookYear}
+                            onChange={(e) => setBookYear(e.target.value)}
+                            className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3.5 text-xs text-[#0D4029] font-bold outline-none focus:border-[#008052] focus:bg-white"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
+                          Sous-titre / Promesse pédagogique
+                        </label>
+                        <input
+                          type="text"
+                          value={bookSubtitle}
+                          onChange={(e) => setBookSubtitle(e.target.value)}
+                          className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3.5 text-xs text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
+                            URL / Chemin de l&apos;image de couverture
+                          </label>
+                          <input
+                            type="text"
+                            value={bookCoverImage}
+                            onChange={(e) => setBookCoverImage(e.target.value)}
+                            className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3.5 text-xs text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white font-mono text-[11px]"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
+                            Pagination &amp; Caractéristiques
+                          </label>
+                          <input
+                            type="text"
+                            value={bookPages}
+                            onChange={(e) => setBookPages(e.target.value)}
+                            className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-3.5 text-xs text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* SOUS-BLOC 2 : RÉPERTOIRE DES 14 PAYS LLB & COORDINATION NATIONALE */}
+                <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#CCF2D2] pb-4">
+                    <div>
+                      <h3 className="text-base font-bold text-[#0D4029]">
+                        Paramètres Locaux par Pays (14 Ligues Nationales)
+                      </h3>
+                      <p className="text-xs text-[#4e6b66]">
+                        Sélectionnez un pays pour mettre à jour son WhatsApp officiel, le prix en monnaie locale et les paiements Mobile Money.
+                      </p>
+                    </div>
+
+                    {/* Quick Search */}
+                    <div className="relative w-full sm:w-60">
+                      <Search className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#4e6b66]" />
+                      <input
+                        type="text"
+                        placeholder="Filtrer un pays…"
+                        value={officesSearch}
+                        onChange={(e) => setOfficesSearch(e.target.value)}
+                        className="h-9 w-full rounded-xl border border-[#CCF2D2] bg-[#ECF9EE] pl-9 pr-3 text-xs outline-none focus:border-[#008052] focus:bg-white"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Flag Pills Carousel / Grid */}
+                  <div className="flex flex-wrap gap-2 pb-2">
+                    {filteredOffices.map((office) => {
+                      const isSelected = office.id === selectedOfficeId
+                      return (
+                        <button
+                          key={office.id}
+                          type="button"
+                          onClick={() => setSelectedOfficeId(office.id)}
+                          className={cn(
+                            'inline-flex items-center gap-2 rounded-2xl px-3.5 py-2 text-xs font-bold transition-all border',
+                            isSelected
+                              ? 'bg-[#008052] text-[#ECF9EE] border-[#008052] shadow-xs scale-105'
+                              : 'bg-[#ECF9EE] text-[#0D4029] border-[#CCF2D2] hover:bg-white hover:border-[#008052]',
+                          )}
+                        >
+                          <span className="text-base">{office.flag}</span>
+                          <span>{office.country}</span>
+                        </button>
+                      )
+                    })}
+                  </div>
+
+                  {/* Selected Country Edit Card */}
+                  <div className="rounded-3xl border border-[#CCF2D2] bg-[#ECF9EE]/50 p-6 sm:p-7 space-y-6">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#CCF2D2] pb-4">
+                      <div className="flex items-center gap-3">
+                        <span className="text-3xl">{currentSelectedOffice.flag}</span>
+                        <div>
+                          <h4 className="text-base font-black text-[#0D4029]">
+                            Ligue pour la Lecture de la Bible — {currentSelectedOffice.country}
+                          </h4>
+                          <p className="text-xs text-[#4e6b66]">
+                            Indicatif national : <span className="font-bold text-[#008052]">{currentSelectedOffice.code}</span> · Siège : {currentSelectedOffice.city}
+                          </p>
+                        </div>
+                      </div>
+
+                      <a
+                        href={`https://wa.me/${currentSelectedOffice.whatsapp.replace(/\D/g, '')}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#CCF2D2] px-3 py-1.5 text-xs font-bold text-[#008052] hover:bg-[#ECF9EE] transition-colors shadow-2xs"
+                      >
+                        <Phone className="size-3.5 text-[#008052]" />
+                        <span>Tester WhatsApp : {currentSelectedOffice.whatsapp}</span>
+                      </a>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      {/* Left: Contact & Pastoral */}
+                      <div className="space-y-4">
+                        <p className="text-xs font-black uppercase tracking-wider text-[#008052]">
+                          1. Contacts &amp; Ligne Pastorale
+                        </p>
+
+                        <div>
+                          <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
+                            Numéro WhatsApp Officiel (Secrétariat &amp; Prière)
+                          </label>
+                          <input
+                            type="text"
+                            value={currentSelectedOffice.whatsapp}
+                            onChange={(e) => handleUpdateCurrentOffice('whatsapp', e.target.value)}
+                            className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-white px-3.5 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052]"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
+                            Référent Jeunesse / Contact Pastoral
+                          </label>
+                          <input
+                            type="text"
+                            value={currentSelectedOffice.contactPerson}
+                            onChange={(e) => handleUpdateCurrentOffice('contactPerson', e.target.value)}
+                            className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-white px-3.5 text-xs text-[#0D4029] outline-none focus:border-[#008052]"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
+                            Adresse de la Librairie / Siège National
+                          </label>
+                          <input
+                            type="text"
+                            value={currentSelectedOffice.address}
+                            onChange={(e) => handleUpdateCurrentOffice('address', e.target.value)}
+                            className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-white px-3.5 text-xs text-[#0D4029] outline-none focus:border-[#008052]"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Right: Book Pricing & Mobile Money */}
+                      <div className="space-y-4">
+                        <p className="text-xs font-black uppercase tracking-wider text-[#008052]">
+                          2. Vente du Livre &amp; Mobile Money
+                        </p>
+
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
+                              Prix en monnaie locale
+                            </label>
+                            <input
+                              type="text"
+                              value={currentSelectedOffice.bookPrice}
+                              onChange={(e) => handleUpdateCurrentOffice('bookPrice', e.target.value)}
+                              className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-white px-3.5 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052]"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
+                              Devise
+                            </label>
+                            <input
+                              type="text"
+                              value={currentSelectedOffice.currency}
+                              onChange={(e) => handleUpdateCurrentOffice('currency', e.target.value)}
+                              className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-white px-3.5 text-xs font-bold text-[#008052] outline-none focus:border-[#008052]"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
+                            Opérateur(s) Mobile Money acceptés
+                          </label>
+                          <input
+                            type="text"
+                            value={currentSelectedOffice.mobileMoneyProvider}
+                            onChange={(e) => handleUpdateCurrentOffice('mobileMoneyProvider', e.target.value)}
+                            placeholder="Ex: MTN MoMo, Wave, Orange Money"
+                            className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-white px-3.5 text-xs text-[#0D4029] outline-none focus:border-[#008052]"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-[#0D4029] mb-1.5">
+                            Numéro marchand pour les paiements
+                          </label>
+                          <input
+                            type="text"
+                            value={currentSelectedOffice.mobileMoneyNumber}
+                            onChange={(e) => handleUpdateCurrentOffice('mobileMoneyNumber', e.target.value)}
+                            className="h-10.5 w-full rounded-2xl border border-[#CCF2D2] bg-white px-3.5 text-xs font-mono font-bold text-[#0D4029] outline-none focus:border-[#008052]"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ============================================================ */}
+            {/* 2. SECTION: APP MOBILE & RAPPELS (NETTOYÉE ET MODERNE) */}
+            {/* ============================================================ */}
+            {activeTab === 'mobile' && (
+              <div className="space-y-6 animate-in fade-in duration-200">
+                <div>
+                  <h2 className="text-base sm:text-lg font-black text-[#0D4029]">
+                    Application Mobile &amp; Notifications Quotidiennes
+                  </h2>
+                  <p className="text-xs text-[#4e6b66]">
+                    Configurez les rappels matinaux et après-midi pour encourager la régularité des jeunes.
+                  </p>
+                </div>
+
+                <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
+                  <div>
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
+                      Heure par défaut du rappel matinal
+                    </label>
+                    <input
+                      type="time"
+                      value={dailyNotificationTime}
+                      onChange={(e) => setDailyNotificationTime(e.target.value)}
+                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
+                      Texte du rappel matinal bienveillant
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={dailyNotificationText}
+                      onChange={(e) => setDailyNotificationText(e.target.value)}
+                      className="w-full resize-none rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] p-4 text-xs font-medium text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
+                    />
+                  </div>
+
+                  <div className="pt-3 border-t border-[#CCF2D2]">
+                    <label className="flex items-center justify-between cursor-pointer">
+                      <div>
+                        <p className="text-xs font-bold text-[#0D4029]">
+                          Rappel d&apos;après-midi pour le défi pratique « Vis-le »
+                        </p>
+                        <p className="text-[11px] text-[#4e6b66]">
+                          Notification amicale à 14h30 : « As-tu pu relever ton défi concret aujourd&apos;hui ? »
+                        </p>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={afternoonReminder}
+                        onChange={(e) => setAfternoonReminder(e.target.checked)}
+                        className="size-5 rounded-lg text-[#008052] accent-[#008052] cursor-pointer"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#CCF2D2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-bold text-[#0D4029]">Simulateur de Notifications &amp; Diffusion</p>
+                      <p className="text-[11px] text-[#4e6b66]">
+                        Prévisualisez en direct le rendu sur écran de verrouillage et canal WhatsApp (06h, 14h, 20h30)
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowPushModal(true)}
+                      className="inline-flex items-center gap-2 rounded-2xl bg-[#008052] px-4 py-2.5 text-xs font-bold text-[#ECF9EE] hover:bg-[#0D4029] transition-colors shadow-xs active:scale-95 shrink-0"
+                    >
+                      <Bell className="size-3.5 text-[#ECF9EE]" />
+                      <span>Ouvrir le simulateur</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ============================================================ */}
+            {/* 3. SECTION: GÉNÉRAL & PROFIL */}
+            {/* ============================================================ */}
             {activeTab === 'general' && (
               <div className="space-y-6 animate-in fade-in duration-200">
                 <div>
@@ -322,48 +1014,27 @@ export default function ParametresPage() {
                     />
                   </div>
                 </div>
-
-                <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-3">
-                  <div className="flex items-center gap-2">
-                    <Shield className="size-4 text-[#008052]" />
-                    <h3 className="text-sm font-bold text-[#0D4029]">
-                      Sécurité &amp; Accès
-                    </h3>
-                  </div>
-                  <p className="text-xs text-[#4e6b66] leading-relaxed">
-                    Votre mot de passe est chiffré et sécurisé. Vous pouvez envoyer un lien de réinitialisation sécurisé à votre adresse e-mail.
-                  </p>
-                  <div className="pt-1">
-                    <button
-                      type="button"
-                      onClick={() => showToast('Lien de réinitialisation envoyé à votre adresse e-mail.')}
-                      className="inline-flex items-center gap-2 rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 py-2 text-xs font-bold text-[#0D4029] hover:bg-[#ECF9EE] hover:text-[#008052] transition-colors"
-                    >
-                      <Lock className="size-3.5 text-[#008052]" />
-                      <span>Modifier mon mot de passe</span>
-                    </button>
-                  </div>
-                </div>
               </div>
             )}
 
-            {/* 2. SECTION: ÉQUIPE & RÔLES */}
+            {/* ============================================================ */}
+            {/* 4. SECTION: ÉQUIPE & RÔLES */}
+            {/* ============================================================ */}
             {activeTab === 'team' && (
               <div className="space-y-6 animate-in fade-in duration-200">
-                <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <h2 className="text-base sm:text-lg font-black text-[#0D4029]">
-                      Membres de l&apos;Équipe Éditoriale Panafricaine
+                      Équipe Éditoriale Panafricaine
                     </h2>
                     <p className="text-xs text-[#4e6b66]">
-                      Gestion des accès pour les auteurs, relecteurs et pasteurs référents des 14 pays.
+                      Gérez les accès des rédacteurs et relecteurs théologiques des différents pays.
                     </p>
                   </div>
-
                   <button
                     type="button"
                     onClick={() => setShowInviteModal(true)}
-                    className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-4 py-2 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029] transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-4 py-2 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029] transition-colors self-start sm:self-auto"
                   >
                     <Plus className="size-3.5" />
                     <span>Inviter un collaborateur</span>
@@ -371,44 +1042,43 @@ export default function ParametresPage() {
                 </div>
 
                 <div className="rounded-3xl border border-[#CCF2D2] bg-white shadow-2xs overflow-hidden">
-                  <div className="divide-y divide-[#CCF2D2]/70">
+                  <div className="divide-y divide-[#CCF2D2]">
                     {teamMembers.map((member) => (
                       <div
                         key={member.id}
-                        className="flex items-center justify-between p-4 sm:p-5 hover:bg-[#ECF9EE]/30 transition-colors"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-5 gap-3 hover:bg-[#ECF9EE]/40 transition-colors"
                       >
                         <div className="flex items-center gap-3.5">
-                          <span className="grid size-10 place-items-center rounded-2xl bg-[#ECF9EE] text-xs font-black text-[#008052] shadow-2xs">
+                          <span className="grid size-10 place-items-center rounded-2xl bg-[#ECF9EE] text-xs font-black text-[#008052] border border-[#CCF2D2]">
                             {member.avatar}
                           </span>
                           <div>
                             <div className="flex items-center gap-2">
-                              <p className="text-xs sm:text-sm font-black text-[#0D4029]">{member.name}</p>
-                              <span className="text-[11px] text-[#4e6b66]">({member.country})</span>
+                              <p className="text-xs font-bold text-[#0D4029]">{member.name}</p>
+                              <span className="rounded-full bg-[#ECF9EE] px-2 py-0.5 text-[10px] font-extrabold text-[#008052]">
+                                {member.country}
+                              </span>
                             </div>
-                            <p className="text-[11px] text-[#4e6b66] mt-0.5">{member.email}</p>
+                            <p className="text-[11px] text-[#4e6b66]">{member.email}</p>
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 self-end sm:self-auto">
                           <span
                             className={cn(
-                              'rounded-full px-3 py-1 text-[11px] font-bold border',
-                              member.role === 'Administrateur'
-                                ? 'bg-[#008052] text-[#ECF9EE] border-transparent'
-                                : member.role === 'Rédacteur'
-                                ? 'bg-[#ECF9EE] text-[#008052] border-[#1EC677]/40'
-                                : 'bg-[#ECF9EE] text-[#0D4029] border-[#CCF2D2]',
+                              'rounded-xl px-2.5 py-1 text-[10.5px] font-bold',
+                              member.role === 'Administrateur' && 'bg-[#008052] text-[#ECF9EE]',
+                              member.role === 'Rédacteur' && 'bg-[#ECF9EE] text-[#008052]',
+                              member.role === 'Relecteur' && 'bg-[#E5FFF9] text-[#00464F]',
                             )}
                           >
                             {member.role}
                           </span>
-
                           <button
                             type="button"
                             onClick={() => handleDeleteMember(member.id, member.name)}
                             className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-rose-50 hover:text-rose-600 transition-colors"
-                            title="Retirer le collaborateur"
+                            title="Retirer le membre"
                           >
                             <Trash2 className="size-3.5" />
                           </button>
@@ -420,7 +1090,9 @@ export default function ParametresPage() {
               </div>
             )}
 
-            {/* 3. SECTION: PUBLICATION & BIBLES */}
+            {/* ============================================================ */}
+            {/* 5. SECTION: PUBLICATION & BIBLES */}
+            {/* ============================================================ */}
             {activeTab === 'publication' && (
               <div className="space-y-6 animate-in fade-in duration-200">
                 <div>
@@ -428,53 +1100,50 @@ export default function ParametresPage() {
                     Règles de Publication &amp; Bibles
                   </h2>
                   <p className="text-xs text-[#4e6b66]">
-                    Paramétrage des cycles de diffusion annuelle et choix des textes bibliques par défaut.
+                    Contrôlez les heures de diffusion et les versions bibliques de référence.
                   </p>
                 </div>
 
                 <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
-                  <div>
-                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
-                      Année active du guide (RDV The Book)
-                    </label>
-                    <select
-                      value={activeYear}
-                      onChange={(e) => setActiveYear(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
-                    >
-                      <option value="2026">2026 (En cours de diffusion panafricaine)</option>
-                      <option value="2027">2027 (Préparation du nouveau cycle éditorial)</option>
-                    </select>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-[#0D4029] mb-2">
+                        Année éditoriale active
+                      </label>
+                      <input
+                        type="text"
+                        value={activeYear}
+                        onChange={(e) => setActiveYear(e.target.value)}
+                        className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#0D4029] mb-2">
+                        Heure de bascule du jour (GMT)
+                      </label>
+                      <input
+                        type="time"
+                        value={publishHour}
+                        onChange={(e) => setPublishHour(e.target.value)}
+                        className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
+                      />
+                    </div>
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold text-[#0D4029] mb-2">
-                      Heure de mise en ligne quotidienne (GMT)
-                    </label>
-                    <input
-                      type="time"
-                      value={publishHour}
-                      onChange={(e) => setPublishHour(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
-                    />
-                    <p className="mt-1.5 text-[11px] text-[#4e6b66]">
-                      Recommandé : 04:00 GMT pour que la méditation soit prête dès l&apos;aube dans les 14 pays (du Sénégal au Tchad).
-                    </p>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
-                      Traduction biblique par défaut pour les jeunes lecteurs
+                      Version biblique par défaut pour la jeunesse
                     </label>
                     <select
                       value={defaultBibleVersion}
                       onChange={(e) => setDefaultBibleVersion(e.target.value)}
                       className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                     >
-                      <option value="S21">Segond 21 / S21 (Moderne, fidèle, vocabulaire accessible)</option>
-                      <option value="BFC">Français Courant / BFC (Langage fluide pour ados &amp; nouveaux lecteurs)</option>
-                      <option value="BDS">Bible du Semeur / BDS (Style littéraire contemporain)</option>
-                      <option value="LSG">Louis Segond 1910 / LSG (Traditionnelle)</option>
+                      <option value="S21">Segond 21 (Recommandée jeunesse contemporaine)</option>
+                      <option value="BDS">La Bible du Semeur (BDS)</option>
+                      <option value="NFC">Nouvelle Français Courant (NFC)</option>
+                      <option value="PDV">Parole de Vie (PDV - Facile à lire)</option>
                     </select>
                   </div>
 
@@ -498,123 +1167,24 @@ export default function ParametresPage() {
               </div>
             )}
 
-            {/* 4. SECTION: APP MOBILE & NOTIFICATIONS */}
-            {activeTab === 'mobile' && (
-              <div className="space-y-6 animate-in fade-in duration-200">
-                <div>
-                  <h2 className="text-base sm:text-lg font-black text-[#0D4029]">
-                    Application Mobile &amp; Notifications Push
-                  </h2>
-                  <p className="text-xs text-[#4e6b66]">
-                    Réglages par défaut de l&apos;application installée sur les téléphones des jeunes.
-                  </p>
-                </div>
-
-                <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
-                  <div>
-                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
-                      Heure du rappel matinal par défaut
-                    </label>
-                    <input
-                      type="time"
-                      value={dailyNotificationTime}
-                      onChange={(e) => setDailyNotificationTime(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
-                      Texte de la notification douce du matin
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={dailyNotificationText}
-                      onChange={(e) => setDailyNotificationText(e.target.value)}
-                      className="w-full resize-none rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] p-4 text-xs font-medium text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
-                      Méditations pré-enregistrées en cache hors-ligne
-                    </label>
-                    <select
-                      value={offlineDaysCache}
-                      onChange={(e) => setOfflineDaysCache(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
-                    >
-                      <option value="3">3 jours (Ultra-léger ~5 Mo, idéal téléphones d&apos;entrée de gamme)</option>
-                      <option value="7">7 jours (Recommandé ~12 Mo, synchronisation hebdomadaire au culte)</option>
-                      <option value="14">14 jours (Confort ~25 Mo)</option>
-                    </select>
-                  </div>
-
-                  <div className="pt-3 border-t border-[#CCF2D2]">
-                    <label className="flex items-center justify-between cursor-pointer">
-                      <div>
-                        <p className="text-xs font-bold text-[#0D4029]">Rappel d&apos;après-midi pour le défi pratique « Vis-le »</p>
-                        <p className="text-[11px] text-[#4e6b66]">
-                          Notification amicale à 14h30 : « As-tu pu relever ton défi concret aujourd&apos;hui ? »
-                        </p>
-                      </div>
-                      <input
-                        type="checkbox"
-                        checked={afternoonReminder}
-                        onChange={(e) => setAfternoonReminder(e.target.checked)}
-                        className="size-5 rounded-lg text-[#008052] accent-[#008052] cursor-pointer"
-                      />
-                    </label>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#CCF2D2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                    <div>
-                      <p className="text-xs font-bold text-[#0D4029]">Simulateur de Notifications &amp; Diffusion</p>
-                      <p className="text-[11px] text-[#4e6b66]">
-                        Prévisualisez en direct le rendu sur écran de verrouillage et canal WhatsApp (06h, 14h, 20h30)
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setShowPushModal(true)}
-                      className="inline-flex items-center gap-2 rounded-2xl bg-[#008052] px-4 py-2.5 text-xs font-bold text-[#ECF9EE] hover:bg-[#0D4029] transition-colors shadow-xs active:scale-95 shrink-0"
-                    >
-                      <Bell className="size-3.5 text-[#ECF9EE]" />
-                      <span>Ouvrir le simulateur</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* 5. SECTION: WHATSAPP & RÉSEAUX */}
+            {/* ============================================================ */}
+            {/* 6. SECTION: PORTAILS & RÉSEAUX GLOBAUX */}
+            {/* ============================================================ */}
             {activeTab === 'social' && (
               <div className="space-y-6 animate-in fade-in duration-200">
                 <div>
                   <h2 className="text-base sm:text-lg font-black text-[#0D4029]">
-                    Canaux WhatsApp &amp; Présence Réseaux
+                    Présence Digitale Globale de la Ligue
                   </h2>
                   <p className="text-xs text-[#4e6b66]">
-                    Coordination des lignes d&apos;écoute, contact pastoral et portails officiels.
+                    Les lignes WhatsApp nationales sont gérées pays par pays dans l&apos;onglet « 14 Pays LLB ». Ici sont configurés les canaux institutionnels transversaux.
                   </p>
                 </div>
 
                 <div className="rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
                   <div>
                     <label className="block text-xs font-bold text-[#0D4029] mb-2">
-                      Numéro WhatsApp officiel (Ligne d&apos;écoute &amp; Pastorale)
-                    </label>
-                    <input
-                      type="text"
-                      value={whatsappContact}
-                      onChange={(e) => setWhatsappContact(e.target.value)}
-                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
-                      Compte Instagram officiel (Vitrine Jeunesse)
+                      Compte Instagram officiel (@)
                     </label>
                     <input
                       type="text"
@@ -626,7 +1196,7 @@ export default function ParametresPage() {
 
                   <div>
                     <label className="block text-xs font-bold text-[#0D4029] mb-2">
-                      Site web / Portail officiel LLB
+                      Site web / Portail officiel LLB Afrique
                     </label>
                     <input
                       type="url"
@@ -635,11 +1205,25 @@ export default function ParametresPage() {
                       className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
                     />
                   </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#0D4029] mb-2">
+                      Chaîne YouTube / Médias Jeunesse
+                    </label>
+                    <input
+                      type="text"
+                      value={youtubeChannel}
+                      onChange={(e) => setYoutubeChannel(e.target.value)}
+                      className="h-11 w-full rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 text-xs font-bold text-[#0D4029] outline-none focus:border-[#008052] focus:bg-white"
+                    />
+                  </div>
                 </div>
               </div>
             )}
 
-            {/* 6. SECTION: SAUVEGARDES & CLOUD */}
+            {/* ============================================================ */}
+            {/* 7. SECTION: SAUVEGARDES & CLOUD */}
+            {/* ============================================================ */}
             {activeTab === 'backup' && (
               <div className="space-y-6 animate-in fade-in duration-200">
                 <div>
