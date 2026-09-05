@@ -420,24 +420,24 @@ function EditorContent() {
 
       {/* MOBILE SMARTPHONE PREVIEW MODAL */}
       {showPreviewModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs">
-          <div className="relative w-full max-w-lg rounded-3xl border border-[#CCF2D2] bg-white p-6 shadow-2xl animate-in zoom-in-95 max-h-[92vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#CCF2D2] pb-3 mb-2">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-xs">
+          <div className="relative w-auto max-w-[420px] rounded-3xl border border-[#CCF2D2] bg-white p-3.5 shadow-2xl animate-in zoom-in-95 max-h-[94vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#CCF2D2]/70 pb-2.5 mb-1.5">
               <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-xl bg-[#ECF9EE] text-[#008052]">
-                  <Smartphone className="size-4.5" />
+                <span className="grid size-7 place-items-center rounded-xl bg-[#ECF9EE] text-[#008052]">
+                  <Smartphone className="size-4" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-[#0D4029]">Aperçu Mobile Réel (Smartphone)</h3>
-                  <p className="text-[10.5px] text-[#4e6b66]">Rendu exact sur l&apos;application des jeunes</p>
+                  <h3 className="text-xs font-black text-[#0D4029]">Aperçu Smartphone RDV</h3>
+                  <p className="text-[9.5px] text-[#4e6b66]">Format compact dynamique</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowPreviewModal(false)}
-                className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
+                className="grid size-7 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE] transition-colors"
               >
-                <X className="size-4" />
+                <X className="size-3.5" />
               </button>
             </div>
 
@@ -637,33 +637,7 @@ function EditorContent() {
         </div>
       </main>
 
-      {/* 1. Modal Aperçu Smartphone Réel */}
-      {showPreviewModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs overflow-y-auto">
-          <div className="relative w-full max-w-lg rounded-3xl bg-white/95 p-4 sm:p-6 shadow-2xl animate-in zoom-in-95 my-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#CCF2D2] mb-2">
-              <div className="flex items-center gap-2">
-                <Smartphone className="size-4 text-[#008052]" />
-                <span className="text-xs font-bold text-[#0D4029]">Simulateur Application Mobile RDV</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowPreviewModal(false)}
-                className="grid size-7 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-            <MeditationPreview
-              title={title}
-              teaser={teaser}
-              steps={steps}
-              publishDate={publishDate}
-              featuredImage={featuredImage}
-            />
-          </div>
-        </div>
-      )}
+
 
       {/* 2. Modal Carte Verset WhatsApp */}
       <VerseCardModal

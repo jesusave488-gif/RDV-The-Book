@@ -57,6 +57,7 @@ export function MeditationPreview({
   // Mobile App Navigation: Step 1, 2, 3, 4, or 'victory'
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3 | 4 | 'victory'>(1)
   const [soundEnabled, setSoundEnabled] = useState(true)
+  const [sizeMode, setSizeMode] = useState<'compact' | 'standard'>('compact')
 
   // Step 1 States (Fais une pause)
   const [pauseDuration, setPauseDuration] = useState<'1' | '2'>('2')
@@ -149,23 +150,23 @@ export function MeditationPreview({
   }, [bibleText])
 
   return (
-    <div className="flex flex-col items-center justify-center py-4 select-none">
-      {/* Top Controls: Quick Step Selector for Admin */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 w-full max-w-[420px]">
-        <div className="flex items-center gap-1 rounded-2xl border border-[#CCF2D2] bg-white p-1 shadow-2xs">
+    <div className="flex flex-col items-center justify-center py-1 select-none">
+      {/* Top Controls: Quick Step Selector + Size Toggle */}
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-1.5 w-full max-w-[340px]">
+        <div className="flex items-center gap-0.5 rounded-2xl border border-[#CCF2D2] bg-white p-0.5 shadow-2xs">
           {[
             { id: 1 as const, label: '1. Pause' },
             { id: 2 as const, label: '2. Bible' },
             { id: 3 as const, label: '3. Médite' },
             { id: 4 as const, label: '4. Agis' },
-            { id: 'victory' as const, label: '🏆 Victoire' },
+            { id: 'victory' as const, label: '🏆 Fin' },
           ].map((tab) => (
             <button
               key={String(tab.id)}
               type="button"
               onClick={() => setCurrentStep(tab.id)}
               className={cn(
-                'rounded-xl px-2.5 py-1 text-[11px] font-bold transition-all',
+                'rounded-xl px-2 py-0.5 text-[10px] font-bold transition-all',
                 currentStep === tab.id
                   ? 'bg-[#008052] text-[#ECF9EE] shadow-2xs'
                   : 'text-[#4e6b66] hover:text-[#0D4029]',
@@ -176,29 +177,73 @@ export function MeditationPreview({
           ))}
         </div>
 
-        <span className="rounded-full bg-[#ECF9EE] border border-[#1EC677]/40 px-2.5 py-1 text-[10px] font-black text-[#008052]">
-          Aperçu Smartphone Fidèle
-        </span>
+        {/* Size switcher */}
+        <div className="flex items-center rounded-xl border border-[#CCF2D2] bg-white p-0.5 text-[9px] font-bold shadow-2xs">
+          <button
+            type="button"
+            onClick={() => setSizeMode('compact')}
+            className={cn(
+              'rounded-lg px-2 py-0.5 transition-colors',
+              sizeMode === 'compact' ? 'bg-[#008052] text-white' : 'text-[#4e6b66] hover:text-[#0D4029]',
+            )}
+            title="Format compact pour écran d'ordinateur"
+          >
+            Compact 📱
+          </button>
+          <button
+            type="button"
+            onClick={() => setSizeMode('standard')}
+            className={cn(
+              'rounded-lg px-2 py-0.5 transition-colors',
+              sizeMode === 'standard' ? 'bg-[#008052] text-white' : 'text-[#4e6b66] hover:text-[#0D4029]',
+            )}
+            title="Format réel de smartphone"
+          >
+            Plein 🖥️
+          </button>
+        </div>
       </div>
 
       {/* Realistic Smartphone Shell (Dark Forest Green #052316) */}
-      <div className="relative w-full max-w-[400px] overflow-hidden rounded-[2.8rem] border-[10px] border-[#052316] bg-[#031E11] text-[#ECF9EE] shadow-[0_25px_70px_rgba(0,128,82,0.3)]">
+      <div
+        className={cn(
+          'relative overflow-hidden transition-all duration-300 shadow-[0_20px_50px_rgba(0,128,82,0.25)] bg-[#031E11] text-[#ECF9EE]',
+          sizeMode === 'compact'
+            ? 'w-full max-w-[310px] rounded-[2rem] border-[6px] border-[#052316]'
+            : 'w-full max-w-[360px] rounded-[2.6rem] border-[8px] border-[#052316]',
+        )}
+      >
         {/* Dynamic Island / Top Notch */}
-        <div className="relative flex h-8 items-center justify-between px-6 bg-[#031E11] text-white text-[10.5px] font-semibold border-b border-[#0D3823]/60">
+        <div
+          className={cn(
+            'relative flex items-center justify-between px-5 bg-[#031E11] text-white font-semibold border-b border-[#0D3823]/60 transition-all',
+            sizeMode === 'compact' ? 'h-6 text-[9.5px]' : 'h-7 text-[10.5px]',
+          )}
+        >
           <span>06:30</span>
-          <div className="h-3 w-16 rounded-full bg-black/80" />
-          <div className="flex items-center gap-1.5">
-            <span className="text-[9px] font-bold">5G</span>
-            <div className="h-2.5 w-4 rounded-xs border border-white/80 p-0.5">
+          <div
+            className={cn(
+              'rounded-full bg-black/80',
+              sizeMode === 'compact' ? 'h-2 w-12' : 'h-2.5 w-16',
+            )}
+          />
+          <div className="flex items-center gap-1">
+            <span className="text-[8px] font-bold">5G</span>
+            <div className="h-2 w-3 rounded-xs border border-white/80 p-0.5">
               <div className="h-full w-full rounded-2xs bg-white" />
             </div>
           </div>
         </div>
 
         {/* Scrollable Mobile App Body */}
-        <div className="flex flex-col h-[670px] overflow-y-auto scrollbar-none bg-[#031E11] text-[#ECF9EE]">
+        <div
+          className={cn(
+            'flex flex-col overflow-y-auto scrollbar-none bg-[#031E11] text-[#ECF9EE] transition-all',
+            sizeMode === 'compact' ? 'h-[470px]' : 'h-[580px]',
+          )}
+        >
           {/* STICKY TOP APP HEADER */}
-          <div className="sticky top-0 z-20 bg-[#031E11]/95 backdrop-blur-md px-4 py-2.5 border-b border-[#0D3823] flex items-center justify-between">
+          <div className="sticky top-0 z-20 bg-[#031E11]/95 backdrop-blur-md px-3.5 py-2 border-b border-[#0D3823] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -206,12 +251,12 @@ export function MeditationPreview({
                 className="text-[#ECF9EE]/70 hover:text-white"
                 title="Fermer"
               >
-                <X className="size-4" />
+                <X className="size-3.5" />
               </button>
               <div className="truncate">
-                <p className="text-xs font-black text-white truncate max-w-[170px]">
+                <p className="text-[11.5px] font-black text-white truncate max-w-[150px]">
                   {title || 'Choix radical'}{' '}
-                  <span className="text-[#a3d9b8] font-normal text-[11px]">
+                  <span className="text-[#a3d9b8] font-normal text-[10px]">
                     ({bibleReference})
                   </span>
                 </p>
