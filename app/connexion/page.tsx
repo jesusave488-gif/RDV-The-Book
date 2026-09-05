@@ -292,6 +292,23 @@ export default function LoginPage() {
               <Mail className="size-4 text-[#0D4029]" />
             </button>
           </div>
+          {/* Dedicated portal for National Ligues */}
+          <div className="mt-6 rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE]/70 p-4 text-center space-y-2.5">
+            <p className="text-xs font-black text-[#0D4029] flex items-center justify-center gap-1.5">
+              <span>🌍</span>
+              <span>Vous représentez une Ligue Nationale LLB ?</span>
+            </p>
+            <p className="text-[11px] text-[#4e6b66] leading-relaxed">
+              Consultez les requêtes de prière des jeunes de votre pays (Bénin, Côte d&apos;Ivoire, RDC, Togo…) avec votre code PIN à 4 chiffres.
+            </p>
+            <Link
+              href="/ligue"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#008052] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#0D4029] transition-all"
+            >
+              <span>Accéder au Portail Pays (Code PIN)</span>
+              <ArrowRight className="size-3.5 text-[#1EC677]" />
+            </Link>
+          </div>
         </div>
 
         {/* Bottom Helper Line */}

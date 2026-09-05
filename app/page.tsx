@@ -55,6 +55,12 @@ export default function LandingPage() {
             <a href="#pays" className="transition-colors hover:text-[#008052]">
               14 Pays d&apos;Afrique
             </a>
+            <Link
+              href="/ligue"
+              className="inline-flex items-center gap-1 rounded-full bg-[#CCF2D2]/60 px-3 py-1 text-xs font-bold text-[#008052] hover:bg-[#CCF2D2] transition-colors"
+            >
+              <span>Portail Ligues 🌍</span>
+            </Link>
           </nav>
 
           {/* Right Action: Desktop Se Connecter + Mobile Hamburger Button */}
@@ -104,6 +110,14 @@ export default function LandingPage() {
               >
                 14 Pays d&apos;Afrique
               </a>
+              <Link
+                href="/ligue"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-xl px-3 py-2.5 transition-colors bg-[#ECF9EE] text-[#008052] font-bold flex items-center justify-between"
+              >
+                <span>Portail Ligues Pays 🌍</span>
+                <span className="text-[10px] bg-[#008052] text-white px-2 py-0.5 rounded-full">14 pays</span>
+              </Link>
               <div className="pt-2 border-t border-[#CCF2D2]">
                 <Link
                   href="/connexion"
