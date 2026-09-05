@@ -729,6 +729,9 @@ export default function CommunautePage() {
                         </div>
 
                         <div className="flex items-center gap-2">
+                          <span className="rounded-full bg-[#ECF9EE] border border-[#1EC677]/40 px-2.5 py-0.5 text-[10px] font-bold text-[#008052]">
+                            🏛️ Confié à la LLB {req.country}
+                          </span>
                           <span className="text-[11px] text-[#4e6b66]">{req.dateSubmitted}</span>
                           <span
                             className={cn(
@@ -738,7 +741,7 @@ export default function CommunautePage() {
                                 : 'bg-[#FDF8CB] text-[#BA4627]',
                             )}
                           >
-                            {req.isHandled ? 'Accompagné' : 'En attente'}
+                            {req.isHandled ? 'Pris en charge' : 'En attente'}
                           </span>
                         </div>
                       </div>
@@ -754,14 +757,14 @@ export default function CommunautePage() {
                           {/* Direct WhatsApp button */}
                           <a
                             href={`https://wa.me/${req.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
-                              `Bonjour ${req.author}, je suis de l'équipe pastorale de la Ligue pour la Lecture de la Bible (${req.country}). J'ai bien reçu ton message sur RDV The App et je prie pour toi.`,
+                              `Bonjour ${req.author}, nous sommes l'équipe de la Ligue pour la Lecture de la Bible (${req.country}). Nous avons bien reçu ta demande de prière sur RDV The App et nous prions pour toi.`,
                             )}`}
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex items-center gap-1.5 rounded-xl bg-[#008052] px-3.5 py-2 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029] transition-colors"
                           >
                             <Phone className="size-3.5 text-[#1EC677]" />
-                            <span>Répondre sur WhatsApp</span>
+                            <span>Contacter via WhatsApp</span>
                           </a>
 
                           {/* Prayed by Team toggle */}
@@ -776,7 +779,7 @@ export default function CommunautePage() {
                             )}
                           >
                             <Heart className={cn('size-3.5', req.prayedByTeam ? 'fill-[#008052] text-[#008052]' : '')} />
-                            <span>{req.prayedByTeam ? 'Prière effectuée par l\'équipe 🙏' : 'Marquer comme prié'}</span>
+                            <span>{req.prayedByTeam ? 'Prière portée par la Ligue 🙏' : 'Marquer comme prié par la Ligue'}</span>
                           </button>
                         </div>
 
