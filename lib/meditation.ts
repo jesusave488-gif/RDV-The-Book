@@ -185,8 +185,8 @@ export function createEmpty4Steps(): Step[] {
     },
     {
       id: uid('step-live'),
-      title: 'Vis-le',
-      subtitle: 'Action concrète',
+      title: 'Prie & Agis',
+      subtitle: 'Prière & Défi concret',
       ...STANDARD_STEP_PALETTES[3],
       blocks: [],
     },
@@ -262,8 +262,8 @@ export function createStandard4Steps(title = 'Choix radical', day = 31): Step[] 
     },
     {
       id: uid('step-live'),
-      title: 'Vis-le',
-      subtitle: 'Action concrète',
+      title: 'Prie & Agis',
+      subtitle: 'Prière & Défi concret',
       ...STANDARD_STEP_PALETTES[3],
       blocks: [
         {
