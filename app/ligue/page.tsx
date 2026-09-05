@@ -181,29 +181,29 @@ ${countryRequests
   const prayedCount = countryRequests.filter((r) => r.prayedByTeam).length
 
   return (
-    <div className="min-h-screen bg-[#031E11] text-[#ECF9EE] selection:bg-[#1EC677] selection:text-[#052316]">
+    <div className="min-h-screen bg-[#F5F8FA] text-[#082253] selection:bg-[#ECF1FE] selection:text-[#3C76F1]">
       {/* TOP NOTCH BAR */}
-      <header className="sticky top-0 z-30 border-b border-[#0D3823] bg-[#031E11]/95 backdrop-blur-md px-4 py-3">
+      <header className="sticky top-0 z-30 border-b border-[#CED3DD]/70 bg-white/90 backdrop-blur-md px-4 py-3 shadow-soft">
         <div className="mx-auto flex max-w-xl items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-[#008052] font-black text-white shadow-xs">
+            <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#3C76F1] to-[#305EC1] font-black text-white shadow-soft">
               R
             </span>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-xs font-black tracking-tight text-white">
+                <span className="text-xs font-black tracking-tight text-[#082253]">
                   Portail Pastoral LLB
                 </span>
-                <span className="size-1.5 rounded-full bg-[#1EC677]" />
+                <span className="size-1.5 rounded-full bg-[#10CFC9]" />
               </div>
-              <p className="text-[10px] text-[#a3d9b8]">14 Ligues d&apos;Afrique francophone</p>
+              <p className="text-[10px] text-[#6B7A98]">14 Ligues d&apos;Afrique francophone</p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             <Link
               href="/communaute"
-              className="rounded-xl border border-[#0D3823] bg-[#052316] px-2.5 py-1 text-[11px] font-bold text-[#1EC677] hover:bg-[#0D3823] transition-colors"
+              className="rounded-xl border border-[#CED3DD] bg-white px-2.5 py-1 text-[11px] font-bold text-[#3C76F1] hover:bg-[#ECF1FE] hover:border-[#3C76F1]/40 shadow-soft transition-all"
             >
               Vue Centrale Admin 🖥️
             </Link>
@@ -216,7 +216,7 @@ ${countryRequests
                   setPinInput('')
                   showToast('Déconnexion effectuée.')
                 }}
-                className="grid size-8 place-items-center rounded-xl border border-[#BA4627]/40 bg-[#BA4627]/15 text-[#BA4627] hover:bg-[#BA4627]/30 transition-colors"
+                className="grid size-8 place-items-center rounded-xl border border-[#FF4040]/30 bg-[#FF8C8C]/15 text-[#FF4040] hover:bg-[#FF4040]/20 transition-colors"
                 title="Se déconnecter"
               >
                 <LogOut className="size-3.5" />
@@ -232,16 +232,16 @@ ${countryRequests
         {/* CAS 1 : ÉCRAN DE DÉVERROUILLAGE DU PAYS (CODE PIN)              */}
         {/* ================================================================ */}
         {!isAuthenticated ? (
-          <div className="rounded-3xl border border-[#0D3823] bg-[#052316] p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200">
+          <div className="rounded-3xl border border-[#CED3DD]/80 bg-white p-6 shadow-medium space-y-5 animate-in fade-in zoom-in-95 duration-200">
             {/* Header Icon */}
             <div className="text-center space-y-2">
-              <div className="mx-auto grid size-16 place-items-center rounded-2xl bg-[#008052]/20 border border-[#1EC677]/40 text-3xl shadow-[0_0_30px_rgba(30,198,119,0.2)]">
+              <div className="mx-auto grid size-16 place-items-center rounded-2xl bg-[#ECF1FE] border border-[#C5D6FB] text-3xl shadow-soft">
                 {activeCountry.flag}
               </div>
-              <h1 className="text-lg font-black text-white">
+              <h1 className="text-lg font-black text-[#082253]">
                 Espace Intercession LLB {activeCountry.shortName}
               </h1>
-              <p className="text-xs text-[#a3d9b8] max-w-sm mx-auto leading-relaxed">
+              <p className="text-xs text-[#6B7A98] max-w-sm mx-auto leading-relaxed">
                 Connectez-vous pour accéder en toute confidentialité aux requêtes de prière des
                 jeunes de votre pays.
               </p>
@@ -249,12 +249,12 @@ ${countryRequests
 
             {/* Country Selector */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold uppercase tracking-wider text-[#1EC677] flex items-center gap-1.5">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-[#3C76F1] flex items-center gap-1.5">
                 <Globe className="size-3" />
                 <span>Sélectionnez votre Ligue Nationale :</span>
               </label>
 
-              <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-1 rounded-2xl border border-[#0D3823] bg-[#031E11] scrollbar-none">
+              <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-1.5 rounded-2xl border border-[#CED3DD]/80 bg-[#F5F8FA] scrollbar-none">
                 {NATIONAL_COMMUNITIES.filter((c) => c.id !== 'global').map((country) => {
                   const isSelected = selectedCountryId === country.id
                   return (
@@ -269,8 +269,8 @@ ${countryRequests
                       className={cn(
                         'flex items-center gap-2 rounded-xl p-2 text-left text-xs font-bold transition-all',
                         isSelected
-                          ? 'bg-[#008052] text-white shadow-xs ring-1 ring-[#1EC677]'
-                          : 'text-[#ECF9EE]/70 hover:bg-[#052316] hover:text-white',
+                          ? 'bg-[#3C76F1] text-white shadow-soft'
+                          : 'text-[#394E75] hover:bg-white hover:text-[#082253]',
                       )}
                     >
                       <span className="text-base">{country.flag}</span>
@@ -283,12 +283,12 @@ ${countryRequests
 
             {/* PIN Entry */}
             <div className="space-y-2 pt-1">
-              <label className="text-[11px] font-bold uppercase tracking-wider text-[#1EC677] flex items-center justify-between">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-[#3C76F1] flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
                   <Lock className="size-3" />
                   <span>Code PIN d&apos;accès à 4 chiffres :</span>
                 </span>
-                <span className="text-[10px] text-white/50 lowercase">
+                <span className="text-[10px] text-[#6B7A98] lowercase">
                   (ex: {activeCountry.pinCode})
                 </span>
               </label>
@@ -304,13 +304,13 @@ ${countryRequests
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') handleUnlock()
                   }}
-                  className="h-12 w-full rounded-2xl border border-[#0D3823] bg-[#031E11] px-4 text-center text-xl font-black tracking-widest text-[#FFD600] outline-none focus:border-[#1EC677] transition-all placeholder:text-white/20"
+                  className="h-12 w-full rounded-2xl border border-[#CED3DD] bg-[#F5F8FA] px-4 text-center text-xl font-black tracking-widest text-[#082253] outline-none focus:border-[#3C76F1] focus:bg-white transition-all placeholder:text-[#CED3DD]"
                 />
 
                 <button
                   type="button"
                   onClick={handleUnlock}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#008052] px-6 h-12 text-xs font-black text-white shadow-md hover:bg-[#1EC677] hover:text-[#052316] transition-all active:scale-[0.98]"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#3C76F1] px-6 h-12 text-xs font-black text-white shadow-soft hover:bg-[#305EC1] transition-all active:scale-[0.98]"
                 >
                   <Unlock className="size-4" />
                   <span>Entrer</span>
@@ -318,15 +318,15 @@ ${countryRequests
               </div>
 
               {authError && (
-                <p className="text-[11px] font-bold text-[#BA4627] bg-[#BA4627]/10 p-2.5 rounded-xl border border-[#BA4627]/30">
+                <p className="text-[11px] font-bold text-[#FF4040] bg-[#FF8C8C]/15 p-2.5 rounded-xl border border-[#FF4040]/30">
                   {authError}
                 </p>
               )}
             </div>
 
             {/* Explanatory footer */}
-            <div className="rounded-2xl border border-[#0D3823] bg-[#031E11]/60 p-3 text-[11px] text-[#a3d9b8] flex items-center gap-2.5">
-              <ShieldCheck className="size-4 text-[#1EC677] shrink-0" />
+            <div className="rounded-2xl border border-[#CED3DD]/80 bg-[#F5F8FA] p-3 text-[11px] text-[#6B7A98] flex items-center gap-2.5">
+              <ShieldCheck className="size-4 text-[#10CFC9] shrink-0" />
               <span>
                 Accès confidentiel réservé aux coordinateurs jeunesse et équipes d&apos;intercession
                 de la Ligue de {activeCountry.shortName}.
@@ -339,62 +339,62 @@ ${countryRequests
           /* ================================================================ */
           <div className="space-y-4 animate-in fade-in duration-300">
             {/* National Banner */}
-            <div className="rounded-3xl border border-[#0D3823] bg-gradient-to-br from-[#052316] to-[#031E11] p-5 shadow-xl space-y-3">
+            <div className="rounded-3xl border border-[#CED3DD]/80 bg-white p-5 shadow-soft space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="text-4xl">{activeCountry.flag}</span>
                   <div>
-                    <span className="rounded-full bg-[#008052] px-2.5 py-0.5 text-[9.5px] font-black uppercase tracking-wider text-white">
+                    <span className="rounded-full bg-[#ECF1FE] text-[#3C76F1] border border-[#C5D6FB] px-2.5 py-0.5 text-[9.5px] font-black uppercase tracking-wider">
                       Espace Officiel
                     </span>
-                    <h1 className="text-base font-black text-white mt-0.5">
+                    <h1 className="text-base font-black text-[#082253] mt-0.5">
                       Ligue pour la Lecture de la Bible
                     </h1>
-                    <p className="text-xs font-bold text-[#1EC677]">{activeCountry.name}</p>
-                    <p className="text-[10px] text-white/60">{activeCountry.nationalTeamName}</p>
+                    <p className="text-xs font-bold text-[#3C76F1]">{activeCountry.name}</p>
+                    <p className="text-[10px] text-[#6B7A98]">{activeCountry.nationalTeamName}</p>
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[10px] text-white/50">WhatsApp Ligue :</span>
-                  <p className="text-xs font-bold font-mono text-[#FFD600]">
+                  <span className="text-[10px] text-[#6B7A98]">WhatsApp Ligue :</span>
+                  <p className="text-xs font-bold font-mono text-[#082253]">
                     {activeCountry.whatsappNumber}
                   </p>
                 </div>
               </div>
 
               {/* Stat Counters Bar */}
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#0D3823]">
-                <div className="rounded-2xl border border-[#0D3823] bg-[#031E11] p-2.5 text-center">
-                  <span className="text-lg font-black text-white">
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#CED3DD]/60">
+                <div className="rounded-2xl border border-[#CED3DD]/80 bg-[#F5F8FA] p-2.5 text-center">
+                  <span className="text-lg font-black text-[#082253]">
                     {activeCountry.activeYouthToday}
                   </span>
-                  <p className="text-[9.5px] text-[#a3d9b8]">Jeunes actifs</p>
+                  <p className="text-[9.5px] text-[#6B7A98]">Jeunes actifs</p>
                 </div>
 
-                <div className="rounded-2xl border border-[#0D3823] bg-[#031E11] p-2.5 text-center">
-                  <span className="text-lg font-black text-[#FFD600]">{pendingCount}</span>
-                  <p className="text-[9.5px] text-[#a3d9b8]">À prier</p>
+                <div className="rounded-2xl border border-[#CED3DD]/80 bg-[#F5F8FA] p-2.5 text-center">
+                  <span className="text-lg font-black text-[#FFBB38]">{pendingCount}</span>
+                  <p className="text-[9.5px] text-[#6B7A98]">À prier</p>
                 </div>
 
-                <div className="rounded-2xl border border-[#0D3823] bg-[#031E11] p-2.5 text-center">
-                  <span className="text-lg font-black text-[#1EC677]">{prayedCount}</span>
-                  <p className="text-[9.5px] text-[#a3d9b8]">Priés 🙏</p>
+                <div className="rounded-2xl border border-[#CED3DD]/80 bg-[#F5F8FA] p-2.5 text-center">
+                  <span className="text-lg font-black text-[#00C781]">{prayedCount}</span>
+                  <p className="text-[9.5px] text-[#6B7A98]">Priés 🙏</p>
                 </div>
               </div>
             </div>
 
             {/* Quick Action Button: Copy All for Prayer Meeting */}
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 rounded-2xl border border-[#0D3823] bg-[#052316] p-1 text-[11px] font-bold">
+              <div className="flex items-center gap-1.5 rounded-2xl border border-[#CED3DD]/80 bg-white p-1 text-[11px] font-bold shadow-soft">
                 <button
                   type="button"
                   onClick={() => setFilterMode('all')}
                   className={cn(
                     'rounded-xl px-2.5 py-1 transition-all',
                     filterMode === 'all'
-                      ? 'bg-[#008052] text-white shadow-xs'
-                      : 'text-white/60 hover:text-white',
+                      ? 'bg-[#3C76F1] text-white shadow-soft'
+                      : 'text-[#6B7A98] hover:text-[#082253]',
                   )}
                 >
                   Tous ({countryRequests.length})
@@ -405,8 +405,8 @@ ${countryRequests
                   className={cn(
                     'rounded-xl px-2.5 py-1 transition-all',
                     filterMode === 'pending'
-                      ? 'bg-[#008052] text-white shadow-xs'
-                      : 'text-white/60 hover:text-white',
+                      ? 'bg-[#3C76F1] text-white shadow-soft'
+                      : 'text-[#6B7A98] hover:text-[#082253]',
                   )}
                 >
                   À prier ({pendingCount})
@@ -417,8 +417,8 @@ ${countryRequests
                   className={cn(
                     'rounded-xl px-2.5 py-1 transition-all',
                     filterMode === 'prayed'
-                      ? 'bg-[#008052] text-white shadow-xs'
-                      : 'text-white/60 hover:text-white',
+                      ? 'bg-[#3C76F1] text-white shadow-soft'
+                      : 'text-[#6B7A98] hover:text-[#082253]',
                   )}
                 >
                   Priés ({prayedCount})
@@ -429,7 +429,7 @@ ${countryRequests
                 <button
                   type="button"
                   onClick={() => setShowPrintModal(true)}
-                  className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-3 py-1.5 text-[10.5px] font-black text-white shadow-xs hover:bg-[#1EC677] hover:text-[#052316] transition-all active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 rounded-2xl bg-[#3C76F1] px-3 py-1.5 text-[10.5px] font-black text-white shadow-soft hover:bg-[#305EC1] transition-all active:scale-[0.98]"
                   title="Imprimer ou télécharger la fiche d'intercession en PDF"
                 >
                   <Printer className="size-3" />
@@ -439,10 +439,10 @@ ${countryRequests
                 <button
                   type="button"
                   onClick={copyAllPrayersForToday}
-                  className="inline-flex items-center gap-1.5 rounded-2xl border border-[#1EC677]/40 bg-[#052316] px-2.5 py-1.5 text-[10.5px] font-bold text-[#1EC677] hover:bg-[#0D3823] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-2xl border border-[#CED3DD] bg-white px-2.5 py-1.5 text-[10.5px] font-bold text-[#3C76F1] hover:bg-[#ECF1FE] shadow-soft transition-colors"
                   title="Copier tout le pack pour le groupe de prière"
                 >
-                  <Copy className="size-3 text-[#1EC677]" />
+                  <Copy className="size-3 text-[#3C76F1]" />
                   <span className="hidden sm:inline">Copier</span>
                 </button>
               </div>
@@ -450,14 +450,14 @@ ${countryRequests
 
             {/* Prayer Requests Cards List */}
             {displayRequests.length === 0 ? (
-              <div className="rounded-3xl border border-[#0D3823] bg-[#052316] p-10 text-center space-y-2">
-                <CheckCircle2 className="size-8 text-[#1EC677] mx-auto" />
-                <p className="text-sm font-black text-white">
+              <div className="rounded-3xl border border-[#CED3DD]/80 bg-white p-10 text-center space-y-2 shadow-soft">
+                <CheckCircle2 className="size-8 text-[#00C781] mx-auto" />
+                <p className="text-sm font-black text-[#082253]">
                   {filterMode === 'pending'
                     ? 'Gloire à Dieu ! Toutes les prières ont été portées.'
                     : 'Aucune requête trouvée dans cette catégorie.'}
                 </p>
-                <p className="text-xs text-[#a3d9b8]">
+                <p className="text-xs text-[#6B7A98]">
                   Toute l&apos;équipe de la Ligue peut continuer à intercéder pour la jeunesse.
                 </p>
               </div>
@@ -467,26 +467,26 @@ ${countryRequests
                   <div
                     key={req.id}
                     className={cn(
-                      'rounded-3xl border p-4 sm:p-5 bg-[#052316] shadow-md space-y-3.5 transition-all',
+                      'rounded-3xl border p-4 sm:p-5 bg-white shadow-soft space-y-3.5 transition-all hover-lift',
                       req.prayedByTeam
-                        ? 'border-[#0D3823] opacity-85'
-                        : 'border-[#1EC677]/50 shadow-[0_0_20px_rgba(30,198,119,0.1)]',
+                        ? 'border-[#CED3DD]/70 opacity-90'
+                        : 'border-[#C5D6FB] ring-1 ring-[#3C76F1]/20',
                     )}
                   >
                     {/* Top Row: Author info */}
-                    <div className="flex items-center justify-between gap-2 border-b border-[#0D3823] pb-2.5">
+                    <div className="flex items-center justify-between gap-2 border-b border-[#CED3DD]/60 pb-2.5">
                       <div className="flex items-center gap-2">
-                        <span className="grid size-8 place-items-center rounded-full bg-[#008052] text-xs font-black text-white">
+                        <span className="grid size-8 place-items-center rounded-full bg-[#ECF1FE] text-xs font-black text-[#3C76F1]">
                           {req.author.charAt(0)}
                         </span>
                         <div>
-                          <p className="text-xs font-black text-white">
+                          <p className="text-xs font-black text-[#082253]">
                             {req.author}{' '}
-                            <span className="text-[11px] text-[#a3d9b8] font-normal">
+                            <span className="text-[11px] text-[#6B7A98] font-normal">
                               ({req.age} ans · {req.city})
                             </span>
                           </p>
-                          <span className="text-[10px] text-white/50">{req.dateSubmitted}</span>
+                          <span className="text-[10px] text-[#6B7A98]">{req.dateSubmitted}</span>
                         </div>
                       </div>
 
@@ -494,8 +494,8 @@ ${countryRequests
                         className={cn(
                           'rounded-full px-2 py-0.5 text-[9.5px] font-black border',
                           req.prayedByTeam
-                            ? 'bg-[#1EC677]/15 text-[#1EC677] border-[#1EC677]/40'
-                            : 'bg-[#FFD600]/15 text-[#FFD600] border-[#FFD600]/40',
+                            ? 'bg-[#E7FAFA] text-[#00C781] border-[#66DDB3]/50'
+                            : 'bg-[#FFBB38]/15 text-[#E6A832] border-[#FFBB38]/40',
                         )}
                       >
                         {req.prayedByTeam ? '✓ Prière portée' : '⏳ En attente'}
@@ -503,7 +503,7 @@ ${countryRequests
                     </div>
 
                     {/* Prayer Subject Body */}
-                    <p className="text-xs leading-relaxed text-white/95 italic bg-[#031E11] p-3 rounded-2xl border border-[#0D3823]">
+                    <p className="text-xs leading-relaxed text-[#082253] italic bg-[#F5F8FA] p-3 rounded-2xl border border-[#CED3DD]/70">
                       « {req.subject} »
                     </p>
 
@@ -516,8 +516,8 @@ ${countryRequests
                         className={cn(
                           'inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-black transition-colors',
                           req.prayedByTeam
-                            ? 'bg-[#008052] text-white'
-                            : 'border border-[#1EC677]/60 bg-[#008052]/20 text-[#1EC677] hover:bg-[#008052] hover:text-white',
+                            ? 'bg-[#00C781] text-white'
+                            : 'border border-[#3C76F1]/50 bg-[#ECF1FE] text-[#3C76F1] hover:bg-[#3C76F1] hover:text-white',
                         )}
                       >
                         <Heart
@@ -533,17 +533,17 @@ ${countryRequests
                         <button
                           type="button"
                           onClick={() => copyPrayerForGroup(req)}
-                          className="inline-flex items-center gap-1 rounded-xl border border-[#0D3823] bg-[#031E11] px-2.5 py-1.5 text-[10px] font-bold text-white/70 hover:text-white hover:border-[#1EC677]/40 transition-colors"
+                          className="inline-flex items-center gap-1 rounded-xl border border-[#CED3DD] bg-white px-2.5 py-1.5 text-[10px] font-bold text-[#394E75] hover:text-[#082253] hover:border-[#3C76F1]/40 transition-colors shadow-soft"
                           title="Copier le texte"
                         >
                           {copiedId === req.id ? (
                             <>
-                              <Check className="size-3 text-[#1EC677]" />
-                              <span className="text-[#1EC677]">Copié !</span>
+                              <Check className="size-3 text-[#00C781]" />
+                              <span className="text-[#00C781]">Copié !</span>
                             </>
                           ) : (
                             <>
-                              <Copy className="size-3" />
+                              <Copy className="size-3 text-[#394E75]" />
                               <span>Copier</span>
                             </>
                           )}
@@ -556,9 +556,9 @@ ${countryRequests
                           )}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 rounded-xl bg-[#1EC677] px-3 py-1.5 text-[10px] font-black text-[#052316] hover:bg-[#19b068] transition-colors"
+                          className="inline-flex items-center gap-1 rounded-xl bg-[#00C781] px-3 py-1.5 text-[10px] font-black text-white hover:bg-[#00B374] transition-colors shadow-soft"
                         >
-                          <MessageCircle className="size-3 fill-[#052316]" />
+                          <MessageCircle className="size-3 fill-white" />
                           <span>WhatsApp</span>
                         </a>
                       </div>
@@ -576,7 +576,7 @@ ${countryRequests
                   setIsAuthenticated(false)
                   setPinInput('')
                 }}
-                className="text-xs text-white/50 hover:text-white font-bold underline transition-colors"
+                className="text-xs text-[#6B7A98] hover:text-[#3C76F1] font-bold underline transition-colors"
               >
                 Changer de pays / Se déconnecter
               </button>
@@ -589,19 +589,19 @@ ${countryRequests
       {/* MODAL IMPRESSION / TÉLÉCHARGEMENT PDF (COMPACTE ET ÉLÉGANTE)    */}
       {/* ================================================================ */}
       {showPrintModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="relative w-full max-w-xl max-h-[85vh] flex flex-col rounded-3xl border border-[#0D3823] bg-[#052316] text-[#ECF9EE] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="relative w-full max-w-xl max-h-[85vh] flex flex-col rounded-3xl border border-[#CED3DD] bg-white text-[#082253] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
             {/* Modal Top Header */}
-            <div className="flex items-center justify-between border-b border-[#0D3823] px-5 py-3.5 bg-[#031E11]">
+            <div className="flex items-center justify-between border-b border-[#CED3DD]/80 px-5 py-3.5 bg-[#F5F8FA]">
               <div className="flex items-center gap-2.5">
-                <span className="grid size-8 place-items-center rounded-xl bg-[#008052] text-white shadow-xs">
+                <span className="grid size-8 place-items-center rounded-xl bg-[#3C76F1] text-white shadow-soft">
                   <Printer className="size-4" />
                 </span>
                 <div>
-                  <p className="text-xs font-black text-white">
+                  <p className="text-xs font-black text-[#082253]">
                     Fiche d&apos;Intercession • {activeCountry.name} {activeCountry.flag}
                   </p>
-                  <p className="text-[10px] text-[#a3d9b8]">
+                  <p className="text-[10px] text-[#6B7A98]">
                     Format A4 prêt à imprimer ou à enregistrer en PDF
                   </p>
                 </div>
@@ -610,7 +610,7 @@ ${countryRequests
               <button
                 type="button"
                 onClick={() => setShowPrintModal(false)}
-                className="grid size-7 place-items-center rounded-xl text-white/60 hover:bg-[#0D3823] hover:text-white transition-colors"
+                className="grid size-7 place-items-center rounded-xl text-[#6B7A98] hover:bg-[#CED3DD]/40 hover:text-[#082253] transition-colors"
                 title="Fermer"
               >
                 <X className="size-4" />
@@ -618,64 +618,64 @@ ${countryRequests
             </div>
 
             {/* Scrollable Document Preview (White sheet A4 styling) */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#031E11]/90 scrollbar-none">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#EDF1F8] scrollbar-none">
               <div
                 id="printable-prayer-bulletin"
-                className="mx-auto max-w-[500px] bg-white text-[#0D4029] p-6 sm:p-7 rounded-2xl shadow-lg border border-gray-200 space-y-4 font-sans text-xs"
+                className="mx-auto max-w-[500px] bg-white text-[#082253] p-6 sm:p-7 rounded-2xl shadow-medium border border-[#CED3DD]/80 space-y-4 font-sans text-xs"
               >
                 {/* Printable Header */}
-                <div className="flex items-start justify-between border-b-2 border-[#008052] pb-3">
+                <div className="flex items-start justify-between border-b-2 border-[#3C76F1] pb-3">
                   <div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-[#008052]">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-[#3C76F1]">
                       Ligue pour la Lecture de la Bible
                     </span>
-                    <h2 className="text-base font-black text-[#0D4029] leading-tight">
+                    <h2 className="text-base font-black text-[#082253] leading-tight">
                       {activeCountry.name} {activeCountry.flag}
                     </h2>
-                    <p className="text-[10px] text-[#4e6b66]">{activeCountry.nationalTeamName}</p>
+                    <p className="text-[10px] text-[#6B7A98]">{activeCountry.nationalTeamName}</p>
                   </div>
 
                   <div className="text-right">
-                    <span className="inline-block rounded-md bg-[#ECF9EE] px-2 py-0.5 text-[9px] font-black uppercase text-[#008052] border border-[#CCF2D2]">
+                    <span className="inline-block rounded-md bg-[#ECF1FE] px-2 py-0.5 text-[9px] font-black uppercase text-[#3C76F1] border border-[#C5D6FB]">
                       FICHE D&apos;INTERCESSION
                     </span>
-                    <p className="text-[10px] font-bold text-[#0D4029] mt-1">
+                    <p className="text-[10px] font-bold text-[#082253] mt-1">
                       {new Date().toLocaleDateString('fr-FR', {
                         day: 'numeric',
                         month: 'long',
                         year: 'numeric',
                       })}
                     </p>
-                    <p className="text-[9px] text-[#4e6b66]">Édition pastorale</p>
+                    <p className="text-[9px] text-[#6B7A98]">Édition pastorale</p>
                   </div>
                 </div>
 
                 {/* Biblical Banner */}
-                <div className="rounded-xl bg-[#ECF9EE] border border-[#CCF2D2] p-3 text-center">
-                  <p className="text-[11px] italic font-serif text-[#0D4029] leading-relaxed">
+                <div className="rounded-xl bg-[#ECF1FE] border border-[#C5D6FB] p-3 text-center">
+                  <p className="text-[11px] italic font-serif text-[#082253] leading-relaxed">
                     « Priez les uns pour les autres afin que vous soyez guéris. La prière fervente du
                     juste a une grande efficace. »
                   </p>
-                  <p className="text-[9.5px] font-black text-[#008052] tracking-wider mt-0.5">
+                  <p className="text-[9.5px] font-black text-[#3C76F1] tracking-wider mt-0.5">
                     — JACQUES 5.16
                   </p>
                 </div>
 
                 {/* Meta summary strip */}
-                <div className="flex items-center justify-between text-[10px] text-[#4e6b66] border-b border-gray-200 pb-2">
+                <div className="flex items-center justify-between text-[10px] text-[#6B7A98] border-b border-[#CED3DD]/60 pb-2">
                   <span>
                     Total des requêtes :{' '}
-                    <strong className="text-[#0D4029]">{countryRequests.length}</strong>
+                    <strong className="text-[#082253]">{countryRequests.length}</strong>
                   </span>
                   <span>
                     Jeunes connectés aujourd&apos;hui :{' '}
-                    <strong className="text-[#0D4029]">{activeCountry.activeYouthToday}</strong>
+                    <strong className="text-[#082253]">{activeCountry.activeYouthToday}</strong>
                   </span>
                 </div>
 
                 {/* List of Prayer Requests */}
                 {countryRequests.length === 0 ? (
-                  <p className="py-6 text-center text-xs text-[#4e6b66] italic">
+                  <p className="py-6 text-center text-xs text-[#6B7A98] italic">
                     Aucune requête de prière enregistrée pour aujourd&apos;hui.
                   </p>
                 ) : (
@@ -683,36 +683,36 @@ ${countryRequests
                     {countryRequests.map((req, idx) => (
                       <div
                         key={req.id}
-                        className="rounded-xl border border-gray-200 p-3.5 bg-gray-50/70 space-y-2 break-inside-avoid"
+                        className="rounded-xl border border-[#CED3DD]/70 p-3.5 bg-[#F5F8FA] space-y-2 break-inside-avoid"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className="grid size-5 place-items-center rounded-md bg-[#008052] text-[10px] font-black text-white">
+                            <span className="grid size-5 place-items-center rounded-md bg-[#3C76F1] text-[10px] font-black text-white">
                               {idx + 1}
                             </span>
-                            <span className="font-bold text-[#0D4029] text-xs">
+                            <span className="font-bold text-[#082253] text-xs">
                               {req.author}
                             </span>
-                            <span className="text-[10px] text-[#4e6b66]">
+                            <span className="text-[10px] text-[#6B7A98]">
                               ({req.age} ans · {req.city})
                             </span>
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <span className="text-[10px] font-mono text-[#008052]">
+                            <span className="text-[10px] font-mono text-[#3C76F1]">
                               {req.phone}
                             </span>
-                            <span className="text-[10px] border border-gray-300 rounded px-1.5 py-0.2 text-gray-600">
+                            <span className="text-[10px] border border-[#CED3DD] rounded px-1.5 py-0.2 text-[#394E75]">
                               [ {req.prayedByTeam ? '✓' : ' '} ] Prié
                             </span>
                           </div>
                         </div>
 
-                        <p className="text-[11px] leading-relaxed italic text-gray-800 bg-white p-2.5 rounded-lg border border-gray-200">
+                        <p className="text-[11px] leading-relaxed italic text-[#082253] bg-white p-2.5 rounded-lg border border-[#CED3DD]/70">
                           « {req.subject} »
                         </p>
 
-                        <div className="pt-1 text-[9.5px] text-gray-400 border-t border-dashed border-gray-200 flex items-center justify-between">
+                        <div className="pt-1 text-[9.5px] text-[#6B7A98] border-t border-dashed border-[#CED3DD] flex items-center justify-between">
                           <span>Notes &amp; suivi pastoral : _____________________________________</span>
                           <span>{req.dateSubmitted}</span>
                         </div>
@@ -722,12 +722,12 @@ ${countryRequests
                 )}
 
                 {/* Official Bulletin Footer */}
-                <div className="border-t-2 border-gray-200 pt-3 text-center space-y-1 text-[9.5px] text-[#4e6b66]">
-                  <p className="font-bold text-[#0D4029]">
+                <div className="border-t-2 border-[#CED3DD] pt-3 text-center space-y-1 text-[9.5px] text-[#6B7A98]">
+                  <p className="font-bold text-[#082253]">
                     Ligue pour la Lecture de la Bible ({activeCountry.shortName}) • WhatsApp officiel :{' '}
-                    <span className="font-mono text-[#008052]">{activeCountry.whatsappNumber}</span>
+                    <span className="font-mono text-[#3C76F1]">{activeCountry.whatsappNumber}</span>
                   </p>
-                  <p className="text-[9px] text-gray-400">
+                  <p className="text-[9px] text-[#6B7A98]">
                     Document confidentiel réservé aux pasteurs, cellules de prière et équipes d&apos;intercession.
                   </p>
                 </div>
@@ -735,8 +735,8 @@ ${countryRequests
             </div>
 
             {/* Modal Bottom Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0D3823] px-5 py-3.5 bg-[#031E11]">
-              <span className="text-[11px] text-[#a3d9b8]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#CED3DD]/80 px-5 py-3.5 bg-[#F5F8FA]">
+              <span className="text-[11px] text-[#6B7A98]">
                 {countryRequests.length} requête(s) prête(s) pour votre réunion
               </span>
 
@@ -744,7 +744,7 @@ ${countryRequests
                 <button
                   type="button"
                   onClick={() => setShowPrintModal(false)}
-                  className="rounded-xl border border-[#0D3823] px-3.5 py-2 text-xs font-bold text-white/70 hover:bg-[#052316] hover:text-white transition-colors"
+                  className="rounded-xl border border-[#CED3DD] px-3.5 py-2 text-xs font-bold text-[#394E75] hover:bg-white hover:text-[#082253] transition-colors"
                 >
                   Fermer
                 </button>
@@ -752,7 +752,7 @@ ${countryRequests
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#008052] px-4 py-2 text-xs font-black text-white shadow-md hover:bg-[#1EC677] hover:text-[#052316] transition-all active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#3C76F1] px-4 py-2 text-xs font-black text-white shadow-soft hover:bg-[#305EC1] transition-all active:scale-[0.98]"
                 >
                   <Printer className="size-3.5" />
                   <span>Imprimer / Enregistrer en PDF</span>
@@ -790,7 +790,7 @@ ${countryRequests
             margin: 0 !important;
             padding: 16px !important;
             background: white !important;
-            color: #0d4029 !important;
+            color: #082253 !important;
             box-shadow: none !important;
             border: none !important;
           }
@@ -801,7 +801,7 @@ ${countryRequests
 
       {/* Floating Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-5 left-4 right-4 z-50 mx-auto max-w-sm rounded-2xl bg-[#1EC677] px-4 py-2.5 text-center text-xs font-black text-[#052316] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
+        <div className="fixed bottom-5 left-4 right-4 z-50 mx-auto max-w-sm rounded-2xl bg-[#082253] text-white px-4 py-2.5 text-center text-xs font-black shadow-medium animate-in fade-in slide-in-from-bottom-3 border border-[#3C76F1]/30">
           {toastMessage}
         </div>
       )}
@@ -813,8 +813,8 @@ export default function LiguePortalPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#031E11] text-white flex items-center justify-center p-4">
-          <p className="text-xs font-bold text-[#1EC677]">Chargement du Portail des Ligues…</p>
+        <div className="min-h-screen bg-[#F5F8FA] text-[#082253] flex items-center justify-center p-4">
+          <p className="text-xs font-bold text-[#3C76F1]">Chargement du Portail des Ligues…</p>
         </div>
       }
     >
@@ -822,3 +822,4 @@ export default function LiguePortalPage() {
     </Suspense>
   )
 }
+

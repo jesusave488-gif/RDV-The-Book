@@ -35,19 +35,19 @@ export function DashboardSidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="flex w-full shrink-0 flex-col border-b border-[#CCF2D2] bg-white lg:sticky lg:top-0 lg:h-dvh lg:w-72 lg:border-b-0 lg:border-r selection:bg-[#1EC677] selection:text-[#052316]">
+    <aside className="flex w-full shrink-0 flex-col border-b border-[#CED3DD]/70 bg-white lg:sticky lg:top-0 lg:h-dvh lg:w-72 lg:border-b-0 lg:border-r selection:bg-[#ECF1FE] selection:text-[#3C76F1]">
       {/* Brand Header */}
-      <div className="flex items-center justify-between border-b border-[#CCF2D2]/70 p-4 sm:p-5">
+      <div className="flex items-center justify-between border-b border-[#CED3DD]/60 p-4 sm:p-5">
         <Link href="/" className="flex items-center gap-3 group">
-          <span className="grid size-10 place-items-center rounded-2xl bg-[#008052] text-sm font-black text-[#ECF9EE] shadow-xs transition-transform duration-200 group-hover:scale-105">
+          <span className="grid size-10 place-items-center rounded-2xl bg-[#3C76F1] text-sm font-black text-white shadow-soft transition-transform duration-200 group-hover:scale-105">
             R
           </span>
           <div className="leading-tight">
             <div className="flex items-center gap-1.5">
-              <p className="text-sm font-black tracking-tight text-[#0D4029]">RDV The App</p>
-              <span className="size-1.5 rounded-full bg-[#1EC677]" />
+              <p className="text-sm font-black tracking-tight text-[#082253]">RDV The App</p>
+              <span className="size-1.5 rounded-full bg-[#10CFC9] animate-pulse" />
             </div>
-            <p className="text-[11px] text-[#4e6b66] font-medium">Plateforme Éditeur LLB</p>
+            <p className="text-[11px] text-[#6B7A98] font-medium">Plateforme Éditeur LLB</p>
           </div>
         </Link>
       </div>
@@ -56,16 +56,16 @@ export function DashboardSidebar() {
       <div className="p-3.5">
         <Link
           href="/editeur?new=true"
-          className="group flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#008052] text-xs font-bold text-[#ECF9EE] shadow-xs transition-all duration-200 hover:bg-[#0D4029] hover:shadow-md active:scale-[0.99]"
+          className="group flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#3C76F1] to-[#305EC1] text-xs font-bold text-white shadow-soft transition-all duration-200 hover:from-[#305EC1] hover:to-[#244791] hover:shadow-medium active:scale-[0.99] hover-lift"
         >
-          <Plus className="size-4 text-[#1EC677] transition-transform group-hover:rotate-90" />
+          <Plus className="size-4 text-white/90 transition-transform group-hover:rotate-90" />
           <span>Nouvelle méditation</span>
         </Link>
       </div>
 
       {/* Main Navigation */}
       <nav className="flex-1 px-3 py-2" aria-label="Navigation principale">
-        <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-[#4e6b66]/70">
+        <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-[#6B7A98]">
           Navigation
         </div>
         <ul className="flex flex-col gap-1.5">
@@ -81,14 +81,14 @@ export function DashboardSidebar() {
                   aria-current={isActive ? 'page' : undefined}
                   className={
                     isActive
-                      ? 'flex items-center justify-between rounded-2xl bg-[#ECF9EE] px-3.5 py-2.5 text-xs sm:text-sm font-extrabold text-[#008052] border border-[#CCF2D2] shadow-2xs'
-                      : 'flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#0D4029]/80 transition-colors hover:bg-[#ECF9EE]/60 hover:text-[#008052]'
+                      ? 'flex items-center justify-between rounded-2xl bg-[#ECF1FE] px-3.5 py-2.5 text-xs sm:text-sm font-extrabold text-[#3C76F1] border border-[#C5D6FB] shadow-soft'
+                      : 'flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#394E75] transition-colors hover:bg-[#F5F8FA] hover:text-[#3C76F1]'
                   }
                 >
                   <div className="flex items-center gap-3">
                     <Icon
                       className={`size-4.5 shrink-0 ${
-                        isActive ? 'text-[#008052]' : 'text-[#4e6b66]'
+                        isActive ? 'text-[#3C76F1]' : 'text-[#6B7A98]'
                       }`}
                       aria-hidden
                     />
@@ -98,8 +98,8 @@ export function DashboardSidebar() {
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
                         isActive
-                          ? 'bg-[#008052] text-[#ECF9EE]'
-                          : 'bg-[#ECF9EE] text-[#008052] border border-[#CCF2D2]'
+                          ? 'bg-[#3C76F1] text-white shadow-2xs'
+                          : 'bg-[#ECF1FE] text-[#3C76F1] border border-[#C5D6FB]'
                       }`}
                     >
                       {badge}
@@ -113,16 +113,16 @@ export function DashboardSidebar() {
       </nav>
 
       {/* User profile & Logout */}
-      <div className="mt-auto border-t border-[#CCF2D2] p-3.5 bg-[#ECF9EE]/40">
-        <div className="flex items-center gap-3 rounded-2xl bg-white p-2.5 border border-[#CCF2D2]/80 shadow-2xs">
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#ECF9EE] text-xs font-black text-[#008052] border border-[#1EC677]/40">
+      <div className="mt-auto border-t border-[#CED3DD]/60 p-3.5 bg-[#F5F8FA]">
+        <div className="flex items-center gap-3 rounded-2xl bg-white p-2.5 border border-[#CED3DD]/70 shadow-soft">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#ECF1FE] text-xs font-black text-[#3C76F1] border border-[#C5D6FB]">
             EK
           </span>
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="truncate text-xs font-bold text-[#0D4029]">
+            <p className="truncate text-xs font-bold text-[#082253]">
               Emmanuel Kiki
             </p>
-            <p className="truncate text-[10.5px] text-[#4e6b66] font-medium">
+            <p className="truncate text-[10.5px] text-[#6B7A98] font-medium">
               Rédacteur en chef LLB
             </p>
           </div>
@@ -130,7 +130,7 @@ export function DashboardSidebar() {
             href="/"
             title="Se déconnecter (Retour à l'accueil)"
             aria-label="Se déconnecter"
-            className="grid size-8 shrink-0 place-items-center rounded-xl text-[#4e6b66] transition-colors hover:bg-rose-50 hover:text-rose-600"
+            className="grid size-8 shrink-0 place-items-center rounded-xl text-[#6B7A98] transition-colors hover:bg-[#FF8C8C]/20 hover:text-[#FF4040]"
           >
             <LogOut className="size-4" aria-hidden />
           </Link>

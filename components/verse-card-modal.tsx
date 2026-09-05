@@ -25,7 +25,7 @@ interface VerseCardModalProps {
   onToast: (msg: string) => void
 }
 
-type CardTheme = 'pine' | 'lime' | 'sunrise' | 'night'
+type CardTheme = 'white-cobalt' | 'cobalt' | 'navy' | 'teal'
 type CardRatio = '9:16' | '1:1'
 
 export function VerseCardModal({
@@ -37,7 +37,7 @@ export function VerseCardModal({
   publishDate,
   onToast,
 }: VerseCardModalProps) {
-  const [theme, setTheme] = useState<CardTheme>('pine')
+  const [theme, setTheme] = useState<CardTheme>('white-cobalt')
   const [ratio, setRatio] = useState<CardRatio>('9:16')
   const [copied, setCopied] = useState(false)
 
@@ -66,18 +66,18 @@ export function VerseCardModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-xl rounded-3xl border border-[#CCF2D2] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95 max-h-[92vh] overflow-y-auto">
+      <div className="w-full max-w-xl rounded-3xl border border-[#CED3DD] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95 max-h-[92vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#CCF2D2] pb-3 mb-5">
+        <div className="flex items-center justify-between border-b border-[#CED3DD]/80 pb-3 mb-5">
           <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-[#ECF9EE] text-[#008052]">
-              <Share2 className="size-4.5 text-[#008052]" />
+            <span className="grid size-9 place-items-center rounded-xl bg-[#ECF1FE] text-[#3C76F1]">
+              <Share2 className="size-4.5 text-[#3C76F1]" />
             </span>
             <div>
-              <h3 className="text-base font-bold text-[#0D4029]">
+              <h3 className="text-base font-bold text-[#082253]">
                 Générateur de Carte Verset WhatsApp
               </h3>
-              <p className="text-[11px] text-[#4e6b66]">
+              <p className="text-[11px] text-[#6B7A98]">
                 Visuel officiel prêt à diffuser pour les statuts WhatsApp et stories des jeunes
               </p>
             </div>
@@ -85,37 +85,37 @@ export function VerseCardModal({
           <button
             type="button"
             onClick={onClose}
-            className="grid size-8 place-items-center rounded-xl text-[#4e6b66] hover:bg-[#ECF9EE]"
+            className="grid size-8 place-items-center rounded-xl text-[#6B7A98] hover:bg-[#F5F8FA]"
           >
             <X className="size-4" />
           </button>
         </div>
 
         {/* Controls: Ratio + Theme Selectors */}
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-[#ECF9EE]/60 border border-[#CCF2D2]">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-[#F5F8FA] border border-[#CED3DD]/80">
           {/* Ratio Selector */}
-          <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#CCF2D2]">
+          <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#CED3DD]">
             <button
               type="button"
               onClick={() => setRatio('9:16')}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-all',
+                'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all',
                 ratio === '9:16'
-                  ? 'bg-[#008052] text-[#ECF9EE] shadow-2xs'
-                  : 'text-[#4e6b66] hover:text-[#0D4029]',
+                  ? 'bg-[#3C76F1] text-white shadow-soft'
+                  : 'text-[#394E75] hover:bg-[#F5F8FA]',
               )}
             >
               <Smartphone className="size-3" />
-              <span>9:16 (Statut / Story)</span>
+              <span>9:16 (Statut)</span>
             </button>
             <button
               type="button"
               onClick={() => setRatio('1:1')}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-all',
+                'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all',
                 ratio === '1:1'
-                  ? 'bg-[#008052] text-[#ECF9EE] shadow-2xs'
-                  : 'text-[#4e6b66] hover:text-[#0D4029]',
+                  ? 'bg-[#3C76F1] text-white shadow-soft'
+                  : 'text-[#394E75] hover:bg-[#F5F8FA]',
               )}
             >
               <Layout className="size-3" />
@@ -125,13 +125,13 @@ export function VerseCardModal({
 
           {/* Theme Selector */}
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#0D4029]">Thème :</span>
+            <span className="text-xs font-bold text-[#082253]">Thème :</span>
             <div className="flex items-center gap-2">
               {[
-                { id: 'pine', label: 'Vert Émeraude RDV', bg: 'bg-[#008052]' },
-                { id: 'sunrise', label: 'Aube Dorée Savannah', bg: 'bg-gradient-to-r from-amber-500 to-rose-500' },
-                { id: 'night', label: 'Nuit Calme', bg: 'bg-[#082a1d]' },
-                { id: 'lime', label: 'Radiant Lime', bg: 'bg-[#CCF2D2]' },
+                { id: 'white-cobalt', label: 'Blanc Épuré & Cobalt', bg: 'bg-white border-[#3C76F1]' },
+                { id: 'cobalt', label: 'Bleu Royal Cobalt', bg: 'bg-[#3C76F1]' },
+                { id: 'navy', label: 'Bleu Nuit Profond', bg: 'bg-[#082253]' },
+                { id: 'teal', label: 'Cyan / Teal Vif', bg: 'bg-[#10CFC9]' },
               ].map((t) => (
                 <button
                   key={t.id}
@@ -141,8 +141,8 @@ export function VerseCardModal({
                     'size-6 rounded-full border-2 transition-all',
                     t.bg,
                     theme === t.id
-                      ? 'border-[#008052] scale-110 shadow-xs ring-2 ring-[#008052]/30'
-                      : 'border-white',
+                      ? 'border-[#3C76F1] scale-110 shadow-soft ring-2 ring-[#3C76F1]/30'
+                      : 'border-slate-300',
                   )}
                   title={t.label}
                 />
@@ -152,23 +152,22 @@ export function VerseCardModal({
         </div>
 
         {/* Live Card Preview Container */}
-        <div className="flex items-center justify-center p-2 sm:p-4 rounded-3xl bg-[#ECF9EE]/40 border border-[#CCF2D2]">
+        <div className="flex items-center justify-center p-2 sm:p-4 rounded-3xl bg-[#F5F8FA] border border-[#CED3DD]/80">
           <div
             className={cn(
-              'relative w-full rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-xl overflow-hidden transition-all duration-300 select-none border',
+              'relative w-full rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-soft overflow-hidden transition-all duration-300 select-none border',
               ratio === '9:16'
                 ? 'aspect-[9/16] max-w-[290px] min-h-[460px]'
                 : 'aspect-square max-w-[420px]',
-              theme === 'pine' && 'bg-[#008052] border-[#0D4029] text-white',
-              theme === 'lime' && 'bg-[#ECF9EE] border-[#CCF2D2] text-[#0D4029]',
-              theme === 'sunrise' &&
-                'bg-gradient-to-br from-amber-600 via-rose-600 to-purple-900 border-rose-800 text-white',
-              theme === 'night' && 'bg-[#082a1d] border-[#1EC677]/30 text-[#ECF9EE]',
+              theme === 'white-cobalt' && 'bg-white border-[#C5D6FB] text-[#082253]',
+              theme === 'cobalt' && 'bg-[#3C76F1] border-[#305EC1] text-white',
+              theme === 'navy' && 'bg-[#082253] border-[#071F4B] text-[#ECF1FE]',
+              theme === 'teal' && 'bg-[#10CFC9] border-[#0DA6A1] text-[#082253]',
             )}
           >
             {/* Ambient blur lighting */}
-            <div className="absolute -top-12 -right-12 size-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-            <div className="absolute -bottom-12 -left-12 size-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+            <div className="absolute -top-12 -right-12 size-48 rounded-full bg-white/20 blur-2xl pointer-events-none" />
+            <div className="absolute -bottom-12 -left-12 size-48 rounded-full bg-white/20 blur-2xl pointer-events-none" />
 
             {/* Top Brand & Date Bar */}
             <div className="flex items-center justify-between relative z-10">
@@ -176,9 +175,9 @@ export function VerseCardModal({
                 <span
                   className={cn(
                     'grid size-7 place-items-center rounded-lg text-xs font-black shadow-2xs',
-                    theme === 'lime'
-                      ? 'bg-[#008052] text-[#ECF9EE]'
-                      : 'bg-white text-[#008052]',
+                    theme === 'white-cobalt'
+                      ? 'bg-[#3C76F1] text-white'
+                      : 'bg-white text-[#3C76F1]',
                   )}
                 >
                   R
@@ -192,7 +191,7 @@ export function VerseCardModal({
 
             {/* Middle Verse Area */}
             <div className="my-auto py-4 space-y-4 relative z-10 text-center">
-              <span className="text-3xl sm:text-4xl opacity-40 font-serif leading-none block">
+              <span className="text-3xl sm:text-4xl opacity-30 font-serif leading-none block">
                 «
               </span>
               <p
@@ -203,7 +202,7 @@ export function VerseCardModal({
               >
                 {displayVerse}
               </p>
-              <span className="text-3xl sm:text-4xl opacity-40 font-serif leading-none block">
+              <span className="text-3xl sm:text-4xl opacity-30 font-serif leading-none block">
                 »
               </span>
 
@@ -211,8 +210,8 @@ export function VerseCardModal({
                 <span
                   className={cn(
                     'rounded-full px-3.5 py-1 text-xs font-black shadow-2xs',
-                    theme === 'lime'
-                      ? 'bg-[#008052] text-[#ECF9EE]'
+                    theme === 'white-cobalt'
+                      ? 'bg-[#ECF1FE] text-[#3C76F1] border border-[#C5D6FB]'
                       : 'bg-white/20 text-white backdrop-blur-xs border border-white/20',
                   )}
                 >
@@ -225,7 +224,7 @@ export function VerseCardModal({
             </div>
 
             {/* Bottom Footer */}
-            <div className="pt-3 border-t border-white/20 flex items-center justify-between text-[10px] font-medium opacity-85 relative z-10">
+            <div className="pt-3 border-t border-current/10 flex items-center justify-between text-[10px] font-medium opacity-85 relative z-10">
               <span>Ligue pour la Lecture de la Bible</span>
               <span>14 Pays d&apos;Afrique</span>
             </div>
@@ -237,9 +236,9 @@ export function VerseCardModal({
           <button
             type="button"
             onClick={handleCopyWhatsAppText}
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] px-4 py-2.5 text-xs font-bold text-[#0D4029] hover:bg-[#CCF2D2] hover:text-[#008052] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-2xl border border-[#C5D6FB] bg-[#ECF1FE] px-4 py-2.5 text-xs font-bold text-[#3C76F1] hover:bg-[#D8E4FC] transition-colors"
           >
-            {copied ? <Check className="size-3.5 text-[#008052]" /> : <Copy className="size-3.5" />}
+            {copied ? <Check className="size-3.5 text-[#3C76F1]" /> : <Copy className="size-3.5" />}
             <span>{copied ? 'Copié !' : 'Copier le texte avec emojis'}</span>
           </button>
 
@@ -247,14 +246,14 @@ export function VerseCardModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-2xl border border-[#CCF2D2] px-4 py-2.5 text-xs font-bold text-[#4e6b66] hover:bg-[#ECF9EE]"
+              className="rounded-2xl border border-[#CED3DD] px-4 py-2.5 text-xs font-bold text-[#6B7A98] hover:bg-[#F5F8FA] transition-colors"
             >
               Fermer
             </button>
             <button
               type="button"
               onClick={handleDownloadCard}
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#008052] px-5 py-2.5 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#3C76F1] px-5 py-2.5 text-xs font-bold text-white shadow-soft hover:bg-[#305EC1] transition-all"
             >
               <Download className="size-3.5" />
               <span>Télécharger le visuel ({ratio})</span>

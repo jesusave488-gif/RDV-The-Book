@@ -402,10 +402,10 @@ export default function DashboardPage() {
                     type="button"
                     onClick={() => setSelectedMonthId(m.id)}
                     className={cn(
-                      'shrink-0 flex items-center gap-2 rounded-2xl px-3.5 py-2 text-xs font-extrabold transition-all duration-200',
+                      'shrink-0 flex items-center gap-2 rounded-2xl px-3.5 py-2 text-xs font-extrabold transition-all duration-200 hover-lift',
                       isSelected
-                        ? 'bg-[#008052] text-[#ECF9EE] shadow-sm scale-[1.02]'
-                        : 'bg-[#ECF9EE] text-[#0D4029] hover:bg-[#CCF2D2]/70 hover:text-[#008052] border border-[#CCF2D2]/70',
+                        ? 'bg-[#3C76F1] text-white shadow-soft scale-[1.02]'
+                        : 'bg-white text-[#394E75] hover:bg-[#ECF1FE] hover:text-[#3C76F1] border border-[#CED3DD]/70 shadow-2xs',
                     )}
                   >
                     <span>{m.short}</span>
@@ -413,10 +413,10 @@ export default function DashboardPage() {
                       className={cn(
                         'rounded-full px-1.5 py-0.2 text-[10px] font-black',
                         isSelected
-                          ? 'bg-white/20 text-white'
+                          ? 'bg-white/25 text-white'
                           : isComplete
-                          ? 'bg-[#ECF9EE] text-[#008052]'
-                          : 'bg-white text-[#4e6b66]',
+                          ? 'bg-[#66DDB3]/25 text-[#008052]'
+                          : 'bg-[#F5F8FA] text-[#6B7A98]',
                       )}
                     >
                       {m.published}/{m.days}
@@ -428,17 +428,17 @@ export default function DashboardPage() {
           </div>
 
           {/* ACTIVE MONTH HEADER + CONTROLS (Filters + View Switcher) */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#CCF2D2] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#CED3DD]/60 pb-4">
             <div>
               <div className="flex items-center gap-2.5">
-                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-[#0D4029]">
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-[#082253]">
                   {currentMonth.name}
                 </h2>
-                <span className="rounded-full bg-[#ECF9EE] border border-[#CCF2D2] px-3 py-0.5 text-xs font-bold text-[#008052]">
+                <span className="rounded-full bg-white border border-[#CED3DD] px-3 py-0.5 text-xs font-bold text-[#3C76F1] shadow-2xs">
                   {currentMonth.days} jours au programme
                 </span>
               </div>
-              <p className="mt-1 text-xs text-[#4e6b66] font-medium">
+              <p className="mt-1 text-xs text-[#6B7A98] font-medium">
                 Affichage des méditations exclusives de {currentMonth.name} · {filteredMeditations.length} éléments visibles
               </p>
             </div>
@@ -446,7 +446,7 @@ export default function DashboardPage() {
             {/* Right controls */}
             <div className="flex flex-wrap items-center gap-3">
               {/* Status Filter Tabs */}
-              <div className="flex items-center rounded-2xl border border-[#CCF2D2] bg-white p-1 shadow-2xs">
+              <div className="flex items-center rounded-2xl border border-[#CED3DD]/80 bg-white p-1 shadow-soft">
                 {[
                   { id: 'all', label: `Toutes (${currentMonth.days})` },
                   { id: 'published', label: `Publiées (${currentMonth.published})` },
@@ -460,10 +460,10 @@ export default function DashboardPage() {
                     className={cn(
                       'rounded-xl px-2.5 sm:px-3.5 py-1.5 text-xs font-bold transition-all',
                       statusFilter === f.id
-                        ? 'bg-[#008052] text-[#ECF9EE] shadow-2xs'
+                        ? 'bg-[#3C76F1] text-white shadow-2xs'
                         : f.id === 'missing' && missingDaysCount > 0
-                        ? 'text-[#BA4627] hover:bg-[#FFE8E8]/60 font-black'
-                        : 'text-[#4e6b66] hover:text-[#0D4029]',
+                        ? 'text-[#FF4040] hover:bg-[#FF8C8C]/15 font-black'
+                        : 'text-[#6B7A98] hover:text-[#082253]',
                     )}
                   >
                     {f.label}
@@ -472,7 +472,7 @@ export default function DashboardPage() {
               </div>
 
               {/* View Switcher */}
-              <div className="flex items-center rounded-2xl border border-[#CCF2D2] bg-white p-1 shadow-2xs">
+              <div className="flex items-center rounded-2xl border border-[#CED3DD]/80 bg-white p-1 shadow-soft">
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
@@ -480,8 +480,8 @@ export default function DashboardPage() {
                   className={cn(
                     'grid size-8.5 place-items-center rounded-xl text-xs font-bold transition-colors',
                     viewMode === 'grid'
-                      ? 'bg-[#ECF9EE] text-[#008052] font-black'
-                      : 'text-[#4e6b66] hover:text-[#0D4029]',
+                      ? 'bg-[#ECF1FE] text-[#3C76F1] font-black'
+                      : 'text-[#6B7A98] hover:text-[#082253]',
                   )}
                 >
                   <LayoutGrid className="size-4" />
@@ -493,8 +493,8 @@ export default function DashboardPage() {
                   className={cn(
                     'grid size-8.5 place-items-center rounded-xl text-xs font-bold transition-colors',
                     viewMode === 'calendar'
-                      ? 'bg-[#ECF9EE] text-[#008052] font-black'
-                      : 'text-[#4e6b66] hover:text-[#0D4029]',
+                      ? 'bg-[#ECF1FE] text-[#3C76F1] font-black'
+                      : 'text-[#6B7A98] hover:text-[#082253]',
                   )}
                 >
                   <CalendarDays className="size-4" />
@@ -505,28 +505,28 @@ export default function DashboardPage() {
 
           {/* 🛡️ CONTRÔLE QUALITÉ & CONTINUITÉ ÉDITORIALE BANNER */}
           {missingDaysCount === 0 ? (
-            <div className="flex items-center justify-between rounded-2xl border border-[#CCF2D2] bg-[#ECF9EE] p-4 text-xs font-bold text-[#008052] shadow-2xs">
+            <div className="flex items-center justify-between rounded-2xl border border-[#66DDB3]/60 bg-white p-4 text-xs font-bold text-[#082253] shadow-soft">
               <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="size-4 text-[#1EC677]" />
+                <CheckCircle2 className="size-4 text-[#00C781]" />
                 <span>
                   Continuité assurée : 100% des {currentMonth.days} jours de {currentMonth.name} sont couverts !
                 </span>
               </div>
-              <span className="hidden sm:inline-block rounded-full bg-white px-3 py-1 text-[11px] font-black text-[#008052] border border-[#CCF2D2]">
+              <span className="hidden sm:inline-block rounded-full bg-[#66DDB3]/20 px-3 py-1 text-[11px] font-black text-[#008052] border border-[#66DDB3]/40">
                 Zéro trou détecté
               </span>
             </div>
           ) : (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#FFD600] bg-[#FDF8CB]/70 p-4 text-xs shadow-2xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#FFBB38]/60 bg-[#FFD688]/15 p-4 text-xs shadow-soft">
               <div className="flex items-start sm:items-center gap-2.5">
-                <span className="grid size-6 place-items-center rounded-xl bg-[#BA4627] text-white shrink-0 mt-0.5 sm:mt-0 font-black text-[11px]">
+                <span className="grid size-6 place-items-center rounded-xl bg-[#FF4040] text-white shrink-0 mt-0.5 sm:mt-0 font-black text-[11px]">
                   !
                 </span>
                 <div>
-                  <p className="font-black text-[#BA4627]">
+                  <p className="font-black text-[#082253]">
                     Contrôle de continuité : {missingDaysCount} jour(s) sans méditation détecté(s) en {currentMonth.name}
                   </p>
-                  <p className="text-[11px] text-[#BA4627]/80 mt-0.5">
+                  <p className="text-[11px] text-[#6B7A98] mt-0.5">
                     Jours à rédiger : {missingDaysList.slice(0, 8).map((d) => `Jour ${d}`).join(', ')}
                     {missingDaysList.length > 8 ? '...' : ''}
                   </p>
@@ -536,7 +536,7 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setStatusFilter('missing')}
-                  className="rounded-xl border border-[#BA4627]/40 bg-white px-3 py-1.5 text-xs font-bold text-[#BA4627] hover:bg-[#FFE8E8] transition-colors"
+                  className="rounded-xl border border-[#FF4040]/40 bg-white px-3 py-1.5 text-xs font-bold text-[#FF4040] hover:bg-[#FF8C8C]/15 transition-colors"
                 >
                   Filtrer les trous ({missingDaysCount})
                 </button>
@@ -544,7 +544,7 @@ export default function DashboardPage() {
                   href={`/editeur?new=true&day=${missingDaysList[0] || 1}&month=${encodeURIComponent(
                     currentMonth.short,
                   )}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#008052] px-3.5 py-1.5 text-xs font-bold text-[#ECF9EE] hover:bg-[#0D4029] transition-colors shadow-xs"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#3C76F1] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#305EC1] transition-colors shadow-soft hover-lift"
                 >
                   <Plus className="size-3.5" />
                   <span>Rédiger Jour {missingDaysList[0] || 1}</span>

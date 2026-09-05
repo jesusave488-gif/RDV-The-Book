@@ -72,110 +72,110 @@ export const BLOCK_META: Record<
     icon: Type,
     placeholder: 'Rédigez le texte d’accompagnement ou la réflexion pour le lecteur…',
     helper: 'Paragraphe de réflexion',
-    badgeColor: 'bg-[#ECF9EE] text-[#0D4029]',
+    badgeColor: 'bg-[#F5F8FA] text-[#082253] border-[#CED3DD]',
   },
   'book-bridge': {
     label: 'Éclairage Auteur (Livre RDV)',
     icon: Bookmark,
     placeholder: '« Le secret d’une vie féconde n’est pas l’activisme fébrile, mais la fidélité de la communion. »',
     helper: 'Citation & Renvoi vers le guide papier',
-    badgeColor: 'bg-[#FDF8CB] text-[#BA4627] border-[#FFD600]/40',
+    badgeColor: 'bg-[#EDF1F8] text-[#082253] border-[#C5D6FB]',
   },
   audio: {
     label: 'Silence & Ambiance d’Adoration',
     icon: Music,
     placeholder: 'Piano Doux, Guitare Acoustique · 5 univers musicaux d’adoration…',
     helper: 'Ambiance sonore apaisante pour la pause',
-    badgeColor: 'bg-[#FDE8FF] text-[#250A2D] border-[#F7BDFE]',
+    badgeColor: 'bg-[#ECF1FE] text-[#3C76F1] border-[#C5D6FB]',
   },
   bible: {
     label: 'Texte des Écritures (Segond 21)',
     icon: BookText,
     placeholder: 'Jean 15.1-8 — « C’est moi qui suis le vrai cep, et mon Père est le vigneron... »',
     helper: 'Passage biblique découpé par versets',
-    badgeColor: 'bg-[#ECF9EE] text-[#008052] border-[#CCF2D2]',
+    badgeColor: 'bg-[#ECF1FE] text-[#3C76F1] border-[#C5D6FB]',
   },
   'context-15s': {
     label: 'Le Contexte en 15 secondes',
     icon: Sparkles,
     placeholder: 'En 2 phrases accessibles, expliquez le contexte historique et spirituel avant la lecture…',
     helper: 'Accordéon pédagogique pour les jeunes',
-    badgeColor: 'bg-[#ECF9EE] text-[#008052] border-[#1EC677]/40',
+    badgeColor: 'bg-[#E7FAFA] text-[#0B918D] border-[#58DDD9]/50',
   },
   'spiritual-mirror': {
     label: 'Miroir Spirituel (3 Regards)',
     icon: Compass,
     placeholder: 'Question directrice : « Qu’est-ce que ce texte me révèle sur Dieu ? »',
     helper: 'Question & Clé spirituelle pour aujourd’hui',
-    badgeColor: 'bg-[#E5FFF9] text-[#00464F] border-[#B0E9E5]',
+    badgeColor: 'bg-[#E7FAFA] text-[#0DA6A1] border-[#58DDD9]/50',
   },
   question: {
     label: 'Question Journal (Espace d’expression)',
     icon: HelpCircle,
     placeholder: 'Pense à une situation récente où tu as manqué de patience ou agi par tes propres forces…',
     helper: 'Journal personnel & note vocale',
-    badgeColor: 'bg-[#E5FFF9] text-[#00464F] border-[#B0E9E5]',
+    badgeColor: 'bg-[#ECF1FE] text-[#305EC1] border-[#C5D6FB]',
   },
   exercice: {
     label: 'Action pratique (Défi 14h)',
     icon: CheckCircle2,
     placeholder: 'Décrivez le défi concret du jour (déclenche le rappel push de 14h00 sur le smartphone)…',
     helper: 'Défi concret pour la journée',
-    badgeColor: 'bg-[#FDF8CB] text-[#BA4627] border-[#FFD600]',
+    badgeColor: 'bg-[#FFD688]/20 text-[#E6A832] border-[#FFBB38]/40',
   },
   prayer: {
     label: 'Prière guidée (Départ / Clôture)',
     icon: Hand,
     placeholder: '« Seigneur, me voici devant toi ce matin. Calme mon esprit agité et... »',
     helper: 'Prière pour commencer ou prière finale',
-    badgeColor: 'bg-[#ECF9EE] text-[#008052] border-[#1EC677]',
+    badgeColor: 'bg-[#66DDB3]/15 text-[#008052] border-[#66DDB3]/40',
   },
   media: {
     label: 'Image ou Illustration',
     icon: ImageIcon,
     placeholder: 'https://... ou légende du visuel',
     helper: 'Illustration d’étape',
-    badgeColor: 'bg-[#ECF9EE] text-[#008052] border-[#CCF2D2]',
+    badgeColor: 'bg-[#F5F8FA] text-[#394E75] border-[#CED3DD]',
   },
 }
 
-// 4 Pedagogical Steps aligned with Chime Design System
-// Step 1: Aspiration (Prière & Silence)
-// Step 2: Chime Green (Bible & Parole)
-// Step 3: Security (Méditation & Éclairage)
-// Step 4: Freedom (Défi Concret & Action)
+// 4 Pedagogical Steps aligned with Colors & Styles Design System
+// Step 1: Tertiary / Cyan (Calme & Recueillement)
+// Step 2: Primary Cobalt (Passage des Écritures)
+// Step 3: Deep Navy / Slate (Éclairage & Méditation)
+// Step 4: Success Emerald (Prière & Défi concret)
 export const STANDARD_STEP_PALETTES: StepPalette[] = [
   {
     icon: Hand,
-    headerBg: 'bg-[#FDE8FF]/90',
-    accentText: 'text-[#250A2D]',
-    accentBorder: 'border-[#F7BDFE]',
-    badgeBg: 'bg-[#250A2D]',
-    stepNumberColor: 'text-[#250A2D]',
+    headerBg: 'bg-[#E7FAFA]/70',
+    accentText: 'text-[#0B918D]',
+    accentBorder: 'border-[#58DDD9]/40',
+    badgeBg: 'bg-[#10CFC9]',
+    stepNumberColor: 'text-[#0DA6A1]',
   },
   {
     icon: BookOpen,
-    headerBg: 'bg-[#ECF9EE]/95',
-    accentText: 'text-[#008052]',
-    accentBorder: 'border-[#CCF2D2]',
-    badgeBg: 'bg-[#008052]',
-    stepNumberColor: 'text-[#008052]',
+    headerBg: 'bg-[#ECF1FE]/80',
+    accentText: 'text-[#305EC1]',
+    accentBorder: 'border-[#C5D6FB]',
+    badgeBg: 'bg-[#3C76F1]',
+    stepNumberColor: 'text-[#3C76F1]',
   },
   {
     icon: Compass,
-    headerBg: 'bg-[#E5FFF9]/95',
-    accentText: 'text-[#00464F]',
-    accentBorder: 'border-[#B0E9E5]',
-    badgeBg: 'bg-[#00464F]',
-    stepNumberColor: 'text-[#00464F]',
+    headerBg: 'bg-[#EDF1F8]',
+    accentText: 'text-[#082253]',
+    accentBorder: 'border-[#CED3DD]',
+    badgeBg: 'bg-[#082253]',
+    stepNumberColor: 'text-[#082253]',
   },
   {
     icon: Send,
-    headerBg: 'bg-[#FDF8CB]/95',
-    accentText: 'text-[#BA4627]',
-    accentBorder: 'border-[#FFD600]',
-    badgeBg: 'bg-[#BA4627]',
-    stepNumberColor: 'text-[#BA4627]',
+    headerBg: 'bg-[#66DDB3]/15',
+    accentText: 'text-[#008052]',
+    accentBorder: 'border-[#66DDB3]/40',
+    badgeBg: 'bg-[#00C781]',
+    stepNumberColor: 'text-[#00B374]',
   },
 ]
 
