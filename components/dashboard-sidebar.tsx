@@ -12,6 +12,7 @@ import {
   LogOut,
   Plus,
   Sparkles,
+  Globe,
 } from 'lucide-react'
 
 type NavItem = {
@@ -25,6 +26,7 @@ const navItems: NavItem[] = [
   { label: 'Méditations', href: '/dashboard', icon: BookMarked, badge: '365' },
   { label: 'Médias', href: '/medias', icon: ImageIcon },
   { label: 'Communauté', href: '/communaute', icon: MessageSquareHeart },
+  { label: 'Portail Ligues Pays', href: '/ligue', icon: Globe, badge: '14' },
   { label: 'Statistiques', href: '/statistiques', icon: BarChart3 },
   { label: 'Paramètres', href: '/parametres', icon: Settings },
 ]
