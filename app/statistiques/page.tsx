@@ -52,7 +52,7 @@ const COUNTRIES_DATA: CountryStat[] = [
   { code: 'BF', name: 'Burkina Faso', flag: '🇧🇫', activeUsers: 1640, shareWhatsApp: 1410, completionRate: '71%', trend: '+9%' },
   { code: 'SN', name: 'Sénégal', flag: '🇸🇳', activeUsers: 1410, shareWhatsApp: 1280, completionRate: '68%', trend: '+13%' },
   { code: 'GA', name: 'Gabon', flag: '🇬🇦', activeUsers: 1120, shareWhatsApp: 990, completionRate: '75%', trend: '+8%' },
-  { code: 'MG', name: 'Madagascar', flag: '🇲🇬', activeUsers: 980, shareWhatsApp: 810, completionRate: '70%', trend: '+12%' },
+  { code: 'CF', name: 'Centrafrique', flag: '🇨🇫', activeUsers: 980, shareWhatsApp: 810, completionRate: '70%', trend: '+12%' },
   { code: 'CG', name: 'Congo', flag: '🇨🇬', activeUsers: 860, shareWhatsApp: 740, completionRate: '69%', trend: '+7%' },
   { code: 'GN', name: 'Guinée', flag: '🇬🇳', activeUsers: 720, shareWhatsApp: 610, completionRate: '65%', trend: '+15%' },
   { code: 'ML', name: 'Mali', flag: '🇲🇱', activeUsers: 590, shareWhatsApp: 490, completionRate: '64%', trend: '+6%' },

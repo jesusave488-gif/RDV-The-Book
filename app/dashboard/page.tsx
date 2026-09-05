@@ -115,7 +115,13 @@ const sampleThemes: Record<string, string[]> = {
   ],
 }
 
-function generateMonthMeditations(monthId: string, monthName: string, daysCount: number): Meditation[] {
+function generateMonthMeditations(
+  monthId: string,
+  monthName: string,
+  daysCount: number,
+  publishedCount: number,
+  draftsCount: number,
+): Meditation[] {
   const titles = sampleThemes[monthId] || [
     'Lumière et vérité',
     'La promesse divine',
@@ -125,23 +131,26 @@ function generateMonthMeditations(monthId: string, monthName: string, daysCount:
     'La sagesse du cœur',
     'La joie partagée',
     'Servir ensemble',
+    'La grâce qui relève',
+    'Bâtis sur le roc',
   ]
 
   const monthShort = monthName.split(' ')[0].toLowerCase().slice(0, 4) + '.'
-
   const results: Meditation[] = []
-  for (let i = 0; i < Math.min(daysCount, 16); i++) {
-    const dayNum = daysCount - i
-    const title = titles[i % titles.length] || `Méditation du jour ${dayNum}`
-    const isDraft = i % 4 === 0 && monthId !== 'janvier' && monthId !== 'juillet'
+  const coveredCount = Math.min(daysCount, publishedCount + draftsCount)
+
+  for (let dayNum = 1; dayNum <= coveredCount; dayNum++) {
+    const isPublished = dayNum <= publishedCount
+    const title = titles[(dayNum - 1) % titles.length] || `Méditation du jour ${dayNum}`
     results.push({
       day: String(dayNum),
       month: monthShort,
       title,
-      status: isDraft ? 'Brouillon' : 'Publié',
-      thumb: thumbs[i % thumbs.length],
+      status: isPublished ? 'Publié' : 'Brouillon',
+      thumb: thumbs[(dayNum - 1) % thumbs.length],
     })
   }
+
   return results
 }
 
@@ -182,7 +191,13 @@ export default function DashboardPage() {
 
   // Generate meditations for ONLY the selected month
   const monthMeditations = useMemo(() => {
-    return generateMonthMeditations(currentMonth.id, currentMonth.name, currentMonth.days)
+    return generateMonthMeditations(
+      currentMonth.id,
+      currentMonth.name,
+      currentMonth.days,
+      currentMonth.published,
+      currentMonth.drafts,
+    )
   }, [currentMonth])
 
   // Covered & Missing days in current month
@@ -223,10 +238,17 @@ export default function DashboardPage() {
     })
   }, [monthMeditations, search, statusFilter, missingDayCards])
 
-  // Annual Totals
-  const totalPublished = 280
-  const totalDrafts = 35
+  // Dynamic Annual Totals from monthsData
+  const totalPublished = useMemo(
+    () => monthsData.reduce((acc, m) => acc + m.published, 0),
+    [],
+  )
+  const totalDrafts = useMemo(
+    () => monthsData.reduce((acc, m) => acc + m.drafts, 0),
+    [],
+  )
   const totalYearGoal = 365
+  const totalMissing = Math.max(0, totalYearGoal - (totalPublished + totalDrafts))
   const progressPercent = Math.round(((totalPublished + totalDrafts) / totalYearGoal) * 100)
 
   return (
@@ -254,6 +276,10 @@ export default function DashboardPage() {
                     <Clock className="size-3 text-[#FFD600]" />
                     <span>Lancement ferme : 1er Janvier 2027</span>
                   </div>
+
+                  <span className="text-xs text-white/70 tracking-widest hidden sm:inline">
+                    🇧🇯 🇨🇮 🇨🇩 🇨🇲 🇹🇬 🇸🇳 🇧🇫 🇬🇳 🇬🇦 🇨🇬 🇲🇱 🇹🇩 🇨🇫 🇳🇪
+                  </span>
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight">
@@ -275,7 +301,7 @@ export default function DashboardPage() {
                     <strong className="text-[#FFD600]">{totalDrafts}</strong> brouillons
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5 text-[#ECF9EE]/80">
-                    <strong>50</strong> à composer
+                    <strong>{totalMissing}</strong> à composer
                   </span>
                 </div>
               </div>
@@ -625,11 +651,21 @@ export default function DashboardPage() {
                   const isPublished = day <= currentMonth.published
                   const isDraft = !isPublished && day <= (currentMonth.published + currentMonth.drafts)
                   const isPending = !isPublished && !isDraft
+                  const foundMed = monthMeditations.find((m) => m.day === String(day))
+                  const cellTitle = foundMed
+                    ? foundMed.title
+                    : isPublished
+                    ? 'Choix radical'
+                    : isDraft
+                    ? 'Brouillon'
+                    : '+ Composer'
 
                   return (
                     <Link
                       key={day}
-                      href={`/editeur?day=${day}&month=${encodeURIComponent(currentMonth.short)}&title=Méditation du ${day} ${currentMonth.short}`}
+                      href={`/editeur?day=${day}&month=${encodeURIComponent(currentMonth.short)}&title=${encodeURIComponent(
+                        foundMed?.title || `Méditation du ${day} ${currentMonth.short}`,
+                      )}`}
                       className={cn(
                         'group rounded-2xl border p-2.5 sm:p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs min-h-[84px] flex flex-col justify-between',
                         isPublished
@@ -653,7 +689,7 @@ export default function DashboardPage() {
                         />
                       </div>
                       <p className="text-[10.5px] font-bold line-clamp-1 group-hover:underline">
-                        {isPublished ? 'Choix radical' : isDraft ? 'Brouillon' : '+ Composer'}
+                        {cellTitle}
                       </p>
                     </Link>
                   )
