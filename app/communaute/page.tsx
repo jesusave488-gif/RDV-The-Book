@@ -35,6 +35,7 @@ import {
   Compass,
   Phone,
   Lock,
+  Forward,
 } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
 import { cn } from '@/lib/utils'
@@ -47,7 +48,8 @@ export interface NationalCommunity {
   flag: string
   activeYouthToday: number
   completionRate: number
-  leadPastor: string
+  nationalTeamName: string
+  whatsappNumber: string
   cities: string[]
 }
 
@@ -59,7 +61,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🌍',
     activeYouthToday: 3240,
     completionRate: 88,
-    leadPastor: 'Coordination Régionale LLB Afrique',
+    nationalTeamName: 'Coordination Régionale LLB Afrique',
+    whatsappNumber: '+229 97 00 12 34',
     cities: ['Cotonou', 'Abidjan', 'Kinshasa', 'Yaoundé', 'Lomé', 'Dakar'],
   },
   {
@@ -69,7 +72,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇧🇯',
     activeYouthToday: 380,
     completionRate: 91,
-    leadPastor: 'Ligue pour la Lecture de la Bible Bénin',
+    nationalTeamName: 'Secrétariat National LLB Bénin (Cotonou)',
+    whatsappNumber: '+229 97 00 12 34',
     cities: ['Cotonou', 'Porto-Novo', 'Parakou', 'Abomey-Calavi'],
   },
   {
@@ -79,7 +83,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇨🇮',
     activeYouthToday: 490,
     completionRate: 93,
-    leadPastor: 'Pastorale Jeunesse RDV Côte d’Ivoire',
+    nationalTeamName: 'Ligue pour la Lecture de la Bible Côte d’Ivoire (Abidjan)',
+    whatsappNumber: '+225 07 48 00 00',
     cities: ['Abidjan', 'Bouaké', 'Yamoussoukro', 'San Pedro'],
   },
   {
@@ -89,7 +94,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇨🇩',
     activeYouthToday: 510,
     completionRate: 86,
-    leadPastor: 'Ligue RDC (Kinshasa & Lubumbashi)',
+    nationalTeamName: 'Centre LLB RDC (Kinshasa & Lubumbashi)',
+    whatsappNumber: '+243 81 50 00 00',
     cities: ['Kinshasa', 'Lubumbashi', 'Goma', 'Kisangani'],
   },
   {
@@ -99,7 +105,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇨🇲',
     activeYouthToday: 340,
     completionRate: 89,
-    leadPastor: 'Ligue Cameroun (Yaoundé & Douala)',
+    nationalTeamName: 'Secrétariat National LLB Cameroun (Yaoundé & Douala)',
+    whatsappNumber: '+237 6 77 00 00',
     cities: ['Yaoundé', 'Douala', 'Bafoussam', 'Garoua'],
   },
   {
@@ -109,7 +116,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇹🇬',
     activeYouthToday: 260,
     completionRate: 90,
-    leadPastor: 'Équipe Jeunesse LLB Togo (Lomé)',
+    nationalTeamName: 'Siège LLB Togo (Lomé)',
+    whatsappNumber: '+228 90 20 00 00',
     cities: ['Lomé', 'Kara', 'Kpalimé', 'Atakpamé', 'Sokodé'],
   },
   {
@@ -119,7 +127,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇸🇳',
     activeYouthToday: 180,
     completionRate: 85,
-    leadPastor: 'Mission Jeunesse Sénégal (Dakar)',
+    nationalTeamName: 'Bureau LLB Sénégal (Dakar)',
+    whatsappNumber: '+221 77 10 00 00',
     cities: ['Dakar', 'Thiès', 'Saint-Louis', 'Mbour'],
   },
   {
@@ -129,7 +138,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇧🇫',
     activeYouthToday: 210,
     completionRate: 88,
-    leadPastor: 'LLB Burkina Faso (Ouagadougou)',
+    nationalTeamName: 'Ligue LLB Burkina Faso (Ouagadougou)',
+    whatsappNumber: '+226 70 30 00 00',
     cities: ['Ouagadougou', 'Bobo-Dioulasso', 'Koudougou'],
   },
   {
@@ -139,7 +149,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇬🇳',
     activeYouthToday: 140,
     completionRate: 84,
-    leadPastor: 'Coordination LLB Guinée (Conakry)',
+    nationalTeamName: 'Coordination LLB Guinée (Conakry)',
+    whatsappNumber: '+224 62 20 00 00',
     cities: ['Conakry', 'Kindia', 'Labé', 'Nzérékoré'],
   },
   {
@@ -149,7 +160,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇬🇦',
     activeYouthToday: 155,
     completionRate: 87,
-    leadPastor: 'Coordination Gabon (Libreville)',
+    nationalTeamName: 'Ligue LLB Gabon (Libreville)',
+    whatsappNumber: '+241 77 40 00 00',
     cities: ['Libreville', 'Port-Gentil', 'Franceville'],
   },
   {
@@ -159,7 +171,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇨🇬',
     activeYouthToday: 175,
     completionRate: 86,
-    leadPastor: 'LLB Congo (Brazzaville & Pointe-Noire)',
+    nationalTeamName: 'Siège LLB Congo (Brazzaville & Pointe-Noire)',
+    whatsappNumber: '+242 06 60 00 00',
     cities: ['Brazzaville', 'Pointe-Noire', 'Dolisie'],
   },
   {
@@ -169,7 +182,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇲🇱',
     activeYouthToday: 120,
     completionRate: 83,
-    leadPastor: 'Liaison Jeunesse LLB Mali (Bamako)',
+    nationalTeamName: 'Liaison LLB Mali (Bamako)',
+    whatsappNumber: '+223 76 50 00 00',
     cities: ['Bamako', 'Sikasso', 'Ségou'],
   },
   {
@@ -179,7 +193,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇹🇩',
     activeYouthToday: 135,
     completionRate: 84,
-    leadPastor: 'Équipe Pastorale Tchad (N’Djamena)',
+    nationalTeamName: 'Secrétariat LLB Tchad (N’Djamena)',
+    whatsappNumber: '+235 66 70 00 00',
     cities: ['N’Djamena', 'Moundou', 'Sarh'],
   },
   {
@@ -189,7 +204,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇨🇫',
     activeYouthToday: 95,
     completionRate: 81,
-    leadPastor: 'Centre LLB Bangui',
+    nationalTeamName: 'Centre LLB Bangui',
+    whatsappNumber: '+236 75 80 00 00',
     cities: ['Bangui', 'Berbérati', 'Bimbo'],
   },
   {
@@ -199,7 +215,8 @@ const NATIONAL_COMMUNITIES: NationalCommunity[] = [
     flag: '🇳🇪',
     activeYouthToday: 80,
     completionRate: 82,
-    leadPastor: 'Mission LLB Niger (Niamey)',
+    nationalTeamName: 'Mission LLB Niger (Niamey)',
+    whatsappNumber: '+227 96 90 00 00',
     cities: ['Niamey', 'Maradi', 'Zinder'],
   },
 ]
@@ -217,6 +234,8 @@ export interface PastoralPrayerRequest {
   dateSubmitted: string
   isHandled: boolean
   prayedByTeam: boolean
+  transmittedToNationalLigue: boolean
+  nationalLigueWhatsApp: string
 }
 
 export interface PublicContribution {
@@ -248,11 +267,13 @@ const INITIAL_PASTORAL_REQUESTS: PastoralPrayerRequest[] = [
     countryId: 'benin',
     flag: '🇧🇯',
     phone: '+229 97 12 34 56',
+    nationalLigueWhatsApp: '+229 97 00 12 34',
     subject:
-      'Je traverse un doute profond par rapport à mes études universitaires et ma foi. J’aimerais parler à un pasteur de la Ligue qui comprend les défis des jeunes à Cotonou.',
+      'Je traverse un doute profond par rapport à mes études universitaires et ma foi. J’aimerais être soutenu dans la prière par l’équipe de la Ligue au Bénin.',
     dateSubmitted: 'Il y a 35 min',
     isHandled: false,
     prayedByTeam: false,
+    transmittedToNationalLigue: false,
   },
   {
     id: 'p2',
@@ -263,11 +284,13 @@ const INITIAL_PASTORAL_REQUESTS: PastoralPrayerRequest[] = [
     countryId: 'cote-ivoire',
     flag: '🇨🇮',
     phone: '+225 07 48 11 22',
+    nationalLigueWhatsApp: '+225 07 48 00 00',
     subject:
       'Ma mère est hospitalisée depuis 3 jours. Priez pour sa guérison et que Dieu fortifie notre famille.',
     dateSubmitted: 'Il y a 2h',
     isHandled: true,
     prayedByTeam: true,
+    transmittedToNationalLigue: true,
   },
   {
     id: 'p3',
@@ -278,11 +301,13 @@ const INITIAL_PASTORAL_REQUESTS: PastoralPrayerRequest[] = [
     countryId: 'rdc',
     flag: '🇨🇩',
     phone: '+243 81 99 88 77',
+    nationalLigueWhatsApp: '+243 81 50 00 00',
     subject:
-      'Tentations fortes dans mon entourage et pression du quartier. J’ai besoin de conseils spirituels pour tenir ferme.',
+      'Tentations fortes dans mon entourage et pression du quartier. J’ai besoin des prières de l’équipe de la Ligue pour tenir ferme.',
     dateSubmitted: 'Il y a 4h',
     isHandled: false,
     prayedByTeam: true,
+    transmittedToNationalLigue: true,
   },
   {
     id: 'p4',
@@ -293,11 +318,13 @@ const INITIAL_PASTORAL_REQUESTS: PastoralPrayerRequest[] = [
     countryId: 'togo',
     flag: '🇹🇬',
     phone: '+228 90 44 33 22',
+    nationalLigueWhatsApp: '+228 90 20 00 00',
     subject:
-      'Recherche d’emploi et stage après ma licence. Je confie mon avenir professionnel à la prière de la Ligue.',
+      'Recherche de stage après ma licence à Lomé. Je confie mon avenir professionnel à la prière fraternelle de la Ligue.',
     dateSubmitted: 'Hier',
     isHandled: false,
     prayedByTeam: false,
+    transmittedToNationalLigue: false,
   },
 ]
 
@@ -472,6 +499,14 @@ export default function CommunautePage() {
     }).length
   }, [pastoralRequests, selectedCommunityId])
 
+  const pendingTransmissionCount = useMemo(() => {
+    return pastoralRequests.filter((r) => {
+      const matchCountry =
+        selectedCommunityId === 'global' || r.countryId === selectedCommunityId
+      return matchCountry && !r.transmittedToNationalLigue
+    }).length
+  }, [pastoralRequests, selectedCommunityId])
+
   const pendingPublicCount = useMemo(() => {
     return publicContributions.filter((c) => {
       const matchCountry =
@@ -493,6 +528,26 @@ export default function CommunautePage() {
       prev.map((r) => (r.id === id ? { ...r, isHandled: !r.isHandled } : r)),
     )
     showToast(`Statut d'accompagnement mis à jour.`)
+  }
+
+  function handleMarkTransmitted(id: string, country: string) {
+    setPastoralRequests((prev) =>
+      prev.map((r) => (r.id === id ? { ...r, transmittedToNationalLigue: true } : r)),
+    )
+    showToast(`📨 Requête transmise au Secrétariat National de la LLB ${country} !`)
+  }
+
+  function handleBatchTransmitAll() {
+    setPastoralRequests((prev) =>
+      prev.map((r) => {
+        const match =
+          selectedCommunityId === 'global' || r.countryId === selectedCommunityId
+        return match ? { ...r, transmittedToNationalLigue: true } : r
+      }),
+    )
+    showToast(
+      `📨 Toutes les requêtes en attente ont été transmises aux Ligues Nationales concernées !`,
+    )
   }
 
   // Public Handlers
@@ -546,7 +601,7 @@ export default function CommunautePage() {
                   </span>
                 </div>
                 <p className="text-xs text-[#4e6b66] font-medium mt-0.5">
-                  Boîte d&apos;écoute spirituelle WhatsApp et modération des partages des jeunes par pays
+                  Centralisation des requêtes de prière des jeunes et transmission aux 14 Ligues Nationales
                 </p>
               </div>
 
@@ -570,7 +625,7 @@ export default function CommunautePage() {
                 <span>Territoire actif :</span>
               </span>
               <span className="text-xs font-bold text-[#008052]">
-                {activeCommunity.name} {activeCommunity.flag} · {activeCommunity.activeYouthToday} jeunes connectés
+                {activeCommunity.name} {activeCommunity.flag} · {activeCommunity.activeYouthToday} jeunes connectés · Secrétariat : {activeCommunity.nationalTeamName}
               </span>
             </div>
 
@@ -624,10 +679,10 @@ export default function CommunautePage() {
                 )}
               >
                 <Lock className="size-3.5" />
-                <span>🕊️ Écoute &amp; Doléances Pastorales</span>
+                <span>🕊️ Boîte Pastorale des Ligues Nationales</span>
                 {pendingPastoralCount > 0 && (
                   <span className="rounded-full bg-[#BA4627] text-white px-2 py-0.2 text-[10px] font-extrabold">
-                    {pendingPastoralCount} à traiter
+                    {pendingPastoralCount} prières
                   </span>
                 )}
               </button>
@@ -659,7 +714,7 @@ export default function CommunautePage() {
                 type="text"
                 placeholder={
                   mainView === 'pastoral'
-                    ? 'Rechercher un prénom, ville, WhatsApp…'
+                    ? 'Rechercher prénom, ville, WhatsApp…'
                     : 'Rechercher un partage ou auteur…'
                 }
                 value={searchQuery}
@@ -673,20 +728,31 @@ export default function CommunautePage() {
         {/* MAIN BODY CONTENT */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full space-y-6">
           {/* ============================================================ */}
-          {/* VUE 1 : ÉCOUTE & DOLÉANCES PASTORALES (CONFIDENTIEL WHATSAPP) */}
+          {/* VUE 1 : ÉCOUTE & DOLÉANCES PASTORALES DES LIGUES NATIONALES */}
           {/* ============================================================ */}
           {mainView === 'pastoral' && (
             <div className="space-y-4 animate-in fade-in duration-200">
+              {/* Contextual Transmission Helper Banner */}
               <div className="rounded-2xl bg-white border border-[#CCF2D2] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#4e6b66]">
-                <div className="flex items-center gap-2 font-bold text-[#0D4029]">
+                <div className="flex items-center gap-2.5 font-bold text-[#0D4029]">
                   <Lock className="size-4 text-[#008052]" />
                   <span>
-                    Boîte d&apos;écoute confidentielle · {activeCommunity.name}
+                    Tour de contrôle : Requêtes des jeunes adressées aux 14 Ligues Nationales
                   </span>
                 </div>
-                <p className="text-[11px]">
-                  Ces requêtes proviennent du bouton « Besoin de prière » dans l&apos;application mobile. Elles sont réservées aux pasteurs et conseillers LLB.
-                </p>
+
+                <div className="flex items-center gap-2">
+                  {pendingTransmissionCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleBatchTransmitAll}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#008052] px-3 py-1 text-[11px] font-bold text-[#ECF9EE] shadow-2xs hover:bg-[#0D4029] transition-all"
+                    >
+                      <Forward className="size-3" />
+                      <span>Transmettre les {pendingTransmissionCount} prières en attente</span>
+                    </button>
+                  )}
+                </div>
               </div>
 
               {filteredPastoralRequests.length === 0 ? (
@@ -707,7 +773,7 @@ export default function CommunautePage() {
                       className={cn(
                         'rounded-3xl border p-5 sm:p-6 bg-white shadow-2xs space-y-4 transition-all',
                         req.isHandled
-                          ? 'border-[#CCF2D2] opacity-80'
+                          ? 'border-[#CCF2D2] opacity-85'
                           : 'border-[#1EC677]/60 ring-2 ring-[#008052]/5',
                       )}
                     >
@@ -723,26 +789,30 @@ export default function CommunautePage() {
                               </span>
                             </div>
                             <span className="text-[11px] font-mono font-bold text-[#008052]">
-                              WhatsApp : {req.phone}
+                              WhatsApp jeune : {req.phone}
                             </span>
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <span className="rounded-full bg-[#ECF9EE] border border-[#1EC677]/40 px-2.5 py-0.5 text-[10px] font-bold text-[#008052]">
                             🏛️ Confié à la LLB {req.country}
                           </span>
-                          <span className="text-[11px] text-[#4e6b66]">{req.dateSubmitted}</span>
+
                           <span
                             className={cn(
-                              'rounded-full px-2.5 py-0.5 text-[10.5px] font-bold',
-                              req.isHandled
-                                ? 'bg-[#ECF9EE] text-[#008052]'
-                                : 'bg-[#FDF8CB] text-[#BA4627]',
+                              'rounded-full px-2.5 py-0.5 text-[10px] font-bold border',
+                              req.transmittedToNationalLigue
+                                ? 'bg-[#ECF9EE] text-[#008052] border-[#CCF2D2]'
+                                : 'bg-[#FDF8CB] text-[#BA4627] border-[#FFD600]/50',
                             )}
                           >
-                            {req.isHandled ? 'Pris en charge' : 'En attente'}
+                            {req.transmittedToNationalLigue
+                              ? '📨 Transmis à la Ligue'
+                              : '⏳ En attente d’envoi'}
                           </span>
+
+                          <span className="text-[11px] text-[#4e6b66]">{req.dateSubmitted}</span>
                         </div>
                       </div>
 
@@ -751,35 +821,58 @@ export default function CommunautePage() {
                         « {req.subject} »
                       </p>
 
-                      {/* Actions Bar */}
+                      {/* Actions Bar: Double Action (Transmettre à la Ligue OU Contacter le Jeune) */}
                       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                        <div className="flex items-center gap-2">
-                          {/* Direct WhatsApp button */}
+                        <div className="flex flex-wrap items-center gap-2">
+                          {/* 1. Transmettre au WhatsApp officiel du Secrétariat de la Ligue du Pays */}
+                          <a
+                            href={`https://wa.me/${req.nationalLigueWhatsApp.replace(/\D/g, '')}?text=${encodeURIComponent(
+                              `🕊️ [RDV The App] Nouvelle requête pastorale transmise à la Ligue pour la Lecture de la Bible (${req.country}) :\n\n• Jeune : ${req.author} (${req.age} ans, ${req.city})\n• Sujet : « ${req.subject} »\n• Contact WhatsApp du jeune : ${req.phone}\n\nMerci de porter ce jeune dans vos temps d'intercession et d'accompagnement.`,
+                            )}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={() => handleMarkTransmitted(req.id, req.country)}
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#008052] px-3.5 py-2 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029] transition-colors"
+                          >
+                            <Forward className="size-3.5 text-[#1EC677]" />
+                            <span>Transmettre au Secrétariat LLB {req.country}</span>
+                          </a>
+
+                          {/* 2. Direct WhatsApp to youth on behalf of the Ligue */}
                           <a
                             href={`https://wa.me/${req.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
                               `Bonjour ${req.author}, nous sommes l'équipe de la Ligue pour la Lecture de la Bible (${req.country}). Nous avons bien reçu ta demande de prière sur RDV The App et nous prions pour toi.`,
                             )}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#008052] px-3.5 py-2 text-xs font-bold text-[#ECF9EE] shadow-xs hover:bg-[#0D4029] transition-colors"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-[#CCF2D2] bg-white px-3.5 py-2 text-xs font-bold text-[#008052] hover:bg-[#ECF9EE] transition-colors"
                           >
-                            <Phone className="size-3.5 text-[#1EC677]" />
-                            <span>Contacter via WhatsApp</span>
+                            <Phone className="size-3.5 text-[#008052]" />
+                            <span>Écrire directement au jeune</span>
                           </a>
 
-                          {/* Prayed by Team toggle */}
+                          {/* 3. Prayed by Team toggle */}
                           <button
                             type="button"
                             onClick={() => handlePrayForPastoral(req.id, req.author)}
                             className={cn(
-                              'inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors border',
+                              'inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors border',
                               req.prayedByTeam
                                 ? 'bg-[#ECF9EE] text-[#008052] border-[#008052]'
                                 : 'bg-white text-[#4e6b66] border-[#CCF2D2] hover:border-[#008052]',
                             )}
                           >
-                            <Heart className={cn('size-3.5', req.prayedByTeam ? 'fill-[#008052] text-[#008052]' : '')} />
-                            <span>{req.prayedByTeam ? 'Prière portée par la Ligue 🙏' : 'Marquer comme prié par la Ligue'}</span>
+                            <Heart
+                              className={cn(
+                                'size-3.5',
+                                req.prayedByTeam ? 'fill-[#008052] text-[#008052]' : '',
+                              )}
+                            />
+                            <span>
+                              {req.prayedByTeam
+                                ? 'Prière portée par la Ligue 🙏'
+                                : 'Marquer comme prié'}
+                            </span>
                           </button>
                         </div>
 
@@ -788,7 +881,9 @@ export default function CommunautePage() {
                           onClick={() => handleToggleHandledPastoral(req.id)}
                           className="text-xs font-bold text-[#4e6b66] hover:text-[#0D4029] underline"
                         >
-                          {req.isHandled ? 'Marquer à nouveau en attente' : 'Classer comme traité'}
+                          {req.isHandled
+                            ? 'Marquer à nouveau en attente'
+                            : 'Classer comme pris en charge'}
                         </button>
                       </div>
                     </div>
@@ -975,7 +1070,7 @@ export default function CommunautePage() {
                   Annuler
                 </button>
                 <button
-                  type="button"
+                  type="submit"
                   onClick={() => {
                     setShowBroadcastModal(false)
                     showToast(`Message diffusé aux jeunes de ${activeCommunity.shortName} !`)
