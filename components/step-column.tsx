@@ -12,6 +12,9 @@ import {
   Bookmark,
   Music,
   Plus,
+  Sparkles,
+  Compass,
+  Hand,
   type LucideIcon,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -62,26 +65,30 @@ export function StepColumn({
   const [showExtraKinds, setShowExtraKinds] = useState(false)
   const hasContent = blocks.some((b) => b.value.trim().length > 0)
 
-  // Contextual primary buttons depending on step index
+  // Contextual primary buttons aligned with mobile app flow
   const contextualButtons =
     index === 1
       ? [
-          { label: 'Texte', kind: 'text' as BlockKind, icon: Type },
-          { label: 'Silence / Audio', kind: 'audio' as BlockKind, icon: Music },
+          { label: 'Prière début', kind: 'prayer' as BlockKind, icon: Hand },
+          { label: 'Texte calme', kind: 'text' as BlockKind, icon: Type },
+          { label: 'Ambiance audio', kind: 'audio' as BlockKind, icon: Music },
         ]
       : index === 2
       ? [
           { label: 'Passage biblique', kind: 'bible' as BlockKind, icon: BookText },
-          { label: 'Texte', kind: 'text' as BlockKind, icon: Type },
+          { label: 'Contexte 15s', kind: 'context-15s' as BlockKind, icon: Sparkles },
+          { label: 'Texte d’aide', kind: 'text' as BlockKind, icon: Type },
         ]
       : index === 3
       ? [
-          { label: 'Passerelle Livre RDV', kind: 'book-bridge' as BlockKind, icon: Bookmark },
+          { label: 'Miroir Spirituel', kind: 'spiritual-mirror' as BlockKind, icon: Compass },
           { label: 'Question Journal', kind: 'question' as BlockKind, icon: HelpCircle },
+          { label: 'Éclairage Auteur', kind: 'book-bridge' as BlockKind, icon: Bookmark },
         ]
       : [
-          { label: 'Défi concret', kind: 'exercice' as BlockKind, icon: CheckCircle2 },
-          { label: 'Prière / Texte', kind: 'text' as BlockKind, icon: Type },
+          { label: 'Défi 14h', kind: 'exercice' as BlockKind, icon: CheckCircle2 },
+          { label: 'Prions ensemble', kind: 'prayer' as BlockKind, icon: Hand },
+          { label: 'Texte', kind: 'text' as BlockKind, icon: Type },
         ]
 
   return (

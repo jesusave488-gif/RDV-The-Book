@@ -296,8 +296,73 @@ export function ContentBlock({
             className="w-full resize-none bg-transparent text-[13px] font-semibold leading-relaxed text-[#00464F] outline-none placeholder:font-normal placeholder:text-[#4e6b66]/50"
           />
         </div>
+      ) : kind === 'context-15s' ? (
+        <div className="rounded-xl border border-[#1EC677]/60 bg-[#ECF9EE]/60 p-3.5 space-y-2">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#008052]">
+            <span>💡</span>
+            <span>Le contexte en 15 secondes (Pour les jeunes)</span>
+          </div>
+          <textarea
+            ref={textareaRef}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+            placeholder={meta.placeholder}
+            rows={2}
+            className="w-full resize-none bg-transparent text-[13px] leading-relaxed text-[#0D4029] outline-none placeholder:text-[#4e6b66]/50"
+          />
+        </div>
+      ) : kind === 'spiritual-mirror' ? (
+        <div className="rounded-xl border border-[#B0E9E5] bg-[#E5FFF9]/50 p-3.5 space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-[#00464F] flex items-center gap-1.5">
+              <span>🪞</span>
+              <span>Question directrice du Miroir Spirituel</span>
+            </span>
+            <span className="text-[10px] font-bold text-[#00464F] bg-white px-2 py-0.5 rounded-full border border-[#B0E9E5]">
+              👑 Sur Dieu
+            </span>
+          </div>
+          <textarea
+            ref={textareaRef}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+            placeholder={meta.placeholder}
+            rows={2}
+            className="w-full resize-none rounded-xl border border-[#B0E9E5] bg-white p-2.5 text-[13px] font-bold text-[#00464F] outline-none placeholder:font-normal placeholder:text-[#4e6b66]/50"
+          />
+        </div>
+      ) : kind === 'prayer' ? (
+        <div className="rounded-xl border border-[#1EC677]/60 bg-[#ECF9EE]/70 p-3.5 space-y-2">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#008052]">
+            <span>🙏</span>
+            <span>Prière guidée (Prière pour commencer ou Prions ensemble)</span>
+          </div>
+          <textarea
+            ref={textareaRef}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+            placeholder={meta.placeholder}
+            rows={2}
+            className="w-full resize-none bg-transparent font-serif italic text-[13px] leading-relaxed text-[#0D4029] outline-none placeholder:text-[#4e6b66]/50"
+          />
+        </div>
       ) : kind === 'exercice' ? (
-        <div className="rounded-xl border-l-4 border-[#FFD600] bg-[#FDF8CB]/50 p-3">
+        <div className="rounded-xl border-l-4 border-[#FFD600] bg-[#FDF8CB]/50 p-3 space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-bold text-[#BA4627]">
+            <span className="flex items-center gap-1.5">
+              <span>🎯</span>
+              <span>Action pratique pour aujourd’hui (Défi concret)</span>
+            </span>
+            <span className="text-[10.5px] bg-white px-2 py-0.5 rounded-full border border-[#FFD600]">
+              ⏰ Rappel 14h00
+            </span>
+          </div>
           <textarea
             ref={textareaRef}
             value={value}

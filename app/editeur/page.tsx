@@ -447,6 +447,10 @@ function EditorContent() {
               steps={steps}
               publishDate={publishDate}
               featuredImage={featuredImage}
+              onOpenVerseCard={() => {
+                setShowPreviewModal(false)
+                setShowVerseCardModal(true)
+              }}
             />
           </div>
         </div>
