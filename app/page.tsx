@@ -234,143 +234,246 @@ export default function LandingPage() {
         )}
       </header>
 
-      {/* HERO SECTION WITH WHITE DOMINANCE — RDV THE APP EN PREMIER PLAN ("À PLAT") */}
-      <section className="relative isolate overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28 border-b border-[#CED3DD]/80 bg-gradient-to-b from-white via-[#F5F8FA] to-white">
-        {/* Soft Ambient Radial Glows */}
-        <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/3 w-80 sm:w-[36rem] h-80 sm:h-[36rem] bg-[#ECF1FE] rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-1/4 right-1/4 w-72 sm:w-[32rem] h-72 sm:h-[32rem] bg-[#E7FAFA] rounded-full blur-3xl pointer-events-none" />
-        </div>
-
+      {/* HERO SECTION IN THE EXACT STYLE OF USER REFERENCE: Massive Rounded Card, Big Hook, Two Buttons, Curved Arrow & Overlapping Phones */}
+      <section className="relative isolate overflow-hidden pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            {/* Left Content Column */}
-            <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left">
-              {/* Top Kicker */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#C5D6FB] bg-[#ECF1FE] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#3C76F1] shadow-2xs">
-                <span className="size-2 rounded-full bg-[#10CFC9] animate-pulse" />
-                <span>Le Guide Quotidien de la Jeunesse Africaine</span>
+          {/* Giant Canvas Card with Rounded Corners (inspired by user reference) */}
+          <div className="relative overflow-hidden rounded-[2.2rem] sm:rounded-[3rem] lg:rounded-[3.5rem] border border-[#C5D6FB] bg-gradient-to-br from-[#ECF1FE] via-[#F4F7FE] to-[#E5EDFC] p-6 sm:p-10 lg:p-14 xl:p-16 shadow-soft">
+            {/* Ambient Background Accents */}
+            <div className="absolute top-0 right-0 size-96 rounded-full bg-[#10CFC9]/15 blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-0 size-80 rounded-full bg-[#3C76F1]/10 blur-3xl pointer-events-none" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+              {/* LEFT COLUMN: Hook, Subtitle, 2 CTAs, Curved Arrow & Sublink */}
+              <div className="lg:col-span-7 space-y-6 sm:space-y-7 z-10">
+                {/* Decorative Sparkle / Star (Reference Style) */}
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#C5D6FB] bg-white/80 backdrop-blur-xs px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#3C76F1] shadow-2xs">
+                  <span className="size-2 rounded-full bg-[#10CFC9] animate-pulse" />
+                  <span>Plateforme &amp; Application RDV</span>
+                </div>
+
+                {/* Massive Bold Headline with Star ✦ */}
+                <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[52px] xl:text-[60px] font-black tracking-[-0.04em] text-[#082253] leading-[1.08] sm:leading-[1.04]">
+                  Nourris ta foi chaque jour{' '}
+                  <span className="block text-[#3C76F1] mt-1 sm:mt-1.5">
+                    avec ton RDV quotidien
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <span>avec Dieu</span>
+                    <span className="text-2xl sm:text-3xl lg:text-4xl text-[#10CFC9] select-none">✦</span>
+                  </span>
+                </h1>
+
+                {/* Subtitle */}
+                <p className="text-base sm:text-lg lg:text-xl text-[#394E75] font-normal leading-relaxed max-w-xl">
+                  La méditation quotidienne qui transforme le quotidien de milliers de jeunes en Afrique francophone.
+                </p>
+
+                {/* Two Action Buttons (Platform + Mobile App) */}
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+                  {/* Button 1: Accéder à la plateforme */}
+                  <Link
+                    href="/connexion"
+                    className="group inline-flex h-13 sm:h-14 items-center justify-center gap-3 rounded-full bg-[#082253] px-7 sm:px-8 text-sm sm:text-base font-extrabold text-white shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3C76F1] hover:shadow-medium active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <span>Accéder à la plateforme</span>
+                    <ArrowRight className="size-4 text-white transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+
+                  {/* Button 2: Découvrir l'App (Apple Store ou Google Play) */}
+                  <a
+                    href="#experience-rdv"
+                    className="group inline-flex h-13 sm:h-14 items-center justify-center gap-2.5 rounded-full border border-[#CED3DD] bg-white px-6 sm:px-7 text-xs sm:text-sm font-bold text-[#082253] shadow-soft backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3C76F1] hover:bg-[#ECF1FE] active:translate-y-0"
+                  >
+                    {/* Apple Logo SVG */}
+                    <svg className="size-4 fill-current text-[#082253]" viewBox="0 0 24 24">
+                      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.71-.93 2.73.99.08 2.01-.48 2.64-1.23z"/>
+                    </svg>
+                    {/* Google Play Logo SVG */}
+                    <svg className="size-3.5 fill-current text-[#3C76F1]" viewBox="0 0 24 24">
+                      <path d="M3.609 1.814L13.793 12 3.61 22.186c-.37-.367-.61-.925-.61-1.586V3.4c0-.661.24-1.219.609-1.586zm11.233 11.233l2.25 2.25-11.458 6.551 9.208-8.801zm2.25-2.094l2.583 1.478c.84.48.84 1.268 0 1.748l-2.583 1.478-2.25-2.25 2.25-2.454zM5.634 3.402l11.458 6.551-2.25 2.25-9.208-8.801z"/>
+                    </svg>
+                    <span>Découvrir l&apos;App</span>
+                    <span className="text-[10px] font-semibold text-[#6B7A98] bg-[#F5F8FA] px-2 py-0.5 rounded-full border border-[#CED3DD]">
+                      Apple &amp; Play Store
+                    </span>
+                  </a>
+                </div>
+
+                {/* Hand-drawn style curved arrow & Find Out More link (inspired by reference) */}
+                <div className="relative pt-2 flex items-center justify-between max-w-lg">
+                  <a
+                    href="#experience-rdv"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#394E75] hover:text-[#3C76F1] transition-colors"
+                  >
+                    <span>En savoir plus</span>
+                    <span className="text-base leading-none">↓</span>
+                  </a>
+
+                  {/* Playful Curved Arrow pointing towards the phones */}
+                  <div className="hidden sm:block absolute right-0 -top-2 translate-x-4 pointer-events-none">
+                    <svg width="140" height="70" viewBox="0 0 140 70" fill="none" className="text-[#082253]">
+                      <path
+                        d="M10 20 C 60 5, 95 10, 125 45"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        fill="none"
+                        strokeDasharray="4 4"
+                      />
+                      <path
+                        d="M115 45 L 125 45 L 124 35"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+                </div>
               </div>
 
-              {/* Massive Headline putting RDV at the very front */}
-              <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[56px] xl:text-[64px] font-black tracking-[-0.035em] text-[#082253] leading-[1.08] sm:leading-[1.03]">
-                Ton rendez-vous{' '}
-                <span className="inline-block bg-[#ECF1FE] text-[#3C76F1] px-3 sm:px-4 py-0.5 rounded-2xl border border-[#C5D6FB] shadow-2xs">
-                  avec Dieu,
-                </span>{' '}
-                chaque jour sur ton mobile.
-              </h1>
+              {/* RIGHT COLUMN: Two Overlapping Smartphones (Light & Dark) bursting out of the card */}
+              <div className="lg:col-span-5 relative flex items-center justify-center pt-4 lg:pt-0">
+                <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[460px] h-[480px] sm:h-[540px] flex items-center justify-center">
+                  
+                  {/* PHONE 2 (Back Layer - Dark Navy Mode `#082253`) */}
+                  <div className="absolute right-0 top-4 sm:top-2 w-[220px] sm:w-[250px] h-[440px] sm:h-[490px] rounded-[2.5rem] bg-[#082253] border-4 border-[#213864] p-3.5 shadow-2xl text-white transform rotate-[5deg] transition-transform duration-300 hover:rotate-[3deg] z-10 overflow-hidden flex flex-col justify-between select-none">
+                    {/* Dark Phone Top Bar */}
+                    <div>
+                      <div className="flex items-center justify-between text-[10px] text-white/70 px-2 pt-1 pb-2 border-b border-white/10">
+                        <span className="font-bold">09:41</span>
+                        <div className="w-12 h-3.5 bg-black rounded-full" />
+                        <span className="font-bold">5G 100%</span>
+                      </div>
 
-              {/* Confident Rich Paragraph */}
-              <p className="text-base sm:text-lg lg:text-xl text-[#394E75] leading-relaxed max-w-xl font-normal">
-                <strong>RDV The App</strong> transforme 5 minutes quotidiennes en une rencontre vivante avec Jésus-Christ.
-                Une pédagogie en 4 étapes créée pour et par la jeunesse d&apos;Afrique francophone, soutenue par les 150 ans d&apos;héritage de la <strong>Ligue pour la Lecture de la Bible</strong>.
-              </p>
+                      <div className="mt-3 px-1.5 space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-extrabold uppercase text-[#10CFC9] tracking-wider">RDV Fidelité</span>
+                          <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded-full font-bold">Août 2026</span>
+                        </div>
 
-              {/* Call to actions */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                <Link
-                  href="/connexion"
-                  className="group inline-flex h-13 items-center justify-center gap-3 rounded-full bg-[#3C76F1] px-7 sm:px-8 text-sm sm:text-base font-bold text-white shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#305EC1] hover:shadow-medium active:translate-y-0 active:scale-[0.98]"
-                >
-                  <span>Accéder à l&apos;espace éditeur</span>
-                  <ArrowRight className="size-4 text-white transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
+                        {/* Huge Streak Pill */}
+                        <div className="rounded-2xl bg-white/10 p-3 border border-white/10">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-white/80 font-medium">Série en cours</span>
+                            <span className="text-sm font-black text-[#FFBB38]">🔥 14 jours</span>
+                          </div>
+                          <div className="mt-2 h-1.5 w-full bg-white/20 rounded-full overflow-hidden">
+                            <div className="h-full bg-[#10CFC9] rounded-full w-4/5" />
+                          </div>
+                        </div>
 
-                <a
-                  href="#experience-rdv"
-                  className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-[#CED3DD] bg-white px-6 sm:px-7 text-sm sm:text-base font-bold text-[#082253] shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3C76F1] hover:bg-[#ECF1FE] hover:text-[#3C76F1] active:translate-y-0 text-center"
-                >
-                  <Smartphone className="size-4 text-[#3C76F1]" />
-                  <span>Découvrir l&apos;app à plat</span>
-                </a>
-              </div>
+                        {/* Audio Wave Widget */}
+                        <div className="rounded-2xl bg-white/10 p-3 border border-white/10 space-y-1.5">
+                          <div className="flex items-center justify-between text-[11px] font-bold">
+                            <span className="flex items-center gap-1.5 text-white">
+                              <Volume2 className="size-3.5 text-[#3C76F1]" />
+                              Écoute audio
+                            </span>
+                            <span className="text-[#10CFC9]">04:32</span>
+                          </div>
+                          <div className="flex items-center justify-between gap-1 py-1">
+                            {[12, 24, 18, 30, 20, 14, 28, 32, 16, 22, 10, 26, 18].map((h, i) => (
+                              <span
+                                key={i}
+                                className="w-1 bg-[#10CFC9] rounded-full"
+                                style={{ height: `${h}px` }}
+                              />
+                            ))}
+                          </div>
+                        </div>
 
-              {/* 4 Stats Cards Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 border-t border-[#CED3DD]/80 pt-6 sm:pt-8 max-w-2xl">
-                <div className="flex flex-col bg-white p-3 sm:p-3.5 rounded-2xl border border-[#CED3DD]/70 shadow-2xs">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-2xl sm:text-3xl font-black text-[#082253]">14</span>
-                    <span className="text-xs font-bold text-[#3C76F1]">Pays</span>
+                        {/* Mini Community Badge */}
+                        <div className="rounded-xl bg-[#3C76F1]/30 p-2 border border-[#3C76F1]/40 flex items-center justify-between text-[10px]">
+                          <span>14 pays unis ce matin</span>
+                          <span className="font-bold text-[#10CFC9]">Panafricain</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Bottom action button inside dark phone */}
+                    <div className="pt-2 border-t border-white/10">
+                      <div className="w-full py-2 bg-[#3C76F1] rounded-xl text-center text-xs font-bold text-white shadow-soft">
+                        Rejoindre la prière
+                      </div>
+                    </div>
                   </div>
-                  <p className="text-[11px] text-[#6B7A98] font-medium mt-0.5 leading-tight">
-                    Afrique francophone
-                  </p>
-                </div>
 
-                <div className="flex flex-col bg-white p-3 sm:p-3.5 rounded-2xl border border-[#CED3DD]/70 shadow-2xs">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-2xl sm:text-3xl font-black text-[#082253]">365</span>
-                    <span className="text-xs font-bold text-[#10CFC9]">Jours</span>
+                  {/* PHONE 1 (Front Layer - Light Mode / Pure White Dominance) */}
+                  <div className="absolute left-0 top-0 w-[240px] sm:w-[270px] h-[460px] sm:h-[510px] rounded-[2.5rem] bg-white border-4 border-[#CED3DD] p-4 shadow-2xl text-[#082253] transform -rotate-[3deg] transition-transform duration-300 hover:rotate-0 z-20 overflow-hidden flex flex-col justify-between select-none">
+                    {/* Top Phone Notch / Dynamic Island */}
+                    <div>
+                      <div className="flex items-center justify-between text-[10px] text-[#6B7A98] px-2 pt-0.5 pb-2 border-b border-[#CED3DD]/60">
+                        <span className="font-bold">06:00</span>
+                        <div className="w-14 h-4 bg-[#082253] rounded-full flex items-center justify-center">
+                          <span className="size-1 rounded-full bg-[#10CFC9]" />
+                        </div>
+                        <span className="font-bold text-[#082253]">100%</span>
+                      </div>
+
+                      {/* Header in Phone */}
+                      <div className="mt-3 px-1 space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-1.5">
+                            <span className="grid size-5 place-items-center rounded-md bg-[#3C76F1] text-[9px] font-black text-white">R</span>
+                            <span className="text-xs font-bold text-[#082253]">Aujourd&apos;hui</span>
+                          </div>
+                          <span className="text-[10px] font-bold text-[#3C76F1] bg-[#ECF1FE] px-2 py-0.5 rounded-full border border-[#C5D6FB]">
+                            31 août
+                          </span>
+                        </div>
+
+                        {/* Meditation Card Preview */}
+                        <div className="rounded-2xl border border-[#CED3DD] bg-[#F5F8FA] p-3 shadow-2xs space-y-2">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#10CFC9] block">
+                            Psaume 119:105
+                          </span>
+                          <h4 className="text-xs sm:text-sm font-extrabold text-[#082253] leading-tight">
+                            Une lumière sur mon sentier
+                          </h4>
+                          <p className="text-[10px] text-[#6B7A98] line-clamp-2 leading-relaxed">
+                            Ta parole est une lampe à mes pieds, et une lumière sur mon sentier...
+                          </p>
+                        </div>
+
+                        {/* 4 Steps Pills preview inside phone */}
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between text-[9px] font-bold text-[#6B7A98] px-1">
+                            <span>PARCOURS DU JOUR</span>
+                            <span className="text-[#3C76F1]">4 temps</span>
+                          </div>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            <div className="flex items-center gap-1.5 rounded-xl bg-[#E7FAFA] p-1.5 border border-[#58DDD9]/40 text-[10px] font-bold text-[#0DA6A1]">
+                              <span className="size-4 rounded-full bg-[#10CFC9] text-white grid place-items-center text-[8px] font-black">1</span>
+                              <span>Pause</span>
+                            </div>
+                            <div className="flex items-center gap-1.5 rounded-xl bg-[#ECF1FE] p-1.5 border border-[#C5D6FB] text-[10px] font-bold text-[#3C76F1]">
+                              <span className="size-4 rounded-full bg-[#3C76F1] text-white grid place-items-center text-[8px] font-black">2</span>
+                              <span>Bible</span>
+                            </div>
+                            <div className="flex items-center gap-1.5 rounded-xl bg-[#EDF1F8] p-1.5 border border-[#CED3DD] text-[10px] font-bold text-[#082253]">
+                              <span className="size-4 rounded-full bg-[#082253] text-white grid place-items-center text-[8px] font-black">3</span>
+                              <span>Médite</span>
+                            </div>
+                            <div className="flex items-center gap-1.5 rounded-xl bg-[#E8FAF3] p-1.5 border border-[#66DDB3]/50 text-[10px] font-bold text-[#008052]">
+                              <span className="size-4 rounded-full bg-[#00C781] text-white grid place-items-center text-[8px] font-black">4</span>
+                              <span>Vis-le</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Bottom CTA in Phone */}
+                    <div className="pt-2 border-t border-[#CED3DD]/60">
+                      <div className="w-full py-2.5 bg-[#3C76F1] rounded-2xl text-center text-xs font-bold text-white shadow-soft hover:bg-[#305EC1] transition-colors flex items-center justify-center gap-1.5">
+                        <span>Lancer la méditation</span>
+                        <ArrowRight className="size-3" />
+                      </div>
+                    </div>
                   </div>
-                  <p className="text-[11px] text-[#6B7A98] font-medium mt-0.5 leading-tight">
-                    Méditations / an
-                  </p>
-                </div>
 
-                <div className="flex flex-col bg-white p-3 sm:p-3.5 rounded-2xl border border-[#CED3DD]/70 shadow-2xs">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-2xl sm:text-3xl font-black text-[#082253]">140</span>
-                    <span className="text-xs font-bold text-[#00C781]">Nations</span>
-                  </div>
-                  <p className="text-[11px] text-[#6B7A98] font-medium mt-0.5 leading-tight">
-                    Réseau mondial LLB
-                  </p>
-                </div>
-
-                <div className="flex flex-col bg-white p-3 sm:p-3.5 rounded-2xl border border-[#CED3DD]/70 shadow-2xs">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-2xl sm:text-3xl font-black text-[#082253]">100%</span>
-                    <span className="text-xs font-bold text-[#FFBB38]">Libre</span>
-                  </div>
-                  <p className="text-[11px] text-[#6B7A98] font-medium mt-0.5 leading-tight">
-                    Gratuit pour les jeunes
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Floating 3D Phone Mockup Area with RDV in Full Display */}
-            <div className="lg:col-span-5 relative flex items-center justify-center pt-4 sm:pt-6 lg:pt-0">
-              {/* Ambient radial glow */}
-              <div className="absolute -inset-4 sm:-inset-10 rounded-full bg-gradient-to-tr from-[#3C76F1]/15 via-[#10CFC9]/15 to-[#ECF1FE] blur-3xl -z-10 pointer-events-none" />
-
-              {/* Floating Phone Container */}
-              <div className="relative w-full max-w-[280px] xs:max-w-[320px] sm:max-w-[380px] lg:max-w-[430px] xl:max-w-[460px] flex items-center justify-center">
-                {/* Floating UI Badge 1: Top-Left "Méditation du Jour" */}
-                <div className="absolute top-6 -left-2 sm:top-8 sm:-left-6 z-20 inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 sm:px-4 py-2 text-xs font-bold text-[#082253] shadow-soft border border-[#CED3DD] backdrop-blur-md">
-                  <span className="flex size-2 rounded-full bg-[#00C781] animate-pulse" />
-                  <span>Méditation du jour</span>
-                  <span className="font-extrabold text-[#3C76F1] bg-[#ECF1FE] px-2 py-0.5 rounded-lg text-[11px]">En ligne</span>
-                </div>
-
-                {/* Floating UI Badge 2: Mid-Right "Audio & Prière" */}
-                <div className="absolute top-1/2 -right-2 sm:-right-6 -translate-y-1/2 z-20 inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 sm:px-4 py-2 text-xs font-bold text-[#082253] shadow-soft border border-[#C5D6FB] backdrop-blur-md">
-                  <Volume2 className="size-4 text-[#3C76F1]" />
-                  <span>Écoute audio</span>
-                  <span className="text-[10px] text-[#6B7A98]">5 min</span>
-                </div>
-
-                {/* Floating UI Badge 3: Bottom-Left "Série 14 jours" */}
-                <div className="absolute bottom-8 -left-2 sm:bottom-12 sm:-left-6 z-20 inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 sm:px-4 py-2 text-xs font-bold text-[#082253] shadow-soft border border-[#CED3DD] backdrop-blur-md">
-                  <Flame className="size-4 text-[#FFBB38]" />
-                  <span className="font-black">14 jours</span>
-                  <span className="text-[#6B7A98] font-medium text-[11px]">de fidélité</span>
-                </div>
-
-                {/* Soft Drop Shadow under the tilted phone */}
-                <div className="absolute -bottom-4 sm:-bottom-6 left-1/2 -translate-x-1/2 w-4/5 h-8 sm:h-10 bg-black/15 blur-2xl rounded-full -z-10 pointer-events-none" />
-
-                {/* Realistic 3D Tilted Phone Image */}
-                <div className="relative w-full flex items-center justify-center">
-                  <Image
-                    src="/SVG_PHONE.png"
-                    alt="RDV The App - Maquette Smartphone de la méditation quotidienne"
-                    width={520}
-                    height={980}
-                    priority
-                    className="w-full h-auto max-h-[480px] sm:max-h-[560px] lg:max-h-[640px] object-contain drop-shadow-[0_20px_40px_rgba(60,118,241,0.22)] select-none"
-                  />
                 </div>
               </div>
             </div>
