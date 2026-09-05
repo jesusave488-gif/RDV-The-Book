@@ -174,7 +174,7 @@ const INITIAL_CONTRIBUTIONS: CommunityContribution[] = [
     countryId: 'togo',
     flag: '🇹🇬',
     kind: 'testimony',
-    stepTitle: 'Étape 4 (Vis-le)',
+    stepTitle: 'Étape 4 (Prie & Agis)',
     meditationTitle: 'Choix radical',
     meditationDate: '31 août 2026',
     content:
@@ -247,7 +247,7 @@ const INITIAL_CONTRIBUTIONS: CommunityContribution[] = [
     countryId: 'cote-ivoire',
     flag: '🇨🇮',
     kind: 'testimony',
-    stepTitle: 'Étape 4 (Vis-le)',
+    stepTitle: 'Étape 4 (Prie & Agis)',
     meditationTitle: 'Choix radical',
     meditationDate: '31 août 2026',
     content:
