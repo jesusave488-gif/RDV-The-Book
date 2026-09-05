@@ -112,19 +112,19 @@ export function StepColumn({
           </span>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#394E75]">
+              <span className="text-[10px] font-extrabold uppercase tracking-widest text-white/90">
                 Étape {index}
               </span>
               {hasContent ? (
                 <span
                   title="Section remplie"
-                  className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[9.5px] font-bold text-[#00C781] shadow-2xs border border-[#66DDB3]/40"
+                  className="inline-flex items-center gap-1 rounded-full bg-white/20 backdrop-blur-xs px-2 py-0.5 text-[9.5px] font-bold text-white shadow-2xs border border-white/30"
                 >
-                  <Check className="size-2.5 text-[#00C781]" />
+                  <Check className="size-2.5 text-white" />
                   Rempli
                 </span>
               ) : (
-                <span className="text-[9.5px] font-bold text-[#6B7A98] bg-white/70 px-1.5 py-0.5 rounded">
+                <span className="text-[9.5px] font-bold text-white/80 bg-black/15 px-1.5 py-0.5 rounded border border-white/20">
                   Vierge
                 </span>
               )}
@@ -134,14 +134,14 @@ export function StepColumn({
               onChange={(e) => onTitleChange(e.target.value)}
               aria-label={`Titre de l'étape ${index}`}
               className={cn(
-                'w-full truncate bg-transparent text-sm sm:text-base font-black tracking-tight leading-tight outline-none focus:underline',
+                'w-full truncate bg-transparent text-sm sm:text-base font-black tracking-tight leading-tight outline-none focus:underline placeholder:text-white/60 text-white',
                 accentText,
               )}
             />
           </div>
         </div>
 
-        <span className="ml-2 shrink-0 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-[#394E75] shadow-2xs border border-[#CED3DD]/60">
+        <span className="ml-2 shrink-0 rounded-full bg-white/20 backdrop-blur-xs px-2.5 py-1 text-[11px] font-extrabold text-white shadow-2xs border border-white/25">
           {blocks.length} {blocks.length > 1 ? 'blocs' : 'bloc'}
         </span>
       </div>

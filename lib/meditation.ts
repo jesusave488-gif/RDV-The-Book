@@ -140,42 +140,42 @@ export const BLOCK_META: Record<
 }
 
 // 4 Pedagogical Steps aligned with Colors & Styles Design System
-// Step 1: Tertiary / Cyan (Calme & Recueillement)
-// Step 2: Primary Cobalt (Passage des Écritures)
-// Step 3: Deep Navy / Slate (Éclairage & Méditation)
-// Step 4: Success Emerald (Prière & Défi concret)
+// Step 1: Tertiary / Cyan (Fais une pause - Calme & Recueillement)
+// Step 2: Primary Cobalt (Lis la Bible - Passage des Écritures)
+// Step 3: Deep Navy / Bleu foncé (Médite & Comprends - Éclairage & Méditation)
+// Step 4: Success Emerald (Prie & Agis / Vis-le & Agis - Prière & Défi concret)
 export const STANDARD_STEP_PALETTES: StepPalette[] = [
   {
     icon: Hand,
-    headerBg: 'bg-[#E7FAFA]/70',
-    accentText: 'text-[#0B918D]',
-    accentBorder: 'border-[#58DDD9]/40',
+    headerBg: 'bg-gradient-to-br from-[#10CFC9] to-[#0DA6A1] text-white shadow-xs',
+    accentText: 'text-white',
+    accentBorder: 'border-[#0DA6A1]',
     badgeBg: 'bg-[#10CFC9]',
     stepNumberColor: 'text-[#0DA6A1]',
   },
   {
     icon: BookOpen,
-    headerBg: 'bg-[#ECF1FE]/80',
-    accentText: 'text-[#305EC1]',
-    accentBorder: 'border-[#C5D6FB]',
+    headerBg: 'bg-gradient-to-br from-[#3C76F1] to-[#305EC1] text-white shadow-xs',
+    accentText: 'text-white',
+    accentBorder: 'border-[#305EC1]',
     badgeBg: 'bg-[#3C76F1]',
     stepNumberColor: 'text-[#3C76F1]',
   },
   {
     icon: Compass,
-    headerBg: 'bg-[#EDF1F8]',
-    accentText: 'text-[#082253]',
-    accentBorder: 'border-[#CED3DD]',
+    headerBg: 'bg-gradient-to-br from-[#082253] to-[#213864] text-white shadow-xs',
+    accentText: 'text-white',
+    accentBorder: 'border-[#082253]',
     badgeBg: 'bg-[#082253]',
     stepNumberColor: 'text-[#082253]',
   },
   {
     icon: Send,
-    headerBg: 'bg-[#66DDB3]/15',
-    accentText: 'text-[#00C781]',
-    accentBorder: 'border-[#66DDB3]/40',
+    headerBg: 'bg-gradient-to-br from-[#00C781] to-[#00B374] text-white shadow-xs',
+    accentText: 'text-white',
+    accentBorder: 'border-[#00B374]',
     badgeBg: 'bg-[#00C781]',
-    stepNumberColor: 'text-[#00B374]',
+    stepNumberColor: 'text-[#00C781]',
   },
 ]
 
@@ -207,14 +207,14 @@ export function createEmpty4Steps(): Step[] {
     },
     {
       id: uid('step-meditate'),
-      title: 'Médite',
+      title: 'Médite & Comprends',
       subtitle: 'Éclairage & Pont Livre',
       ...STANDARD_STEP_PALETTES[2],
       blocks: [],
     },
     {
       id: uid('step-live'),
-      title: 'Prie & Agis',
+      title: 'Vis-le & Agis',
       subtitle: 'Prière & Défi concret',
       ...STANDARD_STEP_PALETTES[3],
       blocks: [],
