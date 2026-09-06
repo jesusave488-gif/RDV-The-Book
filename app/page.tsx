@@ -6,55 +6,19 @@ import {
   BookOpen,
   Calendar,
   Send,
-  Sparkles,
   ArrowRight,
   CheckCircle2,
-  Users,
   Flame,
   Volume2,
-  Heart,
-  Compass,
   Globe2,
-  ShieldCheck,
+  Users,
 } from 'lucide-react'
 
 export default function LandingPage() {
   return (
     <div className="min-h-dvh flex flex-col bg-[#F5F8FA] text-[#082253] selection:bg-[#ECF1FE] selection:text-[#3C76F1]">
-      {/* TOP NAVIGATION BAR */}
-      <header className="sticky top-0 z-40 border-b border-[#CED3DD]/80 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-          {/* Logo & Brand */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <span className="grid size-9 sm:size-10 place-items-center rounded-xl bg-[#3C76F1] text-sm sm:text-base font-black text-white shadow-soft transition-transform duration-200 group-hover:scale-105">
-              R
-            </span>
-            <div className="leading-tight">
-              <div className="flex items-center gap-1.5">
-                <p className="text-base sm:text-lg font-black tracking-tight text-[#082253]">RDV The App</p>
-                <span className="size-1.5 rounded-full bg-[#10CFC9] animate-pulse" />
-              </div>
-              <p className="text-[10px] sm:text-[11px] text-[#6B7A98] font-medium hidden xs:block">
-                Ligue pour la Lecture de la Bible
-              </p>
-            </div>
-          </Link>
-
-          {/* Right: Se connecter button */}
-          <div className="flex items-center gap-3">
-            <Link
-              href="/connexion"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#3C76F1] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white shadow-soft transition-all hover:bg-[#305EC1] active:scale-[0.98]"
-            >
-              <span>Espace Éditeur</span>
-              <ArrowRight className="size-3.5" />
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      {/* HERO SECTION CONTAINER - Fidèle au croquis manuscrit */}
-      <section className="relative overflow-hidden pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20">
+      {/* HERO SECTION - Intègre l'identité, la connexion et l'expérience complète */}
+      <section className="relative overflow-hidden pt-4 pb-12 sm:pt-6 sm:pb-16 lg:pt-8 lg:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Grand Container Arrondi (Canvas Style) */}
           <div className="relative overflow-hidden rounded-[2.2rem] sm:rounded-[3rem] lg:rounded-[3.5rem] border border-[#C5D6FB] bg-gradient-to-br from-[#ECF1FE] via-[#F4F7FE] to-[#E5EDFC] p-6 sm:p-10 lg:p-12 xl:p-14 shadow-soft">
@@ -62,14 +26,33 @@ export default function LandingPage() {
             <div className="absolute -top-24 -right-24 size-96 rounded-full bg-[#10CFC9]/15 blur-3xl pointer-events-none" />
             <div className="absolute -bottom-24 -left-24 size-96 rounded-full bg-[#3C76F1]/12 blur-3xl pointer-events-none" />
 
-            {/* PARTIE HAUTE : Badge, Titre Hook, Sous-titre et Boutons */}
-            <div className="max-w-3xl space-y-5 sm:space-y-6">
+            {/* BARRE SUPÉRIEURE INTÉGRÉE : Logo, Identité & Badge */}
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pb-6 sm:pb-8">
+              {/* Logo RDV The App */}
+              <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
+                <span className="grid size-9 sm:size-10 place-items-center rounded-xl bg-[#3C76F1] text-sm sm:text-base font-black text-white shadow-soft transition-transform duration-200 group-hover:scale-105">
+                  R
+                </span>
+                <div className="leading-tight">
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-base sm:text-lg font-black tracking-tight text-[#082253]">RDV The App</p>
+                    <span className="size-1.5 rounded-full bg-[#10CFC9] animate-pulse" />
+                  </div>
+                  <p className="text-[10px] sm:text-[11px] text-[#6B7A98] font-medium hidden xs:block">
+                    Ligue pour la Lecture de la Bible
+                  </p>
+                </div>
+              </Link>
+
               {/* Badge Kicker (du croquis : Plateforme & Application RDV) */}
               <div className="inline-flex items-center gap-2 rounded-full border border-[#C5D6FB] bg-white/90 backdrop-blur-xs px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#3C76F1] shadow-2xs">
                 <span className="size-2 rounded-full bg-[#10CFC9] animate-pulse" />
                 <span>Plateforme &amp; Application RDV</span>
               </div>
+            </div>
 
+            {/* PARTIE HAUTE : Titre Hook, Sous-titre et Boutons */}
+            <div className="relative z-10 max-w-3xl space-y-5 sm:space-y-6">
               {/* Grand Titre Hook (avec étoile ✦) */}
               <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[46px] xl:text-[52px] font-black tracking-[-0.03em] text-[#082253] leading-[1.12]">
                 Nourris ta foi chaque jour{' '}
@@ -81,14 +64,14 @@ export default function LandingPage() {
                 La méditation quotidienne qui transforme le quotidien de milliers de jeunes en Afrique francophone.
               </p>
 
-              {/* Rangée des Boutons : Accéder à la plateforme + Apple Store & Google Play */}
+              {/* Rangée des Boutons : Connectez-vous + Apple Store & Google Play */}
               <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
-                {/* Bouton Principal : Accéder à la plateforme */}
+                {/* Bouton Principal de Connexion (remplace 'Accéder à la plateforme') */}
                 <Link
                   href="/connexion"
                   className="inline-flex h-12 sm:h-13 items-center justify-center gap-3 rounded-2xl bg-[#082253] px-6 sm:px-7 text-sm font-bold text-white shadow-soft transition-all hover:bg-[#15336C] hover:-translate-y-0.5 active:scale-[0.98]"
                 >
-                  <span>Accéder à la plateforme</span>
+                  <span>Connectez-vous</span>
                   <ArrowRight className="size-4 text-[#10CFC9]" />
                 </Link>
 
@@ -142,71 +125,37 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* PARTIE BASSE DU CROQUIS : « Des jeunes » & « 2 phones » */}
-            <div className="mt-10 sm:mt-12 lg:mt-14 pt-8 border-t border-[#C5D6FB]/70 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* PARTIE BASSE : « Des jeunes » & « 2 phones » (sans le trait séparateur) */}
+            <div className="relative z-10 mt-10 sm:mt-12 lg:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               
-              {/* BLOC GAUCHE DU CROQUIS : « Des jeunes » */}
-              <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
-                {/* Carte visuelle avec photo de jeunes */}
-                <div className="group relative rounded-3xl overflow-hidden border border-[#CED3DD] bg-white shadow-soft transition-all duration-300 hover:shadow-md">
-                  <div className="relative h-56 sm:h-64 w-full">
-                    <Image
-                      src="/hero-youth-fellowship.jpg"
-                      alt="Jeunes en communion et méditation biblique"
-                      fill
-                      priority
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#082253]/90 via-[#082253]/30 to-transparent" />
+              {/* BLOC GAUCHE : « Des jeunes » (Pur visuel élégant, sans le cadre d'impact) */}
+              <div className="lg:col-span-6 flex items-center justify-center">
+                <div className="group relative w-full h-[360px] sm:h-[430px] lg:h-[480px] rounded-[2.2rem] sm:rounded-[2.8rem] overflow-hidden border border-[#CED3DD] bg-white shadow-soft transition-all duration-300 hover:shadow-md">
+                  <Image
+                    src="/hero-youth-fellowship.jpg"
+                    alt="Jeunes en communion et méditation biblique"
+                    fill
+                    priority
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#082253]/80 via-[#082253]/20 to-transparent" />
 
-                    {/* Badge flottant en haut : 14 pays */}
-                    <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-md px-3 py-1 text-xs font-bold text-[#082253] shadow-xs">
-                      <Globe2 className="size-3.5 text-[#3C76F1]" />
+                  {/* Badges d'incrustation discrets et élégants */}
+                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#082253]/85 backdrop-blur-md px-3.5 py-1.5 text-xs font-bold border border-white/15">
+                      <Globe2 className="size-3.5 text-[#10CFC9]" />
                       <span>14 pays d&apos;Afrique unis</span>
-                    </div>
-
-                    {/* Badges thématiques en bas de l'image */}
-                    <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-[#082253]">
-                        <Heart className="size-3 text-[#E02424]" />
-                        #FoiQuotidienne
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-[#082253]">
-                        <Compass className="size-3 text-[#3C76F1]" />
-                        #Orientation
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-[#082253]">
-                        <Flame className="size-3 text-[#FFBB38]" />
-                        #JeunesseActive
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Contenu textuel de la carte Jeunesse */}
-                  <div className="p-5 sm:p-6 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#10CFC9] uppercase tracking-wider">
-                        Témoignage &amp; Impact
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#3C76F1]">
-                        <Users className="size-3.5" />
-                        +10 000 jeunes actifs
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg sm:text-xl font-bold text-[#082253]">
-                      Une génération connectée chaque matin à la Parole
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-[#6B7A98] leading-relaxed">
-                      Chaque méditation est rédigée pour rejoindre les adolescents et jeunes adultes dans leurs défis réels : foi, études, amitiés et engagement.
-                    </p>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-md px-3 py-1.5 text-xs font-bold text-[#082253] shadow-xs">
+                      <Users className="size-3.5 text-[#3C76F1]" />
+                      <span>Jeunesse RDV</span>
+                    </span>
                   </div>
                 </div>
               </div>
 
-              {/* BLOC DROIT DU CROQUIS : « 2 phones » */}
-              <div className="lg:col-span-6 relative flex items-center justify-center pt-4 lg:pt-0">
+              {/* BLOC DROIT : « 2 phones » */}
+              <div className="lg:col-span-6 relative flex items-center justify-center pt-2 lg:pt-0">
                 <div className="relative w-full max-w-[380px] sm:max-w-[420px] h-[480px] sm:h-[530px] flex items-center justify-center">
                   
                   {/* PHONE 2 (Arrière-plan - Mode Sombre Marine `#082253`) */}
@@ -230,7 +179,7 @@ export default function LandingPage() {
                           <Volume2 className="size-3.5 text-[#10CFC9]" />
                           <span>Écoute audio · 04:32</span>
                         </div>
-                        {/* Fake audio bars */}
+                        {/* Audio animated waveform */}
                         <div className="flex items-center gap-1 h-5 pt-1">
                           <span className="w-1 h-3 bg-[#10CFC9] rounded-full animate-pulse" />
                           <span className="w-1 h-5 bg-[#10CFC9] rounded-full" />
