@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
 import {
   BookOpen,
   Calendar,
@@ -11,23 +10,24 @@ import {
   Flame,
   Volume2,
   Globe2,
-  Users,
+  Sparkles,
+  ShieldCheck,
 } from 'lucide-react'
 
 export default function LandingPage() {
   return (
     <div className="min-h-dvh flex flex-col bg-[#F5F8FA] text-[#082253] selection:bg-[#ECF1FE] selection:text-[#3C76F1]">
-      {/* HERO SECTION - Intègre l'identité, la connexion et l'expérience complète */}
-      <section className="relative overflow-hidden pt-4 pb-12 sm:pt-6 sm:pb-16 lg:pt-8 lg:pb-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Grand Container Arrondi (Canvas Style) */}
-          <div className="relative overflow-hidden rounded-[2.2rem] sm:rounded-[3rem] lg:rounded-[3.5rem] border border-[#C5D6FB] bg-gradient-to-br from-[#ECF1FE] via-[#F4F7FE] to-[#E5EDFC] p-6 sm:p-10 lg:p-12 xl:p-14 shadow-soft">
+      {/* HERO SECTION - Pleine surface, sans l'image des personnes, intégration complète */}
+      <section className="relative overflow-hidden pt-3 pb-10 sm:pt-5 sm:pb-14 lg:pt-6 lg:pb-16 flex-1 flex flex-col justify-center">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-center">
+          {/* Grand Container Arrondi (Canvas Style prenant toute la surface) */}
+          <div className="relative overflow-hidden rounded-[2.2rem] sm:rounded-[3rem] lg:rounded-[3.5rem] border border-[#C5D6FB] bg-gradient-to-br from-[#ECF1FE] via-[#F4F7FE] to-[#E5EDFC] p-6 sm:p-10 lg:p-12 xl:p-14 shadow-soft min-h-[78vh] flex flex-col justify-between">
             {/* Halos d'ambiance doux */}
-            <div className="absolute -top-24 -right-24 size-96 rounded-full bg-[#10CFC9]/15 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-24 -left-24 size-96 rounded-full bg-[#3C76F1]/12 blur-3xl pointer-events-none" />
+            <div className="absolute -top-28 -right-28 size-[420px] rounded-full bg-[#10CFC9]/15 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-28 -left-28 size-[420px] rounded-full bg-[#3C76F1]/12 blur-3xl pointer-events-none" />
 
             {/* BARRE SUPÉRIEURE INTÉGRÉE : Logo, Identité & Badge */}
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pb-6 sm:pb-8">
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pb-6 sm:pb-8 border-b border-[#CED3DD]/50">
               {/* Logo RDV The App */}
               <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
                 <span className="grid size-9 sm:size-10 place-items-center rounded-xl bg-[#3C76F1] text-sm sm:text-base font-black text-white shadow-soft transition-transform duration-200 group-hover:scale-105">
@@ -44,122 +44,115 @@ export default function LandingPage() {
                 </div>
               </Link>
 
-              {/* Badge Kicker (du croquis : Plateforme & Application RDV) */}
+              {/* Badge Kicker : Plateforme & Application RDV */}
               <div className="inline-flex items-center gap-2 rounded-full border border-[#C5D6FB] bg-white/90 backdrop-blur-xs px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#3C76F1] shadow-2xs">
                 <span className="size-2 rounded-full bg-[#10CFC9] animate-pulse" />
                 <span>Plateforme &amp; Application RDV</span>
               </div>
             </div>
 
-            {/* PARTIE HAUTE : Titre Hook, Sous-titre et Boutons */}
-            <div className="relative z-10 max-w-3xl space-y-5 sm:space-y-6">
-              {/* Grand Titre Hook (avec étoile ✦) */}
-              <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[46px] xl:text-[52px] font-black tracking-[-0.03em] text-[#082253] leading-[1.12]">
-                Nourris ta foi chaque jour{' '}
-                <span className="text-[#3C76F1]">avec ton RDV quotidien</span> avec Dieu ✦
-              </h1>
-
-              {/* Sous-titre */}
-              <p className="text-base sm:text-lg text-[#394E75] leading-relaxed max-w-2xl font-medium">
-                La méditation quotidienne qui transforme le quotidien de milliers de jeunes en Afrique francophone.
-              </p>
-
-              {/* Rangée des Boutons : Connectez-vous + Apple Store & Google Play */}
-              <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
-                {/* Bouton Principal de Connexion (remplace 'Accéder à la plateforme') */}
-                <Link
-                  href="/connexion"
-                  className="inline-flex h-12 sm:h-13 items-center justify-center gap-3 rounded-2xl bg-[#082253] px-6 sm:px-7 text-sm font-bold text-white shadow-soft transition-all hover:bg-[#15336C] hover:-translate-y-0.5 active:scale-[0.98]"
-                >
-                  <span>Connectez-vous</span>
-                  <ArrowRight className="size-4 text-[#10CFC9]" />
-                </Link>
-
-                {/* Boutons Stores Groupés */}
-                <div className="flex items-center gap-2 sm:gap-2.5">
-                  {/* Apple App Store */}
-                  <a
-                    href="#telecharger-app"
-                    className="inline-flex h-12 sm:h-13 items-center gap-2.5 rounded-2xl border border-[#CED3DD] bg-white px-4 sm:px-4.5 text-[#082253] shadow-2xs transition-all hover:border-[#3C76F1] hover:bg-[#F5F8FA] hover:-translate-y-0.5"
-                    title="Télécharger sur l'App Store"
-                  >
-                    <svg className="size-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.64-.78 1.08-1.86.96-2.95-1 .04-2.14.65-2.82 1.43-.58.65-1.1 1.74-.96 2.8 1.11.09 2.19-.54 2.82-1.28z" />
-                    </svg>
-                    <div className="text-left leading-none">
-                      <span className="block text-[9px] uppercase tracking-wider text-[#6B7A98] font-medium">Télécharger</span>
-                      <span className="text-xs font-black text-[#082253]">App Store</span>
-                    </div>
-                  </a>
-
-                  {/* Google Play */}
-                  <a
-                    href="#telecharger-app"
-                    className="inline-flex h-12 sm:h-13 items-center gap-2.5 rounded-2xl border border-[#CED3DD] bg-white px-4 sm:px-4.5 text-[#082253] shadow-2xs transition-all hover:border-[#3C76F1] hover:bg-[#F5F8FA] hover:-translate-y-0.5"
-                    title="Disponible sur Google Play"
-                  >
-                    <svg className="size-5" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        fill="#4285F4"
-                        d="M3.609 1.814L13.793 12 3.61 22.186c-.347-.367-.56-.91-.56-1.636V3.45c0-.726.213-1.269.56-1.636z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M17.156 8.637l-3.363 3.363 3.363 3.363 3.793-2.189c.758-.438.758-1.91 0-2.348l-3.793-2.189z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M3.609 1.814l10.184 10.186 3.363-3.363L6.082 2.378c-.758-.438-1.812-.224-2.473.564z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M3.609 22.186l13.547-7.822-3.363-3.363L3.61 22.186c.66.788 1.715 1.002 2.472.564z"
-                      />
-                    </svg>
-                    <div className="text-left leading-none">
-                      <span className="block text-[9px] uppercase tracking-wider text-[#6B7A98] font-medium">Disponible sur</span>
-                      <span className="text-xs font-black text-[#082253]">Google Play</span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* PARTIE BASSE : « Des jeunes » & « 2 phones » (sans le trait séparateur) */}
-            <div className="relative z-10 mt-10 sm:mt-12 lg:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* CORPS DE LA HERO : Répartition harmonieuse en 2 colonnes majestueuses */}
+            <div className="relative z-10 my-auto py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
               
-              {/* BLOC GAUCHE : « Des jeunes » (Pur visuel élégant, sans le cadre d'impact) */}
-              <div className="lg:col-span-6 flex items-center justify-center">
-                <div className="group relative w-full h-[360px] sm:h-[430px] lg:h-[480px] rounded-[2.2rem] sm:rounded-[2.8rem] overflow-hidden border border-[#CED3DD] bg-white shadow-soft transition-all duration-300 hover:shadow-md">
-                  <Image
-                    src="/hero-youth-fellowship.jpg"
-                    alt="Jeunes en communion et méditation biblique"
-                    fill
-                    priority
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#082253]/80 via-[#082253]/20 to-transparent" />
+              {/* COLONNE GAUCHE (7 cols) : Hook, Sous-titre, Boutons d'action et Réassurance */}
+              <div className="lg:col-span-7 space-y-6 sm:space-y-8">
+                {/* Grand Titre Hook (avec étoile ✦) */}
+                <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[46px] xl:text-[54px] font-black tracking-[-0.035em] text-[#082253] leading-[1.1]">
+                  Nourris ta foi chaque jour{' '}
+                  <span className="block text-[#3C76F1] mt-1 sm:mt-2">
+                    avec ton RDV quotidien
+                  </span>
+                  avec Dieu ✦
+                </h1>
 
-                  {/* Badges d'incrustation discrets et élégants */}
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#082253]/85 backdrop-blur-md px-3.5 py-1.5 text-xs font-bold border border-white/15">
-                      <Globe2 className="size-3.5 text-[#10CFC9]" />
-                      <span>14 pays d&apos;Afrique unis</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-md px-3 py-1.5 text-xs font-bold text-[#082253] shadow-xs">
-                      <Users className="size-3.5 text-[#3C76F1]" />
-                      <span>Jeunesse RDV</span>
-                    </span>
+                {/* Sous-titre */}
+                <p className="text-base sm:text-lg lg:text-xl text-[#394E75] leading-relaxed max-w-2xl font-medium">
+                  La méditation quotidienne qui transforme le quotidien de milliers de jeunes en Afrique francophone.
+                </p>
+
+                {/* Rangée des Boutons : Connectez-vous + Apple Store & Google Play */}
+                <div className="pt-1 flex flex-wrap items-center gap-3 sm:gap-4">
+                  {/* Bouton Principal de Connexion */}
+                  <Link
+                    href="/connexion"
+                    className="inline-flex h-13 sm:h-14 items-center justify-center gap-3 rounded-2xl bg-[#082253] px-7 sm:px-8 text-sm sm:text-base font-bold text-white shadow-soft transition-all hover:bg-[#15336C] hover:-translate-y-0.5 active:scale-[0.98]"
+                  >
+                    <span>Connectez-vous</span>
+                    <ArrowRight className="size-4 text-[#10CFC9]" />
+                  </Link>
+
+                  {/* Boutons Stores Groupés */}
+                  <div className="flex items-center gap-2 sm:gap-2.5">
+                    {/* Apple App Store */}
+                    <a
+                      href="#telecharger-app"
+                      className="inline-flex h-13 sm:h-14 items-center gap-2.5 rounded-2xl border border-[#CED3DD] bg-white px-4 sm:px-5 text-[#082253] shadow-2xs transition-all hover:border-[#3C76F1] hover:bg-[#F5F8FA] hover:-translate-y-0.5"
+                      title="Télécharger sur l'App Store"
+                    >
+                      <svg className="size-5 sm:size-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.64-.78 1.08-1.86.96-2.95-1 .04-2.14.65-2.82 1.43-.58.65-1.1 1.74-.96 2.8 1.11.09 2.19-.54 2.82-1.28z" />
+                      </svg>
+                      <div className="text-left leading-none">
+                        <span className="block text-[9px] uppercase tracking-wider text-[#6B7A98] font-medium">Télécharger</span>
+                        <span className="text-xs sm:text-sm font-black text-[#082253]">App Store</span>
+                      </div>
+                    </a>
+
+                    {/* Google Play */}
+                    <a
+                      href="#telecharger-app"
+                      className="inline-flex h-13 sm:h-14 items-center gap-2.5 rounded-2xl border border-[#CED3DD] bg-white px-4 sm:px-5 text-[#082253] shadow-2xs transition-all hover:border-[#3C76F1] hover:bg-[#F5F8FA] hover:-translate-y-0.5"
+                      title="Disponible sur Google Play"
+                    >
+                      <svg className="size-5 sm:size-6" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          fill="#4285F4"
+                          d="M3.609 1.814L13.793 12 3.61 22.186c-.347-.367-.56-.91-.56-1.636V3.45c0-.726.213-1.269.56-1.636z"
+                        />
+                        <path
+                          fill="#FBBC05"
+                          d="M17.156 8.637l-3.363 3.363 3.363 3.363 3.793-2.189c.758-.438.758-1.91 0-2.348l-3.793-2.189z"
+                        />
+                        <path
+                          fill="#EA4335"
+                          d="M3.609 1.814l10.184 10.186 3.363-3.363L6.082 2.378c-.758-.438-1.812-.224-2.473.564z"
+                        />
+                        <path
+                          fill="#34A853"
+                          d="M3.609 22.186l13.547-7.822-3.363-3.363L3.61 22.186c.66.788 1.715 1.002 2.472.564z"
+                        />
+                      </svg>
+                      <div className="text-left leading-none">
+                        <span className="block text-[9px] uppercase tracking-wider text-[#6B7A98] font-medium">Disponible sur</span>
+                        <span className="text-xs sm:text-sm font-black text-[#082253]">Google Play</span>
+                      </div>
+                    </a>
                   </div>
                 </div>
+
+                {/* Bandeau de réassurance et présence panafricaine */}
+                <div className="pt-2 flex flex-wrap items-center gap-6 sm:gap-8 text-xs sm:text-sm text-[#394E75] font-semibold">
+                  <span className="inline-flex items-center gap-2">
+                    <Globe2 className="size-4 text-[#3C76F1]" />
+                    <span>14 pays d&apos;Afrique unis</span>
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <Sparkles className="size-4 text-[#10CFC9]" />
+                    <span>365 méditations / an</span>
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <ShieldCheck className="size-4 text-[#00C781]" />
+                    <span>Méthode officielle 4 étapes</span>
+                  </span>
+                </div>
               </div>
 
-              {/* BLOC DROIT : « 2 phones » */}
-              <div className="lg:col-span-6 relative flex items-center justify-center pt-2 lg:pt-0">
-                <div className="relative w-full max-w-[380px] sm:max-w-[420px] h-[480px] sm:h-[530px] flex items-center justify-center">
+              {/* COLONNE DROITE (5 cols) : Les « 2 phones » en pleine mise en valeur */}
+              <div className="lg:col-span-5 relative flex items-center justify-center">
+                <div className="relative w-full max-w-[400px] sm:max-w-[440px] h-[500px] sm:h-[550px] flex items-center justify-center">
                   
                   {/* PHONE 2 (Arrière-plan - Mode Sombre Marine `#082253`) */}
-                  <div className="absolute right-2 sm:right-4 top-4 w-[210px] sm:w-[240px] h-[410px] sm:h-[460px] rounded-[2.5rem] bg-[#082253] border-4 border-[#213864] p-4 shadow-xl text-white transform rotate-[7deg] opacity-90 transition-transform duration-300 hover:rotate-[4deg] z-10 overflow-hidden flex flex-col justify-between select-none">
+                  <div className="absolute right-1 sm:right-3 top-4 w-[220px] sm:w-[250px] h-[430px] sm:h-[480px] rounded-[2.5rem] bg-[#082253] border-4 border-[#213864] p-4 shadow-xl text-white transform rotate-[7deg] opacity-90 transition-transform duration-300 hover:rotate-[4deg] z-10 overflow-hidden flex flex-col justify-between select-none">
                     {/* Top status bar dark */}
                     <div className="flex items-center justify-between text-[9px] text-[#A6B7D4] px-1 border-b border-white/10 pb-2">
                       <span className="font-bold">06:00</span>
@@ -205,7 +198,7 @@ export default function LandingPage() {
                   </div>
 
                   {/* PHONE 1 (Premier plan - Mode Clair / Blanc & Design System) */}
-                  <div className="absolute left-2 sm:left-4 top-0 w-[230px] sm:w-[260px] h-[440px] sm:h-[490px] rounded-[2.5rem] bg-white border-4 border-[#CED3DD] p-4 shadow-2xl text-[#082253] transform -rotate-[4deg] transition-transform duration-300 hover:rotate-0 z-20 overflow-hidden flex flex-col justify-between select-none">
+                  <div className="absolute left-1 sm:left-3 top-0 w-[240px] sm:w-[270px] h-[460px] sm:h-[510px] rounded-[2.5rem] bg-white border-4 border-[#CED3DD] p-4 sm:p-5 shadow-2xl text-[#082253] transform -rotate-[4deg] transition-transform duration-300 hover:rotate-0 z-20 overflow-hidden flex flex-col justify-between select-none">
                     {/* Phone Dynamic Island & Status Bar */}
                     <div>
                       <div className="flex items-center justify-between text-[10px] text-[#6B7A98] px-2 pt-0.5 pb-2 border-b border-[#CED3DD]/60">
@@ -217,7 +210,7 @@ export default function LandingPage() {
                       </div>
 
                       {/* Header in Phone */}
-                      <div className="mt-3 px-1 space-y-2.5">
+                      <div className="mt-3.5 px-1 space-y-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
                             <span className="grid size-5 place-items-center rounded-md bg-[#3C76F1] text-[9px] font-black text-white">
@@ -225,17 +218,17 @@ export default function LandingPage() {
                             </span>
                             <span className="text-xs font-bold text-[#082253]">Aujourd&apos;hui</span>
                           </div>
-                          <span className="text-[10px] font-bold text-[#3C76F1] bg-[#ECF1FE] px-2 py-0.5 rounded-full border border-[#C5D6FB]">
+                          <span className="text-[10px] font-bold text-[#3C76F1] bg-[#ECF1FE] px-2.5 py-0.5 rounded-full border border-[#C5D6FB]">
                             Méditation du jour
                           </span>
                         </div>
 
                         {/* Meditation Card Preview */}
-                        <div className="rounded-2xl border border-[#CED3DD] bg-[#F5F8FA] p-2.5 shadow-2xs space-y-1.5">
+                        <div className="rounded-2xl border border-[#CED3DD] bg-[#F5F8FA] p-3 shadow-2xs space-y-1.5">
                           <span className="text-[9px] font-bold uppercase tracking-wider text-[#10CFC9] block">
                             Psaume 119:105
                           </span>
-                          <h4 className="text-xs font-extrabold text-[#082253] leading-tight">
+                          <h4 className="text-xs sm:text-sm font-extrabold text-[#082253] leading-tight">
                             Une lampe à mes pieds
                           </h4>
                           <p className="text-[9px] text-[#6B7A98] line-clamp-2 leading-relaxed">
@@ -281,7 +274,7 @@ export default function LandingPage() {
 
                     {/* Bottom CTA in Phone */}
                     <div className="pt-2 border-t border-[#CED3DD]/60">
-                      <div className="w-full py-2 bg-[#3C76F1] rounded-xl text-center text-[11px] font-bold text-white shadow-soft flex items-center justify-center gap-1">
+                      <div className="w-full py-2.5 bg-[#3C76F1] rounded-xl text-center text-xs font-bold text-white shadow-soft flex items-center justify-center gap-1.5">
                         <span>Lancer la méditation (5 min)</span>
                         <ArrowRight className="size-3" />
                       </div>
@@ -291,6 +284,16 @@ export default function LandingPage() {
                 </div>
               </div>
 
+            </div>
+
+            {/* BAS DU CONTAINER (Pied discret) */}
+            <div className="relative z-10 pt-4 border-t border-[#CED3DD]/40 flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B7A98]">
+              <p className="font-medium">
+                © {new Date().getFullYear()} RDV The App · Ligue pour la Lecture de la Bible
+              </p>
+              <p className="italic text-[11px]">
+                « Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. »
+              </p>
             </div>
           </div>
         </div>
