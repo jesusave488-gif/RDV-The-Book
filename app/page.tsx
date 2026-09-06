@@ -287,15 +287,7 @@ export default function LandingPage() {
 
           </div>
 
-          {/* BAS DE LA HERO SECTION (Liseré discret de signature) */}
-          <div className="pt-4 pb-2 border-t border-[#CED3DD]/50 flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B7A98]">
-            <p className="font-medium">
-              © {new Date().getFullYear()} RDV The App · Ligue pour la Lecture de la Bible
-            </p>
-            <p className="italic text-[11px]">
-              « Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. »
-            </p>
-          </div>
+
         </div>
       </section>
 
