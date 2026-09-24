@@ -10,9 +10,8 @@ import {
   CheckCircle2,
   Flame,
   Volume2,
-  Globe2,
-  Sparkles,
-  ShieldCheck,
+  PenLine,
+  Smartphone,
 } from 'lucide-react'
 
 export default function LandingPage() {
@@ -56,96 +55,67 @@ export default function LandingPage() {
           {/* CORPS DE LA HERO : Répartition harmonieuse en 2 colonnes sans délimitation */}
           <div className="my-auto py-8 sm:py-12 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
             
-            {/* COLONNE GAUCHE (7 cols) : Hook, Sous-titre, Boutons d'action et Réassurance */}
+            {/* COLONNE GAUCHE (7 cols) : Hook, Sous-titre, Boutons d'action et Stats */}
             <div className="lg:col-span-7 space-y-6 sm:space-y-8">
-              {/* Grand Titre Hook (avec étoile ✦) */}
-              <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[48px] xl:text-[56px] font-black tracking-[-0.035em] text-[#082253] leading-[1.1]">
-                Nourris ta foi chaque jour{' '}
-                <span className="block text-[#3C76F1] mt-1 sm:mt-2">
-                  avec ton RDV quotidien
+              {/* Kicker label */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#C5D6FB] bg-[#ECF1FE] px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[#3C76F1]">
+                <span className="size-2 rounded-full bg-[#10CFC9] animate-pulse" />
+                <span>Ligue pour la Lecture de la Bible</span>
+              </div>
+
+              {/* Grand Titre Hook */}
+              <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[50px] xl:text-[58px] font-black tracking-[-0.035em] text-[#082253] leading-[1.08]">
+                La plateforme officielle{' '}
+                <span className="relative inline-block">
+                  <span className="relative z-10 text-[#3C76F1]">RDV The App</span>
+                  <span className="absolute inset-x-0 bottom-0.5 h-[6px] bg-[#10CFC9]/30 rounded-sm -z-0" />
                 </span>
-                avec Dieu ✦
+                <span className="block mt-2 text-[#082253]">pour nourrir la foi au quotidien. ✦</span>
               </h1>
 
               {/* Sous-titre */}
-              <p className="text-base sm:text-lg lg:text-xl text-[#394E75] leading-relaxed max-w-2xl font-medium">
-                La méditation quotidienne qui transforme le quotidien de milliers de jeunes en Afrique francophone.
+              <p className="text-base sm:text-lg lg:text-xl text-[#394E75] leading-relaxed max-w-xl font-medium">
+                Rédigez, planifiez et publiez chaque méditation depuis l&apos;espace éditeur officiel de la LLB — en 4 étapes, pour des milliers de jeunes en Afrique francophone.
               </p>
 
-              {/* Rangée des Boutons : Connectez-vous + Apple Store & Google Play */}
+              {/* Boutons d'action */}
               <div className="pt-1 flex flex-wrap items-center gap-3 sm:gap-4">
-                {/* Bouton Principal de Connexion */}
+                {/* Bouton Principal : Espace Éditeur */}
                 <Link
                   href="/connexion"
-                  className="inline-flex h-13 sm:h-14 items-center justify-center gap-3 rounded-2xl bg-[#082253] px-7 sm:px-8 text-sm sm:text-base font-bold text-white shadow-soft transition-all hover:bg-[#15336C] hover:-translate-y-0.5 active:scale-[0.98]"
+                  className="inline-flex h-13 sm:h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#3C76F1] px-6 sm:px-8 text-sm sm:text-base font-bold text-white shadow-lg shadow-[#3C76F1]/30 transition-all hover:bg-[#2A5FD4] hover:-translate-y-0.5 active:scale-[0.98]"
                 >
-                  <span>Connectez-vous</span>
-                  <ArrowRight className="size-4 text-[#10CFC9]" />
+                  <PenLine className="size-4" />
+                  <span>Espace Éditeur</span>
+                  <ArrowRight className="size-4 text-[#A8C4FF]" />
                 </Link>
 
-                {/* Boutons Stores Groupés */}
-                <div className="flex items-center gap-2 sm:gap-2.5">
-                  {/* Apple App Store */}
-                  <a
-                    href="#telecharger-app"
-                    className="inline-flex h-13 sm:h-14 items-center gap-2.5 rounded-2xl border border-[#CED3DD] bg-white px-4 sm:px-5 text-[#082253] shadow-2xs transition-all hover:border-[#3C76F1] hover:bg-[#F5F8FA] hover:-translate-y-0.5"
-                    title="Télécharger sur l'App Store"
-                  >
-                    <svg className="size-5 sm:size-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.64-.78 1.08-1.86.96-2.95-1 .04-2.14.65-2.82 1.43-.58.65-1.1 1.74-.96 2.8 1.11.09 2.19-.54 2.82-1.28z" />
-                    </svg>
-                    <div className="text-left leading-none">
-                      <span className="block text-[9px] uppercase tracking-wider text-[#6B7A98] font-medium">Télécharger</span>
-                      <span className="text-xs sm:text-sm font-black text-[#082253]">App Store</span>
-                    </div>
-                  </a>
-
-                  {/* Google Play */}
-                  <a
-                    href="#telecharger-app"
-                    className="inline-flex h-13 sm:h-14 items-center gap-2.5 rounded-2xl border border-[#CED3DD] bg-white px-4 sm:px-5 text-[#082253] shadow-2xs transition-all hover:border-[#3C76F1] hover:bg-[#F5F8FA] hover:-translate-y-0.5"
-                    title="Disponible sur Google Play"
-                  >
-                    <svg className="size-5 sm:size-6" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        fill="#4285F4"
-                        d="M3.609 1.814L13.793 12 3.61 22.186c-.347-.367-.56-.91-.56-1.636V3.45c0-.726.213-1.269.56-1.636z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M17.156 8.637l-3.363 3.363 3.363 3.363 3.793-2.189c.758-.438.758-1.91 0-2.348l-3.793-2.189z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M3.609 1.814l10.184 10.186 3.363-3.363L6.082 2.378c-.758-.438-1.812-.224-2.473.564z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M3.609 22.186l13.547-7.822-3.363-3.363L3.61 22.186c.66.788 1.715 1.002 2.472.564z"
-                      />
-                    </svg>
-                    <div className="text-left leading-none">
-                      <span className="block text-[9px] uppercase tracking-wider text-[#6B7A98] font-medium">Disponible sur</span>
-                      <span className="text-xs sm:text-sm font-black text-[#082253]">Google Play</span>
-                    </div>
-                  </a>
-                </div>
+                {/* Bouton Secondaire : Découvrir l'app */}
+                <a
+                  href="#fonctionnalites"
+                  className="inline-flex h-13 sm:h-14 items-center justify-center gap-2.5 rounded-2xl border-2 border-[#082253] bg-transparent px-6 sm:px-8 text-sm sm:text-base font-bold text-[#082253] transition-all hover:bg-[#082253] hover:text-white hover:-translate-y-0.5 active:scale-[0.98]"
+                >
+                  <Smartphone className="size-4" />
+                  <span>Découvrir l&apos;app</span>
+                </a>
               </div>
 
-              {/* Bandeau de réassurance et présence panafricaine */}
-              <div className="pt-2 flex flex-wrap items-center gap-6 sm:gap-8 text-xs sm:text-sm text-[#394E75] font-semibold">
-                <span className="inline-flex items-center gap-2">
-                  <Globe2 className="size-4 text-[#3C76F1]" />
-                  <span>14 pays d&apos;Afrique unis</span>
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Sparkles className="size-4 text-[#10CFC9]" />
-                  <span>365 méditations / an</span>
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <ShieldCheck className="size-4 text-[#00C781]" />
-                  <span>Méthode officielle 4 étapes</span>
-                </span>
+              {/* Grille de statistiques clés */}
+              <div className="pt-3 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-lg">
+                {[
+                  { value: '14', label: 'Pays', color: '#3C76F1' },
+                  { value: '365', label: 'Jours', color: '#10CFC9' },
+                  { value: '4', label: 'Étapes', color: '#00C781' },
+                  { value: '100%', label: 'Gratuit', color: '#FFBB38' },
+                ].map(({ value, label, color }) => (
+                  <div
+                    key={label}
+                    className="flex flex-col items-center justify-center rounded-2xl border border-[#CED3DD] bg-white px-3 py-4 shadow-2xs transition-all hover:border-[#3C76F1]/40 hover:shadow-soft"
+                  >
+                    <span className="text-2xl sm:text-3xl font-black" style={{ color }}>{value}</span>
+                    <span className="mt-0.5 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#6B7A98]">{label}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -170,11 +140,11 @@ export default function LandingPage() {
                   <span className="text-[10px] text-[#6B7A98]">5 min</span>
                 </div>
 
-                {/* Badge flottant 3 : Bas-Gauche "14 jours de série" */}
+                {/* Badge flottant 3 : Bas-Gauche "14 jours de fidélité" */}
                 <div className="absolute bottom-8 -left-2 sm:bottom-12 sm:-left-6 z-20 animate-float-badge-1 inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 sm:px-4 py-2 text-xs font-bold text-[#082253] shadow-soft border border-[#CED3DD] backdrop-blur-md">
                   <Flame className="size-4 text-[#FFBB38] fill-[#FFBB38]" />
                   <span className="font-black">14 jours</span>
-                  <span className="text-[#6B7A98] font-medium text-[11px]">de série</span>
+                  <span className="text-[#6B7A98] font-medium text-[11px]">de fidélité</span>
                 </div>
 
                 {/* Ombre portée douce sous le smartphone incliné */}
