@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import {
   BookOpen,
@@ -148,140 +149,48 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* COLONNE DROITE (5 cols) : Les « 2 phones » en pleine mise en valeur */}
-            <div className="lg:col-span-5 relative flex items-center justify-center">
-              <div className="relative w-full max-w-[400px] sm:max-w-[440px] h-[500px] sm:h-[550px] flex items-center justify-center">
-                
-                {/* PHONE 2 (Arrière-plan - Mode Sombre Marine `#082253`) */}
-                <div className="absolute right-1 sm:right-3 top-4 w-[220px] sm:w-[250px] h-[430px] sm:h-[480px] rounded-[2.5rem] bg-[#082253] border-4 border-[#213864] p-4 shadow-xl text-white transform rotate-[7deg] opacity-90 transition-transform duration-300 hover:rotate-[4deg] z-10 overflow-hidden flex flex-col justify-between select-none">
-                  {/* Top status bar dark */}
-                  <div className="flex items-center justify-between text-[9px] text-[#A6B7D4] px-1 border-b border-white/10 pb-2">
-                    <span className="font-bold">06:00</span>
-                    <div className="w-10 h-3 bg-white/10 rounded-full" />
-                    <span className="font-bold">98%</span>
-                  </div>
+            {/* COLONNE DROITE (5 cols) : Le portable 3D flottant avec ses badges en orbite */}
+            <div className="lg:col-span-5 relative flex items-center justify-center pt-4 sm:pt-6 lg:pt-0">
+              {/* Halo radial d'ambiance */}
+              <div className="absolute -inset-4 sm:-inset-10 rounded-full bg-gradient-to-tr from-[#3C76F1]/20 via-[#10CFC9]/20 to-[#ECF1FE] blur-3xl -z-10 animate-glow-pulse pointer-events-none" />
 
-                  {/* Dark phone content */}
-                  <div className="my-auto space-y-3.5 px-1">
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-[#FFBB38] border border-white/15">
-                      <Flame className="size-3 text-[#FFBB38]" />
-                      <span>14 jours de série</span>
-                    </div>
-
-                    <div className="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-2">
-                      <div className="flex items-center gap-2 text-xs font-bold text-white">
-                        <Volume2 className="size-3.5 text-[#10CFC9]" />
-                        <span>Écoute audio · 04:32</span>
-                      </div>
-                      {/* Audio animated waveform */}
-                      <div className="flex items-center gap-1 h-5 pt-1">
-                        <span className="w-1 h-3 bg-[#10CFC9] rounded-full animate-pulse" />
-                        <span className="w-1 h-5 bg-[#10CFC9] rounded-full" />
-                        <span className="w-1 h-2 bg-white/30 rounded-full" />
-                        <span className="w-1 h-4 bg-[#10CFC9] rounded-full" />
-                        <span className="w-1 h-5 bg-[#3C76F1] rounded-full" />
-                        <span className="w-1 h-3 bg-[#10CFC9] rounded-full" />
-                        <span className="w-1 h-1 bg-white/30 rounded-full" />
-                        <span className="w-1 h-4 bg-[#10CFC9] rounded-full" />
-                        <span className="w-1 h-2 bg-white/30 rounded-full" />
-                        <span className="w-1 h-5 bg-[#10CFC9] rounded-full animate-pulse" />
-                      </div>
-                    </div>
-
-                    <div className="rounded-xl bg-white/5 border border-white/10 p-2.5 text-[10px] text-[#A6B7D4] space-y-1">
-                      <p className="font-bold text-white">Prière de la communauté</p>
-                      <p className="line-clamp-2">Seigneur, affermis mes pas dans ta vérité aujourd&apos;hui...</p>
-                    </div>
-                  </div>
-
-                  {/* Bottom pill dark */}
-                  <div className="w-20 h-1 bg-white/20 rounded-full mx-auto" />
+              {/* Conteneur du téléphone flottant */}
+              <div className="relative w-full max-w-[280px] xs:max-w-[320px] sm:max-w-[380px] lg:max-w-[430px] xl:max-w-[460px] animate-float-slow flex items-center justify-center">
+                {/* Badge flottant 1 : Haut-Gauche "Méditation du jour · En ligne" */}
+                <div className="absolute top-6 -left-2 sm:top-8 sm:-left-6 z-20 animate-float-badge-1 inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 sm:px-4 py-2 text-xs font-bold text-[#082253] shadow-soft border border-[#CED3DD] backdrop-blur-md">
+                  <span className="flex size-2 rounded-full bg-[#00C781] animate-pulse" />
+                  <span>Méditation du jour</span>
+                  <span className="font-extrabold text-[#3C76F1] bg-[#ECF1FE] px-2 py-0.5 rounded-lg text-[11px]">En ligne</span>
                 </div>
 
-                {/* PHONE 1 (Premier plan - Mode Clair / Blanc & Design System) */}
-                <div className="absolute left-1 sm:left-3 top-0 w-[240px] sm:w-[270px] h-[460px] sm:h-[510px] rounded-[2.5rem] bg-white border-4 border-[#CED3DD] p-4 sm:p-5 shadow-2xl text-[#082253] transform -rotate-[4deg] transition-transform duration-300 hover:rotate-0 z-20 overflow-hidden flex flex-col justify-between select-none">
-                  {/* Phone Dynamic Island & Status Bar */}
-                  <div>
-                    <div className="flex items-center justify-between text-[10px] text-[#6B7A98] px-2 pt-0.5 pb-2 border-b border-[#CED3DD]/60">
-                      <span className="font-bold">06:00</span>
-                      <div className="w-12 h-3.5 bg-[#082253] rounded-full flex items-center justify-center">
-                        <span className="size-1 rounded-full bg-[#10CFC9]" />
-                      </div>
-                      <span className="font-bold text-[#082253]">100%</span>
-                    </div>
-
-                    {/* Header in Phone */}
-                    <div className="mt-3.5 px-1 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
-                          <span className="grid size-5 place-items-center rounded-md bg-[#3C76F1] text-[9px] font-black text-white">
-                            R
-                          </span>
-                          <span className="text-xs font-bold text-[#082253]">Aujourd&apos;hui</span>
-                        </div>
-                        <span className="text-[10px] font-bold text-[#3C76F1] bg-[#ECF1FE] px-2.5 py-0.5 rounded-full border border-[#C5D6FB]">
-                          Méditation du jour
-                        </span>
-                      </div>
-
-                      {/* Meditation Card Preview */}
-                      <div className="rounded-2xl border border-[#CED3DD] bg-[#F5F8FA] p-3 shadow-2xs space-y-1.5">
-                        <span className="text-[9px] font-bold uppercase tracking-wider text-[#10CFC9] block">
-                          Psaume 119:105
-                        </span>
-                        <h4 className="text-xs sm:text-sm font-extrabold text-[#082253] leading-tight">
-                          Une lampe à mes pieds
-                        </h4>
-                        <p className="text-[9px] text-[#6B7A98] line-clamp-2 leading-relaxed">
-                          Ta parole est une lampe à mes pieds, et une lumière sur mon sentier...
-                        </p>
-                      </div>
-
-                      {/* 4 Steps Pills preview inside phone */}
-                      <div className="space-y-1.5 pt-0.5">
-                        <div className="flex items-center justify-between text-[8px] font-bold text-[#6B7A98] px-1">
-                          <span>PARCOURS DU JOUR</span>
-                          <span className="text-[#3C76F1]">4 temps</span>
-                        </div>
-                        <div className="grid grid-cols-2 gap-1.5">
-                          <div className="flex items-center gap-1.5 rounded-xl bg-[#E7FAFA] p-1.5 border border-[#58DDD9]/40 text-[9px] font-bold text-[#0DA6A1]">
-                            <span className="size-3.5 rounded-full bg-[#10CFC9] text-white grid place-items-center text-[7px] font-black">
-                              1
-                            </span>
-                            <span>Pause</span>
-                          </div>
-                          <div className="flex items-center gap-1.5 rounded-xl bg-[#ECF1FE] p-1.5 border border-[#C5D6FB] text-[9px] font-bold text-[#3C76F1]">
-                            <span className="size-3.5 rounded-full bg-[#3C76F1] text-white grid place-items-center text-[7px] font-black">
-                              2
-                            </span>
-                            <span>Bible</span>
-                          </div>
-                          <div className="flex items-center gap-1.5 rounded-xl bg-[#EDF1F8] p-1.5 border border-[#CED3DD] text-[9px] font-bold text-[#082253]">
-                            <span className="size-3.5 rounded-full bg-[#082253] text-white grid place-items-center text-[7px] font-black">
-                              3
-                            </span>
-                            <span>Médite</span>
-                          </div>
-                          <div className="flex items-center gap-1.5 rounded-xl bg-[#E8FAF3] p-1.5 border border-[#66DDB3]/50 text-[9px] font-bold text-[#008052]">
-                            <span className="size-3.5 rounded-full bg-[#00C781] text-white grid place-items-center text-[7px] font-black">
-                              4
-                            </span>
-                            <span>Vis-le</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Bottom CTA in Phone */}
-                  <div className="pt-2 border-t border-[#CED3DD]/60">
-                    <div className="w-full py-2.5 bg-[#3C76F1] rounded-xl text-center text-xs font-bold text-white shadow-soft flex items-center justify-center gap-1.5">
-                      <span>Lancer la méditation (5 min)</span>
-                      <ArrowRight className="size-3" />
-                    </div>
-                  </div>
+                {/* Badge flottant 2 : Milieu-Droite "Écoute audio · 5 min" */}
+                <div className="absolute top-1/2 -right-2 sm:-right-6 -translate-y-1/2 z-20 animate-float-badge-2 inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 sm:px-4 py-2 text-xs font-bold text-[#082253] shadow-soft border border-[#C5D6FB] backdrop-blur-md">
+                  <Volume2 className="size-4 text-[#3C76F1]" />
+                  <span>Écoute audio</span>
+                  <span className="text-[10px] text-[#6B7A98]">5 min</span>
                 </div>
 
+                {/* Badge flottant 3 : Bas-Gauche "14 jours de série" */}
+                <div className="absolute bottom-8 -left-2 sm:bottom-12 sm:-left-6 z-20 animate-float-badge-1 inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 sm:px-4 py-2 text-xs font-bold text-[#082253] shadow-soft border border-[#CED3DD] backdrop-blur-md">
+                  <Flame className="size-4 text-[#FFBB38] fill-[#FFBB38]" />
+                  <span className="font-black">14 jours</span>
+                  <span className="text-[#6B7A98] font-medium text-[11px]">de série</span>
+                </div>
+
+                {/* Ombre portée douce sous le smartphone incliné */}
+                <div className="absolute -bottom-4 sm:-bottom-6 left-1/2 -translate-x-1/2 w-4/5 h-8 sm:h-10 bg-black/20 blur-2xl rounded-full -z-10 pointer-events-none" />
+
+                {/* Image 3D haute définition du smartphone */}
+                <div className="relative w-full flex items-center justify-center">
+                  <Image
+                    src="/SVG_PHONE.png"
+                    alt="RDV The App - Maquette Smartphone 3D de la méditation quotidienne"
+                    width={520}
+                    height={980}
+                    priority
+                    className="w-full h-auto max-h-[480px] sm:max-h-[560px] lg:max-h-[640px] object-contain drop-shadow-[0_20px_40px_rgba(60,118,241,0.25)] drop-shadow-[0_30px_60px_rgba(8,34,83,0.18)] select-none"
+                  />
+                </div>
               </div>
             </div>
 
