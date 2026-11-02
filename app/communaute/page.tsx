@@ -46,7 +46,6 @@ import {
   PastoralPrayerRequest,
   PublicContribution,
   INITIAL_PASTORAL_REQUESTS,
-  generateLigueMagicLink,
 } from '@/lib/national-communities'
 
 const INITIAL_PUBLIC_CONTRIBUTIONS: PublicContribution[] = [
@@ -148,7 +147,6 @@ export default function CommunautePage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [toastMessage, setToastMessage] = useState<string | null>(null)
 
-  // Data States
   const [pastoralRequests, setPastoralRequests] = useState<PastoralPrayerRequest[]>(
     INITIAL_PASTORAL_REQUESTS,
   )
@@ -156,7 +154,6 @@ export default function CommunautePage() {
     INITIAL_PUBLIC_CONTRIBUTIONS,
   )
 
-  // Broadcast Modal
   const [showBroadcastModal, setShowBroadcastModal] = useState(false)
   const [broadcastMessage, setBroadcastMessage] = useState(
     '« Que la paix de Christ règne dans vos cœurs. » (Colossiens 3:15) — Bonne méditation à toute la jeunesse RDV !',
@@ -169,7 +166,6 @@ export default function CommunautePage() {
     }, 3500)
   }
 
-  // Active Community
   const activeCommunity = useMemo(() => {
     return (
       NATIONAL_COMMUNITIES.find((c) => c.id === selectedCommunityId) ||
@@ -177,7 +173,6 @@ export default function CommunautePage() {
     )
   }, [selectedCommunityId])
 
-  // Filtered Pastoral Requests
   const filteredPastoralRequests = useMemo(() => {
     return pastoralRequests.filter((r) => {
       const matchCountry =
@@ -194,7 +189,6 @@ export default function CommunautePage() {
     })
   }, [pastoralRequests, selectedCommunityId, searchQuery])
 
-  // Filtered Public Contributions
   const filteredPublicContributions = useMemo(() => {
     return publicContributions.filter((c) => {
       const matchCountry =
@@ -211,7 +205,6 @@ export default function CommunautePage() {
     })
   }, [publicContributions, selectedCommunityId, searchQuery])
 
-  // Pending counts
   const pendingPastoralCount = useMemo(() => {
     return pastoralRequests.filter((r) => {
       const matchCountry =
@@ -236,26 +229,25 @@ export default function CommunautePage() {
     }).length
   }, [publicContributions, selectedCommunityId])
 
-  // Pastoral Handlers
   function handlePrayForPastoral(id: string, author: string) {
     setPastoralRequests((prev) =>
       prev.map((r) => (r.id === id ? { ...r, prayedByTeam: true } : r)),
     )
-    showToast(`🙏 Prière enregistrée ! L'équipe a intercédé pour ${author}.`)
+    showToast(`Prière enregistrée pour ${author}.`)
   }
 
   function handleToggleHandledPastoral(id: string) {
     setPastoralRequests((prev) =>
       prev.map((r) => (r.id === id ? { ...r, isHandled: !r.isHandled } : r)),
     )
-    showToast(`Statut d'accompagnement mis à jour.`)
+    showToast(`Statut d’accompagnement mis à jour.`)
   }
 
   function handleMarkTransmitted(id: string, country: string) {
     setPastoralRequests((prev) =>
       prev.map((r) => (r.id === id ? { ...r, transmittedToNationalLigue: true } : r)),
     )
-    showToast(`📨 Requête transmise au Secrétariat National de la LLB ${country} !`)
+    showToast(`Transmis à la Ligue Nationale ${country}.`)
   }
 
   function handleBatchTransmitAll() {
@@ -266,17 +258,14 @@ export default function CommunautePage() {
         return match ? { ...r, transmittedToNationalLigue: true } : r
       }),
     )
-    showToast(
-      `📨 Toutes les requêtes en attente ont été transmises aux Ligues Nationales concernées !`,
-    )
+    showToast(`Toutes les requêtes en attente ont été transmises aux Ligues Nationales.`)
   }
 
-  // Public Handlers
   function handleApprove(id: string, author: string) {
     setPublicContributions((prev) =>
       prev.map((c) => (c.id === id ? { ...c, status: 'approved' } : c)),
     )
-    showToast(`Contribution de ${author} approuvée pour l'application !`)
+    showToast(`Contribution de ${author} validée pour l’application.`)
   }
 
   function handleToggleSpotlight(id: string, author: string) {
@@ -292,7 +281,7 @@ export default function CommunautePage() {
         return c
       }),
     )
-    showToast(`Coup de projecteur mis à jour pour ${author} !`)
+    showToast(`Mise en avant ajustée pour ${author}.`)
   }
 
   function handleReject(id: string, author: string) {
@@ -301,110 +290,75 @@ export default function CommunautePage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F5F8FA] text-[#082253] lg:flex-row selection:bg-[#ECF1FE] selection:text-[#3C76F1]">
-      {/* Sidebar */}
+    <div className="landing flex min-h-dvh flex-col bg-[#FBFBFD] text-[var(--ink)] lg:flex-row">
       <DashboardSidebar />
 
-      {/* Main Content Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* STICKY TOP CONTROL PANEL */}
-        <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#CED3DD]/80 shadow-2xs">
-          {/* Top Bar */}
-          <header className="px-4 py-3.5 sm:px-6 lg:px-8 border-b border-[#CED3DD]/60">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+        {/* Sticky Control Topbar */}
+        <div className="glass-nav sticky top-0 z-30">
+          <header className="px-5 py-3 border-b border-[var(--hairline)]">
+            <div className="mx-auto flex max-w-[1560px] flex-wrap items-center justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2.5">
-                  <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#082253]">
-                    Pastorale &amp; Communautés des 14 Pays
+                <div className="flex items-center gap-2">
+                  <h1 className="headline text-[22px] sm:text-[24px] tracking-tight">
+                    Pastorale &amp; Communautés
                   </h1>
-                  <span className="rounded-full bg-[#ECF1FE] px-2.5 py-0.5 text-[11px] font-bold text-[#3C76F1] border border-[#C5D6FB]">
-                    Ligue Panafricaine
+                  <span className="rounded-full bg-[var(--paper)] border border-[var(--hairline)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-2)]">
+                    14 pays partenaires
                   </span>
                 </div>
-                <p className="text-xs text-[#6B7A98] font-medium mt-0.5">
-                  Centralisation des requêtes de prière des jeunes et transmission aux 14 Ligues Nationales
+                <p className="text-[12px] text-[var(--ink-3)]">
+                  Suivi des requêtes de prière des jeunes et relais vers les secrétariats nationaux
                 </p>
               </div>
 
-              {/* Right Action: Message pastoral + Portail Mobile + Lien WhatsApp */}
+              {/* Right Action Pills */}
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   href={`/ligue?pays=${activeCommunity.id !== 'global' ? activeCommunity.id : 'cote-ivoire'}&pin=${activeCommunity.pinCode}`}
                   target="_blank"
-                  className="inline-flex items-center gap-1.5 rounded-2xl border border-[#3C76F1] bg-[#ECF1FE] px-3.5 py-2 text-xs font-bold text-[#3C76F1] hover:bg-[#D8E4FC] transition-all shadow-soft hover-lift"
-                  title="Ouvrir le portail smartphone de cette Ligue"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-white px-3.5 text-[12px] font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:border-[var(--ink)]/20 shadow-2xs"
                 >
                   <Globe className="size-3.5 text-[#3C76F1]" />
-                  <span>Portail Mobile ({activeCommunity.shortName})</span>
+                  <span>Portail Pays ({activeCommunity.shortName})</span>
                 </Link>
 
                 <button
                   type="button"
-                  onClick={() => {
-                    const countryId = activeCommunity.id !== 'global' ? activeCommunity.id : 'cote-ivoire'
-                    const pin = activeCommunity.pinCode || '2026'
-                    const link = `${window.location.origin}/ligue?pays=${countryId}&pin=${pin}`
-                    navigator.clipboard.writeText(link)
-                    showToast(`🔗 Lien Magique WhatsApp copié pour la LLB ${activeCommunity.shortName} !`)
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-2xl border border-[#CED3DD] bg-white px-3.5 py-2 text-xs font-bold text-[#082253] hover:bg-[#F5F8FA] hover:border-[#3C76F1] transition-all shadow-soft hover-lift"
-                  title="Copier le lien direct pour le groupe WhatsApp de la Ligue"
-                >
-                  <Share2 className="size-3.5 text-[#3C76F1]" />
-                  <span>Copier Lien WhatsApp</span>
-                </button>
-
-                <button
-                  type="button"
                   onClick={() => setShowBroadcastModal(true)}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#3C76F1] px-4 py-2 text-xs font-bold text-white shadow-soft hover:bg-[#305EC1] active:scale-[0.98] transition-all hover-lift"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#3C76F1] px-4 text-[13px] font-medium text-white shadow-[0_4px_12px_-2px_rgba(60,118,241,0.35)] hover:bg-[#2F66DB] active:scale-[0.98]"
                 >
-                  <Radio className="size-3.5 text-[#10CFC9]" />
-                  <span>Message ({activeCommunity.shortName})</span>
+                  <Radio className="size-3.5 text-white" />
+                  <span>Diffuser un message</span>
                 </button>
               </div>
             </div>
           </header>
 
-          {/* 14 PAYS LLB SELECTOR (HORIZONTAL PILLS) */}
-          <div className="bg-white px-4 py-2.5 sm:px-6 lg:px-8 border-b border-[#CED3DD]/60">
-            <div className="flex items-center justify-between gap-3 mb-2">
-              <span className="text-xs font-black uppercase tracking-wider text-[#6B7A98] flex items-center gap-1.5">
-                <Globe className="size-3.5 text-[#3C76F1]" />
-                <span>Territoire actif :</span>
-              </span>
-              <span className="text-xs font-bold text-[#3C76F1]">
-                {activeCommunity.name} {activeCommunity.flag} · {activeCommunity.activeYouthToday} jeunes connectés · Secrétariat : {activeCommunity.nationalTeamName}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          {/* 14 Pays Horizontal Selector */}
+          <div className="px-5 py-2.5 border-b border-[var(--hairline)] bg-white/70">
+            <div className="mx-auto max-w-[1560px] flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
               {NATIONAL_COMMUNITIES.map((c) => {
                 const isSelected = selectedCommunityId === c.id
                 return (
                   <button
                     key={c.id}
                     type="button"
-                    onClick={() => {
-                      setSelectedCommunityId(c.id)
-                      showToast(`Territoire activé : ${c.name} ${c.flag}`)
-                    }}
-                    className={cn(
-                      'inline-flex shrink-0 items-center gap-2 rounded-2xl px-3 py-1.5 text-xs font-bold transition-all hover-lift',
+                    onClick={() => setSelectedCommunityId(c.id)}
+                    className={`shrink-0 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-all ${
                       isSelected
-                        ? 'bg-[#3C76F1] text-white shadow-soft'
-                        : 'bg-[#F5F8FA] text-[#082253] hover:bg-[#ECF1FE] border border-[#CED3DD]',
-                    )}
+                        ? 'bg-[var(--ink)] text-white shadow-xs'
+                        : 'bg-[var(--paper)] text-[var(--ink-2)] hover:bg-[#F0F2F6] hover:text-[var(--ink)]'
+                    }`}
                   >
-                    <span className="text-sm">{c.flag}</span>
+                    <span>{c.flag}</span>
                     <span>{c.shortName}</span>
                     <span
-                      className={cn(
-                        'rounded-full px-1.5 py-0.2 text-[10px] font-black',
+                      className={`rounded-full px-1.5 py-0.2 text-[10px] font-semibold ${
                         isSelected
-                          ? 'bg-white/25 text-white'
-                          : 'bg-white text-[#6B7A98] border border-[#CED3DD]',
-                      )}
+                          ? 'bg-white/20 text-white'
+                          : 'bg-white text-[var(--ink-3)]'
+                      }`}
                     >
                       {c.activeYouthToday}
                     </span>
@@ -414,422 +368,314 @@ export default function CommunautePage() {
             </div>
           </div>
 
-          {/* TWO CLEAR MAIN TABS: PASTORALE CONFIDENTIELLE VS MUR PUBLIC */}
-          <div className="bg-[#F5F8FA] px-4 py-2.5 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 bg-white p-1 rounded-2xl border border-[#CED3DD]">
-              <button
-                type="button"
-                onClick={() => setMainView('pastoral')}
-                className={cn(
-                  'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all',
-                  mainView === 'pastoral'
-                    ? 'bg-[#3C76F1] text-white shadow-soft'
-                    : 'text-[#6B7A98] hover:text-[#082253]',
-                )}
-              >
-                <Lock className="size-3.5" />
-                <span>🕊️ Boîte Pastorale des Ligues Nationales</span>
-                {pendingPastoralCount > 0 && (
-                  <span className="rounded-full bg-[#FF4040] text-white px-2 py-0.2 text-[10px] font-extrabold">
-                    {pendingPastoralCount} prières
-                  </span>
-                )}
-              </button>
+          {/* View Mode Segmented Bar */}
+          <div className="px-5 py-2.5 border-b border-[var(--hairline)] bg-[var(--paper)]">
+            <div className="mx-auto max-w-[1560px] flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center rounded-full bg-[#E5E8EE]/70 p-1 text-[12px] font-semibold">
+                <button
+                  type="button"
+                  onClick={() => setMainView('pastoral')}
+                  className={`flex items-center gap-2 rounded-full px-4 py-1.5 transition-all ${
+                    mainView === 'pastoral'
+                      ? 'bg-white text-[var(--ink)] shadow-xs'
+                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  <Lock className="size-3.5" />
+                  <span>Requêtes Pastorales Confidentielles</span>
+                  {pendingPastoralCount > 0 && (
+                    <span className="rounded-full bg-[#FF4040] text-white px-2 py-0.2 text-[10px] font-bold">
+                      {pendingPastoralCount}
+                    </span>
+                  )}
+                </button>
 
-              <button
-                type="button"
-                onClick={() => setMainView('public')}
-                className={cn(
-                  'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all',
-                  mainView === 'public'
-                    ? 'bg-[#3C76F1] text-white shadow-soft'
-                    : 'text-[#6B7A98] hover:text-[#082253]',
-                )}
-              >
-                <Users className="size-3.5" />
-                <span>📢 Mur Public &amp; Témoignages</span>
-                {pendingPublicCount > 0 && (
-                  <span className="rounded-full bg-amber-500 text-white px-2 py-0.2 text-[10px] font-extrabold">
-                    {pendingPublicCount} en attente
-                  </span>
-                )}
-              </button>
-            </div>
+                <button
+                  type="button"
+                  onClick={() => setMainView('public')}
+                  className={`flex items-center gap-2 rounded-full px-4 py-1.5 transition-all ${
+                    mainView === 'public'
+                      ? 'bg-white text-[var(--ink)] shadow-xs'
+                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  <Users className="size-3.5" />
+                  <span>Témoignages &amp; Mur Public</span>
+                  {pendingPublicCount > 0 && (
+                    <span className="rounded-full bg-[#FF9F0A] text-white px-2 py-0.2 text-[10px] font-bold">
+                      {pendingPublicCount}
+                    </span>
+                  )}
+                </button>
+              </div>
 
-            {/* Quick Search Input */}
-            <div className="relative w-full sm:w-64">
-              <Search className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7A98]" />
-              <input
-                type="text"
-                placeholder={
-                  mainView === 'pastoral'
-                    ? 'Rechercher prénom, ville, WhatsApp…'
-                    : 'Rechercher un partage ou auteur…'
-                }
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-9 w-full rounded-xl border border-[#CED3DD] bg-white pl-9 pr-3 text-xs outline-none focus:border-[#3C76F1]"
-              />
+              {/* Search input */}
+              <div className="relative w-full sm:w-64">
+                <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-[var(--ink-3)]" />
+                <input
+                  type="search"
+                  placeholder="Rechercher par prénom, ville…"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="h-9 w-full rounded-full border border-[var(--hairline)] bg-white pl-8 pr-3 text-[12px] text-[var(--ink)] outline-none focus:border-[#3C76F1]"
+                />
+              </div>
             </div>
           </div>
         </div>
 
-        {/* MAIN BODY CONTENT */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full space-y-6">
-          {/* ============================================================ */}
-          {/* VUE 1 : ÉCOUTE & DOLÉANCES PASTORALES DES LIGUES NATIONALES */}
-          {/* ============================================================ */}
+        {/* Main Content List */}
+        <main className="mx-auto w-full max-w-4xl flex-1 px-5 py-7 sm:px-8 space-y-5">
+          {/* VIEW 1: PASTORAL PRIVATE REQUESTS */}
           {mainView === 'pastoral' && (
-            <div className="space-y-4 animate-in fade-in duration-200">
-              {/* Contextual Transmission Helper Banner */}
-              <div className="rounded-2xl bg-white border border-[#CED3DD] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#6B7A98] shadow-soft">
-                <div className="flex items-center gap-2.5 font-bold text-[#082253]">
-                  <Lock className="size-4 text-[#3C76F1]" />
-                  <span>
-                    Tour de contrôle : Requêtes des jeunes adressées aux 14 Ligues Nationales
-                  </span>
+            <div className="space-y-4">
+              {/* Batch action banner */}
+              {pendingTransmissionCount > 0 && (
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[var(--hairline)] bg-white p-4 shadow-xs">
+                  <div className="flex items-center gap-2 text-[13px] text-[var(--ink)]">
+                    <Lock className="size-4 text-[#3C76F1]" />
+                    <span>
+                      {pendingTransmissionCount} requête(s) en attente de relais vers les Ligues Nationales.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleBatchTransmitAll}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#3C76F1] px-4 py-1.5 text-[12px] font-medium text-white shadow-xs hover:bg-[#2F66DB]"
+                  >
+                    <Forward className="size-3.5" />
+                    <span>Tout transmettre</span>
+                  </button>
                 </div>
-
-                <div className="flex items-center gap-2">
-                  {pendingTransmissionCount > 0 && (
-                    <button
-                      type="button"
-                      onClick={handleBatchTransmitAll}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#3C76F1] px-3.5 py-1.5 text-[11px] font-bold text-white shadow-soft hover:bg-[#305EC1] transition-all hover-lift"
-                    >
-                      <Forward className="size-3" />
-                      <span>Transmettre les {pendingTransmissionCount} prières en attente</span>
-                    </button>
-                  )}
-                </div>
-              </div>
+              )}
 
               {filteredPastoralRequests.length === 0 ? (
-                <div className="rounded-3xl border border-[#CED3DD] bg-white p-12 text-center space-y-2 shadow-soft">
-                  <CheckCircle2 className="size-8 text-[#00C781] mx-auto" />
-                  <p className="text-sm font-bold text-[#082253]">
-                    Aucune doléance pastorale en attente au {activeCommunity.shortName} !
-                  </p>
-                  <p className="text-xs text-[#6B7A98]">
-                    Toutes les demandes de prière privées ont été prises en charge.
+                <div className="rounded-[28px] border border-dashed border-[var(--hairline)] bg-white p-12 text-center">
+                  <CheckCircle2 className="size-8 text-[#1DB954] mx-auto mb-2" />
+                  <p className="text-[15px] font-semibold text-[var(--ink)]">
+                    Toutes les requêtes de {activeCommunity.shortName} sont prises en charge
                   </p>
                 </div>
               ) : (
-                <div className="space-y-4">
-                  {filteredPastoralRequests.map((req) => (
-                    <div
-                      key={req.id}
-                      className={cn(
-                        'rounded-3xl border p-5 sm:p-6 bg-white shadow-soft space-y-4 transition-all hover-lift',
-                        req.isHandled
-                          ? 'border-[#CED3DD] opacity-85'
-                          : 'border-[#C5D6FB] ring-2 ring-[#3C76F1]/10',
-                      )}
-                    >
-                      {/* Top Meta */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#CED3DD]/60 pb-3">
-                        <div className="flex items-center gap-3">
-                          <span className="text-2xl">{req.flag}</span>
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <p className="text-sm font-black text-[#082253]">{req.author}</p>
-                              <span className="text-xs text-[#6B7A98]">
-                                · {req.age} ans · {req.city} ({req.country})
-                              </span>
-                            </div>
-                            <span className="text-[11px] font-mono font-bold text-[#3C76F1]">
-                              WhatsApp jeune : {req.phone}
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-[#ECF1FE] border border-[#C5D6FB] px-2.5 py-0.5 text-[10px] font-bold text-[#3C76F1]">
-                            🏛️ Confié à la LLB {req.country}
-                          </span>
-
-                          <span
-                            className={cn(
-                              'rounded-full px-2.5 py-0.5 text-[10px] font-bold border',
-                              req.transmittedToNationalLigue
-                                ? 'bg-[#66DDB3]/15 text-[#3C76F1] border-[#66DDB3]/40'
-                                : 'bg-[#FFD688]/20 text-[#E6A832] border-[#FFBB38]/40',
-                            )}
-                          >
-                            {req.transmittedToNationalLigue
-                              ? '📨 Transmis à la Ligue'
-                              : '⏳ En attente d’envoi'}
-                          </span>
-
-                          <span className="text-[11px] text-[#6B7A98]">{req.dateSubmitted}</span>
+                filteredPastoralRequests.map((req) => (
+                  <article
+                    key={req.id}
+                    className={`rounded-[24px] border border-[var(--hairline)] bg-white p-5 sm:p-6 shadow-[0_4px_20px_-4px_rgba(11,22,48,0.03)] space-y-4 transition-all hover:border-[var(--ink)]/15 ${
+                      req.isHandled ? 'opacity-85' : ''
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--hairline)] pb-3">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-2xl">{req.flag}</span>
+                        <div>
+                          <p className="text-[14px] font-semibold text-[var(--ink)]">
+                            {req.author} · {req.age} ans
+                          </p>
+                          <p className="text-[12px] text-[var(--ink-3)]">
+                            {req.city} ({req.country}) · WhatsApp : {req.phone}
+                          </p>
                         </div>
                       </div>
 
-                      {/* Request Subject */}
-                      <p className="text-xs sm:text-sm leading-relaxed text-[#082253] bg-[#F5F8FA] p-4 rounded-2xl border border-[#CED3DD]/50 italic">
-                        « {req.subject} »
-                      </p>
+                      <div className="flex items-center gap-2">
+                        {req.prayedByTeam && (
+                          <span className="rounded-full bg-[#E9F7EF] px-2.5 py-0.5 text-[11px] font-semibold text-[#1E824C]">
+                            ✓ Prié par l’équipe
+                          </span>
+                        )}
+                        {req.transmittedToNationalLigue ? (
+                          <span className="rounded-full bg-[#ECF1FE] px-2.5 py-0.5 text-[11px] font-semibold text-[#3C76F1]">
+                            Relayé LLB {req.country}
+                          </span>
+                        ) : (
+                          <span className="rounded-full bg-[#FFF4E5] px-2.5 py-0.5 text-[11px] font-semibold text-[#C76A00]">
+                            En attente de relais
+                          </span>
+                        )}
+                      </div>
+                    </div>
 
-                      {/* Actions Bar */}
-                      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          {/* 1. Transmettre au WhatsApp officiel du Secrétariat */}
-                          <a
-                            href={`https://wa.me/${req.nationalLigueWhatsApp.replace(/\D/g, '')}?text=${encodeURIComponent(
-                              `🕊️ [RDV The App] Nouvelle requête pastorale transmise à la Ligue pour la Lecture de la Bible (${req.country}) :\n\n• Jeune : ${req.author} (${req.age} ans, ${req.city})\n• Sujet : « ${req.subject} »\n• Contact WhatsApp du jeune : ${req.phone}\n\nMerci de porter ce jeune dans vos temps d'intercession et d'accompagnement.`,
-                            )}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            onClick={() => handleMarkTransmitted(req.id, req.country)}
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#3C76F1] px-3.5 py-2 text-xs font-bold text-white shadow-soft hover:bg-[#305EC1] transition-all hover-lift"
-                          >
-                            <Forward className="size-3.5 text-white" />
-                            <span>Transmettre au Secrétariat LLB {req.country}</span>
-                          </a>
+                    <div className="space-y-1">
+                      <p className="text-[14px] leading-relaxed text-[var(--ink)]">{req.subject}</p>
+                    </div>
 
-                          {/* 2. Direct WhatsApp to youth */}
-                          <a
-                            href={`https://wa.me/${req.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
-                              `Bonjour ${req.author}, nous sommes l'équipe de la Ligue pour la Lecture de la Bible (${req.country}). Nous avons bien reçu ta demande de prière sur RDV The App et nous prions pour toi.`,
-                            )}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-[#CED3DD] bg-white px-3.5 py-2 text-xs font-bold text-[#082253] hover:bg-[#F5F8FA] hover:border-[#3C76F1] transition-all"
-                          >
-                            <Phone className="size-3.5 text-[#3C76F1]" />
-                            <span>Écrire directement au jeune</span>
-                          </a>
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--hairline)] pt-3 text-[12px]">
+                      <span className="text-[var(--ink-3)]">Reçu {req.dateSubmitted}</span>
 
-                          {/* 3. Prayed by Team toggle */}
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handlePrayForPastoral(req.id, req.author)}
+                          className="rounded-full border border-[var(--hairline)] bg-[var(--paper)] px-3 py-1 font-medium text-[var(--ink-2)] hover:bg-white"
+                        >
+                          🙏 Intercéder
+                        </button>
+                        {!req.transmittedToNationalLigue && (
                           <button
                             type="button"
-                            onClick={() => handlePrayForPastoral(req.id, req.author)}
-                            className={cn(
-                              'inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-all border',
-                              req.prayedByTeam
-                                ? 'bg-[#ECF1FE] text-[#3C76F1] border-[#C5D6FB]'
-                                : 'bg-white text-[#6B7A98] border-[#CED3DD] hover:border-[#3C76F1] hover:text-[#3C76F1]',
-                            )}
+                            onClick={() => handleMarkTransmitted(req.id, req.country)}
+                            className="rounded-full border border-[#C5D6FB] bg-[#ECF1FE] px-3 py-1 font-medium text-[#3C76F1] hover:bg-white"
                           >
-                            <Heart
-                              className={cn(
-                                'size-3.5',
-                                req.prayedByTeam ? 'fill-[#3C76F1] text-[#3C76F1]' : '',
-                              )}
-                            />
-                            <span>
-                              {req.prayedByTeam
-                                ? 'Prière portée par la Ligue 🙏'
-                                : 'Marquer comme prié'}
-                            </span>
+                            Transmettre LLB pays
                           </button>
-                        </div>
-
+                        )}
                         <button
                           type="button"
                           onClick={() => handleToggleHandledPastoral(req.id)}
-                          className="text-xs font-bold text-[#6B7A98] hover:text-[#082253] underline"
+                          className={`rounded-full px-3 py-1 font-medium transition-colors ${
+                            req.isHandled
+                              ? 'bg-[var(--paper)] text-[var(--ink-3)]'
+                              : 'bg-[#082253] text-white'
+                          }`}
                         >
-                          {req.isHandled
-                            ? 'Marquer à nouveau en attente'
-                            : 'Classer comme pris en charge'}
+                          {req.isHandled ? 'Marquer non traité' : 'Classer traité'}
                         </button>
                       </div>
                     </div>
-                  ))}
-                </div>
+                  </article>
+                ))
               )}
             </div>
           )}
 
-          {/* ============================================================ */}
-          {/* VUE 2 : MUR PUBLIC & TÉMOIGNAGES (MODÉRATION DES JEUNES) */}
-          {/* ============================================================ */}
+          {/* VIEW 2: PUBLIC TESTIMONIES & REFLECTIONS */}
           {mainView === 'public' && (
-            <div className="space-y-4 animate-in fade-in duration-200">
-              <div className="rounded-2xl bg-white border border-[#CED3DD] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#6B7A98] shadow-soft">
-                <div className="flex items-center gap-2 font-bold text-[#082253]">
-                  <Users className="size-4 text-[#3C76F1]" />
-                  <span>
-                    Mur Public Panafricain · Partages et Défis relevés
-                  </span>
-                </div>
-                <p className="text-[11px]">
-                  Les réflexions approuvées sont visibles sur le fil communautaire de l&apos;application mobile.
-                </p>
-              </div>
-
+            <div className="space-y-4">
               {filteredPublicContributions.length === 0 ? (
-                <div className="rounded-3xl border border-[#CED3DD] bg-white p-12 text-center space-y-2 shadow-soft">
-                  <p className="text-sm font-bold text-[#082253]">
-                    Aucun partage public trouvé au {activeCommunity.shortName}.
+                <div className="rounded-[28px] border border-dashed border-[var(--hairline)] bg-white p-12 text-center">
+                  <p className="text-[14px] font-semibold text-[var(--ink)]">
+                    Aucune contribution publique pour ce filtre
                   </p>
                 </div>
               ) : (
-                <div className="space-y-4">
-                  {filteredPublicContributions.map((c) => (
-                    <div
-                      key={c.id}
-                      className={cn(
-                        'rounded-3xl border p-5 sm:p-6 bg-white shadow-soft space-y-3.5 transition-all hover-lift',
-                        c.isSpotlight ? 'border-[#3C76F1] ring-2 ring-[#3C76F1]/10' : 'border-[#CED3DD]',
-                      )}
-                    >
-                      {/* Top Header */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#CED3DD]/60 pb-3">
-                        <div className="flex items-center gap-3">
-                          <span className="grid size-9 place-items-center rounded-xl bg-[#ECF1FE] text-xs font-black text-[#3C76F1]">
-                            {c.author[0]}
-                          </span>
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <p className="text-xs sm:text-sm font-black text-[#082253]">{c.author}</p>
-                              <span className="text-[11px] text-[#6B7A98]">
-                                · {c.age} ans · {c.city} {c.flag}
-                              </span>
-                            </div>
-                            <span className="text-[11px] font-bold text-[#3C76F1]">
-                              {c.stepTitle} · {c.meditationTitle}
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <span className="text-[11px] text-[#6B7A98]">{c.dateSubmitted}</span>
-                          {c.isSpotlight && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[#3C76F1] px-2.5 py-0.5 text-[10px] font-black text-white shadow-2xs">
-                              <Star className="size-3 fill-white text-white" />
-                              Coup de projecteur
-                            </span>
-                          )}
-                          <span
-                            className={cn(
-                              'rounded-full px-2 py-0.5 text-[10px] font-bold',
-                              c.status === 'approved'
-                                ? 'bg-[#66DDB3]/20 text-[#3C76F1]'
-                                : 'bg-[#FFD688]/25 text-[#E6A832]',
-                            )}
-                          >
-                            {c.status === 'approved' ? 'Visible sur l\'App' : 'En attente'}
-                          </span>
-                        </div>
+                filteredPublicContributions.map((c) => (
+                  <article
+                    key={c.id}
+                    className="rounded-[24px] border border-[var(--hairline)] bg-white p-5 sm:p-6 shadow-[0_4px_20px_-4px_rgba(11,22,48,0.03)] space-y-3"
+                  >
+                    <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
+                      <div className="flex items-center gap-2">
+                        <span>{c.flag}</span>
+                        <p className="text-[14px] font-semibold text-[var(--ink)]">
+                          {c.author} ({c.city}, {c.country})
+                        </p>
+                        <span className="text-[11px] text-[var(--ink-3)]">· {c.stepTitle}</span>
                       </div>
 
-                      {/* Content */}
-                      <p className="text-xs sm:text-sm leading-relaxed text-[#082253]">
-                        {c.content}
-                      </p>
+                      <div className="flex items-center gap-1.5">
+                        {c.isSpotlight && (
+                          <span className="rounded-full bg-[#FFF4E5] px-2.5 py-0.5 text-[10px] font-semibold text-[#C76A00]">
+                            ★ Coup de cœur
+                          </span>
+                        )}
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+                            c.status === 'approved'
+                              ? 'bg-[#E9F7EF] text-[#1E824C]'
+                              : 'bg-[#FFF4E5] text-[#C76A00]'
+                          }`}
+                        >
+                          {c.status === 'approved' ? 'Validé' : 'En modération'}
+                        </span>
+                      </div>
+                    </div>
 
-                      {/* Actions */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#CED3DD]/40">
-                        <div className="flex items-center gap-2">
-                          {c.status === 'pending' && (
-                            <button
-                              type="button"
-                              onClick={() => handleApprove(c.id, c.author)}
-                              className="inline-flex items-center gap-1 rounded-xl bg-[#3C76F1] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#305EC1] shadow-2xs hover-lift"
-                            >
-                              <Check className="size-3" />
-                              <span>Approuver pour l&apos;App</span>
-                            </button>
-                          )}
+                    <p className="text-[13px] leading-relaxed text-[var(--ink-2)]">« {c.content} »</p>
 
+                    <div className="flex items-center justify-between border-t border-[var(--hairline)] pt-3 text-[12px]">
+                      <span className="text-[var(--ink-3)]">
+                        Méditation : {c.meditationTitle} · {c.dateSubmitted}
+                      </span>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleSpotlight(c.id, c.author)}
+                          className="rounded-full border border-[var(--hairline)] bg-[var(--paper)] px-3 py-1 font-medium text-[var(--ink-2)] hover:bg-white"
+                        >
+                          {c.isSpotlight ? 'Retirer coup de cœur' : '★ Mettre en avant'}
+                        </button>
+                        {c.status === 'pending' && (
                           <button
                             type="button"
-                            onClick={() => handleToggleSpotlight(c.id, c.author)}
-                            className={cn(
-                              'inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-all border',
-                              c.isSpotlight
-                                ? 'bg-[#3C76F1] text-white border-[#3C76F1]'
-                                : 'bg-white text-[#6B7A98] border-[#CED3DD] hover:border-[#3C76F1] hover:text-[#3C76F1]',
-                            )}
+                            onClick={() => handleApprove(c.id, c.author)}
+                            className="rounded-full bg-[#3C76F1] px-3.5 py-1 font-medium text-white shadow-xs"
                           >
-                            <Star className={cn('size-3', c.isSpotlight ? 'fill-current' : '')} />
-                            <span>{c.isSpotlight ? 'En vedette' : 'Mettre en vedette'}</span>
+                            Approuver
                           </button>
-                        </div>
-
+                        )}
                         <button
                           type="button"
                           onClick={() => handleReject(c.id, c.author)}
-                          className="inline-flex items-center gap-1 text-xs font-bold text-[#FF4040] hover:underline"
+                          className="rounded-full border border-[var(--hairline)] px-2.5 py-1 text-[var(--ink-3)] hover:text-[#FF4040]"
                         >
-                          <Trash2 className="size-3" />
-                          <span>Supprimer</span>
+                          Supprimer
                         </button>
                       </div>
                     </div>
-                  ))}
-                </div>
+                  </article>
+                ))
               )}
             </div>
           )}
         </main>
       </div>
 
-      {/* TOAST NOTIFICATION */}
+      {/* TOAST FEEDBACK */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#66DDB3] bg-white px-5 py-3.5 text-xs font-bold text-[#082253] shadow-soft animate-in fade-in slide-in-from-bottom-3">
-          <CheckCircle2 className="size-4.5 text-[#00C781]" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--ink)] px-5 py-2.5 text-[13px] font-medium text-white shadow-xl animate-in fade-in slide-in-from-bottom-2">
+          <Check className="size-4 text-[#1DB954]" strokeWidth={2.5} />
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* BROADCAST MODAL */}
+      {/* Broadcast Modal */}
       {showBroadcastModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-[#CED3DD] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
-            <div className="mb-4 flex items-center justify-between border-b border-[#CED3DD] pb-3">
-              <div className="flex items-center gap-2.5">
-                <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF1FE] text-[#3C76F1]">
-                  <Radio className="size-4.5 text-[#3C76F1]" />
-                </span>
-                <div>
-                  <h3 className="text-base font-bold text-[#082253]">
-                    Message d&apos;encouragement pastoral
-                  </h3>
-                  <p className="text-xs text-[#6B7A98]">
-                    Diffusé sur l&apos;App des jeunes de {activeCommunity.name} {activeCommunity.flag}
-                  </p>
-                </div>
-              </div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-[28px] border border-[var(--hairline)] bg-white p-6 shadow-2xl animate-in zoom-in-95 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-[16px] font-bold text-[var(--ink)]">
+                Diffuser un encouragement pastoral
+              </h3>
               <button
                 type="button"
                 onClick={() => setShowBroadcastModal(false)}
-                className="grid size-8 place-items-center rounded-xl text-[#6B7A98] hover:bg-[#F5F8FA]"
+                className="grid size-7 place-items-center rounded-full text-[var(--ink-3)] hover:bg-[var(--paper)]"
               >
                 <X className="size-4" />
               </button>
             </div>
 
-            <div className="space-y-4">
+            <div>
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)] mb-1.5">
+                Message envoyé aux jeunes ({activeCommunity.name})
+              </label>
               <textarea
-                rows={4}
+                rows={3}
                 value={broadcastMessage}
                 onChange={(e) => setBroadcastMessage(e.target.value)}
-                className="w-full resize-none rounded-2xl border border-[#CED3DD] bg-[#F5F8FA] p-4 text-xs sm:text-sm text-[#082253] outline-none focus:border-[#3C76F1] focus:bg-white"
+                className="w-full resize-none rounded-2xl border border-[var(--hairline)] bg-[var(--paper)] p-3 text-[13px] text-[var(--ink)] outline-none focus:border-[#3C76F1]"
               />
+            </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowBroadcastModal(false)}
-                  className="rounded-2xl border border-[#CED3DD] px-4 py-2 text-xs font-bold text-[#6B7A98] hover:bg-[#F5F8FA]"
-                >
-                  Annuler
-                </button>
-                <button
-                  type="submit"
-                  onClick={() => {
-                    setShowBroadcastModal(false)
-                    showToast(`Message diffusé aux jeunes de ${activeCommunity.shortName} !`)
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-2xl bg-[#3C76F1] px-5 py-2 text-xs font-bold text-white shadow-soft hover:bg-[#305EC1] hover-lift"
-                >
-                  <Send className="size-3.5" />
-                  <span>Diffuser sur l&apos;App</span>
-                </button>
-              </div>
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setShowBroadcastModal(false)}
+                className="rounded-full px-4 py-1.5 text-[13px] font-medium text-[var(--ink-3)] hover:text-[var(--ink)]"
+              >
+                Annuler
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowBroadcastModal(false)
+                  showToast(`Message diffusé aux jeunes de la LLB ${activeCommunity.shortName}.`)
+                }}
+                className="rounded-full bg-[#3C76F1] px-5 py-2 text-[13px] font-medium text-white shadow-xs hover:bg-[#2F66DB]"
+              >
+                Diffuser maintenant
+              </button>
             </div>
           </div>
         </div>
