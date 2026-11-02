@@ -1,270 +1,561 @@
-'use client'
-
 import Image from 'next/image'
 import Link from 'next/link'
 import {
-  BookOpen,
-  Calendar,
-  Send,
   ArrowRight,
-  CheckCircle2,
+  ChevronRight,
+  Pause,
+  Play,
   Flame,
-  Volume2,
-  PenLine,
-  Smartphone,
+  BookOpen,
+  CalendarDays,
+  Send,
+  BarChart3,
+  Check,
 } from 'lucide-react'
+
+/* ------------------------------------------------------------------ */
+/*  Données                                                            */
+/* ------------------------------------------------------------------ */
+
+const STEPS = [
+  {
+    n: '01',
+    name: 'Pause',
+    text: 'Se poser, faire silence et préparer son cœur avant d’ouvrir la Parole.',
+    img: '/step-1-pause.jpg',
+  },
+  {
+    n: '02',
+    name: 'Bible',
+    text: 'Lire le passage du jour, lentement, avec un verset clé à retenir.',
+    img: '/step-2-bible.jpg',
+  },
+  {
+    n: '03',
+    name: 'Médite',
+    text: 'Laisser le texte interroger sa vie grâce à une réflexion guidée.',
+    img: '/step-3-medite.jpg',
+  },
+  {
+    n: '04',
+    name: 'Vis-le',
+    text: 'Repartir avec une action concrète à vivre aujourd’hui.',
+    img: '/step-4-vis-le.jpg',
+  },
+]
+
+// Mini-calendrier de démonstration (novembre) — jours publiés / programmés
+const PUBLISHED = new Set([1, 2])
+const SCHEDULED = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18])
+
+/* ------------------------------------------------------------------ */
+/*  Page                                                               */
+/* ------------------------------------------------------------------ */
 
 export default function LandingPage() {
   return (
-    <div className="min-h-dvh flex flex-col bg-[#F5F8FA] text-[#082253] selection:bg-[#ECF1FE] selection:text-[#3C76F1]">
-      {/* HERO SECTION - Pleine largeur (Full-bleed), non délimitée, fond étendu sans marges blanches */}
-      <section className="relative overflow-hidden w-full bg-gradient-to-br from-[#ECF1FE] via-[#F4F7FE] to-[#E5EDFC] border-b border-[#CED3DD]/80 min-h-[88vh] flex flex-col justify-between">
-        {/* Halos d'ambiance doux qui baignent tout l'écran */}
-        <div className="absolute -top-32 -right-32 size-[520px] rounded-full bg-[#10CFC9]/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -left-32 size-[520px] rounded-full bg-[#3C76F1]/15 blur-3xl pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[600px] rounded-full bg-white/40 blur-3xl pointer-events-none -z-10" />
+    <div className="landing min-h-dvh flex flex-col">
+      <Nav />
 
-        {/* Container centré pour le contenu (sans cadre ni boîte délimitée) */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col justify-between">
-          
-          {/* BARRE SUPÉRIEURE INTÉGRÉE : Logo, Identité & Badge */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 sm:pb-8 border-b border-[#CED3DD]/60">
-            {/* Logo RDV The App */}
-            <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
-              <span className="grid size-9 sm:size-10 place-items-center rounded-xl bg-[#3C76F1] text-sm sm:text-base font-black text-white shadow-soft transition-transform duration-200 group-hover:scale-105">
-                R
-              </span>
-              <div className="leading-tight">
-                <div className="flex items-center gap-1.5">
-                  <p className="text-base sm:text-lg font-black tracking-tight text-[#082253]">RDV The App</p>
-                  <span className="size-1.5 rounded-full bg-[#10CFC9] animate-pulse" />
-                </div>
-                <p className="text-[10px] sm:text-[11px] text-[#6B7A98] font-medium hidden xs:block">
-                  Ligue pour la Lecture de la Bible
-                </p>
-              </div>
-            </Link>
+      <main className="flex-1">
+        <Hero />
+        <Numbers />
+        <Method />
+        <Editor />
+        <Verse />
+        <FinalCta />
+      </main>
 
-            {/* Badge Kicker : Plateforme & Application RDV */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C5D6FB] bg-white/95 backdrop-blur-xs px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#3C76F1] shadow-2xs">
-              <span className="size-2 rounded-full bg-[#10CFC9] animate-pulse" />
-              <span>Plateforme &amp; Application RDV</span>
+      <Footer />
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Navigation                                                         */
+/* ------------------------------------------------------------------ */
+
+function Nav() {
+  return (
+    <header className="glass-nav sticky top-0 z-50">
+      <nav
+        aria-label="Navigation principale"
+        className="mx-auto flex h-14 max-w-[1080px] items-center justify-between px-5"
+      >
+        <Link href="/" id="nav-logo" className="flex items-center gap-2" aria-label="RDV The App — accueil">
+          <span className="grid size-7 place-items-center rounded-[9px] bg-[var(--ink)] text-[13px] font-bold text-white">
+            R
+          </span>
+          <span className="text-[15px] font-semibold tracking-tight">RDV</span>
+        </Link>
+
+        <ul className="hidden items-center gap-8 text-[13px] text-[var(--ink-2)] md:flex">
+          <li><a id="nav-app" href="#app" className="transition-colors hover:text-[var(--ink)]">L’app</a></li>
+          <li><a id="nav-methode" href="#methode" className="transition-colors hover:text-[var(--ink)]">La méthode</a></li>
+          <li><a id="nav-editeur" href="#editeur" className="transition-colors hover:text-[var(--ink)]">Espace éditeur</a></li>
+        </ul>
+
+        <Link
+          id="nav-connexion"
+          href="/connexion"
+          className="rounded-full bg-[var(--ink)] px-4 py-1.5 text-[13px] font-medium text-white transition-opacity hover:opacity-85"
+        >
+          Connexion
+        </Link>
+      </nav>
+    </header>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Hero                                                               */
+/* ------------------------------------------------------------------ */
+
+function Hero() {
+  return (
+    <section id="app" className="relative overflow-hidden pt-20 sm:pt-28">
+      {/* Halo unique, très discret */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-[38%] -z-0 size-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(60,118,241,0.14),rgba(16,207,201,0.06),transparent)]"
+      />
+
+      <div className="relative mx-auto max-w-[1080px] px-5 text-center">
+        <p className="hero-in text-[15px] font-semibold text-[#3C76F1] sm:text-[17px]">
+          Ligue pour la Lecture de la Bible
+        </p>
+
+        <h1
+          className="display hero-in mx-auto mt-3 max-w-[14ch] text-[44px] sm:text-[72px] lg:text-[88px]"
+          style={{ animationDelay: '80ms' }}
+        >
+          Un rendez-vous.
+          <br />
+          <span className="text-gradient">Chaque jour.</span>
+        </h1>
+
+        <p
+          className="hero-in mx-auto mt-6 max-w-[34ch] text-[19px] leading-[1.45] text-[var(--ink-2)] sm:text-[22px]"
+          style={{ animationDelay: '160ms' }}
+        >
+          La méditation quotidienne qui accompagne la jeunesse d’Afrique francophone. Écrite ici, lue partout.
+        </p>
+
+        <div
+          className="hero-in mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7"
+          style={{ animationDelay: '240ms' }}
+        >
+          <Link
+            id="hero-cta-editeur"
+            href="/connexion"
+            className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#3C76F1] px-7 text-[17px] font-medium text-white shadow-[0_8px_24px_-8px_rgba(60,118,241,0.7)] transition-all hover:bg-[#2F66DB] active:scale-[0.98]"
+          >
+            Ouvrir l’espace éditeur
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <a
+            id="hero-cta-methode"
+            href="#methode"
+            className="group inline-flex items-center gap-0.5 text-[17px] text-[#3C76F1] hover:underline underline-offset-4"
+          >
+            Découvrir la méthode
+            <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </a>
+        </div>
+      </div>
+
+      {/* Appareil */}
+      <div className="hero-in relative mx-auto mt-16 flex justify-center px-5 sm:mt-20" style={{ animationDelay: '360ms' }}>
+        <div className="relative">
+          {/* Cartes contextuelles — desktop uniquement */}
+          <FloatingCard className="left-[-210px] top-[120px]" delay="0s">
+            <Flame className="size-4 fill-[#FF9F0A] text-[#FF9F0A]" />
+            <div className="text-left">
+              <p className="text-[13px] font-semibold">14 jours d’affilée</p>
+              <p className="text-[11px] text-[var(--ink-3)]">Série en cours</p>
+            </div>
+          </FloatingCard>
+          <FloatingCard className="right-[-220px] top-[300px]" delay="1.2s">
+            <span className="grid size-7 place-items-center rounded-full bg-[#E9F7EF]">
+              <Check className="size-3.5 text-[#1DB954]" strokeWidth={3} />
+            </span>
+            <div className="text-left">
+              <p className="text-[13px] font-semibold">Publiée à 05:00</p>
+              <p className="text-[11px] text-[var(--ink-3)]">Dans 14 pays</p>
+            </div>
+          </FloatingCard>
+
+          <PhoneMock />
+        </div>
+      </div>
+
+      {/* Fondu vers la section suivante */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--paper)] to-transparent" />
+    </section>
+  )
+}
+
+function FloatingCard({
+  children,
+  className = '',
+  delay,
+}: {
+  children: React.ReactNode
+  className?: string
+  delay: string
+}) {
+  return (
+    <div
+      className={`absolute z-10 hidden items-center gap-3 rounded-2xl border border-white/70 bg-white/80 px-4 py-3 shadow-[0_20px_40px_-20px_rgba(11,22,48,0.35)] backdrop-blur-xl lg:flex animate-float-slow ${className}`}
+      style={{ animationDelay: delay }}
+    >
+      {children}
+    </div>
+  )
+}
+
+function PhoneMock() {
+  return (
+    <div className="device w-[300px] sm:w-[340px]" role="img" aria-label="Aperçu de l’application RDV : méditation du jour">
+      <div className="device-screen h-[600px] sm:h-[680px]">
+        <div className="device-island" />
+
+        {/* Status bar */}
+        <div className="flex items-center justify-between px-8 pt-4 text-[13px] font-semibold">
+          <span>5:42</span>
+          <span className="flex items-center gap-1">
+            <span className="h-2.5 w-4 rounded-[3px] border border-[var(--ink)]/80 p-[1px]">
+              <span className="block h-full w-3/4 rounded-[1px] bg-[var(--ink)]" />
+            </span>
+          </span>
+        </div>
+
+        <div className="px-5 pt-7 text-left">
+          <p className="text-[12px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Lundi 2 novembre</p>
+          <div className="mt-1 flex items-center justify-between">
+            <p className="text-[28px] font-bold tracking-tight">Aujourd’hui</p>
+            <span className="flex items-center gap-1 rounded-full bg-[#FFF4E5] px-2.5 py-1 text-[12px] font-semibold text-[#C76A00]">
+              <Flame className="size-3.5 fill-[#FF9F0A] text-[#FF9F0A]" /> 14
+            </span>
+          </div>
+
+          {/* Carte méditation */}
+          <div className="relative mt-4 h-[230px] overflow-hidden rounded-[22px] sm:h-[260px]">
+            <Image
+              src="/step-1-pause.jpg"
+              alt=""
+              fill
+              sizes="340px"
+              preload
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-white/70">Psaume 119 · 105</p>
+              <p className="mt-1 text-[19px] font-semibold leading-snug tracking-tight">
+                Une lampe pour le chemin de ce jour
+              </p>
             </div>
           </div>
 
-          {/* CORPS DE LA HERO : Répartition harmonieuse en 2 colonnes sans délimitation */}
-          <div className="my-auto py-8 sm:py-12 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
-            
-            {/* COLONNE GAUCHE (7 cols) : Hook, Sous-titre, Boutons d'action et Stats */}
-            <div className="lg:col-span-7 space-y-6 sm:space-y-8">
-              {/* Kicker label */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#C5D6FB] bg-[#ECF1FE] px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[#3C76F1]">
-                <span className="size-2 rounded-full bg-[#10CFC9] animate-pulse" />
-                <span>Ligue pour la Lecture de la Bible</span>
+          {/* Étapes */}
+          <div className="mt-4 grid grid-cols-4 gap-1.5">
+            {STEPS.map((s, i) => (
+              <div key={s.name} className="text-center">
+                <div className={`h-1 rounded-full ${i === 0 ? 'bg-[#3C76F1]' : 'bg-[var(--ink)]/10'}`} />
+                <p className={`mt-1.5 text-[10px] font-semibold ${i === 0 ? 'text-[#3C76F1]' : 'text-[var(--ink-3)]'}`}>
+                  {s.name}
+                </p>
               </div>
+            ))}
+          </div>
 
-              {/* Grand Titre Hook */}
-              <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[50px] xl:text-[58px] font-black tracking-[-0.035em] text-[#082253] leading-[1.08]">
-                La plateforme officielle{' '}
-                <span className="relative inline-block">
-                  <span className="relative z-10 text-[#3C76F1]">RDV The App</span>
-                  <span className="absolute inset-x-0 bottom-0.5 h-[6px] bg-[#10CFC9]/30 rounded-sm -z-0" />
-                </span>
-                <span className="block mt-2 text-[#082253]">pour nourrir la foi au quotidien. ✦</span>
-              </h1>
-
-              {/* Sous-titre */}
-              <p className="text-base sm:text-lg lg:text-xl text-[#394E75] leading-relaxed max-w-xl font-medium">
-                Rédigez, planifiez et publiez chaque méditation depuis l&apos;espace éditeur officiel de la LLB — en 4 étapes, pour des milliers de jeunes en Afrique francophone.
-              </p>
-
-              {/* Boutons d'action */}
-              <div className="pt-1 flex flex-wrap items-center gap-3 sm:gap-4">
-                {/* Bouton Principal : Espace Éditeur */}
-                <Link
-                  href="/connexion"
-                  className="inline-flex h-13 sm:h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#3C76F1] px-6 sm:px-8 text-sm sm:text-base font-bold text-white shadow-lg shadow-[#3C76F1]/30 transition-all hover:bg-[#2A5FD4] hover:-translate-y-0.5 active:scale-[0.98]"
-                >
-                  <PenLine className="size-4" />
-                  <span>Espace Éditeur</span>
-                  <ArrowRight className="size-4 text-[#A8C4FF]" />
-                </Link>
-
-                {/* Bouton Secondaire : Découvrir l'app */}
-                <a
-                  href="#fonctionnalites"
-                  className="inline-flex h-13 sm:h-14 items-center justify-center gap-2.5 rounded-2xl border-2 border-[#082253] bg-transparent px-6 sm:px-8 text-sm sm:text-base font-bold text-[#082253] transition-all hover:bg-[#082253] hover:text-white hover:-translate-y-0.5 active:scale-[0.98]"
-                >
-                  <Smartphone className="size-4" />
-                  <span>Découvrir l&apos;app</span>
-                </a>
+          {/* Lecteur audio */}
+          <div className="mt-4 flex items-center gap-3 rounded-2xl bg-[var(--ink)]/[0.04] p-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--ink)] text-white">
+              <Pause className="size-4 fill-white" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-semibold">Écouter la méditation</p>
+              <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-[var(--ink)]/10">
+                <div className="h-full w-[38%] rounded-full bg-[var(--ink)]" />
               </div>
+            </div>
+            <div className="flex h-5 items-end gap-[3px]" aria-hidden>
+              {[0, 0.2, 0.4, 0.1].map((d) => (
+                <span key={d} className="eq-bar w-[3px] h-full rounded-full bg-[#3C76F1]" style={{ animationDelay: `${d}s` }} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
-              {/* Grille de statistiques clés */}
-              <div className="pt-3 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-lg">
-                {[
-                  { value: '14', label: 'Pays', color: '#3C76F1' },
-                  { value: '365', label: 'Jours', color: '#10CFC9' },
-                  { value: '4', label: 'Étapes', color: '#00C781' },
-                  { value: '100%', label: 'Gratuit', color: '#FFBB38' },
-                ].map(({ value, label, color }) => (
-                  <div
-                    key={label}
-                    className="flex flex-col items-center justify-center rounded-2xl border border-[#CED3DD] bg-white px-3 py-4 shadow-2xs transition-all hover:border-[#3C76F1]/40 hover:shadow-soft"
+/* ------------------------------------------------------------------ */
+/*  Chiffres                                                           */
+/* ------------------------------------------------------------------ */
+
+function Numbers() {
+  const items = [
+    { value: '14', label: 'pays d’Afrique francophone' },
+    { value: '365', label: 'méditations par an' },
+    { value: '1', label: 'rendez-vous chaque matin' },
+  ]
+  return (
+    <section aria-label="RDV en chiffres" className="border-y border-[var(--hairline)] py-16 sm:py-20">
+      <dl className="mx-auto grid max-w-[1080px] grid-cols-1 gap-10 px-5 text-center sm:grid-cols-3">
+        {items.map((it) => (
+          <div key={it.label} className="reveal">
+            <dt className="sr-only">{it.label}</dt>
+            <dd>
+              <span className="display block text-[64px] sm:text-[80px]">{it.value}</span>
+              <span className="mt-1 block text-[17px] text-[var(--ink-2)]">{it.label}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Méthode                                                            */
+/* ------------------------------------------------------------------ */
+
+function Method() {
+  return (
+    <section id="methode" className="scroll-mt-14 py-24 sm:py-32">
+      <div className="mx-auto max-w-[1080px] px-5">
+        <div className="reveal max-w-[640px]">
+          <p className="text-[17px] font-semibold text-[#3C76F1]">La méthode</p>
+          <h2 className="headline mt-2 text-[40px] sm:text-[56px]">
+            Quatre temps.
+            <br />
+            <span className="text-[var(--ink-3)]">Une vraie rencontre.</span>
+          </h2>
+          <p className="mt-5 text-[19px] leading-relaxed text-[var(--ink-2)]">
+            Chaque méditation suit le même chemin pédagogique. Simple à suivre, profond à vivre — en dix minutes.
+          </p>
+        </div>
+
+        <ol className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map((s) => (
+            <li
+              key={s.name}
+              className="reveal group relative aspect-[3/4] overflow-hidden rounded-[28px] bg-[var(--night)] lg:aspect-[3/5]"
+            >
+              <Image
+                src={s.img}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 260px, (min-width: 640px) 50vw, 100vw"
+                className="object-cover opacity-80 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/10" />
+              <div className="absolute inset-x-0 top-0 p-6">
+                <span className="text-[13px] font-semibold text-white/60">{s.n}</span>
+              </div>
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                <h3 className="text-[28px] font-semibold tracking-tight">{s.name}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/75">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Espace éditeur (bento sombre)                                      */
+/* ------------------------------------------------------------------ */
+
+function Editor() {
+  return (
+    <section id="editeur" className="scroll-mt-14 bg-[var(--night)] py-24 text-white sm:py-32">
+      <div className="mx-auto max-w-[1080px] px-5">
+        <div className="reveal mx-auto max-w-[720px] text-center">
+          <p className="text-[17px] font-semibold text-[#6FA0FF]">Espace éditeur</p>
+          <h2 className="headline mt-2 text-[40px] sm:text-[56px]">
+            Tout ce qu’il faut.
+            <br />
+            <span className="text-white/45">Rien de plus.</span>
+          </h2>
+          <p className="mx-auto mt-5 max-w-[52ch] text-[19px] leading-relaxed text-white/65">
+            L’outil des rédacteurs de la LLB pour écrire, programmer et publier les méditations de l’année.
+          </p>
+        </div>
+
+        <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-6">
+          {/* Rédiger */}
+          <BentoCard className="md:col-span-4" icon={<BookOpen className="size-5" />} title="Rédigez" text="Un éditeur guidé, étape par étape, qui garantit la structure de chaque méditation.">
+            <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+              <div className="flex gap-2">
+                {STEPS.map((s, i) => (
+                  <span
+                    key={s.name}
+                    className={`rounded-full px-3 py-1 text-[12px] font-medium ${
+                      i === 2 ? 'bg-white text-[var(--night)]' : 'bg-white/[0.06] text-white/55'
+                    }`}
                   >
-                    <span className="text-2xl sm:text-3xl font-black" style={{ color }}>{value}</span>
-                    <span className="mt-0.5 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#6B7A98]">{label}</span>
-                  </div>
+                    {s.name}
+                  </span>
+                ))}
+              </div>
+              <p className="mt-5 text-[13px] font-semibold uppercase tracking-wider text-white/40">Médite</p>
+              <p className="mt-2 text-[17px] leading-relaxed text-white/85">
+                Qu’est-ce qui, aujourd’hui, obscurcit ton chemin ? La Parole ne promet pas d’éclairer toute la route
+                <span className="ml-0.5 inline-block h-5 w-[2px] translate-y-1 animate-pulse bg-[#6FA0FF]" />
+              </p>
+            </div>
+          </BentoCard>
+
+          {/* Planifier */}
+          <BentoCard className="md:col-span-2" icon={<CalendarDays className="size-5" />} title="Planifiez" text="Un calendrier de 365 jours.">
+            <div className="mt-8">
+              <p className="mb-3 text-[13px] font-semibold text-white/60">Novembre</p>
+              <div className="grid grid-cols-7 gap-1.5">
+                {Array.from({ length: 28 }, (_, i) => i + 1).map((d) => (
+                  <span
+                    key={d}
+                    className={`grid aspect-square place-items-center rounded-lg text-[11px] font-medium ${
+                      PUBLISHED.has(d)
+                        ? 'bg-[#3C76F1] text-white'
+                        : SCHEDULED.has(d)
+                          ? 'bg-white/[0.1] text-white/85'
+                          : 'text-white/30'
+                    }`}
+                  >
+                    {d}
+                  </span>
                 ))}
               </div>
             </div>
+          </BentoCard>
 
-            {/* COLONNE DROITE (5 cols) : Le portable 3D flottant avec ses badges en orbite */}
-            <div className="lg:col-span-5 relative flex items-center justify-center pt-4 sm:pt-6 lg:pt-0">
-              {/* Halo radial d'ambiance */}
-              <div className="absolute -inset-4 sm:-inset-10 rounded-full bg-gradient-to-tr from-[#3C76F1]/20 via-[#10CFC9]/20 to-[#ECF1FE] blur-3xl -z-10 animate-glow-pulse pointer-events-none" />
-
-              {/* Conteneur du téléphone flottant */}
-              <div className="relative w-full max-w-[280px] xs:max-w-[320px] sm:max-w-[380px] lg:max-w-[430px] xl:max-w-[460px] animate-float-slow flex items-center justify-center">
-                {/* Badge flottant 1 : Haut-Gauche "Méditation du jour · En ligne" */}
-                <div className="absolute top-6 -left-2 sm:top-8 sm:-left-6 z-20 animate-float-badge-1 inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 sm:px-4 py-2 text-xs font-bold text-[#082253] shadow-soft border border-[#CED3DD] backdrop-blur-md">
-                  <span className="flex size-2 rounded-full bg-[#00C781] animate-pulse" />
-                  <span>Méditation du jour</span>
-                  <span className="font-extrabold text-[#3C76F1] bg-[#ECF1FE] px-2 py-0.5 rounded-lg text-[11px]">En ligne</span>
-                </div>
-
-                {/* Badge flottant 2 : Milieu-Droite "Écoute audio · 5 min" */}
-                <div className="absolute top-1/2 -right-2 sm:-right-6 -translate-y-1/2 z-20 animate-float-badge-2 inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 sm:px-4 py-2 text-xs font-bold text-[#082253] shadow-soft border border-[#C5D6FB] backdrop-blur-md">
-                  <Volume2 className="size-4 text-[#3C76F1]" />
-                  <span>Écoute audio</span>
-                  <span className="text-[10px] text-[#6B7A98]">5 min</span>
-                </div>
-
-                {/* Badge flottant 3 : Bas-Gauche "14 jours de fidélité" */}
-                <div className="absolute bottom-8 -left-2 sm:bottom-12 sm:-left-6 z-20 animate-float-badge-1 inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 sm:px-4 py-2 text-xs font-bold text-[#082253] shadow-soft border border-[#CED3DD] backdrop-blur-md">
-                  <Flame className="size-4 text-[#FFBB38] fill-[#FFBB38]" />
-                  <span className="font-black">14 jours</span>
-                  <span className="text-[#6B7A98] font-medium text-[11px]">de fidélité</span>
-                </div>
-
-                {/* Ombre portée douce sous le smartphone incliné */}
-                <div className="absolute -bottom-4 sm:-bottom-6 left-1/2 -translate-x-1/2 w-4/5 h-8 sm:h-10 bg-black/20 blur-2xl rounded-full -z-10 pointer-events-none" />
-
-                {/* Image 3D haute définition du smartphone */}
-                <div className="relative w-full flex items-center justify-center">
-                  <Image
-                    src="/SVG_PHONE.png"
-                    alt="RDV The App - Maquette Smartphone 3D de la méditation quotidienne"
-                    width={520}
-                    height={980}
-                    priority
-                    className="w-full h-auto max-h-[480px] sm:max-h-[560px] lg:max-h-[640px] object-contain drop-shadow-[0_20px_40px_rgba(60,118,241,0.25)] drop-shadow-[0_30px_60px_rgba(8,34,83,0.18)] select-none"
-                  />
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-
-        </div>
-      </section>
-
-      {/* SECTION : CE QUE PERMET LA PLATEFORME */}
-      <section id="fonctionnalites" className="border-t border-[#CED3DD]/80 bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto space-y-3 mb-12 sm:mb-16">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#082253] tracking-tight">
-              Ce que permet la plateforme
-            </h2>
-            <p className="text-sm sm:text-base text-[#6B7A98]">
-              Un espace pensé pour les rédacteurs et équipes de la Ligue pour la Lecture de la Bible.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {/* Card 1: Rédiger en 4 étapes */}
-            <div className="rounded-3xl border border-[#CED3DD] bg-[#F5F8FA] p-6 sm:p-7 shadow-soft transition-all hover:border-[#3C76F1]/50 hover:bg-white flex flex-col justify-between">
+          {/* Publier */}
+          <BentoCard className="md:col-span-3" icon={<Send className="size-5" />} title="Publiez" text="À l’heure dite, la méditation arrive dans l’app de milliers de jeunes.">
+            <div className="mt-8 flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-4">
               <div>
-                <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-[#ECF1FE] text-[#3C76F1] border border-[#C5D6FB] shadow-2xs">
-                  <BookOpen className="size-6" />
-                </div>
-                <h3 className="text-lg font-bold text-[#082253]">
-                  Rédiger en 4 étapes
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#6B7A98]">
-                  Structurez chaque méditation avec la méthode pédagogique : Pause, Bible, Médite et Vis-le.
-                </p>
+                <p className="text-[15px] font-semibold">Mardi 3 novembre</p>
+                <p className="text-[13px] text-white/50">Programmée · 05:00 GMT</p>
               </div>
-              <div className="mt-6 pt-4 border-t border-[#CED3DD]/60 flex items-center gap-1.5 text-xs font-semibold text-[#3C76F1]">
-                <span>Gabarit pédagogique officiel</span>
-                <CheckCircle2 className="size-3.5" />
-              </div>
+              <span className="flex items-center gap-1.5 rounded-full bg-[#1DB954]/15 px-3 py-1 text-[12px] font-semibold text-[#4ADE80]">
+                <span className="size-1.5 rounded-full bg-[#4ADE80]" /> Prête
+              </span>
             </div>
+          </BentoCard>
 
-            {/* Card 2: Programmer par date */}
-            <div className="rounded-3xl border border-[#CED3DD] bg-[#F5F8FA] p-6 sm:p-7 shadow-soft transition-all hover:border-[#3C76F1]/50 hover:bg-white flex flex-col justify-between">
-              <div>
-                <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-[#ECF1FE] text-[#3C76F1] border border-[#C5D6FB] shadow-2xs">
-                  <Calendar className="size-6" />
-                </div>
-                <h3 className="text-lg font-bold text-[#082253]">
-                  Programmer par date
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#6B7A98]">
-                  Préparez vos méditations à l&apos;avance tout au long de l&apos;année sur un calendrier 365 jours.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-[#CED3DD]/60 flex items-center gap-1.5 text-xs font-semibold text-[#3C76F1]">
-                <span>Calendrier interactif 365j</span>
-                <CheckCircle2 className="size-3.5" />
-              </div>
+          {/* Mesurer */}
+          <BentoCard className="md:col-span-3" icon={<BarChart3 className="size-5" />} title="Mesurez" text="Lectures, écoutes et fidélité, pays par pays.">
+            <div className="mt-8 flex h-[76px] items-end gap-2" aria-hidden>
+              {[40, 55, 48, 70, 62, 85, 78, 92, 74, 100, 88, 96].map((h, i) => (
+                <span
+                  key={i}
+                  className={`flex-1 rounded-t-md ${i === 11 ? 'bg-[#3C76F1]' : 'bg-white/[0.12]'}`}
+                  style={{ height: `${h}%` }}
+                />
+              ))}
             </div>
-
-            {/* Card 3: Publier en un clic */}
-            <div className="rounded-3xl border border-[#CED3DD] bg-[#F5F8FA] p-6 sm:p-7 shadow-soft transition-all hover:border-[#10CFC9]/50 hover:bg-white flex flex-col justify-between">
-              <div>
-                <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-[#E7FAFA] text-[#0DA6A1] border border-[#58DDD9]/40 shadow-2xs">
-                  <Send className="size-6" />
-                </div>
-                <h3 className="text-lg font-bold text-[#082253]">
-                  Publier en un clic
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#6B7A98]">
-                  Envoyez instantanément la méditation du jour dans l&apos;application mobile des milliers de jeunes.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-[#CED3DD]/60 flex items-center gap-1.5 text-xs font-semibold text-[#0DA6A1]">
-                <span>Distribution immédiate</span>
-                <CheckCircle2 className="size-3.5" />
-              </div>
-            </div>
-          </div>
+          </BentoCard>
         </div>
-      </section>
+      </div>
+    </section>
+  )
+}
 
-      {/* FOOTER */}
-      <footer className="mt-auto border-t border-[#CED3DD]/80 bg-white py-8 sm:py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
-          <div className="flex items-center gap-2.5">
-            <span className="grid size-7 place-items-center rounded-lg bg-[#3C76F1] text-xs font-bold text-white shadow-2xs">
-              R
-            </span>
-            <p className="text-xs text-[#6B7A98]">
-              <span className="font-bold text-[#082253]">RDV The App</span> — une production de la{' '}
-              <strong className="text-[#082253]">Ligue pour la Lecture de la Bible</strong>
-            </p>
-          </div>
+function BentoCard({
+  className = '',
+  icon,
+  title,
+  text,
+  children,
+}: {
+  className?: string
+  icon: React.ReactNode
+  title: string
+  text: string
+  children?: React.ReactNode
+}) {
+  return (
+    <article
+      className={`reveal rounded-[28px] border border-white/[0.08] bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-7 sm:p-8 ${className}`}
+    >
+      <span className="grid size-10 place-items-center rounded-xl bg-white/[0.08] text-[#6FA0FF]">{icon}</span>
+      <h3 className="mt-5 text-[24px] font-semibold tracking-tight">{title}</h3>
+      <p className="mt-1.5 text-[15px] leading-relaxed text-white/55">{text}</p>
+      {children}
+    </article>
+  )
+}
 
-          <p className="text-xs text-[#6B7A98] italic">
-            « Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. » — Ps 119:105
-          </p>
+/* ------------------------------------------------------------------ */
+/*  Verset                                                             */
+/* ------------------------------------------------------------------ */
 
-          <p className="text-xs text-[#6B7A98]">
-            © {new Date().getFullYear()} RDV The App · Tous droits réservés.
-          </p>
-        </div>
-      </footer>
-    </div>
+function Verse() {
+  return (
+    <section aria-label="Verset" className="py-28 sm:py-36">
+      <figure className="reveal mx-auto max-w-[900px] px-5 text-center">
+        <blockquote className="font-serif text-[32px] italic leading-[1.25] tracking-tight sm:text-[48px]">
+          « Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. »
+        </blockquote>
+        <figcaption className="mt-6 text-[15px] font-medium text-[var(--ink-3)]">Psaume 119:105</figcaption>
+      </figure>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  CTA final                                                          */
+/* ------------------------------------------------------------------ */
+
+function FinalCta() {
+  return (
+    <section className="px-5 pb-24 sm:pb-32">
+      <div className="reveal relative mx-auto max-w-[1080px] overflow-hidden rounded-[36px] bg-gradient-to-br from-[#3C76F1] to-[#1F4FC2] px-6 py-16 text-center text-white sm:py-24">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-24 -top-24 size-[380px] rounded-full bg-[#10CFC9]/30 blur-3xl"
+        />
+        <h2 className="headline relative text-[36px] sm:text-[52px]">
+          La méditation de demain
+          <br />
+          commence aujourd’hui.
+        </h2>
+        <p className="relative mx-auto mt-4 max-w-[40ch] text-[17px] text-white/80 sm:text-[19px]">
+          Connectez-vous à l’espace éditeur pour écrire, relire et programmer.
+        </p>
+        <Link
+          id="final-cta-connexion"
+          href="/connexion"
+          className="group relative mt-9 inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-[17px] font-medium text-[#1F4FC2] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+        >
+          <Play className="size-4 fill-current" />
+          Commencer à écrire
+        </Link>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Footer                                                             */
+/* ------------------------------------------------------------------ */
+
+function Footer() {
+  return (
+    <footer className="border-t border-[var(--hairline)] py-8">
+      <div className="mx-auto flex max-w-[1080px] flex-col gap-3 px-5 text-[12px] text-[var(--ink-3)] sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          <span className="font-semibold text-[var(--ink-2)]">RDV The App</span> — une production de la Ligue pour la
+          Lecture de la Bible.
+        </p>
+        <p>© {new Date().getFullYear()} LLB. Tous droits réservés.</p>
+      </div>
+    </footer>
   )
 }

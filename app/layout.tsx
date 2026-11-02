@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Plus_Jakarta_Sans, Playfair_Display } from 'next/font/google'
+import { Plus_Jakarta_Sans, Playfair_Display, Inter } from 'next/font/google'
 import './globals.css'
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -18,6 +18,12 @@ const playfairDisplay = Playfair_Display({
   weight: ['400', '500', '600', '700'],
 })
 
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   title: 'RDV The App · La méditation quotidienne pour la jeunesse d’Afrique francophone',
   description:
@@ -27,7 +33,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#3f8a2e',
+  themeColor: '#FBFBFD',
 }
 
 export default function RootLayout({
@@ -36,8 +42,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="fr" className={`light ${plusJakartaSans.variable} ${playfairDisplay.variable} bg-background font-sans`}>
-      <body className="font-sans antialiased selection:bg-rdv-green-soft selection:text-rdv-green">
+    <html lang="fr" className={`light ${plusJakartaSans.variable} ${playfairDisplay.variable} ${inter.variable} bg-background font-sans`}>
+      <body className="font-sans antialiased selection:bg-primary-100 selection:text-primary-500">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
