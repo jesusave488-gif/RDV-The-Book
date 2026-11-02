@@ -9,10 +9,9 @@ import {
   MessageSquareHeart,
   BarChart3,
   Settings,
-  LogOut,
   Plus,
-  Sparkles,
   Globe,
+  Sparkles,
 } from 'lucide-react'
 
 type NavItem = {
@@ -24,7 +23,7 @@ type NavItem = {
 
 const navItems: NavItem[] = [
   { label: 'Méditations', href: '/dashboard', icon: BookMarked, badge: '365' },
-  { label: 'Médias', href: '/medias', icon: ImageIcon },
+  { label: 'Médias & Images', href: '/medias', icon: ImageIcon },
   { label: 'Communauté', href: '/communaute', icon: MessageSquareHeart },
   { label: 'Portail Ligues Pays', href: '/ligue', icon: Globe, badge: '14' },
   { label: 'Statistiques', href: '/statistiques', icon: BarChart3 },
@@ -35,40 +34,37 @@ export function DashboardSidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="flex w-full shrink-0 flex-col border-b border-[#CED3DD]/70 bg-white lg:sticky lg:top-0 lg:h-dvh lg:w-72 lg:border-b-0 lg:border-r selection:bg-[#ECF1FE] selection:text-[#3C76F1]">
+    <aside className="landing flex w-full shrink-0 flex-col border-b border-[var(--hairline)] bg-white/80 backdrop-blur-xl lg:sticky lg:top-0 lg:h-dvh lg:w-68 lg:border-b-0 lg:border-r">
       {/* Brand Header */}
-      <div className="flex items-center justify-between border-b border-[#CED3DD]/60 p-4 sm:p-5">
-        <Link href="/" className="flex items-center gap-3 group">
-          <span className="grid size-10 place-items-center rounded-2xl bg-[#3C76F1] text-sm font-black text-white shadow-soft transition-transform duration-200 group-hover:scale-105">
+      <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--hairline)]">
+        <Link href="/" className="group flex items-center gap-2.5" aria-label="RDV The App">
+          <span className="grid size-8 place-items-center rounded-[10px] bg-[var(--ink)] text-[14px] font-bold text-white shadow-xs transition-transform group-hover:scale-105">
             R
           </span>
           <div className="leading-tight">
-            <div className="flex items-center gap-1.5">
-              <p className="text-sm font-black tracking-tight text-[#082253]">RDV The App</p>
-              <span className="size-1.5 rounded-full bg-[#10CFC9] animate-pulse" />
-            </div>
-            <p className="text-[11px] text-[#6B7A98] font-medium">Plateforme Éditeur LLB</p>
+            <p className="text-[14px] font-semibold tracking-tight text-[var(--ink)]">RDV The App</p>
+            <p className="text-[11px] text-[var(--ink-3)] font-medium">Éditeur officiel LLB</p>
           </div>
         </Link>
       </div>
 
-      {/* Quick Action Button */}
-      <div className="p-3.5">
+      {/* Quick Action Button - Apple Pill */}
+      <div className="px-4 pt-4 pb-2">
         <Link
           href="/editeur?new=true"
-          className="group flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#3C76F1] to-[#305EC1] text-xs font-bold text-white shadow-soft transition-all duration-200 hover:from-[#305EC1] hover:to-[#244791] hover:shadow-medium active:scale-[0.99] hover-lift"
+          className="group flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#3C76F1] text-[13px] font-medium text-white shadow-[0_4px_12px_-2px_rgba(60,118,241,0.4)] transition-all hover:bg-[#2F66DB] active:scale-[0.98]"
         >
-          <Plus className="size-4 text-white/90 transition-transform group-hover:rotate-90" />
+          <Plus className="size-4 transition-transform group-hover:rotate-90" />
           <span>Nouvelle méditation</span>
         </Link>
       </div>
 
       {/* Main Navigation */}
-      <nav className="flex-1 px-3 py-2" aria-label="Navigation principale">
-        <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-[#6B7A98]">
-          Navigation
+      <nav className="flex-1 px-3 py-3" aria-label="Navigation latérale">
+        <div className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">
+          Espace Édition
         </div>
-        <ul className="flex flex-col gap-1.5">
+        <ul className="flex flex-col gap-1">
           {navItems.map(({ label, href, icon: Icon, badge }) => {
             const isActive =
               href !== '#' &&
@@ -79,16 +75,16 @@ export function DashboardSidebar() {
                 <Link
                   href={href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={
+                  className={`flex items-center justify-between rounded-xl px-3 py-2 text-[13px] font-medium transition-all ${
                     isActive
-                      ? 'flex items-center justify-between rounded-2xl bg-[#ECF1FE] px-3.5 py-2.5 text-xs sm:text-sm font-extrabold text-[#3C76F1] border border-[#C5D6FB] shadow-soft'
-                      : 'flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#394E75] transition-colors hover:bg-[#F5F8FA] hover:text-[#3C76F1]'
-                  }
+                      ? 'bg-[var(--ink)]/[0.06] text-[var(--ink)] font-semibold shadow-2xs'
+                      : 'text-[var(--ink-2)] hover:bg-[var(--ink)]/[0.03] hover:text-[var(--ink)]'
+                  }`}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5">
                     <Icon
-                      className={`size-4.5 shrink-0 ${
-                        isActive ? 'text-[#3C76F1]' : 'text-[#6B7A98]'
+                      className={`size-4 shrink-0 ${
+                        isActive ? 'text-[#3C76F1]' : 'text-[var(--ink-3)]'
                       }`}
                       aria-hidden
                     />
@@ -96,10 +92,10 @@ export function DashboardSidebar() {
                   </div>
                   {badge && (
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                         isActive
-                          ? 'bg-[#3C76F1] text-white shadow-2xs'
-                          : 'bg-[#ECF1FE] text-[#3C76F1] border border-[#C5D6FB]'
+                          ? 'bg-[#3C76F1]/10 text-[#3C76F1]'
+                          : 'bg-[var(--ink)]/[0.04] text-[var(--ink-3)]'
                       }`}
                     >
                       {badge}
@@ -112,27 +108,22 @@ export function DashboardSidebar() {
         </ul>
       </nav>
 
-      {/* User profile & Logout */}
-      <div className="mt-auto border-t border-[#CED3DD]/60 p-3.5 bg-[#F5F8FA]">
-        <div className="flex items-center gap-3 rounded-2xl bg-white p-2.5 border border-[#CED3DD]/70 shadow-soft">
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#ECF1FE] text-xs font-black text-[#3C76F1] border border-[#C5D6FB]">
-            EK
-          </span>
+      {/* Bottom Profile / Quick Info */}
+      <div className="border-t border-[var(--hairline)] p-3 m-2 rounded-2xl bg-[var(--paper)]">
+        <div className="flex items-center gap-2.5">
+          <div className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-[#3C76F1] to-[#10CFC9] text-[12px] font-bold text-white">
+            LLB
+          </div>
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="truncate text-xs font-bold text-[#082253]">
-              Emmanuel Kiki
-            </p>
-            <p className="truncate text-[10.5px] text-[#6B7A98] font-medium">
-              Rédacteur en chef LLB
-            </p>
+            <p className="truncate text-[12px] font-semibold text-[var(--ink)]">Équipe Éditoriale</p>
+            <p className="truncate text-[11px] text-[var(--ink-3)]">14 Pays d’Afrique</p>
           </div>
           <Link
-            href="/"
-            title="Se déconnecter (Retour à l'accueil)"
-            aria-label="Se déconnecter"
-            className="grid size-8 shrink-0 place-items-center rounded-xl text-[#6B7A98] transition-colors hover:bg-[#FF8C8C]/20 hover:text-[#FF4040]"
+            href="/connexion"
+            className="text-[11px] font-medium text-[var(--ink-3)] hover:text-[#3C76F1]"
+            title="Changer de session"
           >
-            <LogOut className="size-4" aria-hidden />
+            Quitter
           </Link>
         </div>
       </div>

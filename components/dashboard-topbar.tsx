@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ChevronDown, Search, Plus, Sparkles, Bell, Globe } from 'lucide-react'
+import { Search, Plus, Bell, ChevronDown } from 'lucide-react'
 
 interface DashboardTopbarProps {
   searchQuery?: string
@@ -10,31 +10,20 @@ interface DashboardTopbarProps {
 
 export function DashboardTopbar({ searchQuery = '', onSearchChange }: DashboardTopbarProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-[#CED3DD]/70 bg-white/95 px-4 py-3 backdrop-blur-md sm:px-6 lg:px-8 shadow-soft">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        {/* Collection / Edition badge selector */}
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            className="inline-flex items-center gap-2 rounded-2xl border border-[#CED3DD] bg-white px-3.5 py-2 text-xs font-bold text-[#082253] transition-all hover:border-[#3C76F1]/50 hover:bg-[#ECF1FE] shadow-soft"
-          >
-            <span className="grid size-5.5 place-items-center rounded-lg bg-gradient-to-br from-[#3C76F1] to-[#305EC1] text-[10px] font-black text-white">
-              R
-            </span>
-            <span>RDV The App 2026 · 14 Pays</span>
-            <ChevronDown className="size-3.5 text-[#6B7A98]" aria-hidden />
-          </button>
-
-          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#C5D6FB] bg-[#ECF1FE] px-2.5 py-1 text-[11px] font-bold text-[#3C76F1]">
+    <header className="landing glass-nav sticky top-0 z-30 px-5 py-3">
+      <div className="mx-auto flex flex-wrap items-center justify-between gap-3 max-w-[1440px]">
+        {/* Edition selector */}
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-white/90 px-3 py-1.5 text-[12px] font-medium text-[var(--ink)] shadow-2xs backdrop-blur-md">
             <span className="size-1.5 rounded-full bg-[#10CFC9] animate-pulse" />
-            <span>En direct</span>
-          </span>
+            <span>Cycle 2026 · 365 Jours Panafricains</span>
+          </div>
         </div>
 
-        {/* Center Search Bar */}
-        <div className="relative order-last w-full min-w-0 flex-1 sm:order-none sm:w-auto max-w-md">
+        {/* Center Search Bar with SF-like focus styling */}
+        <div className="relative order-last w-full min-w-0 flex-1 sm:order-none sm:w-auto max-w-sm">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#6B7A98]"
+            className="pointer-events-none absolute left-3.5 top-1/2 size-3.5 -translate-y-1/2 text-[var(--ink-3)]"
             aria-hidden
           />
           <label htmlFor="dash-search" className="sr-only">
@@ -45,16 +34,16 @@ export function DashboardTopbar({ searchQuery = '', onSearchChange }: DashboardT
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange?.(e.target.value)}
-            placeholder="Rechercher par titre, thème ou date…"
-            className="h-10 w-full rounded-2xl border border-[#CED3DD] bg-[#F5F8FA] pl-10 pr-3.5 text-xs text-[#082253] outline-none transition-all placeholder:text-[#CED3DD] focus:border-[#3C76F1] focus:bg-white focus:ring-2 focus:ring-[#3C76F1]/15 shadow-soft"
+            placeholder="Rechercher par titre, thème ou jour…"
+            className="h-9 w-full rounded-full border border-[var(--hairline)] bg-white/80 pl-9 pr-3.5 text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none transition-all focus:border-[#3C76F1] focus:bg-white focus:ring-4 focus:ring-[#3C76F1]/10"
           />
         </div>
 
-        {/* Right Action: Create button */}
+        {/* Right Actions */}
         <div className="flex items-center gap-2.5">
           <Link
             href="/editeur?new=true"
-            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#3C76F1] to-[#305EC1] px-4 py-2 text-xs font-bold text-white shadow-soft transition-all hover:shadow-medium hover-lift active:scale-[0.98]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#3C76F1] px-4 text-[13px] font-medium text-white shadow-[0_4px_12px_-2px_rgba(60,118,241,0.35)] transition-all hover:bg-[#2F66DB] active:scale-[0.98]"
           >
             <Plus className="size-3.5 text-white" aria-hidden />
             <span>Rédiger</span>
