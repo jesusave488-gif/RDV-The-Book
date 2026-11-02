@@ -6,16 +6,16 @@ import Link from 'next/link'
 import { useSearchParams, useRouter } from 'next/navigation'
 import {
   ChevronLeft,
-  Copy,
   CheckCircle2,
   X,
   BookOpen,
   Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  Calendar as CalendarIcon,
   Smartphone,
   Share2,
+  SplitSquareVertical,
+  Columns,
+  Check,
+  Eye,
 } from 'lucide-react'
 import { EditorTopBand } from '@/components/editor-top-band'
 import { StepColumn } from '@/components/step-column'
@@ -40,7 +40,6 @@ function EditorContent() {
   const initialDayParam = searchParams.get('day')
   const initialMonthParam = searchParams.get('month')
 
-  // If new=true, everything is completely blank (Vierge)
   const isBlankMode = isNewParam || !initialTitleParam
 
   const [title, setTitle] = useState(() => {
@@ -68,7 +67,9 @@ function EditorContent() {
   const [selectedYear, setSelectedYear] = useState(2026)
   const [featuredImage, setFeaturedImage] = useState('/meditation-featured.png')
 
-  // Pristine empty steps if blank mode, filled steps if editing existing
+  // Live Studio Split View toggle (Apple Xcode style)
+  const [isStudioSplit, setIsStudioSplit] = useState(false)
+
   const [steps, setSteps] = useState<Step[]>(() => {
     if (isBlankMode) {
       return createEmpty4Steps()
@@ -88,7 +89,6 @@ function EditorContent() {
 
   const publishDate = `${selectedDay} ${selectedMonth.toLowerCase()} ${selectedYear}`
 
-  // Primary verse extraction for the social card
   const primaryVerse = useMemo(() => {
     const bibleStep = steps[1]
     const bibleBlock = bibleStep?.blocks.find((b) => b.kind === 'bible')
@@ -137,7 +137,6 @@ function EditorContent() {
     }, 3500)
   }
 
-  // Calculate completed sections (sections with at least 1 non-empty block)
   const completedSectionsCount = useMemo(() => {
     return steps.filter((s) => s.blocks.some((b) => b.value.trim().length > 0)).length
   }, [steps])
@@ -147,7 +146,6 @@ function EditorContent() {
     (completedSectionsCount / Math.max(totalSectionsCount, 1)) * 100,
   )
 
-  // Calculate total word count
   const totalWords = useMemo(() => {
     let count = (title + ' ' + teaser).trim().split(/\s+/).filter(Boolean).length
     for (const step of steps) {
@@ -244,7 +242,7 @@ function EditorContent() {
         ],
       }))
       setShowBibleImportModal(false)
-      showToast(`Passage biblique et audio « ${refText} » insérés dans l'étape 2 !`)
+      showToast(`Passage biblique « ${refText} » inséré dans l’étape 2.`)
     }
   }
 
@@ -253,19 +251,18 @@ function EditorContent() {
     setTeaser(data.teaser)
     setSteps(data.steps)
     setShowBookImportModal(false)
-    showToast('Méditation du livre importée et découpée en 4 étapes avec succès !')
+    showToast('Méditation importée depuis le livre RDV avec succès.')
   }
 
   function handleResetToEmpty() {
     setSteps(createEmpty4Steps())
-    showToast('Toutes les étapes ont été remises à zéro (mode vierge).')
+    showToast('Toutes les étapes ont été remises à zéro.')
   }
 
   function handleSave() {
     showToast(`Méditation « ${title || 'Sans titre'} » enregistrée en brouillon.`)
   }
 
-  // Keyboard Shortcut: Ctrl+S / Cmd+S to save draft instantly
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if ((e.ctrlKey || e.metaKey) && e.key === 's') {
@@ -285,45 +282,264 @@ function EditorContent() {
   }
 
   function handlePublish() {
-    showToast(`🎉 Méditation « ${title || 'Sans titre'} » publiée avec succès pour le ${publishDate} !`)
+    showToast(`🎉 Méditation « ${title || 'Sans titre'} » publiée pour le ${publishDate} !`)
   }
 
   function handleDateChange(day: number, month: string, year: number) {
     setSelectedDay(day)
     setSelectedMonth(month)
     setSelectedYear(year)
-    showToast(`Date de publication définie au ${day} ${month.toLowerCase()} ${year}`)
+    showToast(`Date définie au ${day} ${month.toLowerCase()} ${year}`)
   }
 
   return (
-    <div className="min-h-dvh bg-[#F5F8FA] text-[#082253] flex flex-col selection:bg-[#ECF1FE] selection:text-[#3C76F1]">
+    <div className="landing min-h-dvh bg-[#FBFBFD] text-[var(--ink)] flex flex-col selection:bg-[#ECF1FE] selection:text-[#3C76F1]">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#66DDB3] bg-white px-5 py-3.5 text-xs font-bold text-[#082253] shadow-soft animate-in fade-in slide-in-from-bottom-3">
-          <CheckCircle2 className="size-4.5 text-[#00C781]" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--ink)] px-5 py-2.5 text-[13px] font-medium text-white shadow-xl animate-in fade-in slide-in-from-bottom-2">
+          <Check className="size-4 text-[#1DB954]" strokeWidth={2.5} />
           <span>{toastMessage}</span>
         </div>
       )}
 
+      {/* Top Navigation Bar Apple Glassmorphism */}
+      <header className="glass-nav sticky top-0 z-40 px-5 py-3">
+        <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-4">
+          {/* Left: Back & Breadcrumb */}
+          <div className="flex items-center gap-3">
+            <Link
+              href="/dashboard"
+              aria-label="Retour au tableau de bord"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-white px-3.5 py-1.5 text-[12px] font-medium text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] hover:border-[var(--ink)]/20 shadow-2xs"
+            >
+              <ChevronLeft className="size-3.5" />
+              <span>Tableau de bord</span>
+            </Link>
+
+            <span className="text-[12px] text-[var(--ink-3)] hidden sm:inline">/</span>
+            <span className="text-[12px] font-semibold text-[var(--ink)] truncate max-w-[200px] hidden sm:inline">
+              {title || 'Nouvelle méditation'}
+            </span>
+          </div>
+
+          {/* Center: Completion Pill */}
+          <div className="flex items-center gap-2.5 rounded-full border border-[var(--hairline)] bg-white/80 px-4 py-1.5 shadow-2xs backdrop-blur-md">
+            <span className="text-[12px] font-medium text-[var(--ink-2)]">
+              {completedSectionsCount} / {totalSectionsCount} étapes
+            </span>
+            <div className="h-1.5 w-16 overflow-hidden rounded-full bg-[#F0F2F6]">
+              <div
+                className="h-full bg-[#3C76F1] transition-all duration-300 rounded-full"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+            <span className="text-[11px] font-bold text-[#3C76F1]">
+              {progressPercent}%
+            </span>
+          </div>
+
+          {/* Right: Quick Action Controls */}
+          <div className="flex items-center gap-2">
+            {/* Autosave status */}
+            {lastSavedTime && (
+              <span className="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-medium text-[#1E824C] bg-[#E9F7EF] px-3 py-1 rounded-full">
+                <span className="size-1.5 rounded-full bg-[#1DB954]" />
+                Enregistré {lastSavedTime}
+              </span>
+            )}
+
+            {/* Studio Split View Toggle (Desktop only) */}
+            <button
+              type="button"
+              onClick={() => setIsStudioSplit((prev) => !prev)}
+              className={`hidden lg:inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-all ${
+                isStudioSplit
+                  ? 'bg-[var(--ink)] text-white shadow-xs'
+                  : 'border border-[var(--hairline)] bg-white text-[var(--ink-2)] hover:text-[var(--ink)]'
+              }`}
+              title="Afficher l'iPhone en direct à côté de l'éditeur"
+            >
+              <SplitSquareVertical className="size-3.5" />
+              <span>Studio iPhone {isStudioSplit ? 'Activé' : 'Split'}</span>
+            </button>
+
+            {/* Mobile Preview Modal Trigger */}
+            <button
+              type="button"
+              onClick={() => setShowPreviewModal(true)}
+              className="inline-flex lg:hidden items-center gap-1.5 rounded-full bg-[#3C76F1] px-3.5 py-1.5 text-[12px] font-medium text-white shadow-xs"
+            >
+              <Smartphone className="size-3.5" />
+              <span>Aperçu</span>
+            </button>
+
+            {/* Bibles Modal Trigger */}
+            <button
+              type="button"
+              onClick={() => setShowBibleImportModal(true)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-white px-3 py-1.5 text-[12px] font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--paper)]"
+            >
+              <BookOpen className="size-3.5 text-[#3C76F1]" />
+              <span className="hidden md:inline">Bibles</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleResetToEmpty}
+              title="Vider les étapes pour repartir à zéro"
+              className="inline-flex items-center rounded-full border border-[var(--hairline)] bg-white px-3 py-1.5 text-[12px] font-medium text-[var(--ink-3)] hover:text-[#FF4040] hover:bg-[#FFF4E5]"
+            >
+              <span>Vider</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Workspace Body */}
+      <main className="mx-auto w-full max-w-[1560px] flex-1 px-5 py-7 sm:px-8 sm:py-8">
+        <div className={`grid gap-8 items-start ${isStudioSplit ? 'lg:grid-cols-12' : 'grid-cols-1'}`}>
+          
+          {/* Left Column: Top Band + 4 Steps Workspace */}
+          <div className={`space-y-7 ${isStudioSplit ? 'lg:col-span-8' : 'w-full'}`}>
+            {/* Top Composition Band */}
+            <EditorTopBand
+              title={title}
+              teaser={teaser}
+              publishDate={publishDate}
+              selectedDay={selectedDay}
+              selectedMonth={selectedMonth}
+              selectedYear={selectedYear}
+              featuredImage={featuredImage}
+              totalWords={totalWords}
+              onTitleChange={setTitle}
+              onTeaserChange={setTeaser}
+              onSelectDate={handleDateChange}
+              onImageChange={setFeaturedImage}
+              onOpenImageModal={() => setShowImageModal(true)}
+              onOpenVerseCardModal={() => setShowVerseCardModal(true)}
+              onOpenPrintModal={() => setShowPrintModal(true)}
+              onOpenPushModal={() => setShowPushModal(true)}
+              onOpenBookImportModal={() => setShowBookImportModal(true)}
+              onSave={handleSave}
+              onSaveAndClose={handleSaveAndClose}
+              onPublish={handlePublish}
+            />
+
+            {/* 4 Step Columns Workspace */}
+            <div className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--hairline)] pb-3">
+                <div>
+                  <h2 className="headline text-[22px] sm:text-[26px] tracking-tight text-[var(--ink)]">
+                    Les 4 Étapes Pédagogiques
+                  </h2>
+                  <p className="text-[13px] text-[var(--ink-3)] mt-0.5">
+                    Structure guidée : Pause, Bible, Médite et Vis-le.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 text-[12px] text-[var(--ink-2)]">
+                  <span className="size-2 rounded-full bg-[#10CFC9] animate-pulse" />
+                  <span>Gabarit officiel LLB</span>
+                </div>
+              </div>
+
+              {/* Responsive Columns Grid */}
+              <div
+                className={`grid gap-5 items-stretch ${
+                  isStudioSplit
+                    ? 'grid-cols-1 md:grid-cols-2'
+                    : 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4'
+                }`}
+              >
+                {steps.map((step, i) => (
+                  <StepColumn
+                    key={step.id}
+                    index={i + 1}
+                    title={step.title}
+                    subtitle={step.subtitle}
+                    icon={step.icon}
+                    headerBg={step.headerBg}
+                    accentText={step.accentText}
+                    accentBorder={step.accentBorder}
+                    badgeBg={step.badgeBg}
+                    stepNumberColor={step.stepNumberColor}
+                    blocks={step.blocks}
+                    onTitleChange={(val) =>
+                      updateStep(step.id, (s) => ({ ...s, title: val }))
+                    }
+                    onAddBlock={(kind) => handleAddBlock(step.id, kind)}
+                    onUpdateBlock={(blockId, val) =>
+                      handleUpdateBlock(step.id, blockId, val)
+                    }
+                    onUpdatePageNumber={(blockId, page) =>
+                      handleUpdatePageNumber(step.id, blockId, page)
+                    }
+                    onUpdateAudioUrl={(blockId, url) =>
+                      handleUpdateAudioUrl(step.id, blockId, url)
+                    }
+                    onDeleteBlock={(blockId) => handleDeleteBlock(step.id, blockId)}
+                    onMoveBlockUp={(blockIdx) => handleMoveBlockUp(step.id, blockIdx)}
+                    onMoveDown={(blockIdx) => handleMoveBlockDown(step.id, blockIdx)}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Live Interactive iPhone Simulator in Studio Split Mode */}
+          {isStudioSplit && (
+            <div className="hidden lg:block lg:col-span-4 sticky top-20">
+              <div className="rounded-[32px] border border-[var(--hairline)] bg-white p-5 shadow-[0_12px_40px_-12px_rgba(11,22,48,0.08)]">
+                <div className="flex items-center justify-between pb-3 border-b border-[var(--hairline)] mb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-[#00C781] animate-pulse" />
+                    <span className="text-[12px] font-semibold text-[var(--ink)]">
+                      Aperçu iPhone en Direct
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-[var(--ink-3)]">
+                    Temps réel
+                  </span>
+                </div>
+
+                <div className="flex justify-center">
+                  <div className="w-full max-w-[340px]">
+                    <MeditationPreview
+                      title={title}
+                      teaser={teaser}
+                      steps={steps}
+                      publishDate={publishDate}
+                      featuredImage={featuredImage}
+                      onOpenVerseCard={() => setShowVerseCardModal(true)}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+        </div>
+      </main>
+
       {/* Featured Image Modal */}
       {showImageModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-[#CED3DD] bg-white p-6 shadow-2xl animate-in zoom-in-95">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-[28px] border border-[var(--hairline)] bg-white p-6 shadow-2xl animate-in zoom-in-95">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#082253]">Visuel à la une</h3>
+              <h3 className="text-[16px] font-bold text-[var(--ink)]">Visuel à la une</h3>
               <button
                 type="button"
                 onClick={() => setShowImageModal(false)}
-                className="grid size-8 place-items-center rounded-xl text-[#6B7A98] hover:bg-[#F5F8FA]"
+                className="grid size-8 place-items-center rounded-full text-[var(--ink-3)] hover:bg-[var(--paper)]"
               >
                 <X className="size-4" />
               </button>
             </div>
 
-            <div className="relative mb-4 overflow-hidden rounded-2xl border border-[#CED3DD] bg-[#F5F8FA]">
+            <div className="relative mb-4 overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--paper)]">
               <Image
                 src={featuredImage || '/meditation-featured.png'}
-                alt="Aperçu image à la une"
+                alt="Aperçu visuel"
                 width={400}
                 height={200}
                 className="h-44 w-full object-cover"
@@ -331,7 +547,7 @@ function EditorContent() {
             </div>
 
             <div className="space-y-3">
-              <label className="block text-xs font-bold text-[#082253]">
+              <label className="block text-[12px] font-semibold text-[var(--ink-2)]">
                 URL de l&apos;image
               </label>
               <input
@@ -339,14 +555,14 @@ function EditorContent() {
                 value={featuredImage}
                 onChange={(e) => setFeaturedImage(e.target.value)}
                 placeholder="https://..."
-                className="h-11 w-full rounded-2xl border border-[#CED3DD] bg-[#F5F8FA] px-3.5 text-xs text-[#082253] outline-none focus:border-[#3C76F1] focus:bg-white"
+                className="h-11 w-full rounded-2xl border border-[var(--hairline)] bg-[var(--paper)] px-3.5 text-[13px] text-[var(--ink)] outline-none focus:border-[#3C76F1] focus:bg-white"
               />
               <button
                 type="button"
                 onClick={() => setShowImageModal(false)}
-                className="h-11 w-full rounded-2xl bg-[#3C76F1] text-xs font-bold text-white shadow-soft hover:bg-[#305EC1] transition-all hover-lift"
+                className="h-11 w-full rounded-full bg-[#3C76F1] text-[13px] font-medium text-white shadow-xs hover:bg-[#2F66DB] transition-all"
               >
-                Valider l&apos;image
+                Valider l’image
               </button>
             </div>
           </div>
@@ -355,22 +571,22 @@ function EditorContent() {
 
       {/* Bible Import Modal */}
       {showBibleImportModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border border-[#CED3DD] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
-            <div className="mb-4 flex items-center justify-between border-b border-[#CED3DD] pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-lg rounded-[28px] border border-[var(--hairline)] bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95">
+            <div className="mb-4 flex items-center justify-between border-b border-[var(--hairline)] pb-3">
               <div className="flex items-center gap-2.5">
                 <span className="grid size-9 place-items-center rounded-xl bg-[#ECF1FE] text-[#3C76F1]">
                   <BookOpen className="size-4.5" />
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-[#082253]">Importer depuis les Bibles</h3>
-                  <p className="text-[11px] text-[#6B7A98]">Sélectionnez un passage biblique pour l&apos;étape 2</p>
+                  <h3 className="text-[16px] font-bold text-[var(--ink)]">Importer un texte biblique</h3>
+                  <p className="text-[12px] text-[var(--ink-3)]">Passages clés Segond 21 pour l’étape 2</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowBibleImportModal(false)}
-                className="grid size-8 place-items-center rounded-xl text-[#6B7A98] hover:bg-[#F5F8FA]"
+                className="grid size-8 place-items-center rounded-full text-[var(--ink-3)] hover:bg-[var(--paper)]"
               >
                 <X className="size-4" />
               </button>
@@ -398,17 +614,17 @@ function EditorContent() {
                 <div
                   key={i}
                   onClick={() => handleImportBiblePassage(p.ref, p.text)}
-                  className="rounded-2xl border border-[#CED3DD] bg-white p-3.5 hover:border-[#3C76F1] hover:bg-[#ECF1FE]/30 transition-all cursor-pointer space-y-1.5 group shadow-2xs hover-lift"
+                  className="rounded-2xl border border-[var(--hairline)] bg-white p-3.5 hover:border-[#3C76F1] hover:bg-[#FBFBFD] transition-all cursor-pointer space-y-1.5 shadow-2xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#082253] group-hover:text-[#3C76F1]">
+                    <span className="text-[13px] font-semibold text-[var(--ink)]">
                       {p.ref}
                     </span>
-                    <span className="text-[10px] font-bold text-[#3C76F1] bg-[#ECF1FE] px-2 py-0.5 rounded-md border border-[#C5D6FB] shadow-2xs">
+                    <span className="text-[11px] font-semibold text-[#3C76F1]">
                       Insérer +
                     </span>
                   </div>
-                  <p className="text-xs text-[#394E75] line-clamp-2 not-italic font-sans leading-relaxed">
+                  <p className="text-[12px] text-[var(--ink-2)] line-clamp-2 leading-relaxed">
                     « {p.text} »
                   </p>
                 </div>
@@ -418,24 +634,16 @@ function EditorContent() {
         </div>
       )}
 
-      {/* MOBILE SMARTPHONE PREVIEW MODAL */}
+      {/* Modal Smartphone Mobile Screen */}
       {showPreviewModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-xs">
-          <div className="relative w-auto max-w-[420px] rounded-3xl border border-[#CED3DD] bg-white p-3.5 shadow-2xl animate-in zoom-in-95 max-h-[94vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#CED3DD]/70 pb-2.5 mb-1.5">
-              <div className="flex items-center gap-2">
-                <span className="grid size-7 place-items-center rounded-xl bg-[#ECF1FE] text-[#3C76F1]">
-                  <Smartphone className="size-4" />
-                </span>
-                <div>
-                  <h3 className="text-xs font-black text-[#082253]">Aperçu Smartphone RDV</h3>
-                  <p className="text-[9.5px] text-[#6B7A98]">Format compact dynamique</p>
-                </div>
-              </div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+          <div className="relative w-auto max-w-[420px] rounded-[32px] border border-[var(--hairline)] bg-white p-4 shadow-2xl animate-in zoom-in-95 max-h-[92vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-2 mb-2">
+              <span className="text-[13px] font-bold text-[var(--ink)]">Aperçu Smartphone</span>
               <button
                 type="button"
                 onClick={() => setShowPreviewModal(false)}
-                className="grid size-7 place-items-center rounded-xl text-[#6B7A98] hover:bg-[#F5F8FA] transition-colors"
+                className="grid size-7 place-items-center rounded-full text-[var(--ink-3)] hover:bg-[var(--paper)]"
               >
                 <X className="size-3.5" />
               </button>
@@ -456,7 +664,7 @@ function EditorContent() {
         </div>
       )}
 
-      {/* VERSE CARD GENERATOR MODAL FOR WHATSAPP */}
+      {/* Modals Auxiliaires (WhatsApp, Print, Push, Book) */}
       <VerseCardModal
         isOpen={showVerseCardModal}
         onClose={() => setShowVerseCardModal(false)}
@@ -467,190 +675,6 @@ function EditorContent() {
         onToast={showToast}
       />
 
-      {/* TOP NAVIGATION BAR (Spacious, Minimalist, Elegant) */}
-      <header className="sticky top-0 z-40 border-b border-[#CED3DD]/80 bg-white/95 px-4 py-3 sm:px-6 lg:px-8 backdrop-blur-md shadow-2xs">
-        <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-4">
-          {/* Left: Back Link & Breadcrumb */}
-          <div className="flex items-center gap-3">
-            <Link
-              href="/dashboard"
-              aria-label="Retour au tableau de bord"
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#CED3DD] bg-white px-3 py-1.5 text-xs font-bold text-[#082253] shadow-soft hover:border-[#3C76F1] hover:text-[#3C76F1] transition-all hover-lift"
-            >
-              <ChevronLeft className="size-4 text-[#3C76F1]" />
-              <span>Tableau de bord</span>
-            </Link>
-
-            <span className="text-xs text-[#6B7A98] hidden sm:inline">/</span>
-            <span className="text-xs font-bold text-[#082253] hidden sm:inline">
-              {isBlankMode ? 'Nouvelle composition (Vierge)' : `Édition · ${title || 'Méditation'}`}
-            </span>
-          </div>
-
-          {/* Center: Progress & Status Pill */}
-          <div className="flex items-center gap-3 rounded-full border border-[#CED3DD] bg-white px-4 py-1.5 shadow-soft">
-            <span className="text-xs font-bold text-[#082253]">
-              {completedSectionsCount} / {totalSectionsCount} étapes rédigées
-            </span>
-            <div className="h-2 w-20 overflow-hidden rounded-full bg-[#EDF1F8]">
-              <div
-                className="h-full bg-gradient-to-r from-[#10CFC9] to-[#3C76F1] transition-all duration-300 rounded-full"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-            <span className="text-xs font-black text-[#3C76F1]">
-              {progressPercent}%
-            </span>
-          </div>
-
-          {/* Right: Quick Tools */}
-          <div className="flex items-center gap-2.5">
-            {/* Auto-saved indicator */}
-            {lastSavedTime && (
-              <span className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0DA6A1] bg-[#E7FAFA] px-2.5 py-1 rounded-xl border border-[#58DDD9]/40">
-                <span className="size-1.5 rounded-full bg-[#10CFC9] animate-pulse" />
-                Sauvegardé {lastSavedTime}
-              </span>
-            )}
-
-            {/* Mobile Preview CTA */}
-            <button
-              type="button"
-              onClick={() => setShowPreviewModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-[#3C76F1] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#305EC1] transition-all shadow-soft hover-lift"
-            >
-              <Smartphone className="size-3.5 text-white" />
-              <span>Aperçu Mobile</span>
-            </button>
-
-            {/* Verse Card CTA */}
-            <button
-              type="button"
-              onClick={() => setShowVerseCardModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#C5D6FB] bg-[#ECF1FE] px-3 py-1.5 text-xs font-bold text-[#3C76F1] hover:bg-[#D8E4FC] transition-colors shadow-2xs hover-lift"
-              title="Générer le visuel du verset pour statuts WhatsApp"
-            >
-              <Share2 className="size-3.5 text-[#3C76F1]" />
-              <span className="hidden md:inline">Carte WhatsApp</span>
-            </button>
-
-            {/* Bible modal CTA */}
-            <button
-              type="button"
-              onClick={() => setShowBibleImportModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#CED3DD] bg-white px-3 py-1.5 text-xs font-bold text-[#082253] hover:bg-[#ECF1FE] hover:border-[#3C76F1] hover:text-[#3C76F1] transition-colors shadow-2xs hover-lift"
-            >
-              <BookOpen className="size-3.5 text-[#3C76F1]" />
-              <span className="hidden md:inline">Bibles</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleResetToEmpty}
-              title="Vider toutes les étapes pour repartir de zéro"
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-[#CED3DD] bg-white px-3 py-1.5 text-xs font-semibold text-[#6B7A98] hover:bg-[#FF8C8C]/15 hover:text-[#FF4040] hover:border-[#FF8C8C]/50 transition-colors shadow-2xs"
-            >
-              <span>Vider</span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* MAIN BODY CONTENT (Airy, Spacious, Breath of Fresh Air) */}
-      <main className="mx-auto w-full max-w-[1560px] flex-1 px-4 py-6 sm:px-6 lg:px-8 space-y-8">
-        {/* ZONE 1 — AIRY TOP COMPOSITION CARD */}
-        <EditorTopBand
-          title={title}
-          teaser={teaser}
-          publishDate={publishDate}
-          selectedDay={selectedDay}
-          selectedMonth={selectedMonth}
-          selectedYear={selectedYear}
-          featuredImage={featuredImage}
-          totalWords={totalWords}
-          onTitleChange={setTitle}
-          onTeaserChange={setTeaser}
-          onSelectDate={handleDateChange}
-          onImageChange={setFeaturedImage}
-          onOpenImageModal={() => setShowImageModal(true)}
-          onOpenVerseCardModal={() => setShowVerseCardModal(true)}
-          onOpenPrintModal={() => setShowPrintModal(true)}
-          onOpenPushModal={() => setShowPushModal(true)}
-          onOpenBookImportModal={() => setShowBookImportModal(true)}
-          onSave={handleSave}
-          onSaveAndClose={handleSaveAndClose}
-          onPublish={handlePublish}
-        />
-
-        {/* ZONE 2 — THE 4 STEP WORKSPACE (Generous spacing, Design system palette) */}
-        <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#CED3DD]/80 pb-3">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#082253]">
-                Les 4 Étapes de la Méditation Quotidienne
-              </h2>
-              <p className="text-xs text-[#6B7A98] font-medium mt-0.5">
-                Chaque étape guide le jeune pas à pas, de la prière initiale au défi pratique du jour.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 text-xs text-[#394E75]">
-              <span className="size-2 rounded-full bg-[#10CFC9] animate-pulse" />
-              <span>Format standardisé Ligue pour la Lecture de la Bible</span>
-            </div>
-          </div>
-
-          {/* 4 Step Columns Grid */}
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4 items-stretch w-full">
-            {steps.map((step, i) => (
-              <StepColumn
-                key={step.id}
-                index={i + 1}
-                title={step.title}
-                subtitle={step.subtitle}
-                icon={step.icon}
-                headerBg={step.headerBg}
-                accentText={step.accentText}
-                accentBorder={step.accentBorder}
-                badgeBg={step.badgeBg}
-                stepNumberColor={step.stepNumberColor}
-                blocks={step.blocks}
-                onTitleChange={(val) =>
-                  updateStep(step.id, (s) => ({ ...s, title: val }))
-                }
-                onAddBlock={(kind) => handleAddBlock(step.id, kind)}
-                onUpdateBlock={(blockId, val) =>
-                  handleUpdateBlock(step.id, blockId, val)
-                }
-                onUpdatePageNumber={(blockId, page) =>
-                  handleUpdatePageNumber(step.id, blockId, page)
-                }
-                onUpdateAudioUrl={(blockId, url) =>
-                  handleUpdateAudioUrl(step.id, blockId, url)
-                }
-                onDeleteBlock={(blockId) => handleDeleteBlock(step.id, blockId)}
-                onMoveBlockUp={(blockIdx) => handleMoveBlockUp(step.id, blockIdx)}
-                onMoveDown={(blockIdx) => handleMoveBlockDown(step.id, blockIdx)}
-              />
-            ))}
-          </div>
-        </div>
-      </main>
-
-
-
-      {/* 2. Modal Carte Verset WhatsApp */}
-      <VerseCardModal
-        isOpen={showVerseCardModal}
-        onClose={() => setShowVerseCardModal(false)}
-        verseText={primaryVerse.text}
-        verseReference={primaryVerse.ref}
-        meditationTitle={title || 'Méditation du jour'}
-        publishDate={publishDate}
-        onToast={showToast}
-      />
-
-      {/* 3. Modal Fiche Imprimable A4 / PDF */}
       <PrintMeditationModal
         isOpen={showPrintModal}
         onClose={() => setShowPrintModal(false)}
@@ -660,7 +684,6 @@ function EditorContent() {
         steps={steps}
       />
 
-      {/* 4. Modal Programmation des Notifications Push & WhatsApp */}
       <PushNotificationModal
         isOpen={showPushModal}
         onClose={() => setShowPushModal(false)}
@@ -671,7 +694,6 @@ function EditorContent() {
         onToast={showToast}
       />
 
-      {/* 5. Modal Import Rapide depuis le Livre RDV */}
       <BookImportModal
         isOpen={showBookImportModal}
         onClose={() => setShowBookImportModal(false)}
@@ -685,8 +707,8 @@ export default function Page() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-dvh flex items-center justify-center bg-[#F5F8FA] text-sm font-semibold text-[#6B7A98]">
-          Chargement de l&apos;éditeur…
+        <div className="min-h-dvh flex items-center justify-center bg-[#FBFBFD] text-[13px] font-medium text-[var(--ink-3)]">
+          Chargement de l’espace éditeur…
         </div>
       }
     >
