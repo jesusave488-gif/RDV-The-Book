@@ -9,319 +9,393 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  ArrowLeft,
-  Globe2,
+  ChevronLeft,
+  Sparkles,
+  Shield,
+  KeyRound,
+  Check,
+  Globe,
+  Loader2,
 } from 'lucide-react'
 
-export default function LoginPage() {
+export default function ConnexionPage() {
   const router = useRouter()
+  const [role, setRole] = useState<'editor' | 'ligue'>('editor')
   const [email, setEmail] = useState('redacteur@rdv-app.org')
   const [password, setPassword] = useState('••••••••••••')
   const [showPassword, setShowPassword] = useState(false)
   const [rememberMe, setRememberMe] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
+  const [notification, setNotification] = useState<string | null>(null)
 
-  function handleSubmit(e: React.FormEvent) {
+  // Champs spécifiques Ligue Pays (code PIN)
+  const [selectedCountry, setSelectedCountry] = useState('ci')
+  const [pinCode, setPinCode] = useState('')
+
+  function handleLoginSubmit(e: React.FormEvent) {
     e.preventDefault()
     setIsLoading(true)
     setTimeout(() => {
       router.push('/dashboard')
-    }, 600)
+    }, 550)
+  }
+
+  function handleLigueSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    setIsLoading(true)
+    setTimeout(() => {
+      router.push('/ligue')
+    }, 550)
+  }
+
+  function handleQuickDemo() {
+    setEmail('redacteur@rdv-app.org')
+    setPassword('rdv2026-secret')
+    setNotification('Identifiants de démonstration appliqués')
+    setTimeout(() => setNotification(null), 3000)
   }
 
   return (
-    <div className="min-h-dvh w-full grid grid-cols-1 lg:grid-cols-12 bg-white text-[#082253] selection:bg-[#ECF1FE] selection:text-[#3C76F1] overflow-x-hidden">
-      {/* LEFT HALF: Atmospheric Brand Showcase (Deep Navy #082253 with Cobalt #3C76F1 & Teal #10CFC9 glows) */}
-      <div className="lg:col-span-5 xl:col-span-5 relative bg-[#082253] text-white p-6 sm:p-10 lg:p-14 xl:p-18 flex flex-col justify-between overflow-hidden isolate min-h-[300px] sm:min-h-[360px] lg:min-h-dvh border-b lg:border-b-0 lg:border-r border-[#CED3DD]/30">
-        {/* Luminous Atmospheric Background & Orbs */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#082253] via-[#213864] to-[#04112A]" />
-        <div className="absolute -top-16 -right-16 size-80 sm:size-96 rounded-full bg-[#3C76F1]/25 blur-3xl pointer-events-none animate-pulse" />
-        <div className="absolute top-1/2 -left-20 size-80 sm:size-96 rounded-full bg-[#10CFC9]/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-20 right-0 size-96 rounded-full bg-[#305EC1]/20 blur-3xl pointer-events-none" />
-
-        {/* Top Header Row: Brand Logo + Back Button */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-3 group">
-              <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#3C76F1] to-[#305EC1] text-xs sm:text-sm font-black text-white shadow-soft transition-transform duration-200 group-hover:scale-105">
-                R
-              </span>
-              <div className="leading-tight">
-                <span className="text-base sm:text-lg font-extrabold tracking-tight text-white block">
-                  RDV The App
-                </span>
-                <span className="text-[11px] text-[#CED3DD] font-medium">
-                  Ligue pour la Lecture de la Bible
-                </span>
-              </div>
-            </Link>
-
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#ECF1FE] backdrop-blur-md transition-all hover:bg-white/25 hover:text-white"
-            >
-              <ArrowLeft className="size-3.5" />
-              <span>Accueil</span>
-            </Link>
-          </div>
-        </div>
-
-        {/* Middle / Bottom Editorial Highlight */}
-        <div className="my-8 lg:my-auto space-y-5 lg:space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#10CFC9] backdrop-blur-md border border-white/10">
-            <span className="size-2 rounded-full bg-[#10CFC9] animate-pulse" />
-            <span>Plateforme Éditoriale Panafricaine</span>
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tight text-white leading-[1.08]">
-            Donnez vie à la méditation quotidienne pour{' '}
-            <span className="text-[#10CFC9]">14 pays d&apos;Afrique.</span>
-          </h2>
-
-          <p className="text-xs sm:text-sm lg:text-base text-[#CED3DD] leading-relaxed font-normal max-w-lg">
-            Un espace unifié, sécurisé et collaboratif pour composer les 4 étapes du jour,
-            programmer le calendrier 365 et synchroniser la Parole avec des milliers de jeunes.
-          </p>
-
-          {/* Quick Metrics Strip */}
-          <div className="pt-3 grid grid-cols-2 gap-3 sm:gap-4 max-w-md">
-            <div className="rounded-2xl bg-white/10 p-3 sm:p-3.5 backdrop-blur-md border border-white/15">
-              <p className="text-xs text-[#CED3DD] font-medium flex items-center gap-1.5">
-                <Globe2 className="size-3.5 text-[#10CFC9]" />
-                Présence
-              </p>
-              <p className="text-lg sm:text-xl font-black text-white mt-1">14 Pays</p>
-            </div>
-
-            <div className="rounded-2xl bg-white/10 p-3 sm:p-3.5 backdrop-blur-md border border-white/15">
-              <p className="text-xs text-[#CED3DD] font-medium flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#00C781]" />
-                Parcours
-              </p>
-              <p className="text-lg sm:text-xl font-black text-[#10CFC9] mt-1">365 Jours</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer Brand Info on Left Panel */}
-        <div className="pt-6 border-t border-white/15 hidden lg:flex items-center justify-between text-xs text-[#CED3DD] font-medium">
-          <span>Édition LLB Afrique Francophone</span>
-          <span className="flex items-center gap-1 text-[#10CFC9]">
-            <ShieldCheck className="size-3.5" />
-            Accès sécurisé
-          </span>
-        </div>
-      </div>
-
-      {/* RIGHT HALF: Full-Height Clean White-Dominant Form Area */}
-      <div className="lg:col-span-7 xl:col-span-7 bg-[#F5F8FA] flex flex-col justify-between p-6 sm:p-10 md:p-12 lg:p-16 xl:p-20 min-h-dvh">
-        <div className="max-w-md xl:max-w-lg w-full mx-auto my-auto py-6">
-          {/* Star Icon Header */}
-          <div className="mb-6 flex items-center gap-2.5">
-            <span className="text-[#3C76F1] font-black text-2xl sm:text-3xl leading-none select-none">
-              ✦
-            </span>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#3C76F1] bg-white px-3 py-1 rounded-lg border border-[#CED3DD] shadow-soft">
-              Espace Rédacteurs
-            </span>
-          </div>
-
-          {/* Form Title & Subtitle */}
-          <div className="mb-7 sm:mb-9">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#082253]">
-              Connexion
-            </h1>
-            <p className="mt-2 text-xs sm:text-sm lg:text-base text-[#6B7A98] leading-relaxed">
-              Accédez à vos méditations en cours, au calendrier éditorial et aux outils de diffusion.
-            </p>
-          </div>
-
-          {/* Login Form */}
-          <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-            {/* Email Field */}
-            <div>
-              <label
-                htmlFor="login-email"
-                className="mb-2 block text-xs sm:text-sm font-bold text-[#082253]"
-              >
-                Votre adresse e-mail
-              </label>
-              <div className="relative">
-                <Mail className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#6B7A98]" />
-                <input
-                  id="login-email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="redacteur@rdv-app.org"
-                  className="h-12 sm:h-13 w-full rounded-2xl border border-[#CED3DD] bg-white pl-11 pr-4 text-xs sm:text-sm text-[#082253] outline-none transition-all placeholder:text-[#CED3DD] focus:border-[#3C76F1] focus:ring-2 focus:ring-[#3C76F1]/15 shadow-soft"
-                />
-              </div>
-            </div>
-
-            {/* Password Field */}
-            <div>
-              <label
-                htmlFor="login-password"
-                className="mb-2 block text-xs sm:text-sm font-bold text-[#082253]"
-              >
-                Mot de passe
-              </label>
-              <div className="relative">
-                <Lock className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#6B7A98]" />
-                <input
-                  id="login-password"
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="h-12 sm:h-13 w-full rounded-2xl border border-[#CED3DD] bg-white pl-11 pr-12 text-xs sm:text-sm text-[#082253] outline-none transition-all placeholder:text-[#CED3DD] focus:border-[#3C76F1] focus:ring-2 focus:ring-[#3C76F1]/15 shadow-soft"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6B7A98] hover:text-[#082253] p-1.5 rounded-lg transition-colors"
-                  aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-                >
-                  {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                </button>
-              </div>
-            </div>
-
-            {/* Remember Me & Forgot Password */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-              <label className="flex cursor-pointer items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="size-4 rounded border-[#CED3DD] text-[#3C76F1] focus:ring-[#3C76F1]/30 accent-[#3C76F1]"
-                />
-                <span className="font-medium text-[#6B7A98]">
-                  Se souvenir de moi
-                </span>
-              </label>
-
-              <a
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault()
-                  alert('Veuillez contacter le responsable de l\'équipe LLB pour réinitialiser votre accès.')
-                }}
-                className="font-bold text-[#3C76F1] hover:underline"
-              >
-                Mot de passe oublié ?
-              </a>
-            </div>
-
-            {/* Primary Submit Button */}
-            <div className="pt-2">
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="group relative inline-flex h-12 sm:h-13 w-full items-center justify-center gap-2.5 rounded-2xl bg-[#3C76F1] text-sm sm:text-base font-bold text-white shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#305EC1] hover:shadow-medium active:translate-y-0 active:scale-[0.99] disabled:opacity-75"
-              >
-                {isLoading ? (
-                  <span className="inline-flex items-center gap-2 text-white">
-                    <span className="size-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                    Connexion en cours…
-                  </span>
-                ) : (
-                  <>
-                    <span>Se connecter</span>
-                    <ArrowRight className="size-4 text-white transition-transform duration-200 group-hover:translate-x-1" />
-                  </>
-                )}
-              </button>
-            </div>
-          </form>
-
-          {/* Divider "ou continuer avec" */}
-          <div className="relative my-7 text-center">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[#CED3DD]" />
-            </div>
-            <span className="relative bg-[#F5F8FA] px-4 text-xs font-medium text-[#6B7A98]">
-              ou continuer avec
-            </span>
-          </div>
-
-          {/* Social / SSO Auth Buttons Row */}
-          <div className="grid grid-cols-3 gap-3">
-            {/* Google */}
-            <button
-              type="button"
-              onClick={() => {
-                setIsLoading(true)
-                setTimeout(() => router.push('/dashboard'), 500)
-              }}
-              className="inline-flex h-12 items-center justify-center rounded-2xl border border-[#CED3DD] bg-white text-xs font-bold text-[#082253] shadow-soft transition-all hover:border-[#3C76F1]/30 hover:bg-[#ECF1FE] active:scale-95"
-              title="Connexion Google Workspace"
-            >
-              <span className="font-black text-sm text-[#3C76F1]">G</span>
-            </button>
-
-            {/* LLB ID / SSO */}
-            <button
-              type="button"
-              onClick={() => {
-                setIsLoading(true)
-                setTimeout(() => router.push('/dashboard'), 500)
-              }}
-              className="inline-flex h-12 items-center justify-center rounded-2xl border border-[#CED3DD] bg-white text-xs font-bold text-[#082253] shadow-soft transition-all hover:border-[#3C76F1]/30 hover:bg-[#ECF1FE] active:scale-95"
-              title="Connexion Compte LLB"
-            >
-              <span className="font-bold text-xs">LLB ID</span>
-            </button>
-
-            {/* Magic Link / Email */}
-            <button
-              type="button"
-              onClick={() => {
-                setIsLoading(true)
-                setTimeout(() => router.push('/dashboard'), 500)
-              }}
-              className="inline-flex h-12 items-center justify-center rounded-2xl border border-[#CED3DD] bg-white text-xs font-bold text-[#082253] shadow-soft transition-all hover:border-[#3C76F1]/30 hover:bg-[#ECF1FE] active:scale-95"
-              title="Lien magique par e-mail"
-            >
-              <Mail className="size-4 text-[#3C76F1]" />
-            </button>
-          </div>
-
-          {/* Dedicated portal for National Ligues */}
-          <div className="mt-6 rounded-2xl border border-[#C5D6FB] bg-white p-4 text-center space-y-2.5 shadow-soft">
-            <p className="text-xs font-black text-[#082253] flex items-center justify-center gap-1.5">
-              <span>🌍</span>
-              <span>Vous représentez une Ligue Nationale LLB ?</span>
-            </p>
-            <p className="text-[11px] text-[#6B7A98] leading-relaxed">
-              Consultez les requêtes de prière des jeunes de votre pays (Bénin, Côte d&apos;Ivoire, RDC, Togo…) avec votre code PIN à 4 chiffres.
-            </p>
-            <Link
-              href="/ligue"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#3C76F1] px-4 py-2 text-xs font-bold text-white shadow-soft hover:bg-[#305EC1] transition-all"
-            >
-              <span>Accéder au Portail Pays (Code PIN)</span>
-              <ArrowRight className="size-3.5 text-white" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Bottom Helper Line */}
-        <div className="pt-6 text-center text-xs text-[#6B7A98] border-t border-[#CED3DD]">
-          <span>Pas encore membre de l&apos;équipe de rédaction ? </span>
-          <a
-            href="mailto:contact@rdv-app.org"
-            className="font-bold text-[#3C76F1] underline hover:text-[#082253]"
+    <div className="landing min-h-dvh flex flex-col justify-between bg-[#FBFBFD] text-[var(--ink)] selection:bg-[#ECF1FE] selection:text-[#3C76F1]">
+      {/* Barre supérieure minimaliste façon Apple */}
+      <header className="glass-nav sticky top-0 z-50">
+        <div className="mx-auto flex h-14 max-w-[1080px] items-center justify-between px-5">
+          <Link
+            href="/"
+            className="group flex items-center gap-2 text-[13px] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+            aria-label="Retour à l'accueil"
           >
-            Demander un accès
+            <ChevronLeft className="size-4 transition-transform group-hover:-translate-x-0.5" />
+            <span>Accueil RDV</span>
+          </Link>
+
+          <Link href="/" className="flex items-center gap-2" aria-label="RDV The App">
+            <span className="grid size-7 place-items-center rounded-[9px] bg-[var(--ink)] text-[13px] font-bold text-white shadow-xs">
+              R
+            </span>
+            <span className="text-[15px] font-semibold tracking-tight">RDV The App</span>
+          </Link>
+
+          <a
+            href="mailto:support@rdv-app.org"
+            className="text-[13px] text-[var(--ink-3)] transition-colors hover:text-[var(--ink)]"
+          >
+            Aide &amp; Support
           </a>
         </div>
-      </div>
+      </header>
+
+      {/* Contenu principal centré avec halo discret */}
+      <main className="relative flex flex-1 items-center justify-center px-5 py-12 sm:py-16">
+        {/* Halo d'ambiance Apple, diffus et doux */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-1/2 -z-0 size-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(60,118,241,0.08),rgba(16,207,201,0.04),transparent)] blur-2xl"
+        />
+
+        <div className="relative z-10 w-full max-w-[440px]">
+          {/* Notification toast discret */}
+          {notification && (
+            <div className="mb-4 flex items-center justify-center gap-2 rounded-full border border-[#C5D6FB] bg-white/90 px-4 py-2 text-[12px] font-medium text-[#3C76F1] shadow-soft backdrop-blur-md animate-fade-in">
+              <Check className="size-3.5" />
+              <span>{notification}</span>
+            </div>
+          )}
+
+          {/* Carte principale d'authentification */}
+          <div className="rounded-[32px] border border-[var(--hairline)] bg-white/95 p-7 sm:p-9 shadow-[0_20px_50px_-20px_rgba(11,22,48,0.08)] backdrop-blur-xl">
+            {/* En-tête de la carte */}
+            <div className="text-center">
+              <div className="mx-auto grid size-12 place-items-center rounded-2xl bg-gradient-to-b from-[#3C76F1] to-[#255ED4] text-white shadow-[0_8px_20px_-4px_rgba(60,118,241,0.4)]">
+                <Shield className="size-6" strokeWidth={2.2} />
+              </div>
+
+              <h1 className="headline mt-4 text-[26px] sm:text-[30px] tracking-tight">
+                Espace sécurisé
+              </h1>
+              <p className="mt-1 text-[14px] text-[var(--ink-2)]">
+                Ligue pour la Lecture de la Bible
+              </p>
+            </div>
+
+            {/* Segmented Control façon iOS / macOS */}
+            <div className="mt-7 grid grid-cols-2 rounded-2xl bg-[#F0F2F6] p-1 text-[13px] font-semibold">
+              <button
+                type="button"
+                onClick={() => setRole('editor')}
+                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 transition-all ${
+                  role === 'editor'
+                    ? 'bg-white text-[var(--ink)] shadow-xs'
+                    : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                }`}
+              >
+                <span>Rédacteur</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setRole('ligue')}
+                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 transition-all ${
+                  role === 'ligue'
+                    ? 'bg-white text-[var(--ink)] shadow-xs'
+                    : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                }`}
+              >
+                <Globe className="size-3.5 text-[#10CFC9]" />
+                <span>Ligue Pays</span>
+              </button>
+            </div>
+
+            {/* FORMULAIRE 1 : RÉDACTEUR & ADMINISTRATEUR */}
+            {role === 'editor' ? (
+              <form onSubmit={handleLoginSubmit} className="mt-6 space-y-4">
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block text-[12px] font-semibold uppercase tracking-wider text-[var(--ink-3)]"
+                  >
+                    Adresse e-mail
+                  </label>
+                  <div className="relative mt-1.5">
+                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--ink-3)]" />
+                    <input
+                      id="email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="nom@rdv-app.org"
+                      className="h-12 w-full rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] pl-10 pr-4 text-[14px] text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none transition-all focus:border-[#3C76F1] focus:bg-white focus:ring-4 focus:ring-[#3C76F1]/10"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between">
+                    <label
+                      htmlFor="password"
+                      className="block text-[12px] font-semibold uppercase tracking-wider text-[var(--ink-3)]"
+                    >
+                      Mot de passe
+                    </label>
+                    <a
+                      href="#"
+                      onClick={(e) => {
+                        e.preventDefault()
+                        alert('Un email de réinitialisation sécurisé sera envoyé à votre administrateur LLB.')
+                      }}
+                      className="text-[12px] font-medium text-[#3C76F1] hover:underline"
+                    >
+                      Oublié ?
+                    </a>
+                  </div>
+                  <div className="relative mt-1.5">
+                    <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--ink-3)]" />
+                    <input
+                      id="password"
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••••••"
+                      className="h-12 w-full rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] pl-10 pr-11 text-[14px] text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none transition-all focus:border-[#3C76F1] focus:bg-white focus:ring-4 focus:ring-[#3C76F1]/10"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[var(--ink-3)] transition-colors hover:text-[var(--ink)]"
+                      aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                    >
+                      {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-1">
+                  <label className="flex cursor-pointer items-center gap-2 select-none">
+                    <input
+                      type="checkbox"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                      className="size-4 rounded-md border-[var(--hairline)] text-[#3C76F1] accent-[#3C76F1] focus:ring-0"
+                    />
+                    <span className="text-[13px] text-[var(--ink-2)]">Garder ma session active</span>
+                  </label>
+
+                  <button
+                    type="button"
+                    onClick={handleQuickDemo}
+                    className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--ink-3)] hover:text-[#3C76F1]"
+                    title="Remplir avec les identifiants de test"
+                  >
+                    <Sparkles className="size-3" />
+                    <span>Démo</span>
+                  </button>
+                </div>
+
+                {/* Bouton Principal de Soumission */}
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="group relative mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#3C76F1] text-[15px] font-semibold text-white shadow-[0_6px_20px_-6px_rgba(60,118,241,0.5)] transition-all hover:bg-[#2F66DB] active:scale-[0.98] disabled:opacity-75"
+                >
+                  {isLoading ? (
+                    <span className="inline-flex items-center gap-2">
+                      <Loader2 className="size-4 animate-spin" />
+                      <span>Connexion en cours…</span>
+                    </span>
+                  ) : (
+                    <>
+                      <span>Accéder à l’espace</span>
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                    </>
+                  )}
+                </button>
+
+                {/* Séparateur */}
+                <div className="relative my-6 text-center">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-[var(--hairline)]" />
+                  </div>
+                  <span className="relative bg-white px-3 text-[12px] text-[var(--ink-3)]">
+                    options de connexion
+                  </span>
+                </div>
+
+                {/* Connexions Rapides / SSO */}
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsLoading(true)
+                      setTimeout(() => router.push('/dashboard'), 450)
+                    }}
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] px-3 text-[13px] font-medium text-[var(--ink-2)] transition-all hover:border-[var(--ink)]/20 hover:bg-white hover:text-[var(--ink)] active:scale-[0.98]"
+                  >
+                    <span className="font-bold text-[#4285F4]">G</span>
+                    <span>Workspace</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsLoading(true)
+                      setTimeout(() => router.push('/dashboard'), 450)
+                    }}
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] px-3 text-[13px] font-medium text-[var(--ink-2)] transition-all hover:border-[var(--ink)]/20 hover:bg-white hover:text-[var(--ink)] active:scale-[0.98]"
+                  >
+                    <KeyRound className="size-3.5 text-[#3C76F1]" />
+                    <span>Lien magique</span>
+                  </button>
+                </div>
+              </form>
+            ) : (
+              /* FORMULAIRE 2 : LIGUE NATIONALE (PAYS + CODE PIN) */
+              <form onSubmit={handleLigueSubmit} className="mt-6 space-y-4">
+                <div>
+                  <label
+                    htmlFor="country-select"
+                    className="block text-[12px] font-semibold uppercase tracking-wider text-[var(--ink-3)]"
+                  >
+                    Pays de la Ligue
+                  </label>
+                  <div className="relative mt-1.5">
+                    <Globe className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--ink-3)]" />
+                    <select
+                      id="country-select"
+                      value={selectedCountry}
+                      onChange={(e) => setSelectedCountry(e.target.value)}
+                      className="h-12 w-full appearance-none rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] pl-10 pr-10 text-[14px] text-[var(--ink)] outline-none transition-all focus:border-[#3C76F1] focus:bg-white focus:ring-4 focus:ring-[#3C76F1]/10"
+                    >
+                      <option value="ci">🇨🇮 Côte d’Ivoire (LLB-CI)</option>
+                      <option value="bj">🇧🇯 Bénin (LLB-Bénin)</option>
+                      <option value="cd">🇨🇩 RDC (LLB-Congo)</option>
+                      <option value="tg">🇹🇬 Togo (LLB-Togo)</option>
+                      <option value="cm">🇨🇲 Cameroun (LLB-Cameroun)</option>
+                      <option value="sn">🇸🇳 Sénégal (LLB-Sénégal)</option>
+                      <option value="bf">🇧🇫 Burkina Faso (LLB-BF)</option>
+                      <option value="ga">🇬🇦 Gabon (LLB-Gabon)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="pin"
+                    className="block text-[12px] font-semibold uppercase tracking-wider text-[var(--ink-3)]"
+                  >
+                    Code d’accès national (PIN)
+                  </label>
+                  <div className="relative mt-1.5">
+                    <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--ink-3)]" />
+                    <input
+                      id="pin"
+                      type="password"
+                      maxLength={6}
+                      value={pinCode}
+                      onChange={(e) => setPinCode(e.target.value)}
+                      placeholder="••••"
+                      className="h-12 w-full tracking-[0.4em] rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] pl-10 pr-4 text-[16px] text-center font-bold text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none transition-all focus:border-[#10CFC9] focus:bg-white focus:ring-4 focus:ring-[#10CFC9]/10"
+                    />
+                  </div>
+                  <p className="mt-1.5 text-[11px] text-[var(--ink-3)]">
+                    Code à 4 chiffres fourni par la coordination régionale LLB.
+                  </p>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="group relative mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#082253] text-[15px] font-semibold text-white shadow-soft transition-all hover:bg-[#122F6A] active:scale-[0.98] disabled:opacity-75"
+                >
+                  {isLoading ? (
+                    <span className="inline-flex items-center gap-2">
+                      <Loader2 className="size-4 animate-spin" />
+                      <span>Ouverture du portail…</span>
+                    </span>
+                  ) : (
+                    <>
+                      <span>Accéder au Portail National</span>
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                    </>
+                  )}
+                </button>
+
+                <div className="mt-4 rounded-2xl border border-[#CFF5F4] bg-[#E7FAFA]/60 p-3.5 text-center">
+                  <p className="text-[12px] font-semibold text-[#0B918D]">
+                    Espace délégués LLB
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#4A5672]">
+                    Permet de consulter et d&apos;accompagner les requêtes de prière des jeunes de votre pays.
+                  </p>
+                </div>
+              </form>
+            )}
+
+            {/* Pied de la carte */}
+            <div className="mt-7 border-t border-[var(--hairline)] pt-5 text-center text-[12px] text-[var(--ink-3)]">
+              <span>Nouveau rédacteur ? </span>
+              <a
+                href="mailto:contact@rdv-app.org"
+                className="font-semibold text-[#3C76F1] underline-offset-2 hover:underline"
+              >
+                Demander une invitation LLB
+              </a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      {/* Footer minimaliste discret */}
+      <footer className="border-t border-[var(--hairline)] py-5 text-center text-[12px] text-[var(--ink-3)]">
+        <div className="mx-auto flex max-w-[1080px] flex-col items-center justify-between gap-2 px-5 sm:flex-row">
+          <p>© {new Date().getFullYear()} Ligue pour la Lecture de la Bible · RDV The App</p>
+          <div className="flex gap-4">
+            <a href="#" className="hover:text-[var(--ink)]">Confidentialité</a>
+            <a href="#" className="hover:text-[var(--ink)]">Sécurité</a>
+            <a href="#" className="hover:text-[var(--ink)]">Contact</a>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }
