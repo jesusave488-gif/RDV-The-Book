@@ -352,10 +352,6 @@ export default function MobileAppPrototype() {
         >
           <ChevronLeft className="size-4" /> Plateforme
         </Link>
-        <p className="text-[14px] font-semibold text-[#0B1630]">
-          RDV The App <span className="font-normal text-[#8690A8]">· prototype cliquable</span>
-        </p>
-        <span className="w-[120px]" aria-hidden />
       </header>
 
       <div
