@@ -41,6 +41,11 @@ const MOCKUPS: Partial<Record<AppTab, string>> = {
   community: '/screenshots/screen-community.png',
 }
 
+/* Le contenu s'efface sous l'heure (haut) et juste avant la barre d'onglets (bas),
+   pour qu'on ne le voie pas défiler derrière ni autour de la barre. */
+const SCROLL_MASK =
+  'linear-gradient(to bottom, transparent 0, transparent 30px, #000 54px, #000 calc(100% - 104px), transparent calc(100% - 86px))'
+
 const TAB_PARAM: Record<string, AppTab> = { journal: 'journal', archives: 'archives', communaute: 'community' }
 
 function entryFor(m: Meditation, reflection: string): JournalEntry {
@@ -141,6 +146,7 @@ export default function MobileAppPrototype() {
       <div
         key={tab}
         className={cn('h-full overflow-y-auto [scrollbar-width:none]', effectiveView === 'mockup' && 'invisible')}
+        style={{ maskImage: SCROLL_MASK, WebkitMaskImage: SCROLL_MASK }}
       >
         {tab === 'today' && (
           <TodayScreen

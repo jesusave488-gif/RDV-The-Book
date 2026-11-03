@@ -35,7 +35,7 @@ export function CommunityScreen({
   const visible = showAll ? posts : posts.slice(0, 2)
 
   return (
-    <div className="pb-[120px] pt-[46px]">
+    <div className="pb-[120px] pt-[58px]">
       <div className="px-[14px]">
         <ScreenTitle
           title="Communauté"

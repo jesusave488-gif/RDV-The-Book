@@ -70,8 +70,8 @@ export function TabBar({
       className={cn(
         'absolute bottom-[28px] left-[12.5px] right-[12.5px] z-20 grid h-[73px] grid-cols-4 items-center rounded-[30px] border px-[6px] backdrop-blur-xl',
         dark
-          ? 'border-[#1E2940] bg-[#121B2E]/95 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]'
-          : 'border-[#EEF2F7] bg-white/95 shadow-[0_10px_28px_-14px_rgba(15,30,60,0.22)]',
+          ? 'border-[#1E2940] bg-[#121B2E] shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]'
+          : 'border-[#EEF2F7] bg-white shadow-[0_10px_28px_-14px_rgba(15,30,60,0.22)]',
       )}
     >
       {APP_TABS.map(({ id, label, Icon }) => {

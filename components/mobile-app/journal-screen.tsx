@@ -55,7 +55,7 @@ export function JournalScreen({
   const visibleEntries = entries.filter((e) => match(e.ref, e.quote, e.body))
 
   return (
-    <div className="px-[14px] pb-[190px] pt-[35px]">
+    <div className="px-[14px] pb-[190px] pt-[58px]">
       <div className="pl-[1px]">
         <ScreenTitle title="Journal" subtitle="Ta marche avec Dieu, jour après jour." dark={dark} />
       </div>
