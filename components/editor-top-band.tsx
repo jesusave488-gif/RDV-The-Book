@@ -15,6 +15,28 @@ import {
   ArrowRight,
 } from 'lucide-react'
 
+const MONTHS_FR = [
+  'janvier',
+  'février',
+  'mars',
+  'avril',
+  'mai',
+  'juin',
+  'juillet',
+  'août',
+  'septembre',
+  'octobre',
+  'novembre',
+  'décembre',
+]
+
+/** "12", "Novembre", 2026 → "2026-11-12" (valeur d'un <input type="date">). */
+function toIsoDate(day: number, month: string, year: number) {
+  const m = MONTHS_FR.indexOf(month.trim().toLowerCase())
+  const mm = String((m === -1 ? 0 : m) + 1).padStart(2, '0')
+  return `${year}-${mm}-${String(day).padStart(2, '0')}`
+}
+
 interface EditorTopBandProps {
   title: string
   teaser: string
@@ -124,10 +146,23 @@ export function EditorTopBand({
 
           {/* Badges métadonnées discrets */}
           <div className="flex flex-wrap items-center gap-2 pt-1 text-[12px]">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--paper)] px-3 py-1 font-medium text-[var(--ink-2)]">
-              <Calendar className="size-3.5 text-[#3C76F1]" />
-              <span>Programmé : {publishDate}</span>
-            </div>
+            <label
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--paper)] py-0.5 pl-3 pr-1.5 font-medium text-[var(--ink-2)] transition-colors focus-within:border-[#3C76F1] hover:bg-white"
+              title={`Programmé le ${publishDate}`}
+            >
+              <Calendar className="size-3.5 text-[#3C76F1]" aria-hidden />
+              <span>Programmé le</span>
+              <input
+                type="date"
+                aria-label="Date de publication"
+                value={toIsoDate(selectedDay, selectedMonth, selectedYear)}
+                onChange={(e) => {
+                  const [y, m, d] = e.target.value.split('-').map(Number)
+                  if (y && m && d) onSelectDate(d, MONTHS_FR[m - 1], y)
+                }}
+                className="rounded-full bg-transparent px-1.5 py-0.5 font-semibold text-[var(--ink)] outline-none"
+              />
+            </label>
 
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--paper)] px-3 py-1 font-medium text-[var(--ink-2)]">
               <FileText className="size-3.5 text-[#3C76F1]" />
@@ -194,7 +229,7 @@ export function EditorTopBand({
               <span>Enregistrer le brouillon</span>
             </button>
 
-            <div className="grid grid-cols-2 gap-2 pt-1">
+            <div className="grid grid-cols-3 gap-2 pt-1">
               {onOpenVerseCardModal && (
                 <button
                   type="button"
@@ -213,7 +248,18 @@ export function EditorTopBand({
                   className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--paper)] px-3 text-[11px] font-medium text-[var(--ink-2)] hover:bg-white"
                 >
                   <Bell className="size-3 text-[#3C76F1]" />
-                  <span>Rappels Push</span>
+                  <span>Push</span>
+                </button>
+              )}
+
+              {onOpenPrintModal && (
+                <button
+                  type="button"
+                  onClick={onOpenPrintModal}
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--paper)] px-3 text-[11px] font-medium text-[var(--ink-2)] hover:bg-white"
+                >
+                  <Printer className="size-3 text-[#3C76F1]" />
+                  <span>Imprimer</span>
                 </button>
               )}
             </div>

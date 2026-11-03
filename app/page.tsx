@@ -90,7 +90,7 @@ function Nav() {
         </Link>
 
         <ul className="hidden items-center gap-8 text-[13px] text-[var(--ink-2)] md:flex">
-          <li><a id="nav-app" href="#app" className="transition-colors hover:text-[var(--ink)]">L’app</a></li>
+          <li><Link id="nav-app" href="/application" className="transition-colors hover:text-[var(--ink)]">L’app</Link></li>
           <li><a id="nav-methode" href="#methode" className="transition-colors hover:text-[var(--ink)]">La méthode</a></li>
           <li><a id="nav-editeur" href="#editeur" className="transition-colors hover:text-[var(--ink)]">Espace éditeur</a></li>
         </ul>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
 import {
   LayoutGrid,
@@ -41,6 +41,14 @@ const monthsData = [
   { id: 'novembre', name: 'Novembre 2026', short: 'Nov', days: 30, published: 4, drafts: 10 },
   { id: 'decembre', name: 'Décembre 2026', short: 'Déc', days: 31, published: 0, drafts: 0 },
 ]
+
+const CURRENT_MONTH_ID = 'novembre'
+const CALENDAR_YEAR = 2026
+
+/** Nombre de cases vides avant le 1er du mois (semaine commençant le lundi). */
+function leadingBlankDays(monthIndex: number) {
+  return (new Date(CALENDAR_YEAR, monthIndex, 1).getDay() + 6) % 7
+}
 
 const sampleThemes: Record<string, string[]> = {
   aout: [
@@ -104,7 +112,7 @@ function generateMonthMeditations(
     'La joie partagée',
   ]
 
-  const monthShort = monthName.split(' ')[0].toLowerCase().slice(0, 4) + '.'
+  const monthShort = monthName.split(' ')[0].toLowerCase()
   const results: Meditation[] = []
   const coveredCount = Math.min(daysCount, publishedCount + draftsCount)
 
@@ -127,7 +135,7 @@ export type StatusFilter = 'all' | 'published' | 'draft' | 'missing'
 export type ViewMode = 'grid' | 'calendar'
 
 export default function DashboardPage() {
-  const [selectedMonthId, setSelectedMonthId] = useState<string>('aout')
+  const [selectedMonthId, setSelectedMonthId] = useState<string>(CURRENT_MONTH_ID)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [viewMode, setViewMode] = useState<ViewMode>('grid')
@@ -143,6 +151,13 @@ export default function DashboardPage() {
 
   const currentMonthIndex = monthsData.findIndex((m) => m.id === selectedMonthId)
   const currentMonth = monthsData[currentMonthIndex] || monthsData[7]
+
+  // Garde la pastille du mois sélectionné visible dans le carrousel
+  useEffect(() => {
+    document
+      .getElementById(`month-pill-${selectedMonthId}`)
+      ?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
+  }, [selectedMonthId])
 
   function handlePrevMonth() {
     if (currentMonthIndex > 0) {
@@ -179,7 +194,7 @@ export default function DashboardPage() {
   const missingDayCards: Meditation[] = useMemo(() => {
     return missingDaysList.map((day) => ({
       day: String(day),
-      month: currentMonth.name.split(' ')[0].toLowerCase().slice(0, 4) + '.',
+      month: currentMonth.name.split(' ')[0].toLowerCase(),
       title: `Méditation du jour ${day}`,
       status: 'À composer' as const,
       thumb: thumbs[day % thumbs.length],
@@ -319,14 +334,14 @@ export default function DashboardPage() {
 
                 <button
                   type="button"
-                  onClick={() => setSelectedMonthId('aout')}
+                  onClick={() => setSelectedMonthId(CURRENT_MONTH_ID)}
                   className={`rounded-full px-3 py-1 font-medium transition-all ${
-                    selectedMonthId === 'aout'
+                    selectedMonthId === CURRENT_MONTH_ID
                       ? 'bg-[var(--ink)] text-white'
                       : 'border border-[var(--hairline)] bg-white text-[var(--ink-2)] hover:bg-[var(--paper)]'
                   }`}
                 >
-                  Mois en cours (Août)
+                  Mois en cours
                 </button>
 
                 <button
@@ -350,6 +365,7 @@ export default function DashboardPage() {
                 return (
                   <button
                     key={m.id}
+                    id={`month-pill-${m.id}`}
                     type="button"
                     onClick={() => setSelectedMonthId(m.id)}
                     className={`shrink-0 flex items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-medium transition-all ${
@@ -397,7 +413,7 @@ export default function DashboardPage() {
               {/* Segmented Filter */}
               <div className="flex items-center rounded-full bg-[#F0F2F6] p-1 text-[12px] font-semibold">
                 {[
-                  { id: 'all', label: `Toutes (${currentMonth.days})` },
+                  { id: 'all', label: `Rédigées (${coveredDaysCount})` },
                   { id: 'published', label: `Publiées (${currentMonth.published})` },
                   { id: 'draft', label: `Brouillons (${currentMonth.drafts})` },
                   { id: 'missing', label: `À composer (${missingDaysCount})` },
@@ -472,7 +488,7 @@ export default function DashboardPage() {
               </div>
               <Link
                 href={`/editeur?new=true&day=${missingDaysList[0] || 1}&month=${encodeURIComponent(
-                  currentMonth.short,
+                  currentMonth.name.split(' ')[0].toLowerCase(),
                 )}`}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#3C76F1] px-4 py-1.5 text-[12px] font-medium text-white shadow-xs hover:bg-[#2F66DB] transition-all self-start sm:self-auto"
               >
@@ -525,6 +541,9 @@ export default function DashboardPage() {
               </div>
 
               <div className="grid grid-cols-7 gap-2">
+                {Array.from({ length: leadingBlankDays(currentMonthIndex) }, (_, i) => (
+                  <span key={`blank-${i}`} aria-hidden />
+                ))}
                 {Array.from({ length: currentMonth.days }, (_, i) => i + 1).map((dayNum) => {
                   const med = monthMeditations.find((m) => m.day === String(dayNum))
                   const isPub = med?.status === 'Publié'
@@ -537,9 +556,9 @@ export default function DashboardPage() {
                       href={
                         med
                           ? `/editeur?title=${encodeURIComponent(med.title)}&day=${dayNum}&month=${encodeURIComponent(
-                              currentMonth.short,
+                              currentMonth.name.split(' ')[0].toLowerCase(),
                             )}`
-                          : `/editeur?new=true&day=${dayNum}&month=${encodeURIComponent(currentMonth.short)}`
+                          : `/editeur?new=true&day=${dayNum}&month=${encodeURIComponent(currentMonth.name.split(' ')[0].toLowerCase())}`
                       }
                       className={`group relative flex flex-col justify-between aspect-square rounded-2xl p-2.5 border transition-all ${
                         isPub

@@ -81,7 +81,6 @@ const INITIAL_MEDIA_ITEMS: MediaItem[] = [
     tags: ['louange', 'adoration'],
     usedIn: '31 août (Étape 1)',
     platform: 'YouTube',
-    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
   },
   {
     id: 'm4',

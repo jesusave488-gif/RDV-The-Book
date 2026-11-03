@@ -497,9 +497,13 @@ function EditorContent() {
                       Aperçu iPhone en Direct
                     </span>
                   </div>
-                  <span className="text-[11px] text-[var(--ink-3)]">
-                    Temps réel
-                  </span>
+                  <Link
+                    href="/application"
+                    target="_blank"
+                    className="text-[11px] font-medium text-[#3C76F1] hover:underline"
+                  >
+                    Ouvrir l’app complète ↗
+                  </Link>
                 </div>
 
                 <div className="flex justify-center">

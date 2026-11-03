@@ -141,6 +141,16 @@ Le projet a fait l'objet d'une **refonte visuelle et ergonomique intégrale** po
 - **Mur des témoignages publics modérés** avec compteurs d'intercession collective ("Prier avec lui").
 - **Boîte de réception pastorale ultra-sécurisée** pour les requêtes confidentielles des jeunes (doutes, détresses, appels à l'aide), avec bouton de transmission directe vers le compte WhatsApp officiel de la Ligue du pays concerné.
 
+#### 7. Simulateur Mobile Interactif 1:1 (`/application` — `app/application/page.tsx`)
+- **Reproduction 1:1 des captures réelles de l'application mobile** dans un châssis iPhone 16 interactif :
+  1. *Écran Aujourd'hui* : Avatar de Sarah, basculeur Jour/Nuit, badges 14 850 jeunes & flamme 8 jours, carte Hero "Choix radical" (Jean 15.1-8), bouton de lancement 4 étapes et tracker de semaine Lun-Dim.
+  2. *Écran Bibliothèque* : Recherche, filtres (Toutes, Non lues, Audio, Favoris), sélecteur de mois (< Août Septembre Octobre >), carte Série "Les héros de la foi", liste des méditations avec durées audio et statuts.
+  3. *Écran Mon Journal* : Compteurs de réflexions et défis, bouton note vocale 🎙️, notes de méditations avec citations, carnet de prières (en cours / exaucées) et flashback 1 an.
+  4. *Écran Progression* : Anneau de constance 82%, badges débloqués (7 jours, Lecteur Jean).
+  5. *Écran Communauté* : Carte Togo avec redirection WhatsApp officiel, sélecteur horizontal des 14 pays, mur d'encouragement avec likes de prières ("Je prie avec toi") et témoignages vidéos.
+  6. *Feuille Profil Modale iOS* : S'ouvre au clic sur l'avatar de Sarah, avec toggles de rappels (06:30, 14:00, communauté), préférences de langue et version biblique, et contact ligue.
+  7. *Bouton comparateur en en-tête* : Permet de basculer en 1 clic entre le code React interactif et les captures d'écran originales sauvegardées dans `/screenshots/`.
+
 ---
 
 ## 4. 📍 OÙ ON EN EST AUJOURD'HUI
@@ -155,6 +165,7 @@ Le projet a fait l'objet d'une **refonte visuelle et ergonomique intégrale** po
 | **Studio Éditeur** | `app/editeur/page.tsx` | 🟢 **100% Apple HIG** | Terminé, Split iPhone fonctionnel. |
 | **Médiathèque** | `app/medias/page.tsx` | 🟢 **100% Apple HIG** | Terminé, QuickLook modal actif. |
 | **Communauté** | `app/communaute/page.tsx` | 🟢 **100% Apple HIG** | Terminé, filtrage 14 pays + WhatsApp. |
+| **Aperçu Mobile 1:1** | `app/application/page.tsx` | 🟢 **100% Cliquable** | 5 écrans reproduits fidèlement d'après captures. |
 | **Portail Ligue Pays** | `app/ligue/page.tsx` | 🟡 **Fonctionnel (v1)** | À harmoniser avec pavé PIN Apple iOS. |
 | **Statistiques** | `app/statistiques/page.tsx` | 🟡 **Fonctionnel (v1)** | À moderniser en style Apple Health / Fitness. |
 | **Gestion Bibles** | `app/bibles/page.tsx` | 🟡 **Fonctionnel (v1)** | À harmoniser avec la charte épurée. |

@@ -11,7 +11,7 @@ import {
   Settings,
   Plus,
   Globe,
-  Sparkles,
+  Smartphone,
 } from 'lucide-react'
 
 type NavItem = {
@@ -28,6 +28,7 @@ const navItems: NavItem[] = [
   { label: 'Portail Ligues Pays', href: '/ligue', icon: Globe, badge: '14' },
   { label: 'Statistiques', href: '/statistiques', icon: BarChart3 },
   { label: 'Paramètres', href: '/parametres', icon: Settings },
+  { label: 'Aperçu Mobile', href: '/application', icon: Smartphone, badge: 'Live' },
 ]
 
 export function DashboardSidebar() {

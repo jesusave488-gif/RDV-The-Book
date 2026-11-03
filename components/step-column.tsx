@@ -236,7 +236,7 @@ export function StepColumn({
                     { label: 'Miroir Spirituel', kind: 'spiritual-mirror' as BlockKind, icon: Compass },
                     { label: 'Contexte 15s', kind: 'context-15s' as BlockKind, icon: Sparkles },
                     { label: 'Page Livre RDV', kind: 'book-bridge' as BlockKind, icon: Bookmark },
-                    { label: 'Image / Illustration', kind: 'image' as BlockKind, icon: ImageIcon },
+                    { label: 'Image / Illustration', kind: 'media' as BlockKind, icon: ImageIcon },
                   ].map(({ label, kind, icon: ItemIcon }) => (
                     <button
                       key={kind}
