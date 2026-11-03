@@ -1,0 +1,187 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
+import { Mic, Pause, Play, Square, X } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { TESTIMONIES } from '@/lib/mobile-app-data'
+import { Sheet } from './chrome'
+
+const field = (dark: boolean) =>
+  cn(
+    'w-full resize-none rounded-[14px] border p-[12px] text-[14px] outline-none focus:border-[#1272FF]',
+    dark ? 'border-[#2A354B] bg-[#0A1120] text-white placeholder:text-[#7E8AA3]' : 'border-[#E3E7EE] bg-[#F6F8FB] text-[#02173D] placeholder:text-[#8D93A2]',
+  )
+
+function PrimaryButton({ disabled, onClick, children }: { disabled?: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onClick}
+      className="mt-[14px] h-[46px] w-full rounded-full bg-[#1272FF] text-[14px] font-semibold text-white transition-opacity disabled:opacity-40"
+    >
+      {children}
+    </button>
+  )
+}
+
+/* Nouvelle note de journal (texte ou vocale). */
+export function NoteSheet({
+  dark,
+  onClose,
+  onSave,
+}: {
+  dark: boolean
+  onClose: () => void
+  onSave: (text: string, voiceSeconds: number) => void
+}) {
+  const [text, setText] = useState('')
+  const [recording, setRecording] = useState(false)
+  const [seconds, setSeconds] = useState(0)
+
+  useEffect(() => {
+    if (!recording) return
+    const id = setInterval(() => setSeconds((s) => s + 1), 1000)
+    return () => clearInterval(id)
+  }, [recording])
+
+  return (
+    <Sheet title="Nouvelle note" dark={dark} onClose={onClose}>
+      <textarea
+        autoFocus
+        rows={4}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Qu’est-ce que Dieu t’a dit aujourd’hui ?"
+        className={field(dark)}
+      />
+      <button
+        type="button"
+        onClick={() => setRecording((r) => !r)}
+        className={cn(
+          'mt-[10px] flex h-[42px] w-full items-center justify-center gap-[8px] rounded-full text-[13px] font-semibold',
+          recording ? 'bg-[#FDE8E8] text-[#D92D20]' : dark ? 'bg-[#0D3436] text-[#3FD3C8]' : 'bg-[#D6F9FA] text-[#04A194]',
+        )}
+      >
+        {recording ? (
+          <>
+            <Square className="size-[13px] fill-current" /> Arrêter · 0:{String(seconds).padStart(2, '0')}
+          </>
+        ) : (
+          <>
+            <Mic className="size-[15px]" /> {seconds ? `Note vocale enregistrée · 0:${String(seconds).padStart(2, '0')}` : 'Ajouter une note vocale'}
+          </>
+        )}
+      </button>
+      <PrimaryButton disabled={!text.trim() && !seconds} onClick={() => onSave(text.trim(), seconds)}>
+        Enregistrer dans mon journal
+      </PrimaryButton>
+    </Sheet>
+  )
+}
+
+/* Nouveau sujet de prière personnel (Journal › Prières). */
+export function PrayerSheet({
+  dark,
+  onClose,
+  onSave,
+}: {
+  dark: boolean
+  onClose: () => void
+  onSave: (title: string, detail: string) => void
+}) {
+  const [title, setTitle] = useState('')
+  const [detail, setDetail] = useState('')
+  return (
+    <Sheet title="Nouvelle prière" dark={dark} onClose={onClose}>
+      <input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Pour qui, pour quoi ?" className={field(dark)} />
+      <textarea
+        rows={3}
+        value={detail}
+        onChange={(e) => setDetail(e.target.value)}
+        placeholder="Quelques mots (facultatif)"
+        className={cn(field(dark), 'mt-[10px]')}
+      />
+      <PrimaryButton disabled={!title.trim()} onClick={() => onSave(title.trim(), detail.trim())}>
+        Ajouter à mes prières
+      </PrimaryButton>
+    </Sheet>
+  )
+}
+
+/* Sujet de prière partagé avec la communauté. */
+export function PostSheet({
+  dark,
+  onClose,
+  onPublish,
+}: {
+  dark: boolean
+  onClose: () => void
+  onPublish: (text: string) => void
+}) {
+  const [text, setText] = useState('')
+  return (
+    <Sheet title="Déposer un sujet de prière" dark={dark} onClose={onClose}>
+      <textarea
+        autoFocus
+        rows={4}
+        maxLength={240}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Ex. : Priez pour mon entretien d’embauche jeudi."
+        className={field(dark)}
+      />
+      <p className={cn('mt-[8px] text-[11.5px] leading-[16px]', dark ? 'text-[#AAB4C8]' : 'text-[#616778]')}>
+        Visible par les jeunes des 14 pays, avec ton prénom et ton pays. Les messages sont relus par l’équipe de ta ligue.
+      </p>
+      <PrimaryButton disabled={!text.trim()} onClick={() => onPublish(text.trim())}>
+        Publier sur le mur
+      </PrimaryButton>
+    </Sheet>
+  )
+}
+
+/* Lecteur de témoignage (vidéo simulée). */
+export function TestimonyPlayer({ id, onClose }: { id: string; onClose: () => void }) {
+  const t = TESTIMONIES.find((x) => x.id === id) ?? TESTIMONIES[0]
+  const [playing, setPlaying] = useState(true)
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    if (!playing) return
+    const tick = setInterval(() => setProgress((p) => (p >= 100 ? 100 : p + 1)), 120)
+    return () => clearInterval(tick)
+  }, [playing])
+
+  return (
+    <div className="absolute inset-0 z-[60] flex flex-col bg-black text-white animate-in fade-in duration-200">
+      <Image src={t.image} alt="" fill sizes="390px" className="object-cover opacity-80" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/90" />
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Fermer"
+        className="absolute right-[16px] top-[52px] grid size-[36px] place-items-center rounded-full bg-white/20 backdrop-blur"
+      >
+        <X className="size-[18px]" />
+      </button>
+      <button
+        type="button"
+        onClick={() => setPlaying((p) => !p)}
+        aria-label={playing ? 'Pause' : 'Lecture'}
+        className="absolute left-1/2 top-1/2 grid size-[64px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-[#1B1712]"
+      >
+        {playing ? <Pause className="size-[24px] fill-current" /> : <Play className="size-[24px] translate-x-[2px] fill-current" />}
+      </button>
+      <div className="absolute inset-x-[20px] bottom-[48px]">
+        <p className="text-[20px] font-semibold leading-[26px]">{t.quote}</p>
+        <p className="mt-[6px] text-[13px] text-white/75">{t.author}</p>
+        <div className="mt-[16px] h-[4px] overflow-hidden rounded-full bg-white/25">
+          <div className="h-full rounded-full bg-white transition-[width] duration-150" style={{ width: `${progress}%` }} />
+        </div>
+        <p className="mt-[6px] text-right text-[11px] text-white/60">{t.duration}</p>
+      </div>
+    </div>
+  )
+}

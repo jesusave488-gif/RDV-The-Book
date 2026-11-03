@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Check, ChevronLeft, Copy, Pause, Play, Share2, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import type { Meditation } from '@/lib/mobile-app-data'
 
 /* Parcours en 4 étapes lancé depuis « Commencer mon rendez-vous ».
    Version provisoire en attendant les maquettes de ces écrans. */
@@ -14,31 +15,26 @@ const STEPS = [
   { name: 'Vis-le', color: '#047857', tint: '#E6F6EF', cta: 'Terminer mon rendez-vous' },
 ] as const
 
-const VERSES = [
-  { n: 1, t: 'C’est moi qui suis le vrai cep, et mon Père est le vigneron.' },
-  { n: 2, t: 'Tout sarment qui est en moi et qui ne porte pas de fruit, il l’enlève ; et tout sarment qui porte du fruit, il l’émonde afin qu’il porte encore plus de fruit.' },
-  { n: 4, t: 'Demeurez en moi et je demeurerai en vous. Le sarment ne peut pas de lui-même porter du fruit s’il ne demeure pas attaché au cep ; il en va de même pour vous si vous ne demeurez pas en moi.' },
-  { n: 5, t: 'Je suis le cep, vous êtes les sarments. Celui qui demeure en moi et en qui je demeure porte beaucoup de fruit, car sans moi vous ne pouvez rien faire.' },
-]
-
 const SERIF = { fontFamily: 'Georgia, "Times New Roman", serif' }
 
 export function MeditationFlow({
+  med,
   dark,
   streak,
   onEndReached,
   onClose,
   onComplete,
 }: {
+  med: Meditation
   dark: boolean
   streak: number
   onEndReached: (ended: boolean) => void
   onClose: () => void
-  onComplete: () => void
+  onComplete: (reflection: string) => void
 }) {
   const [step, setStep] = useState(0) // 0..3 = étapes, 4 = fin
   const [silence, setSilence] = useState({ left: 60, running: false })
-  const [highlighted, setHighlighted] = useState<number[]>([5])
+  const [highlighted, setHighlighted] = useState<number[]>([])
   const [reflection, setReflection] = useState('')
   const [accepted, setAccepted] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -60,7 +56,7 @@ export function MeditationFlow({
 
   if (step === 4) {
     const shareText = encodeURIComponent(
-      '« Je suis le cep, vous êtes les sarments… sans moi vous ne pouvez rien faire. » Jean 15.5 — médité aujourd’hui avec RDV The App',
+      `« ${med.keyVerse.text} » ${med.keyVerse.ref} — médité avec RDV The App`,
     )
     return (
       <div className="absolute inset-0 z-40 flex flex-col bg-[#0B1630] px-[20px] pb-[40px] pt-[70px] text-white animate-in fade-in duration-200">
@@ -69,13 +65,15 @@ export function MeditationFlow({
             <Check className="size-[32px]" strokeWidth={3} />
           </span>
           <h2 className="mt-[18px] text-[28px] font-bold tracking-[-0.02em]">Bravo, c’est fait !</h2>
-          <p className="mt-[6px] text-[15px] text-white/75">🔥 {streak} jours d’affilée · comme 14 850 jeunes ce matin</p>
+          <p className="mt-[6px] text-[15px] text-white/75">
+            {med.id === 'today' ? `🔥 ${streak} jours d’affilée · comme 14 850 jeunes ce matin` : `${med.longDate} · rendez-vous rattrapé`}
+          </p>
 
           <figure className="mt-[26px] w-full rounded-[22px] bg-gradient-to-br from-[#2F66DB] via-[#1E3F9A] to-[#082253] p-[22px] text-left">
             <blockquote className="text-[19px] italic leading-[27px]" style={SERIF}>
-              « Je suis le cep, vous êtes les sarments… sans moi vous ne pouvez rien faire. »
+              « {med.keyVerse.text} »
             </blockquote>
-            <figcaption className="mt-[12px] text-[13px] font-semibold text-white/80">Jean 15.5</figcaption>
+            <figcaption className="mt-[12px] text-[13px] font-semibold text-white/80">{med.keyVerse.ref}</figcaption>
           </figure>
 
           <a
@@ -100,7 +98,7 @@ export function MeditationFlow({
         </div>
         <button
           type="button"
-          onClick={onComplete}
+          onClick={() => onComplete(reflection.trim())}
           className="h-[48px] w-full rounded-full bg-white text-[15px] font-semibold text-[#0B1630]"
         >
           Retour à l’accueil
@@ -180,7 +178,7 @@ export function MeditationFlow({
             <div className={cn('rounded-[20px] border p-[18px]', card)}>
               <p className={cn('text-[12px] font-semibold uppercase tracking-[0.04em]', soft)}>Prière pour commencer</p>
               <p className={cn('mt-[8px] text-[18px] italic leading-[27px]', ink)} style={SERIF}>
-                Seigneur, me voici ce matin. Calme mon esprit agité et ouvre mon cœur à ta Parole. Amen.
+                {med.prayerStart}
               </p>
             </div>
           </div>
@@ -188,9 +186,11 @@ export function MeditationFlow({
 
         {step === 1 && (
           <div className={cn('rounded-[20px] border p-[18px]', card)}>
-            <p className={cn('text-[13px] font-semibold', soft)}>Jean 15.1-8 · Segond 21</p>
+            <p className={cn('text-[13px] font-semibold', soft)}>
+              {med.passage} · {med.version}
+            </p>
             <div className="mt-[10px] space-y-[6px]">
-              {VERSES.map((v) => {
+              {med.verses.map((v) => {
                 const on = highlighted.includes(v.n)
                 return (
                   <button
@@ -216,7 +216,7 @@ export function MeditationFlow({
           <div className="space-y-[14px]">
             <div className={cn('rounded-[20px] border p-[18px]', card)}>
               <p className={cn('text-[16px] font-semibold leading-[23px]', ink)}>
-                Quel est le choix le plus radical que tu aies fait récemment pour suivre Jésus ?
+                {med.question}
               </p>
               <textarea
                 value={reflection}
@@ -237,8 +237,7 @@ export function MeditationFlow({
             <div className="rounded-[20px] bg-[#082253] p-[18px] text-white">
               <p className="text-[12px] font-semibold uppercase tracking-[0.04em] text-white/60">Le commentaire du jour</p>
               <p className="mt-[8px] text-[15px] leading-[23px]">
-                Un sarment ne fait aucun effort pour produire du raisin : il reste simplement attaché au cep. Suivre Jésus,
-                c’est parfois tout réorienter pour rester branché à lui.
+                {med.commentary}
               </p>
             </div>
           </div>
@@ -251,7 +250,7 @@ export function MeditationFlow({
                 Ton défi du jour
               </p>
               <p className={cn('mt-[8px] text-[16px] font-medium leading-[24px]', ink)}>
-                Repère une habitude qui t’éloigne de Jésus et remplace-la aujourd’hui par 5 minutes avec lui.
+                {med.challenge}
               </p>
               <button
                 type="button"
@@ -269,7 +268,7 @@ export function MeditationFlow({
             <div className={cn('rounded-[20px] border p-[18px]', card)}>
               <p className={cn('text-[12px] font-semibold uppercase tracking-[0.04em]', soft)}>Prions ensemble</p>
               <p className={cn('mt-[8px] text-[18px] italic leading-[27px]', ink)} style={SERIF}>
-                Père, donne-moi le courage des choix radicaux. Aide-moi à demeurer en toi aujourd’hui. Amen.
+                {med.prayerEnd}
               </p>
             </div>
           </div>

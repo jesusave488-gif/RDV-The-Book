@@ -4,51 +4,130 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { HomeIndicator, StatusBar, TabBar, type AppTab } from '@/components/mobile-app/chrome'
+import {
+  JOURNAL_ENTRIES,
+  PAST,
+  POSTS,
+  PRAYERS,
+  findMeditation,
+  type JournalEntry,
+  type Meditation,
+} from '@/lib/mobile-app-data'
+import { HomeIndicator, StatusBar, TabBar, Toast, type AppTab } from '@/components/mobile-app/chrome'
 import { TodayScreen } from '@/components/mobile-app/today-screen'
-import { UpcomingScreen } from '@/components/mobile-app/upcoming-screen'
+import { JournalFab, JournalScreen, type JournalSegment } from '@/components/mobile-app/journal-screen'
+import { ArchivesScreen } from '@/components/mobile-app/archives-screen'
+import { ArchiveDetail } from '@/components/mobile-app/archive-detail'
+import { CommunityScreen } from '@/components/mobile-app/community-screen'
 import { MeditationFlow } from '@/components/mobile-app/meditation-flow'
+import { NoteSheet, PostSheet, PrayerSheet, TestimonyPlayer } from '@/components/mobile-app/sheets'
 
 /* Prototype cliquable de l'app mobile (front uniquement).
    - Ordinateur : téléphone centré, mis à l'échelle de la fenêtre.
    - Téléphone : l'app en plein écran.
-   - ?nu=1 : l'écran seul (390 × 846), pour les comparaisons avec la maquette. */
+   - ?nu=1 : l'écran seul (390 × 846), pour les comparaisons avec la maquette.
+   - ?onglet=journal|archives|communaute : onglet ouvert au chargement. */
 
 const SCREEN_W = 390
 const SCREEN_H = 846
 const BEZEL = 11
 
 type View = 'app' | 'mockup' | 'overlay'
+type SheetKind = 'note' | 'prayer' | 'post' | null
 
 const MOCKUPS: Partial<Record<AppTab, string>> = {
   today: '/screenshots/screen-today.png',
+  journal: '/screenshots/screen-journal.png',
+  community: '/screenshots/screen-community.png',
 }
+
+const TAB_PARAM: Record<string, AppTab> = { journal: 'journal', archives: 'archives', communaute: 'community' }
+
+function entryFor(m: Meditation, reflection: string): JournalEntry {
+  return {
+    id: `j-${m.id}`,
+    medId: m.id,
+    weekday: m.weekday,
+    day: m.day,
+    month: m.monthShort === 'sept.' ? 'Septembre 2026' : 'Août 2026',
+    ref: m.passage,
+    quote: reflection,
+    body: '',
+  }
+}
+
+/* Tri du plus récent au plus ancien (septembre puis août). */
+const order = (e: JournalEntry) => (e.month === 'Septembre 2026' ? 100 : 0) + e.day
 
 export default function MobileAppPrototype() {
   const [tab, setTab] = useState<AppTab>('today')
   const [dark, setDark] = useState(false)
   const [streak, setStreak] = useState(8)
-  const [completed, setCompleted] = useState(false)
-  const [flowOpen, setFlowOpen] = useState(false)
+  const [done, setDone] = useState<Set<string>>(() => new Set(PAST.filter((m) => m.status === 'done').map((m) => m.id)))
+  const [reflections, setReflections] = useState<Record<string, string>>(() =>
+    Object.fromEntries(PAST.filter((m) => m.reflection).map((m) => [m.id, m.reflection!])),
+  )
+  const [flowId, setFlowId] = useState<string | null>(null)
   const [flowEnded, setFlowEnded] = useState(false)
+  const [detailId, setDetailId] = useState<string | null>(null)
+  const [entries, setEntries] = useState(JOURNAL_ENTRIES)
+  const [prayers, setPrayers] = useState(PRAYERS)
+  const [posts, setPosts] = useState(POSTS)
+  const [segment, setSegment] = useState<JournalSegment>('reflections')
+  const [sheet, setSheet] = useState<SheetKind>(null)
+  const [videoId, setVideoId] = useState<string | null>(null)
+  const [toast, setToast] = useState<string | null>(null)
   const [view, setView] = useState<View>('app')
   const [scale, setScale] = useState(1)
   const [bare, setBare] = useState(false)
 
   useEffect(() => {
-    setBare(new URLSearchParams(window.location.search).get('nu') === '1')
+    const params = new URLSearchParams(window.location.search)
+    setBare(params.get('nu') === '1')
+    const t = TAB_PARAM[params.get('onglet') ?? '']
+    if (t) setTab(t)
     const fit = () => setScale(Math.min(1, (window.innerHeight - 96) / (SCREEN_H + BEZEL * 2)))
     fit()
     window.addEventListener('resize', fit)
     return () => window.removeEventListener('resize', fit)
   }, [])
 
+  useEffect(() => {
+    if (!toast) return
+    const id = setTimeout(() => setToast(null), 2600)
+    return () => clearTimeout(id)
+  }, [toast])
+
+  const overlayOpen = Boolean(flowId || detailId || sheet || videoId)
   const mockup = MOCKUPS[tab]
-  const effectiveView: View = mockup && !flowOpen ? view : 'app'
+  const effectiveView: View = mockup && !overlayOpen ? view : 'app'
+  const isDone = (id: string) => done.has(id)
+  const darkChrome = dark || Boolean(videoId) || (Boolean(flowId) && flowEnded)
 
   function changeTab(next: AppTab) {
     setTab(next)
-    setFlowOpen(false)
+    setFlowId(null)
+    setDetailId(null)
+    setSheet(null)
+    setVideoId(null)
+  }
+
+  function completeFlow(id: string, reflection: string) {
+    const m = findMeditation(id)
+    if (!done.has(id)) {
+      setDone((prev) => new Set(prev).add(id))
+      if (id === 'today') setStreak((n) => n + 1)
+    }
+    if (reflection) {
+      setReflections((r) => ({ ...r, [id]: reflection }))
+      setEntries((list) => {
+        const existing = list.find((e) => e.medId === id)
+        const next = existing ? { ...existing, quote: reflection } : entryFor(m, reflection)
+        return [...list.filter((e) => e.medId !== id), next].sort((a, b) => order(b) - order(a))
+      })
+    }
+    setFlowId(null)
+    if (id !== 'today') setToast(`« ${m.title} » est rattrapée ✓`)
   }
 
   const screen = (
@@ -59,40 +138,149 @@ export default function MobileAppPrototype() {
       )}
       style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif' }}
     >
-      <div className={cn('h-full overflow-y-auto [scrollbar-width:none]', effectiveView === 'mockup' && 'invisible')}>
-        {tab === 'today' ? (
+      <div
+        key={tab}
+        className={cn('h-full overflow-y-auto [scrollbar-width:none]', effectiveView === 'mockup' && 'invisible')}
+      >
+        {tab === 'today' && (
           <TodayScreen
             dark={dark}
             onToggleDark={setDark}
             streak={streak}
-            completed={completed}
-            onStart={() => setFlowOpen(true)}
+            completed={isDone('today')}
+            onStart={() => setFlowId('today')}
             onOpenCommunity={() => changeTab('community')}
             onOpenJournal={() => changeTab('journal')}
-            onOpenArchives={() => changeTab('archives')}
+            onOpenDay={setDetailId}
           />
-        ) : (
-          <UpcomingScreen tab={tab} dark={dark} />
+        )}
+        {tab === 'journal' && (
+          <JournalScreen
+            dark={dark}
+            segment={segment}
+            onSegment={setSegment}
+            entries={entries}
+            prayers={prayers}
+            onToggleAnswered={(id) =>
+              setPrayers((list) =>
+                list.map((p) =>
+                  p.id === id
+                    ? { ...p, answered: !p.answered, since: p.answered ? 'Depuis aujourd’hui' : 'Exaucée aujourd’hui' }
+                    : p,
+                ),
+              )
+            }
+            onOpenDay={setDetailId}
+            onToast={setToast}
+          />
+        )}
+        {tab === 'archives' && <ArchivesScreen dark={dark} isDone={isDone} onOpenDay={setDetailId} />}
+        {tab === 'community' && (
+          <CommunityScreen
+            dark={dark}
+            posts={posts}
+            onTogglePray={(id) => {
+              const p = posts.find((x) => x.id === id)!
+              setPosts((list) =>
+                list.map((x) => (x.id === id ? { ...x, prayed: !x.prayed, count: x.count + (x.prayed ? -1 : 1) } : x)),
+              )
+              if (!p.prayed) setToast(`Tu pries avec ${p.author} 🙏`)
+            }}
+            onCompose={() => setSheet('post')}
+            onPlay={setVideoId}
+            onToast={setToast}
+          />
         )}
       </div>
 
+      {tab === 'journal' && effectiveView !== 'mockup' && <JournalFab segment={segment} onWrite={(k) => setSheet(k)} />}
       {effectiveView !== 'mockup' && <TabBar active={tab} onChange={changeTab} dark={dark} />}
 
-      {flowOpen && (
-        <MeditationFlow
+      {detailId && (
+        <ArchiveDetail
+          key={`detail-${detailId}`}
+          m={findMeditation(detailId)}
+          done={isDone(detailId)}
+          reflection={reflections[detailId]}
           dark={dark}
-          streak={completed ? streak : streak + 1}
+          onBack={() => setDetailId(null)}
+          onStart={() => setFlowId(detailId)}
+        />
+      )}
+
+      {flowId && (
+        <MeditationFlow
+          key={`flow-${flowId}`}
+          med={findMeditation(flowId)}
+          dark={dark}
+          streak={isDone('today') ? streak : streak + 1}
           onEndReached={setFlowEnded}
-          onClose={() => setFlowOpen(false)}
-          onComplete={() => {
-            if (!completed) {
-              setCompleted(true)
-              setStreak((n) => n + 1)
-            }
-            setFlowOpen(false)
+          onClose={() => setFlowId(null)}
+          onComplete={(reflection) => completeFlow(flowId, reflection)}
+        />
+      )}
+
+      {sheet === 'note' && (
+        <NoteSheet
+          dark={dark}
+          onClose={() => setSheet(null)}
+          onSave={(text, secs) => {
+            setEntries((list) => [
+              {
+                id: `n${Date.now()}`,
+                weekday: 'Ven.',
+                day: 4,
+                month: 'Septembre 2026',
+                ref: 'Note personnelle',
+                quote: text || 'Note vocale',
+                body: '',
+                chip: secs ? { kind: 'audio', duration: `0:${String(secs).padStart(2, '0')}` } : undefined,
+              },
+              ...list,
+            ])
+            setSegment('reflections')
+            setSheet(null)
+            setToast('Note enregistrée dans ton journal')
           }}
         />
       )}
+      {sheet === 'prayer' && (
+        <PrayerSheet
+          dark={dark}
+          onClose={() => setSheet(null)}
+          onSave={(title, detail) => {
+            setPrayers((list) => [{ id: `p${Date.now()}`, title, detail, since: 'Depuis aujourd’hui', answered: false }, ...list])
+            setSheet(null)
+            setToast('Prière ajoutée à ton journal 🙏')
+          }}
+        />
+      )}
+      {sheet === 'post' && (
+        <PostSheet
+          dark={dark}
+          onClose={() => setSheet(null)}
+          onPublish={(text) => {
+            setPosts((list) => [
+              {
+                id: `s${Date.now()}`,
+                author: 'Sarah',
+                country: 'Côte d’Ivoire',
+                time: 'à l’instant',
+                avatar: '/app/avatar-sarah.jpg',
+                text,
+                count: 0,
+                prayed: false,
+              },
+              ...list,
+            ])
+            setSheet(null)
+            setToast('Ton sujet de prière est publié sur le mur')
+          }}
+        />
+      )}
+      {videoId && <TestimonyPlayer id={videoId} onClose={() => setVideoId(null)} />}
+
+      <Toast message={toast} />
 
       {mockup && effectiveView !== 'app' && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -100,15 +288,15 @@ export default function MobileAppPrototype() {
           src={mockup}
           alt="Maquette d’origine"
           className={cn(
-            'absolute inset-0 z-50 h-full w-full object-cover object-top',
+            'absolute inset-0 z-[80] h-full w-full object-cover object-top',
             effectiveView === 'overlay' && 'pointer-events-none opacity-50',
           )}
         />
       )}
 
-      <div className={cn("pointer-events-none absolute inset-0 z-[45]", !bare && "hidden lg:block")}>
-        <StatusBar dark={dark || (flowOpen && flowEnded)} />
-        <HomeIndicator dark={dark} />
+      <div className={cn('pointer-events-none absolute inset-0 z-[75]', !bare && 'hidden lg:block')}>
+        <StatusBar dark={darkChrome} />
+        <HomeIndicator dark={darkChrome} />
       </div>
     </div>
   )

@@ -1,0 +1,341 @@
+'use client'
+
+import { useState } from 'react'
+import { Bookmark, Check, ChevronRight, Mic, Pause, Plus, Search, Share2, Sparkles } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import type { JournalEntry, Prayer } from '@/lib/mobile-app-data'
+import { SAVED_VERSES } from '@/lib/mobile-app-data'
+import { ScreenTitle } from './chrome'
+
+/* Écran « Journal » : reproduction de la maquette (390 × 846). */
+
+export type JournalSegment = 'reflections' | 'prayers' | 'verses'
+const SERIF = { fontFamily: 'Georgia, "Times New Roman", serif' }
+
+export function JournalScreen({
+  dark,
+  segment,
+  onSegment: setSegment,
+  entries,
+  prayers,
+  onToggleAnswered,
+  onOpenDay,
+  onToast,
+}: {
+  dark: boolean
+  segment: JournalSegment
+  onSegment: (s: JournalSegment) => void
+  entries: JournalEntry[]
+  prayers: Prayer[]
+  onToggleAnswered: (id: string) => void
+  onOpenDay: (medId: string) => void
+  onToast: (msg: string) => void
+}) {
+  const [query, setQuery] = useState('')
+  const [bookmarked, setBookmarked] = useState(true)
+  const [playing, setPlaying] = useState<string | null>(null)
+
+  const q = query.trim().toLowerCase()
+  const match = (...parts: string[]) => !q || parts.join(' ').toLowerCase().includes(q)
+
+  const ink = dark ? 'text-white' : 'text-[#00000F]'
+  const soft = dark ? 'text-[#AAB4C8]' : 'text-[#616778]'
+  const card = dark
+    ? 'border-[#1E2940] bg-[#121B2E]'
+    : 'border-[#EEF2F8] bg-white shadow-[0_2px_10px_-4px_rgba(15,30,60,0.08)]'
+
+  const answered = prayers.filter((p) => p.answered).length
+  const stats = [
+    { n: 19 + entries.length, label: 'réflexions', icon: '📘', bg: dark ? '#13294A' : '#E0F1FF', go: 'reflections' as const },
+    { n: 12, label: 'défis relevés', icon: '🏆', bg: dark ? '#3A2C10' : '#FFF1D6', go: null },
+    { n: answered, label: 'prières exaucées', icon: '🙏', bg: dark ? '#0F3324' : '#DDF5E7', go: 'prayers' as const },
+  ]
+
+  const months = ['Septembre 2026', 'Août 2026'] as const
+  const visibleEntries = entries.filter((e) => match(e.ref, e.quote, e.body))
+
+  return (
+    <div className="px-[14px] pb-[190px] pt-[35px]">
+      <div className="pl-[1px]">
+        <ScreenTitle title="Journal" subtitle="Ta marche avec Dieu, jour après jour." dark={dark} />
+      </div>
+
+      {/* Compteurs */}
+      <div className="mt-[12px] grid grid-cols-3 gap-[10.5px]">
+        {stats.map((s) => (
+          <button
+            key={s.label}
+            type="button"
+            onClick={() => (s.go ? setSegment(s.go) : onToast('12 défis relevés depuis le 1er janvier 🎉'))}
+            className={cn('flex h-[49.5px] items-center gap-[6px] rounded-[12.5px] border pl-[9px] text-left active:scale-[0.98]', card)}
+          >
+            <span className="grid size-[28px] shrink-0 place-items-center rounded-[8px] text-[15px]" style={{ background: s.bg }}>
+              {s.icon}
+            </span>
+            <span className="min-w-0">
+              <span className={cn('block text-[18px] font-bold leading-[20px] tracking-[-0.01em]', ink)}>{s.n}</span>
+              <span className={cn('block whitespace-nowrap text-[8.5px] leading-[12px] tracking-[-0.01em]', dark ? 'text-[#AAB4C8]' : 'text-[#585A6F]')}>
+                {s.label}
+              </span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {/* Segments */}
+      <div
+        role="tablist"
+        className={cn('mt-[15.5px] grid h-[28px] grid-cols-3 rounded-full p-0', dark ? 'bg-[#1C2639]' : 'bg-[#E9EDF3]')}
+      >
+        {(
+          [
+            ['reflections', 'Réflexions'],
+            ['prayers', 'Prières'],
+            ['verses', 'Versets'],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={segment === id}
+            onClick={() => setSegment(id)}
+            className={cn(
+              'rounded-full text-[11.5px] font-semibold transition-colors',
+              segment === id ? 'bg-[#1272FF] text-white shadow-[0_2px_8px_-2px_rgba(18,114,255,0.5)]' : dark ? 'text-[#AAB4C8]' : 'text-[#565E6D]',
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {/* Recherche */}
+      <label
+        className={cn(
+          'mt-[11.5px] flex h-[29.5px] items-center gap-[8px] rounded-full px-[11px]',
+          dark ? 'bg-[#1C2639]' : 'bg-[#EBEEF4]',
+        )}
+      >
+        <Search className={cn('size-[14px] shrink-0', dark ? 'text-[#AAB4C8]' : 'text-[#1A1937]')} strokeWidth={2.4} />
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Rechercher dans mon journal"
+          className={cn(
+            'w-full bg-transparent text-[11.5px] outline-none',
+            dark ? 'text-white placeholder:text-[#7E8AA3]' : 'text-[#02173D] placeholder:text-[#8D93A2]',
+          )}
+        />
+      </label>
+
+      {segment === 'reflections' && (
+        <>
+          {/* Il y a 1 an */}
+          {match('Philippiens 4.6 Ne vous inquiétez de rien examens') && (
+            <div
+              className={cn(
+                'relative mt-[13.5px] h-[101px] rounded-[17px] border px-[14px] pt-[12px]',
+                dark ? 'border-[#4A3A12] bg-[#2A2210]' : 'border-[#F8EACB] bg-[#FDF6E5]',
+              )}
+            >
+              <p className="text-[12px] font-bold leading-[15px] text-[#FF9F00]">Il y a 1 an</p>
+              <p className={cn('mt-[5px] text-[11px] leading-[14px]', dark ? 'text-[#C5B48E]' : 'text-[#657079]')}>
+                Philippiens 4.6
+              </p>
+              <p className={cn('mt-[5px] text-[15px] italic leading-[20px]', ink)} style={SERIF}>
+                « Ne vous inquiétez de rien. »
+              </p>
+              <p className={cn('mt-[6px] text-[10.5px] leading-[14px]', dark ? 'text-[#E6DCC6]' : 'text-[#000124]')}>
+                Tu avais écrit : « J’ai appris à confier mes examens. »
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setBookmarked((b) => !b)
+                  onToast(bookmarked ? 'Souvenir retiré de tes favoris' : 'Souvenir gardé dans tes favoris')
+                }}
+                aria-pressed={bookmarked}
+                aria-label="Garder ce souvenir"
+                className={cn(
+                  'absolute right-[16px] top-[14px] grid size-[37px] place-items-center rounded-[12px] shadow-[0_2px_8px_-3px_rgba(150,100,0,0.35)]',
+                  dark ? 'bg-[#3A2F17]' : 'bg-[#FEFAF4]',
+                )}
+              >
+                <Bookmark className={cn('size-[17px] text-[#FEB60E]', bookmarked && 'fill-[#FEB60E]')} strokeWidth={2.2} />
+              </button>
+            </div>
+          )}
+
+          {months.map((month) => {
+            const list = visibleEntries.filter((e) => e.month === month)
+            if (!list.length) return null
+            return (
+              <section key={month}>
+                <h2 className={cn('mt-[18px] text-[15.5px] font-bold leading-[20px] tracking-[-0.01em]', ink)}>{month}</h2>
+                <ol className="relative mt-[12px] space-y-[9.5px]">
+                  <span aria-hidden className={cn('absolute bottom-0 left-[7px] top-[4px] w-[2px] rounded-full', dark ? 'bg-[#1E2E52]' : 'bg-[#D5E2FA]')} />
+                  {list.map((e) => (
+                    <li key={e.id} className="relative pl-[26px]">
+                      <span aria-hidden className="absolute left-[3.75px] top-[16px] size-[8.5px] rounded-full bg-[#1170FE] ring-[3px] ring-[#F2F5FA]" style={dark ? { boxShadow: '0 0 0 3px #0A1120' } : undefined} />
+                      <div
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => (e.medId ? onOpenDay(e.medId) : onToast('Note personnelle'))}
+                        onKeyDown={(k) => k.key === 'Enter' && e.medId && onOpenDay(e.medId)}
+                        className={cn('relative flex cursor-pointer gap-[16.5px] rounded-[15px] border p-[11px] pb-[12px] active:scale-[0.99]', card)}
+                      >
+                        <div
+                          className={cn(
+                            'flex h-[47px] w-[44px] shrink-0 flex-col items-center justify-center rounded-[10px]',
+                            dark ? 'bg-[#13294A]' : 'bg-[#DBEAFD]',
+                          )}
+                        >
+                          <span className="text-[10.5px] font-medium leading-[13px] text-[#4086F2]">{e.weekday}</span>
+                          <span className={cn('text-[19px] font-bold leading-[22px]', ink)}>{e.day}</span>
+                        </div>
+                        <div className="min-w-0 flex-1 pr-[14px] pt-[1px]">
+                          <p className={cn('text-[12.5px] font-bold leading-[17px]', ink)}>{e.ref}</p>
+                          <p className={cn('mt-[2px] text-[12px] italic leading-[15px]', ink)} style={SERIF}>
+                            {e.quote}
+                          </p>
+                          {e.body && (
+                            <p className={cn('mt-[4px] line-clamp-2 text-[10px] leading-[14px]', soft)}>{e.body}</p>
+                          )}
+                          {e.chip?.kind === 'audio' && (
+                            <button
+                              type="button"
+                              onClick={(ev) => {
+                                ev.stopPropagation()
+                                setPlaying((p) => (p === e.id ? null : e.id))
+                              }}
+                              className={cn(
+                                'mt-[7px] flex h-[23px] w-fit items-center gap-[5px] rounded-full px-[10px] text-[10.5px] font-semibold',
+                                dark ? 'bg-[#0D3436] text-[#3FD3C8]' : 'bg-[#D6F9FA] text-[#04A194]',
+                              )}
+                            >
+                              {playing === e.id ? <Pause className="size-[12px]" /> : <Mic className="size-[12px]" />}
+                              {playing === e.id ? 'Lecture…' : e.chip.duration}
+                            </button>
+                          )}
+                          {e.chip?.kind === 'challenge' && (
+                            <span
+                              className={cn(
+                                'mt-[7px] flex h-[23px] w-fit items-center gap-[5px] rounded-full px-[10px] text-[10.5px] font-semibold',
+                                dark ? 'bg-[#0F3324] text-[#3DD68C]' : 'bg-[#D7F7E9] text-[#0DAD64]',
+                              )}
+                            >
+                              <Check className="size-[12px]" strokeWidth={3} /> Défi relevé
+                            </span>
+                          )}
+                        </div>
+                        <ChevronRight className="absolute right-[12px] top-[13px] size-[16px] text-[#808493]" strokeWidth={2.2} />
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )
+          })}
+          {!visibleEntries.length && <Empty dark={dark} text="Aucune réflexion ne correspond à ta recherche." />}
+        </>
+      )}
+
+      {segment === 'prayers' && (
+        <div className="mt-[14px] space-y-[18px]">
+          {([false, true] as const).map((isAnswered) => {
+            const list = prayers.filter((p) => p.answered === isAnswered && match(p.title, p.detail))
+            if (!list.length) return null
+            return (
+              <section key={String(isAnswered)}>
+                <h2 className={cn('text-[15.5px] font-bold', ink)}>{isAnswered ? 'Exaucées 🙌' : 'En cours'}</h2>
+                <ul className="mt-[10px] space-y-[9px]">
+                  {list.map((p) => (
+                    <li key={p.id} className={cn('rounded-[15px] border p-[13px]', card)}>
+                      <div className="flex items-start justify-between gap-[10px]">
+                        <div>
+                          <p className={cn('text-[13.5px] font-bold', ink)}>{p.title}</p>
+                          <p className={cn('mt-[3px] text-[11.5px] leading-[16px]', soft)}>{p.detail}</p>
+                          <p className={cn('mt-[6px] text-[10.5px] font-medium', isAnswered ? 'text-[#0DAD64]' : 'text-[#4086F2]')}>
+                            {p.since}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onToggleAnswered(p.id)}
+                          className={cn(
+                            'shrink-0 rounded-full px-[10px] py-[6px] text-[10.5px] font-semibold',
+                            isAnswered
+                              ? dark ? 'bg-[#0F3324] text-[#3DD68C]' : 'bg-[#D7F7E9] text-[#0DAD64]'
+                              : dark ? 'bg-[#13294A] text-[#7DB0FF]' : 'bg-[#E6F0FE] text-[#1272FF]',
+                          )}
+                        >
+                          {isAnswered ? '✓ Exaucée' : 'Exaucée ?'}
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          })}
+        </div>
+      )}
+
+      {segment === 'verses' && (
+        <ul className="mt-[14px] space-y-[9px]">
+          {SAVED_VERSES.filter((v) => match(v.ref, v.text)).map((v) => (
+            <li key={v.ref} className={cn('rounded-[15px] border p-[14px]', card)}>
+              <p className={cn('text-[15px] italic leading-[21px]', ink)} style={SERIF}>
+                « {v.text} »
+              </p>
+              <div className="mt-[10px] flex items-center justify-between">
+                <p className="text-[11.5px] font-semibold text-[#1272FF]">
+                  {v.ref} <span className={cn('font-normal', soft)}>· surligné le {v.date}</span>
+                </p>
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(`« ${v.text} » ${v.ref}`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Partager ${v.ref}`}
+                  className={cn('grid size-[30px] place-items-center rounded-full', dark ? 'bg-[#1C2639]' : 'bg-[#F0F3F8]')}
+                >
+                  <Share2 className={cn('size-[14px]', soft)} />
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+    </div>
+  )
+}
+
+function Empty({ dark, text }: { dark: boolean; text: string }) {
+  return (
+    <p className={cn('mt-[30px] flex items-center justify-center gap-[6px] text-[13px]', dark ? 'text-[#AAB4C8]' : 'text-[#8D93A2]')}>
+      <Sparkles className="size-[14px]" /> {text}
+    </p>
+  )
+}
+
+/* Bouton flottant, rendu hors de la zone qui défile. */
+export function JournalFab({ segment, onWrite }: { segment: JournalSegment; onWrite: (kind: 'note' | 'prayer') => void }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onWrite(segment === 'prayers' ? 'prayer' : 'note')}
+      className="absolute bottom-[140.5px] right-[15px] z-20 flex h-[43px] items-center gap-[6px] rounded-full bg-[#1374FE] px-[15px] text-[12px] font-semibold text-white shadow-[0_8px_20px_-6px_rgba(19,116,254,0.6)] active:scale-[0.97]"
+    >
+      <Plus className="size-[16px]" strokeWidth={2.6} />
+      {segment === 'prayers' ? (
+        'Nouvelle prière'
+      ) : (
+        <>
+          <Mic className="size-[15px]" strokeWidth={2.4} /> Écrire une note
+        </>
+      )}
+    </button>
+  )
+}

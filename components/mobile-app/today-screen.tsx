@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils'
 
 const WEEK = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'] as const
 const TODAY_INDEX = 4 // vendredi
+const PAST_IDS = ['d31', 'd01', 'd02', 'd03'] // lun. -> jeu.
 
 export function TodayScreen({
   dark,
@@ -18,7 +19,7 @@ export function TodayScreen({
   onStart,
   onOpenCommunity,
   onOpenJournal,
-  onOpenArchives,
+  onOpenDay,
 }: {
   dark: boolean
   onToggleDark: (dark: boolean) => void
@@ -27,7 +28,7 @@ export function TodayScreen({
   onStart: () => void
   onOpenCommunity: () => void
   onOpenJournal: () => void
-  onOpenArchives: () => void
+  onOpenDay: (id: string) => void
 }) {
   return (
     <div className="px-[12.5px] pb-[120px] pt-[55px]">
@@ -221,7 +222,7 @@ export function TodayScreen({
                 </span>
                 <button
                   type="button"
-                  onClick={i === TODAY_INDEX ? onStart : i < TODAY_INDEX ? onOpenArchives : undefined}
+                  onClick={i === TODAY_INDEX ? onStart : i < TODAY_INDEX ? () => onOpenDay(PAST_IDS[i]) : undefined}
                   disabled={i > TODAY_INDEX}
                   aria-label={
                     done ? `${day} : méditation faite` : isToday ? `${day} : aujourd’hui, à faire` : `${day} : à venir`

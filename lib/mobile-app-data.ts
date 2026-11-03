@@ -1,0 +1,411 @@
+/* Contenu du prototype de l'app mobile (front uniquement, aucune donnée réelle).
+   La démo se passe le vendredi 4 septembre 2026. */
+
+export type Verse = { n: number; t: string }
+
+export type Meditation = {
+  id: string
+  weekday: string // « Jeu. »
+  day: number
+  monthShort: string // « sept. »
+  longDate: string // « Jeudi 3 septembre »
+  image: string
+  passage: string
+  version: string
+  title: string
+  hook: string
+  verses: Verse[]
+  keyVerse: { ref: string; text: string }
+  prayerStart: string
+  question: string
+  commentary: string
+  challenge: string
+  prayerEnd: string
+  /** Statut initial : faite ou manquée. */
+  status: 'done' | 'missed'
+  reflection?: string
+  challengeDone?: boolean
+}
+
+export const TODAY: Meditation = {
+  id: 'today',
+  weekday: 'Ven.',
+  day: 4,
+  monthShort: 'sept.',
+  longDate: 'Vendredi 4 septembre',
+  image: '/app/today-hero.jpg',
+  passage: 'Jean 15.1-8',
+  version: 'Segond 21',
+  title: 'Choix radical',
+  hook: 'Quel est le choix le plus radical que tu aies fait récemment ? Suivre Jésus, c’est parfois accepter de tout réorienter.',
+  verses: [
+    { n: 1, t: 'C’est moi qui suis le vrai cep, et mon Père est le vigneron.' },
+    { n: 2, t: 'Tout sarment qui est en moi et qui ne porte pas de fruit, il l’enlève ; et tout sarment qui porte du fruit, il l’émonde afin qu’il porte encore plus de fruit.' },
+    { n: 4, t: 'Demeurez en moi et je demeurerai en vous. Le sarment ne peut pas de lui-même porter du fruit s’il ne demeure pas attaché au cep ; il en va de même pour vous si vous ne demeurez pas en moi.' },
+    { n: 5, t: 'Je suis le cep, vous êtes les sarments. Celui qui demeure en moi et en qui je demeure porte beaucoup de fruit, car sans moi vous ne pouvez rien faire.' },
+  ],
+  keyVerse: {
+    ref: 'Jean 15.5',
+    text: 'Je suis le cep, vous êtes les sarments… sans moi vous ne pouvez rien faire.',
+  },
+  prayerStart: 'Seigneur, me voici ce matin. Calme mon esprit agité et ouvre mon cœur à ta Parole. Amen.',
+  question: 'Quel est le choix le plus radical que tu aies fait récemment pour suivre Jésus ?',
+  commentary:
+    'Un sarment ne fait aucun effort pour produire du raisin : il reste simplement attaché au cep. Suivre Jésus, c’est parfois tout réorienter pour rester branché à lui.',
+  challenge: 'Repère une habitude qui t’éloigne de Jésus et remplace-la aujourd’hui par 5 minutes avec lui.',
+  prayerEnd: 'Père, donne-moi le courage des choix radicaux. Aide-moi à demeurer en toi aujourd’hui. Amen.',
+  status: 'missed',
+}
+
+const LSG = 'Louis Segond'
+
+/* Jours précédents, du plus récent au plus ancien. */
+export const PAST: Meditation[] = [
+  {
+    id: 'd03',
+    weekday: 'Jeu.',
+    day: 3,
+    monthShort: 'sept.',
+    longDate: 'Jeudi 3 septembre',
+    image: '/thumb-leaves.png',
+    passage: 'Jean 15.1-8',
+    version: LSG,
+    title: 'Rester attaché au cep',
+    hook: 'Tu te sens vide à force de courir ? Jésus ne te demande pas d’en faire plus, mais de rester près de lui.',
+    verses: [
+      { n: 4, t: 'Demeurez en moi, et je demeurerai en vous. Comme le sarment ne peut de lui-même porter du fruit, s’il ne demeure attaché au cep, ainsi vous ne le pouvez non plus, si vous ne demeurez en moi.' },
+      { n: 5, t: 'Je suis le cep, vous êtes les sarments. Celui qui demeure en moi et en qui je demeure porte beaucoup de fruit, car sans moi vous ne pouvez rien faire.' },
+    ],
+    keyVerse: { ref: 'Jean 15.4', text: 'Demeurez en moi, et je demeurerai en vous.' },
+    prayerStart: 'Seigneur, je m’arrête devant toi. Apprends-moi à demeurer en toi. Amen.',
+    question: 'Qu’est-ce qui te fait courir au point d’oublier de rester près de Jésus ?',
+    commentary: 'Le fruit ne vient pas de l’effort du sarment mais de la sève du cep. Ta journée commence par une connexion, pas par une performance.',
+    challenge: 'Avant ta première activité, prends 30 secondes pour dire : « Jésus, je reste branché à toi. »',
+    prayerEnd: 'Père, merci d’être le vigneron de ma vie. Garde-moi attaché à toi. Amen.',
+    status: 'done',
+    reflection: 'Rester attachée au cep, c’est d’abord m’arrêter. Aujourd’hui, j’ai senti que Dieu m’invite à faire une pause.',
+    challengeDone: true,
+  },
+  {
+    id: 'd02',
+    weekday: 'Mer.',
+    day: 2,
+    monthShort: 'sept.',
+    longDate: 'Mercredi 2 septembre',
+    image: '/hero-pastoral-bg.jpg',
+    passage: 'Psaume 23',
+    version: LSG,
+    title: 'Le berger fidèle',
+    hook: 'Au milieu du stress de la rentrée, un berger veille sur toi et te conduit vers le repos.',
+    verses: [
+      { n: 1, t: 'L’Éternel est mon berger : je ne manquerai de rien.' },
+      { n: 2, t: 'Il me fait reposer dans de verts pâturages, il me dirige près des eaux paisibles.' },
+    ],
+    keyVerse: { ref: 'Psaume 23.2', text: 'Il me dirige près des eaux paisibles.' },
+    prayerStart: 'Seigneur, mon berger, conduis mes pensées vers ta paix. Amen.',
+    question: 'Dans quelle situation as-tu besoin que Dieu te conduise vers le calme ?',
+    commentary: 'Le berger ne supprime pas le chemin, il marche devant. Sa présence change la manière de le traverser.',
+    challenge: 'Note une inquiétude sur un papier, puis confie-la à Dieu en une phrase.',
+    prayerEnd: 'Merci, mon berger, de marcher devant moi aujourd’hui. Amen.',
+    status: 'done',
+    reflection: 'Il me conduit à des eaux paisibles. Même au milieu du stress, sa présence m’apaise.',
+    challengeDone: true,
+  },
+  {
+    id: 'd01',
+    weekday: 'Mar.',
+    day: 1,
+    monthShort: 'sept.',
+    longDate: 'Mardi 1er septembre',
+    image: '/hero-warm-dawn.jpg',
+    passage: 'Romains 12.1-2',
+    version: LSG,
+    title: 'Un culte vivant',
+    hook: 'Ta foi ne s’arrête pas à la porte de l’église : elle se vit dans ton corps, tes choix, ta journée.',
+    verses: [
+      { n: 1, t: 'Je vous exhorte donc, frères, par les compassions de Dieu, à offrir vos corps comme un sacrifice vivant, saint, agréable à Dieu, ce qui sera de votre part un culte raisonnable.' },
+      { n: 2, t: 'Ne vous conformez pas au siècle présent, mais soyez transformés par le renouvellement de l’intelligence.' },
+    ],
+    keyVerse: { ref: 'Romains 12.2', text: 'Soyez transformés par le renouvellement de l’intelligence.' },
+    prayerStart: 'Seigneur, je t’offre cette journée tout entière. Amen.',
+    question: 'Dans quel domaine de ta vie as-tu tendance à suivre la foule plutôt que Dieu ?',
+    commentary: 'Le culte, ce n’est pas seulement le dimanche : c’est chaque choix que tu poses avec Dieu au milieu de ta vraie vie.',
+    challenge: 'Fais aujourd’hui un choix à contre-courant, discrètement, pour honorer Dieu.',
+    prayerEnd: 'Renouvelle mes pensées, Seigneur, pour que je reconnaisse ta volonté. Amen.',
+    status: 'done',
+    reflection: 'Je veux que ma façon d’étudier soit aussi une manière d’honorer Dieu.',
+  },
+  {
+    id: 'd31',
+    weekday: 'Lun.',
+    day: 31,
+    monthShort: 'août',
+    longDate: 'Lundi 31 août',
+    image: '/thumb-path.png',
+    passage: 'Matthieu 6.33',
+    version: LSG,
+    title: 'Chercher d’abord',
+    hook: 'Trop de priorités, pas assez de temps ? Jésus propose un ordre qui remet tout à sa place.',
+    verses: [{ n: 33, t: 'Cherchez premièrement le royaume et la justice de Dieu ; et toutes ces choses vous seront données par-dessus.' }],
+    keyVerse: { ref: 'Matthieu 6.33', text: 'Cherchez premièrement le royaume et la justice de Dieu.' },
+    prayerStart: 'Seigneur, sois ma première pensée ce matin. Amen.',
+    question: 'Qu’est-ce qui occupe la première place dans ton agenda cette semaine ?',
+    commentary: 'Chercher Dieu d’abord ne retire rien à tes projets : cela leur donne un fondement solide.',
+    challenge: 'Ouvre ton agenda et réserve 10 minutes pour Dieu avant tout le reste demain.',
+    prayerEnd: 'Je remets mes priorités entre tes mains. Amen.',
+    status: 'done',
+    reflection: 'J’apprends à remettre mes priorités entre ses mains. Cherchez d’abord le royaume de Dieu…',
+  },
+  {
+    id: 'd30',
+    weekday: 'Dim.',
+    day: 30,
+    monthShort: 'août',
+    longDate: 'Dimanche 30 août',
+    image: '/hero-warm-hills.jpg',
+    passage: 'Psaume 46.11',
+    version: LSG,
+    title: 'Arrête-toi',
+    hook: 'Le bruit autour de toi ne s’arrêtera pas tout seul. Dieu t’invite à faire silence pour le reconnaître.',
+    verses: [{ n: 11, t: 'Arrêtez, et sachez que je suis Dieu : je domine sur les nations, je domine sur la terre.' }],
+    keyVerse: { ref: 'Psaume 46.11', text: 'Arrêtez, et sachez que je suis Dieu.' },
+    prayerStart: 'Seigneur, je fais silence devant toi. Amen.',
+    question: 'Quand as-tu pris un vrai moment de silence pour la dernière fois ?',
+    commentary: 'S’arrêter n’est pas perdre du temps : c’est se rappeler qui tient le monde.',
+    challenge: 'Coupe ton téléphone 15 minutes aujourd’hui et passe-les avec Dieu.',
+    prayerEnd: 'Tu es Dieu, et cela me suffit. Amen.',
+    status: 'missed',
+  },
+  {
+    id: 'd29',
+    weekday: 'Sam.',
+    day: 29,
+    monthShort: 'août',
+    longDate: 'Samedi 29 août',
+    image: '/thumb-water.png',
+    passage: 'Philippiens 4.6-7',
+    version: LSG,
+    title: 'La paix qui garde',
+    hook: 'L’inquiétude te réveille la nuit ? Paul propose un échange : tes soucis contre la paix de Dieu.',
+    verses: [
+      { n: 6, t: 'Ne vous inquiétez de rien ; mais en toute chose faites connaître vos besoins à Dieu par des prières et des supplications, avec des actions de grâces.' },
+      { n: 7, t: 'Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs et vos pensées en Jésus-Christ.' },
+    ],
+    keyVerse: { ref: 'Philippiens 4.6', text: 'Ne vous inquiétez de rien.' },
+    prayerStart: 'Seigneur, voici ce qui m’inquiète ce matin. Amen.',
+    question: 'Quelle inquiétude peux-tu transformer en prière aujourd’hui ?',
+    commentary: 'La paix de Dieu ne dépend pas de la solution du problème : elle garde ton cœur pendant que tu attends.',
+    challenge: 'Remercie Dieu pour trois choses précises avant de dormir.',
+    prayerEnd: 'Garde mon cœur dans ta paix. Amen.',
+    status: 'done',
+    reflection: 'J’ai déposé mes inquiétudes pour la rentrée. Je dors mieux quand je prie avant.',
+    challengeDone: true,
+  },
+  {
+    id: 'd28',
+    weekday: 'Ven.',
+    day: 28,
+    monthShort: 'août',
+    longDate: 'Vendredi 28 août',
+    image: '/step-4-vis-le.jpg',
+    passage: 'Josué 1.9',
+    version: LSG,
+    title: 'Fortifie-toi',
+    hook: 'Un nouveau départ te fait peur ? Dieu ne promet pas un chemin facile, il promet sa présence.',
+    verses: [{ n: 9, t: 'Ne t’ai-je pas donné cet ordre : Fortifie-toi et prends courage ? Ne t’effraie point et ne t’épouvante point, car l’Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras.' }],
+    keyVerse: { ref: 'Josué 1.9', text: 'L’Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras.' },
+    prayerStart: 'Seigneur, donne-moi ton courage. Amen.',
+    question: 'Quelle décision repousses-tu par peur ?',
+    commentary: 'Le courage biblique n’est pas l’absence de peur : c’est avancer en sachant que Dieu marche avec toi.',
+    challenge: 'Fais aujourd’hui le premier petit pas de la décision que tu repousses.',
+    prayerEnd: 'Merci d’être avec moi dans tout ce que j’entreprends. Amen.',
+    status: 'done',
+    reflection: 'Je vais enfin parler à mon père de mon orientation.',
+  },
+  {
+    id: 'd27',
+    weekday: 'Jeu.',
+    day: 27,
+    monthShort: 'août',
+    longDate: 'Jeudi 27 août',
+    image: '/hero-dawn-bg.jpg',
+    passage: 'Luc 10.38-42',
+    version: LSG,
+    title: 'Une seule chose',
+    hook: 'Marthe s’agite, Marie écoute. Et toi, aujourd’hui, de quel côté penches-tu ?',
+    verses: [
+      { n: 41, t: 'Le Seigneur lui répondit : Marthe, Marthe, tu t’inquiètes et tu t’agites pour beaucoup de choses.' },
+      { n: 42, t: 'Une seule chose est nécessaire. Marie a choisi la bonne part, qui ne lui sera point ôtée.' },
+    ],
+    keyVerse: { ref: 'Luc 10.42', text: 'Une seule chose est nécessaire.' },
+    prayerStart: 'Seigneur, je m’assieds à tes pieds pour t’écouter. Amen.',
+    question: 'Qu’est-ce qui t’agite au point de ne plus écouter Jésus ?',
+    commentary: 'Jésus ne reproche pas à Marthe de servir, mais de s’agiter au point d’oublier l’essentiel.',
+    challenge: 'Choisis une tâche à laisser de côté aujourd’hui pour prendre du temps avec Dieu.',
+    prayerEnd: 'Apprends-moi à choisir la bonne part. Amen.',
+    status: 'missed',
+  },
+  {
+    id: 'd26',
+    weekday: 'Mer.',
+    day: 26,
+    monthShort: 'août',
+    longDate: 'Mercredi 26 août',
+    image: '/thumb-sunrise.png',
+    passage: 'Ésaïe 40.31',
+    version: LSG,
+    title: 'Des ailes comme l’aigle',
+    hook: 'Fatigué avant même que la journée commence ? Dieu renouvelle la force de ceux qui se confient en lui.',
+    verses: [{ n: 31, t: 'Mais ceux qui se confient en l’Éternel renouvellent leur force. Ils prennent le vol comme les aigles ; ils courent, et ne se lassent point.' }],
+    keyVerse: { ref: 'Ésaïe 40.31', text: 'Ceux qui se confient en l’Éternel renouvellent leur force.' },
+    prayerStart: 'Seigneur, renouvelle ma force ce matin. Amen.',
+    question: 'Où puises-tu ta force quand tu es à bout ?',
+    commentary: 'L’aigle ne bat pas des ailes sans cesse : il se laisse porter par le vent. Se confier, c’est se laisser porter.',
+    challenge: 'Envoie un message d’encouragement à un ami fatigué.',
+    prayerEnd: 'Porte-moi aujourd’hui, Seigneur. Amen.',
+    status: 'done',
+    reflection: 'Je me laisse porter au lieu de tout porter seule.',
+  },
+]
+
+export const ALL_MEDITATIONS: Meditation[] = [TODAY, ...PAST]
+
+export function findMeditation(id: string) {
+  return ALL_MEDITATIONS.find((m) => m.id === id) ?? TODAY
+}
+
+/* ---------------- Journal ---------------- */
+
+export type JournalEntry = {
+  id: string
+  medId?: string
+  weekday: string
+  day: number
+  month: 'Septembre 2026' | 'Août 2026'
+  ref: string
+  quote: string
+  body: string
+  chip?: { kind: 'audio'; duration: string } | { kind: 'challenge' }
+}
+
+export const JOURNAL_ENTRIES: JournalEntry[] = [
+  {
+    id: 'j1',
+    medId: 'd03',
+    weekday: 'Jeu.',
+    day: 3,
+    month: 'Septembre 2026',
+    ref: 'Jean 15.1-8',
+    quote: 'Rester attachée au cep, c’est d’abord m’arrêter.',
+    body: 'Aujourd’hui, j’ai senti que Dieu m’invite à faire une pause. Rester connectée à Lui change ma façon de voir ma journée.',
+    chip: { kind: 'audio', duration: '0:42' },
+  },
+  {
+    id: 'j2',
+    medId: 'd02',
+    weekday: 'Mer.',
+    day: 2,
+    month: 'Septembre 2026',
+    ref: 'Psaume 23',
+    quote: 'Il me conduit à des eaux paisibles.',
+    body: 'Même au milieu du stress, Sa présence m’apaise. Je veux me souvenir que je ne marche pas seule.',
+    chip: { kind: 'challenge' },
+  },
+  {
+    id: 'j3',
+    medId: 'd31',
+    weekday: 'Lun.',
+    day: 31,
+    month: 'Août 2026',
+    ref: 'Matthieu 6.33',
+    quote: 'Cherchez d’abord le royaume de Dieu…',
+    body: 'J’apprends à remettre mes priorités entre Ses mains, à commencer par mes révisions.',
+  },
+  {
+    id: 'j4',
+    medId: 'd29',
+    weekday: 'Sam.',
+    day: 29,
+    month: 'Août 2026',
+    ref: 'Philippiens 4.6-7',
+    quote: 'Ne vous inquiétez de rien.',
+    body: 'J’ai déposé mes inquiétudes pour la rentrée. Je dors mieux quand je prie avant.',
+    chip: { kind: 'challenge' },
+  },
+  {
+    id: 'j5',
+    medId: 'd28',
+    weekday: 'Ven.',
+    day: 28,
+    month: 'Août 2026',
+    ref: 'Josué 1.9',
+    quote: 'Fortifie-toi et prends courage.',
+    body: 'Je vais enfin parler à mon père de mon orientation.',
+    chip: { kind: 'audio', duration: '1:05' },
+  },
+]
+
+export type Prayer = { id: string; title: string; detail: string; since: string; answered: boolean }
+
+export const PRAYERS: Prayer[] = [
+  { id: 'p1', title: 'La santé de ma mère', detail: 'Qu’elle se remette vite de son opération.', since: 'Depuis 3 semaines', answered: false },
+  { id: 'p2', title: 'Mon frère Joël', detail: 'Qu’il trouve sa place à l’université.', since: 'Depuis 5 jours', answered: false },
+  { id: 'p3', title: 'Mes examens de juin', detail: 'Réussis avec mention. Merci Seigneur !', since: 'Exaucée le 12 juillet', answered: true },
+  { id: 'p4', title: 'Trouver un stage', detail: 'Stage obtenu à Abidjan pour septembre.', since: 'Exaucée le 20 août', answered: true },
+  { id: 'p5', title: 'La paix avec ma cousine', detail: 'Nous nous sommes réconciliées.', since: 'Exaucée le 2 août', answered: true },
+]
+
+export const SAVED_VERSES = [
+  { ref: 'Jean 15.5', text: 'Je suis le cep, vous êtes les sarments… sans moi vous ne pouvez rien faire.', date: 'Jeu. 3 sept.' },
+  { ref: 'Psaume 23.2', text: 'Il me dirige près des eaux paisibles.', date: 'Mer. 2 sept.' },
+  { ref: 'Matthieu 6.33', text: 'Cherchez premièrement le royaume et la justice de Dieu.', date: 'Lun. 31 août' },
+  { ref: 'Philippiens 4.6', text: 'Ne vous inquiétez de rien.', date: 'Sam. 29 août' },
+  { ref: 'Josué 1.9', text: 'L’Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras.', date: 'Ven. 28 août' },
+]
+
+/* ---------------- Communauté ---------------- */
+
+export type CountryId =
+  | 'benin' | 'togo' | 'ci' | 'rdc' | 'cameroun' | 'burkina' | 'senegal'
+  | 'gabon' | 'congo' | 'guinee' | 'mali' | 'niger' | 'tchad' | 'madagascar'
+
+export const COUNTRIES: { id: CountryId; name: string; city: string; youth: string }[] = [
+  { id: 'benin', name: 'Bénin', city: 'Cotonou', youth: '1 920' },
+  { id: 'togo', name: 'Togo', city: 'Lomé', youth: '1 240' },
+  { id: 'ci', name: 'Côte d’Ivoire', city: 'Abidjan', youth: '3 410' },
+  { id: 'rdc', name: 'RDC', city: 'Kinshasa', youth: '2 870' },
+  { id: 'cameroun', name: 'Cameroun', city: 'Yaoundé', youth: '2 150' },
+  { id: 'burkina', name: 'Burkina Faso', city: 'Ouagadougou', youth: '1 640' },
+  { id: 'senegal', name: 'Sénégal', city: 'Dakar', youth: '1 410' },
+  { id: 'madagascar', name: 'Madagascar', city: 'Antananarivo', youth: '1 060' },
+  { id: 'congo', name: 'Congo', city: 'Brazzaville', youth: '940' },
+  { id: 'guinee', name: 'Guinée', city: 'Conakry', youth: '880' },
+  { id: 'mali', name: 'Mali', city: 'Bamako', youth: '760' },
+  { id: 'gabon', name: 'Gabon', city: 'Libreville', youth: '620' },
+  { id: 'niger', name: 'Niger', city: 'Niamey', youth: '540' },
+  { id: 'tchad', name: 'Tchad', city: 'N’Djamena', youth: '480' },
+]
+
+export type PrayerPost = {
+  id: string
+  author: string
+  country: string
+  time: string
+  avatar?: string
+  text: string
+  count: number
+  prayed: boolean
+}
+
+export const POSTS: PrayerPost[] = [
+  { id: 'e1', author: 'Esther', country: 'Cameroun', time: 'il y a 2 h', avatar: '/app/avatar-esther.jpg', text: 'Priez pour mes examens de lundi, j’ai peur. 🙏', count: 48, prayed: false },
+  { id: 'e2', author: 'Kevin', country: 'RDC', time: 'il y a 5 h', avatar: '/app/avatar-kevin.jpg', text: 'Merci pour vos prières, mon père va mieux !', count: 112, prayed: true },
+  { id: 'e3', author: 'Aïcha', country: 'Sénégal', time: 'il y a 7 h', text: 'Je commence un nouveau travail demain. Priez pour que je sois une lumière là-bas.', count: 36, prayed: false },
+  { id: 'e4', author: 'Fidèle', country: 'Burkina Faso', time: 'hier', text: 'Pour ma petite sœur malade, merci de prier avec nous.', count: 74, prayed: false },
+]
+
+export const TESTIMONIES = [
+  { id: 't1', image: '/app/temoignage-1.jpg', quote: '“Comment RDV a transformé ma vie de prière au campus”', author: 'Grâce · Togo', duration: '1:24' },
+  { id: 't2', image: '/app/temoignage-2.jpg', quote: '“Une nouvelle façon de marcher avec Dieu”', author: 'Samuel · Côte d’Ivoire', duration: '0:58' },
+  { id: 't3', image: '/hero-youth-meditation.jpg', quote: '“J’ai trouvé une famille de jeunes croyants”', author: 'Joël · Bénin', duration: '1:12' },
+]

@@ -16,15 +16,17 @@ export function HomeIcon({ className, cutout = '#fff' }: IconProps) {
   )
 }
 
-export function JournalIcon({ className, cutout = '#fff' }: IconProps) {
+export function JournalIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden>
-      <rect x="5.5" y="2.5" width="14" height="19" rx="2.6" fill="currentColor" />
-      <rect x="9.5" y="7" width="6.5" height="1.7" rx=".85" fill={cutout} />
-      <rect x="9.5" y="10.6" width="4.5" height="1.7" rx=".85" fill={cutout} />
-      {[6.2, 11.2, 16.2].map((y) => (
-        <rect key={y} x="3.4" y={y} width="4.4" height="2" rx="1" fill="currentColor" stroke={cutout} strokeWidth=".9" />
-      ))}
+      <path
+        d="M12 4.3H7.2a3.6 3.6 0 0 0-3.6 3.6v8.9a3.6 3.6 0 0 0 3.6 3.6h8.9a3.6 3.6 0 0 0 3.6-3.6V12"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+      />
+      <path d="M18.4 2.7a2.1 2.1 0 0 1 3 3l-8.4 8.4-4.1 1.1 1.1-4.1z" fill="currentColor" />
     </svg>
   )
 }
