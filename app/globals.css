@@ -318,6 +318,13 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* Scène du prototype /application : fond gris derrière le téléphone sur grand écran */
+@media (min-width: 1024px) {
+  .landing.prototype-stage {
+    background: #e8ebf1;
+  }
+}
+
 .landing .display {
   letter-spacing: -0.045em;
   line-height: 1.02;
