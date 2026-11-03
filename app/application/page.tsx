@@ -34,14 +34,8 @@ const SCREEN_W = 390
 const SCREEN_H = 846
 const BEZEL = 11
 
-type View = 'app' | 'mockup' | 'overlay'
 type SheetKind = 'note' | 'prayer' | 'post' | 'profile' | null
 
-const MOCKUPS: Partial<Record<AppTab, string>> = {
-  today: '/screenshots/screen-today.png',
-  journal: '/screenshots/screen-journal.png',
-  community: '/screenshots/screen-community.png',
-}
 
 /* Le contenu s'efface sous l'heure (haut) et juste avant la barre d'onglets (bas),
    pour qu'on ne le voie pas défiler derrière ni autour de la barre. */
@@ -87,7 +81,6 @@ export default function MobileAppPrototype() {
   const [sheet, setSheet] = useState<SheetKind>(null)
   const [videoId, setVideoId] = useState<string | null>(null)
   const [toast, setToast] = useState<string | null>(null)
-  const [view, setView] = useState<View>('app')
   const [scale, setScale] = useState(1)
   const [bare, setBare] = useState(false)
   const [capture, setCapture] = useState<CaptureScreen | null>(null)
@@ -120,9 +113,6 @@ export default function MobileAppPrototype() {
     return () => clearTimeout(id)
   }, [toast])
 
-  const overlayOpen = Boolean(flowId || detailId || sheet || videoId)
-  const mockup = MOCKUPS[tab]
-  const effectiveView: View = mockup && !overlayOpen ? view : 'app'
   const isDone = (id: string) => done.has(id)
   const darkChrome = dark || Boolean(videoId)
 
@@ -164,7 +154,7 @@ export default function MobileAppPrototype() {
     >
       <div
         key={tab}
-        className={cn(!capture && 'h-full overflow-y-auto [scrollbar-width:none]', effectiveView === 'mockup' && 'invisible', capture && flowId && 'hidden')}
+        className={cn(!capture && 'h-full overflow-y-auto [scrollbar-width:none]', capture && flowId && 'hidden')}
         style={capture ? undefined : { maskImage: SCROLL_MASK, WebkitMaskImage: SCROLL_MASK }}
       >
         {tab === 'today' && (
@@ -219,8 +209,8 @@ export default function MobileAppPrototype() {
         )}
       </div>
 
-      {tab === 'journal' && effectiveView !== 'mockup' && <JournalFab segment={segment} onWrite={(k) => setSheet(k)} />}
-      {effectiveView !== 'mockup' && !(capture && flowId) && <TabBar active={tab} onChange={changeTab} dark={dark} />}
+      {tab === 'journal' && <JournalFab segment={segment} onWrite={(k) => setSheet(k)} />}
+      {!(capture && flowId) && <TabBar active={tab} onChange={changeTab} dark={dark} />}
 
       {detailId && (
         <ArchiveDetail
@@ -329,18 +319,6 @@ export default function MobileAppPrototype() {
 
       <Toast message={toast} />
 
-      {mockup && effectiveView !== 'app' && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={mockup}
-          alt="Maquette d’origine"
-          className={cn(
-            'absolute inset-0 z-[80] h-full w-full object-cover object-top',
-            effectiveView === 'overlay' && 'pointer-events-none opacity-50',
-          )}
-        />
-      )}
-
       <div className={cn('pointer-events-none absolute inset-0 z-[75]', !bare && !capture && 'hidden lg:block')}>
         <StatusBar dark={darkChrome} />
         {!capture && <HomeIndicator dark={darkChrome} />}
@@ -377,30 +355,7 @@ export default function MobileAppPrototype() {
         <p className="text-[14px] font-semibold text-[#0B1630]">
           RDV The App <span className="font-normal text-[#8690A8]">· prototype cliquable</span>
         </p>
-        <div className="flex rounded-full bg-white p-1 shadow-xs" role="radiogroup" aria-label="Affichage">
-          {(
-            [
-              ['app', 'Cliquable'],
-              ['mockup', 'Maquette'],
-              ['overlay', 'Superposer'],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              role="radio"
-              aria-checked={view === id}
-              disabled={!mockup && id !== 'app'}
-              onClick={() => setView(id)}
-              className={cn(
-                'rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors disabled:opacity-35',
-                view === id ? 'bg-[#0B1630] text-white' : 'text-[#4A5672] hover:text-[#0B1630]',
-              )}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <span className="w-[120px]" aria-hidden />
       </header>
 
       <div
