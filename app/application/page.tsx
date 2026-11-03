@@ -21,6 +21,7 @@ import { ArchiveDetail } from '@/components/mobile-app/archive-detail'
 import { CommunityScreen } from '@/components/mobile-app/community-screen'
 import { MeditationFlow } from '@/components/mobile-app/meditation-flow'
 import { NoteSheet, PostSheet, PrayerSheet, TestimonyPlayer } from '@/components/mobile-app/sheets'
+import { CAPTURE_SCREENS, CaptureContext, type CaptureScreen } from '@/components/mobile-app/capture'
 import { ProfileSheet, type Appearance, type BibleVersion, type Reminders } from '@/components/mobile-app/profile-sheet'
 
 /* Prototype cliquable de l'app mobile (front uniquement).
@@ -89,12 +90,24 @@ export default function MobileAppPrototype() {
   const [view, setView] = useState<View>('app')
   const [scale, setScale] = useState(1)
   const [bare, setBare] = useState(false)
+  const [capture, setCapture] = useState<CaptureScreen | null>(null)
+  const [flowStep, setFlowStep] = useState(0)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     setBare(params.get('nu') === '1')
     const t = TAB_PARAM[params.get('onglet') ?? '']
     if (t) setTab(t)
+    const cs = params.get('screen') as CaptureScreen | null
+    if (params.get('capture') === '1' && cs && cs in CAPTURE_SCREENS) {
+      const conf = CAPTURE_SCREENS[cs]
+      setCapture(cs)
+      setTab(conf.tab)
+      if (conf.step !== null) {
+        setFlowStep(conf.step)
+        setFlowId('today')
+      }
+    }
     const fit = () => setScale(Math.min(1, (window.innerHeight - 96) / (SCREEN_H + BEZEL * 2)))
     fit()
     window.addEventListener('resize', fit)
@@ -136,21 +149,23 @@ export default function MobileAppPrototype() {
       })
     }
     setFlowId(null)
+    setFlowStep(0)
     if (id !== 'today') setToast(`« ${m.title} » est rattrapée ✓`)
   }
 
   const screen = (
     <div
+      id={capture ? 'capture-root' : undefined}
       className={cn(
-        'relative h-full w-full overflow-hidden',
+        capture ? 'relative min-h-[844px] w-[390px] overflow-hidden' : 'relative h-full w-full overflow-hidden',
         dark ? 'bg-[#0A1120]' : 'bg-[linear-gradient(180deg,#F6F9FC_0%,#F8FAFE_55%,#EEF2F8_100%)]',
       )}
       style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif' }}
     >
       <div
         key={tab}
-        className={cn('h-full overflow-y-auto [scrollbar-width:none]', effectiveView === 'mockup' && 'invisible')}
-        style={{ maskImage: SCROLL_MASK, WebkitMaskImage: SCROLL_MASK }}
+        className={cn(!capture && 'h-full overflow-y-auto [scrollbar-width:none]', effectiveView === 'mockup' && 'invisible', capture && flowId && 'hidden')}
+        style={capture ? undefined : { maskImage: SCROLL_MASK, WebkitMaskImage: SCROLL_MASK }}
       >
         {tab === 'today' && (
           <TodayScreen
@@ -205,7 +220,7 @@ export default function MobileAppPrototype() {
       </div>
 
       {tab === 'journal' && effectiveView !== 'mockup' && <JournalFab segment={segment} onWrite={(k) => setSheet(k)} />}
-      {effectiveView !== 'mockup' && <TabBar active={tab} onChange={changeTab} dark={dark} />}
+      {effectiveView !== 'mockup' && !(capture && flowId) && <TabBar active={tab} onChange={changeTab} dark={dark} />}
 
       {detailId && (
         <ArchiveDetail
@@ -221,13 +236,17 @@ export default function MobileAppPrototype() {
 
       {flowId && (
         <MeditationFlow
-          key={`flow-${flowId}`}
+          key={`flow-${flowId}-${flowStep}`}
+          initialStep={flowStep}
           med={findMeditation(flowId)}
           dark={dark}
           streak={isDone('today') ? streak : streak + 1}
           defaultVersion={version}
           onEndReached={() => {}}
-          onClose={() => setFlowId(null)}
+          onClose={() => {
+            setFlowId(null)
+            setFlowStep(0)
+          }}
           onComplete={(reflection) => completeFlow(flowId, reflection)}
         />
       )}
@@ -322,12 +341,21 @@ export default function MobileAppPrototype() {
         />
       )}
 
-      <div className={cn('pointer-events-none absolute inset-0 z-[75]', !bare && 'hidden lg:block')}>
+      <div className={cn('pointer-events-none absolute inset-0 z-[75]', !bare && !capture && 'hidden lg:block')}>
         <StatusBar dark={darkChrome} />
-        <HomeIndicator dark={darkChrome} />
+        {!capture && <HomeIndicator dark={darkChrome} />}
       </div>
     </div>
   )
+
+  if (capture) {
+    return (
+      <CaptureContext.Provider value>
+        <style>{'*,*::before,*::after{animation:none!important;transition:none!important}body{margin:0}'}</style>
+        {screen}
+      </CaptureContext.Provider>
+    )
+  }
 
   if (bare) {
     return <div style={{ width: SCREEN_W, height: SCREEN_H }}>{screen}</div>

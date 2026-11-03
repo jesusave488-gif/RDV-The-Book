@@ -22,6 +22,7 @@ import { cn } from '@/lib/utils'
 import { stepContent, type Meditation } from '@/lib/mobile-app-data'
 import { Sheet } from './chrome'
 import { Flag } from './flags'
+import { useCapture } from './capture'
 
 /* Parcours en 4 étapes, reproduit d'après les maquettes (390 × 846) :
    Fais une pause · Lis ta Bible · Médite · Vis-le, puis l'écran de fin. */
@@ -41,6 +42,7 @@ export function MeditationFlow({
   dark,
   streak,
   defaultVersion = 'S21',
+  initialStep = 0,
   onEndReached,
   onClose,
   onComplete,
@@ -49,14 +51,16 @@ export function MeditationFlow({
   dark: boolean
   streak: number
   defaultVersion?: 'S21' | 'BDS' | 'PDV'
+  initialStep?: number
   onEndReached: (ended: boolean) => void
   onClose: () => void
   onComplete: (reflection: string) => void
 }) {
-  const [step, setStep] = useState(0) // 0..3 = étapes, 4 = fin
+  const capture = useCapture()
+  const [step, setStep] = useState(initialStep) // 0..3 = étapes, 4 = fin
   const [reflection, setReflection] = useState('')
   const [toast, setToast] = useState<string | null>(null)
-  const [accepted, setAccepted] = useState(false)
+  const [accepted, setAccepted] = useState(initialStep === 4)
 
   useEffect(() => onEndReached(step === 4), [step, onEndReached])
   useEffect(() => {
@@ -73,7 +77,7 @@ export function MeditationFlow({
   return (
     <div
       className={cn(
-        'absolute inset-0 z-40 animate-in fade-in slide-in-from-bottom-3 duration-200',
+        capture ? 'relative flex min-h-[844px] flex-col' : 'absolute inset-0 z-40 animate-in fade-in slide-in-from-bottom-3 duration-200',
         dark ? 'bg-[#0A1120]' : 'bg-[linear-gradient(180deg,#F6F9FB_0%,#F1F5F8_60%,#EBF1F5_100%)]',
       )}
     >
@@ -200,6 +204,21 @@ function StepBody({
   footer?: React.ReactNode
   footerHeight?: number
 }) {
+  const capture = useCapture()
+  if (capture) {
+    return (
+      <>
+        <div className="flex-1 px-[15px] pt-[118px]">
+          <div className="pb-[16px] pt-[12px]">{children}</div>
+        </div>
+        {footer && (
+          <div className="shrink-0 px-[17px]" style={{ height: footerHeight }}>
+            {footer}
+          </div>
+        )}
+      </>
+    )
+  }
   return (
     <>
       <div
@@ -248,6 +267,7 @@ function PrimaryButton({
 /* ------------------------------------------------------------------ */
 
 function PauseStep({ dark, onNext }: { dark: boolean; onNext: () => void }) {
+  const capture = useCapture()
   const [duration, setDuration] = useState<60 | 120>(120)
   const [left, setLeft] = useState(102) // 01:42 comme sur la maquette
   const [running, setRunning] = useState(true)
@@ -255,14 +275,14 @@ function PauseStep({ dark, onNext }: { dark: boolean; onNext: () => void }) {
   const [inhale, setInhale] = useState(true)
 
   useEffect(() => {
-    if (!running) return
+    if (!running || capture) return
     const t = setInterval(() => setLeft((l) => (l <= 1 ? 0 : l - 1)), 1000)
     const b = setInterval(() => setInhale((v) => !v), 4000)
     return () => {
       clearInterval(t)
       clearInterval(b)
     }
-  }, [running])
+  }, [running, capture])
 
   useEffect(() => {
     if (left === 0) setRunning(false)
