@@ -14,13 +14,11 @@ import {
   Shield,
   KeyRound,
   Check,
-  Globe,
   Loader2,
 } from 'lucide-react'
 
 export default function ConnexionPage() {
   const router = useRouter()
-  const [role, setRole] = useState<'editor' | 'ligue'>('editor')
   const [email, setEmail] = useState('redacteur@rdv-app.org')
   const [password, setPassword] = useState('••••••••••••')
   const [showPassword, setShowPassword] = useState(false)
@@ -28,23 +26,11 @@ export default function ConnexionPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [notification, setNotification] = useState<string | null>(null)
 
-  // Champs spécifiques Ligue Pays (code PIN)
-  const [selectedCountry, setSelectedCountry] = useState('ci')
-  const [pinCode, setPinCode] = useState('')
-
   function handleLoginSubmit(e: React.FormEvent) {
     e.preventDefault()
     setIsLoading(true)
     setTimeout(() => {
       router.push('/dashboard')
-    }, 550)
-  }
-
-  function handleLigueSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    setIsLoading(true)
-    setTimeout(() => {
-      router.push('/ligue')
     }, 550)
   }
 
@@ -118,258 +104,148 @@ export default function ConnexionPage() {
               </p>
             </div>
 
-            {/* Segmented Control façon iOS / macOS */}
-            <div className="mt-7 grid grid-cols-2 rounded-2xl bg-[#F0F2F6] p-1 text-[13px] font-semibold">
-              <button
-                type="button"
-                onClick={() => setRole('editor')}
-                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 transition-all ${
-                  role === 'editor'
-                    ? 'bg-white text-[var(--ink)] shadow-xs'
-                    : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
-                }`}
-              >
-                <span>Rédacteur</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setRole('ligue')}
-                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 transition-all ${
-                  role === 'ligue'
-                    ? 'bg-white text-[var(--ink)] shadow-xs'
-                    : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
-                }`}
-              >
-                <Globe className="size-3.5 text-[#10CFC9]" />
-                <span>Ligue Pays</span>
-              </button>
-            </div>
+            {/* FORMULAIRE : RÉDACTEUR & ADMINISTRATEUR */}
+            <form onSubmit={handleLoginSubmit} className="mt-7 space-y-4">
+              <div>
+                <label
+                  htmlFor="email"
+                  className="block text-[12px] font-semibold uppercase tracking-wider text-[var(--ink-3)]"
+                >
+                  Adresse e-mail
+                </label>
+                <div className="relative mt-1.5">
+                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--ink-3)]" />
+                  <input
+                    id="email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="nom@rdv-app.org"
+                    className="h-12 w-full rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] pl-10 pr-4 text-[14px] text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none transition-all focus:border-[#3C76F1] focus:bg-white focus:ring-4 focus:ring-[#3C76F1]/10"
+                  />
+                </div>
+              </div>
 
-            {/* FORMULAIRE 1 : RÉDACTEUR & ADMINISTRATEUR */}
-            {role === 'editor' ? (
-              <form onSubmit={handleLoginSubmit} className="mt-6 space-y-4">
-                <div>
+              <div>
+                <div className="flex items-center justify-between">
                   <label
-                    htmlFor="email"
+                    htmlFor="password"
                     className="block text-[12px] font-semibold uppercase tracking-wider text-[var(--ink-3)]"
                   >
-                    Adresse e-mail
+                    Mot de passe
                   </label>
-                  <div className="relative mt-1.5">
-                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--ink-3)]" />
-                    <input
-                      id="email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="nom@rdv-app.org"
-                      className="h-12 w-full rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] pl-10 pr-4 text-[14px] text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none transition-all focus:border-[#3C76F1] focus:bg-white focus:ring-4 focus:ring-[#3C76F1]/10"
-                    />
-                  </div>
+                  <a
+                    href="#"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      alert('Un email de réinitialisation sécurisé sera envoyé à votre administrateur LLB.')
+                    }}
+                    className="text-[12px] font-medium text-[#3C76F1] hover:underline"
+                  >
+                    Oublié ?
+                  </a>
                 </div>
-
-                <div>
-                  <div className="flex items-center justify-between">
-                    <label
-                      htmlFor="password"
-                      className="block text-[12px] font-semibold uppercase tracking-wider text-[var(--ink-3)]"
-                    >
-                      Mot de passe
-                    </label>
-                    <a
-                      href="#"
-                      onClick={(e) => {
-                        e.preventDefault()
-                        alert('Un email de réinitialisation sécurisé sera envoyé à votre administrateur LLB.')
-                      }}
-                      className="text-[12px] font-medium text-[#3C76F1] hover:underline"
-                    >
-                      Oublié ?
-                    </a>
-                  </div>
-                  <div className="relative mt-1.5">
-                    <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--ink-3)]" />
-                    <input
-                      id="password"
-                      type={showPassword ? 'text' : 'password'}
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••••••"
-                      className="h-12 w-full rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] pl-10 pr-11 text-[14px] text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none transition-all focus:border-[#3C76F1] focus:bg-white focus:ring-4 focus:ring-[#3C76F1]/10"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[var(--ink-3)] transition-colors hover:text-[var(--ink)]"
-                      aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-                    >
-                      {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                    </button>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between pt-1">
-                  <label className="flex cursor-pointer items-center gap-2 select-none">
-                    <input
-                      type="checkbox"
-                      checked={rememberMe}
-                      onChange={(e) => setRememberMe(e.target.checked)}
-                      className="size-4 rounded-md border-[var(--hairline)] text-[#3C76F1] accent-[#3C76F1] focus:ring-0"
-                    />
-                    <span className="text-[13px] text-[var(--ink-2)]">Garder ma session active</span>
-                  </label>
-
+                <div className="relative mt-1.5">
+                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--ink-3)]" />
+                  <input
+                    id="password"
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••••••"
+                    className="h-12 w-full rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] pl-10 pr-11 text-[14px] text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none transition-all focus:border-[#3C76F1] focus:bg-white focus:ring-4 focus:ring-[#3C76F1]/10"
+                  />
                   <button
                     type="button"
-                    onClick={handleQuickDemo}
-                    className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--ink-3)] hover:text-[#3C76F1]"
-                    title="Remplir avec les identifiants de test"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[var(--ink-3)] transition-colors hover:text-[var(--ink)]"
+                    aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
                   >
-                    <Sparkles className="size-3" />
-                    <span>Démo</span>
+                    {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                   </button>
                 </div>
+              </div>
 
-                {/* Bouton Principal de Soumission */}
+              <div className="flex items-center justify-between pt-1">
+                <label className="flex cursor-pointer items-center gap-2 select-none">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="size-4 rounded-md border-[var(--hairline)] text-[#3C76F1] accent-[#3C76F1] focus:ring-0"
+                  />
+                  <span className="text-[13px] text-[var(--ink-2)]">Garder ma session active</span>
+                </label>
+
                 <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="group relative mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#3C76F1] text-[15px] font-semibold text-white shadow-[0_6px_20px_-6px_rgba(60,118,241,0.5)] transition-all hover:bg-[#2F66DB] active:scale-[0.98] disabled:opacity-75"
+                  type="button"
+                  onClick={handleQuickDemo}
+                  className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--ink-3)] hover:text-[#3C76F1]"
+                  title="Remplir avec les identifiants de test"
                 >
-                  {isLoading ? (
-                    <span className="inline-flex items-center gap-2">
-                      <Loader2 className="size-4 animate-spin" />
-                      <span>Connexion en cours…</span>
-                    </span>
-                  ) : (
-                    <>
-                      <span>Accéder à l’espace</span>
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                    </>
-                  )}
+                  <Sparkles className="size-3" />
+                  <span>Démo</span>
                 </button>
+              </div>
 
-                {/* Séparateur */}
-                <div className="relative my-6 text-center">
-                  <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-[var(--hairline)]" />
-                  </div>
-                  <span className="relative bg-white px-3 text-[12px] text-[var(--ink-3)]">
-                    options de connexion
+              {/* Bouton Principal de Soumission */}
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="group relative mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#3C76F1] text-[15px] font-semibold text-white shadow-[0_6px_20px_-6px_rgba(60,118,241,0.5)] transition-all hover:bg-[#2F66DB] active:scale-[0.98] disabled:opacity-75"
+              >
+                {isLoading ? (
+                  <span className="inline-flex items-center gap-2">
+                    <Loader2 className="size-4 animate-spin" />
+                    <span>Connexion en cours…</span>
                   </span>
-                </div>
+                ) : (
+                  <>
+                    <span>Accéder à l’espace</span>
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                  </>
+                )}
+              </button>
 
-                {/* Connexions Rapides / SSO */}
-                <div className="grid grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsLoading(true)
-                      setTimeout(() => router.push('/dashboard'), 450)
-                    }}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] px-3 text-[13px] font-medium text-[var(--ink-2)] transition-all hover:border-[var(--ink)]/20 hover:bg-white hover:text-[var(--ink)] active:scale-[0.98]"
-                  >
-                    <span className="font-bold text-[#4285F4]">G</span>
-                    <span>Workspace</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsLoading(true)
-                      setTimeout(() => router.push('/dashboard'), 450)
-                    }}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] px-3 text-[13px] font-medium text-[var(--ink-2)] transition-all hover:border-[var(--ink)]/20 hover:bg-white hover:text-[var(--ink)] active:scale-[0.98]"
-                  >
-                    <KeyRound className="size-3.5 text-[#3C76F1]" />
-                    <span>Lien magique</span>
-                  </button>
+              {/* Séparateur */}
+              <div className="relative my-6 text-center">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-[var(--hairline)]" />
                 </div>
-              </form>
-            ) : (
-              /* FORMULAIRE 2 : LIGUE NATIONALE (PAYS + CODE PIN) */
-              <form onSubmit={handleLigueSubmit} className="mt-6 space-y-4">
-                <div>
-                  <label
-                    htmlFor="country-select"
-                    className="block text-[12px] font-semibold uppercase tracking-wider text-[var(--ink-3)]"
-                  >
-                    Pays de la Ligue
-                  </label>
-                  <div className="relative mt-1.5">
-                    <Globe className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--ink-3)]" />
-                    <select
-                      id="country-select"
-                      value={selectedCountry}
-                      onChange={(e) => setSelectedCountry(e.target.value)}
-                      className="h-12 w-full appearance-none rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] pl-10 pr-10 text-[14px] text-[var(--ink)] outline-none transition-all focus:border-[#3C76F1] focus:bg-white focus:ring-4 focus:ring-[#3C76F1]/10"
-                    >
-                      <option value="ci">🇨🇮 Côte d’Ivoire (LLB-CI)</option>
-                      <option value="bj">🇧🇯 Bénin (LLB-Bénin)</option>
-                      <option value="cd">🇨🇩 RDC (LLB-Congo)</option>
-                      <option value="tg">🇹🇬 Togo (LLB-Togo)</option>
-                      <option value="cm">🇨🇲 Cameroun (LLB-Cameroun)</option>
-                      <option value="sn">🇸🇳 Sénégal (LLB-Sénégal)</option>
-                      <option value="bf">🇧🇫 Burkina Faso (LLB-BF)</option>
-                      <option value="ga">🇬🇦 Gabon (LLB-Gabon)</option>
-                    </select>
-                  </div>
-                </div>
+                <span className="relative bg-white px-3 text-[12px] text-[var(--ink-3)]">
+                  options de connexion
+                </span>
+              </div>
 
-                <div>
-                  <label
-                    htmlFor="pin"
-                    className="block text-[12px] font-semibold uppercase tracking-wider text-[var(--ink-3)]"
-                  >
-                    Code d’accès national (PIN)
-                  </label>
-                  <div className="relative mt-1.5">
-                    <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--ink-3)]" />
-                    <input
-                      id="pin"
-                      type="password"
-                      maxLength={6}
-                      value={pinCode}
-                      onChange={(e) => setPinCode(e.target.value)}
-                      placeholder="••••"
-                      className="h-12 w-full tracking-[0.4em] rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] pl-10 pr-4 text-[16px] text-center font-bold text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none transition-all focus:border-[#10CFC9] focus:bg-white focus:ring-4 focus:ring-[#10CFC9]/10"
-                    />
-                  </div>
-                  <p className="mt-1.5 text-[11px] text-[var(--ink-3)]">
-                    Code à 4 chiffres fourni par la coordination régionale LLB.
-                  </p>
-                </div>
-
+              {/* Connexions Rapides / SSO */}
+              <div className="grid grid-cols-2 gap-2.5">
                 <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="group relative mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#082253] text-[15px] font-semibold text-white shadow-soft transition-all hover:bg-[#122F6A] active:scale-[0.98] disabled:opacity-75"
+                  type="button"
+                  onClick={() => {
+                    setIsLoading(true)
+                    setTimeout(() => router.push('/dashboard'), 450)
+                  }}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] px-3 text-[13px] font-medium text-[var(--ink-2)] transition-all hover:border-[var(--ink)]/20 hover:bg-white hover:text-[var(--ink)] active:scale-[0.98]"
                 >
-                  {isLoading ? (
-                    <span className="inline-flex items-center gap-2">
-                      <Loader2 className="size-4 animate-spin" />
-                      <span>Ouverture du portail…</span>
-                    </span>
-                  ) : (
-                    <>
-                      <span>Accéder au Portail National</span>
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                    </>
-                  )}
+                  <span className="font-bold text-[#4285F4]">G</span>
+                  <span>Workspace</span>
                 </button>
 
-                <div className="mt-4 rounded-2xl border border-[#CFF5F4] bg-[#E7FAFA]/60 p-3.5 text-center">
-                  <p className="text-[12px] font-semibold text-[#0B918D]">
-                    Espace délégués LLB
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-[#4A5672]">
-                    Permet de consulter et d&apos;accompagner les requêtes de prière des jeunes de votre pays.
-                  </p>
-                </div>
-              </form>
-            )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsLoading(true)
+                    setTimeout(() => router.push('/dashboard'), 450)
+                  }}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[var(--hairline)] bg-[#FBFBFD] px-3 text-[13px] font-medium text-[var(--ink-2)] transition-all hover:border-[var(--ink)]/20 hover:bg-white hover:text-[var(--ink)] active:scale-[0.98]"
+                >
+                  <KeyRound className="size-3.5 text-[#3C76F1]" />
+                  <span>Lien magique</span>
+                </button>
+              </div>
+            </form>
 
             {/* Pied de la carte */}
             <div className="mt-7 border-t border-[var(--hairline)] pt-5 text-center text-[12px] text-[var(--ink-3)]">
