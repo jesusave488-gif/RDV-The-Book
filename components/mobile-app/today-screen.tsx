@@ -20,6 +20,7 @@ export function TodayScreen({
   onOpenCommunity,
   onOpenJournal,
   onOpenDay,
+  onOpenProfile,
 }: {
   dark: boolean
   onToggleDark: (dark: boolean) => void
@@ -29,19 +30,23 @@ export function TodayScreen({
   onOpenCommunity: () => void
   onOpenJournal: () => void
   onOpenDay: (id: string) => void
+  onOpenProfile: () => void
 }) {
   return (
     <div className="px-[12.5px] pb-[120px] pt-[55px]">
       {/* En-tête : avatar, salutation, date, bascule jour/nuit */}
       <header className="flex h-[53px] items-center">
-        <div
+        <button
+          type="button"
+          onClick={onOpenProfile}
+          aria-label="Ouvrir mon profil"
           className={cn(
-            'relative size-[53px] shrink-0 overflow-hidden rounded-full ring-[2.5px] shadow-[0_2px_8px_rgba(15,30,60,0.12)]',
+            'relative size-[53px] shrink-0 overflow-hidden rounded-full ring-[2.5px] shadow-[0_2px_8px_rgba(15,30,60,0.12)] active:scale-95',
             dark ? 'ring-[#1E2940]' : 'ring-white',
           )}
         >
-          <Image src="/app/avatar-sarah.jpg" alt="Sarah" fill sizes="53px" className="object-cover" />
-        </div>
+          <Image src="/app/avatar-sarah.jpg" alt="" fill sizes="53px" className="object-cover" />
+        </button>
         <div className="ml-[12px] min-w-0 flex-1">
           <p
             className={cn(

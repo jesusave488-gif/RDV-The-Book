@@ -99,12 +99,12 @@ const FLAGS: Record<CountryId, React.ReactNode> = {
   tchad: V('#002664', '#FECB00', '#C60C30'),
 }
 
-export function Flag({ id, className }: { id: CountryId; className?: string }) {
+export function Flag({ id, className, cover }: { id: CountryId; className?: string; cover?: boolean }) {
   return (
     <svg
       viewBox="0 0 30 20"
       className={cn('shrink-0 overflow-hidden rounded-[3px] ring-1 ring-black/5', className)}
-      preserveAspectRatio="none"
+      preserveAspectRatio={cover ? 'xMidYMid slice' : 'none'}
       aria-hidden
     >
       {FLAGS[id]}

@@ -21,6 +21,7 @@ import { ArchiveDetail } from '@/components/mobile-app/archive-detail'
 import { CommunityScreen } from '@/components/mobile-app/community-screen'
 import { MeditationFlow } from '@/components/mobile-app/meditation-flow'
 import { NoteSheet, PostSheet, PrayerSheet, TestimonyPlayer } from '@/components/mobile-app/sheets'
+import { ProfileSheet, type Appearance, type BibleVersion, type Reminders } from '@/components/mobile-app/profile-sheet'
 
 /* Prototype cliquable de l'app mobile (front uniquement).
    - Ordinateur : téléphone centré, mis à l'échelle de la fenêtre.
@@ -33,7 +34,7 @@ const SCREEN_H = 846
 const BEZEL = 11
 
 type View = 'app' | 'mockup' | 'overlay'
-type SheetKind = 'note' | 'prayer' | 'post' | null
+type SheetKind = 'note' | 'prayer' | 'post' | 'profile' | null
 
 const MOCKUPS: Partial<Record<AppTab, string>> = {
   today: '/screenshots/screen-today.png',
@@ -66,14 +67,17 @@ const order = (e: JournalEntry) => (e.month === 'Septembre 2026' ? 100 : 0) + e.
 
 export default function MobileAppPrototype() {
   const [tab, setTab] = useState<AppTab>('today')
-  const [dark, setDark] = useState(false)
+  const [appearance, setAppearance] = useState<Appearance>('auto')
+  const dark = appearance === 'dark'
+  const setDark = (d: boolean) => setAppearance(d ? 'dark' : 'light')
+  const [version, setVersion] = useState<BibleVersion>('S21')
+  const [reminders, setReminders] = useState<Reminders>({ daily: true, challenge: true, community: true })
   const [streak, setStreak] = useState(8)
   const [done, setDone] = useState<Set<string>>(() => new Set(PAST.filter((m) => m.status === 'done').map((m) => m.id)))
   const [reflections, setReflections] = useState<Record<string, string>>(() =>
     Object.fromEntries(PAST.filter((m) => m.reflection).map((m) => [m.id, m.reflection!])),
   )
   const [flowId, setFlowId] = useState<string | null>(null)
-  const [flowEnded, setFlowEnded] = useState(false)
   const [detailId, setDetailId] = useState<string | null>(null)
   const [entries, setEntries] = useState(JOURNAL_ENTRIES)
   const [prayers, setPrayers] = useState(PRAYERS)
@@ -107,7 +111,7 @@ export default function MobileAppPrototype() {
   const mockup = MOCKUPS[tab]
   const effectiveView: View = mockup && !overlayOpen ? view : 'app'
   const isDone = (id: string) => done.has(id)
-  const darkChrome = dark || Boolean(videoId) || (Boolean(flowId) && flowEnded)
+  const darkChrome = dark || Boolean(videoId)
 
   function changeTab(next: AppTab) {
     setTab(next)
@@ -158,6 +162,7 @@ export default function MobileAppPrototype() {
             onOpenCommunity={() => changeTab('community')}
             onOpenJournal={() => changeTab('journal')}
             onOpenDay={setDetailId}
+            onOpenProfile={() => setSheet('profile')}
           />
         )}
         {tab === 'journal' && (
@@ -220,7 +225,8 @@ export default function MobileAppPrototype() {
           med={findMeditation(flowId)}
           dark={dark}
           streak={isDone('today') ? streak : streak + 1}
-          onEndReached={setFlowEnded}
+          defaultVersion={version}
+          onEndReached={() => {}}
           onClose={() => setFlowId(null)}
           onComplete={(reflection) => completeFlow(flowId, reflection)}
         />
@@ -282,6 +288,22 @@ export default function MobileAppPrototype() {
             setSheet(null)
             setToast('Ton sujet de prière est publié sur le mur')
           }}
+        />
+      )}
+      {sheet === 'profile' && (
+        <ProfileSheet
+          dark={dark}
+          streak={streak}
+          meditations={22 + (isDone('today') ? 1 : 0)}
+          challenges={12}
+          reminders={reminders}
+          onReminders={setReminders}
+          appearance={appearance}
+          onAppearance={setAppearance}
+          version={version}
+          onVersion={setVersion}
+          onClose={() => setSheet(null)}
+          onToast={setToast}
         />
       )}
       {videoId && <TestimonyPlayer id={videoId} onClose={() => setVideoId(null)} />}

@@ -21,6 +21,7 @@ import {
 import { cn } from '@/lib/utils'
 import { stepContent, type Meditation } from '@/lib/mobile-app-data'
 import { Sheet } from './chrome'
+import { Flag } from './flags'
 
 /* Parcours en 4 étapes, reproduit d'après les maquettes (390 × 846) :
    Fais une pause · Lis ta Bible · Médite · Vis-le, puis l'écran de fin. */
@@ -39,6 +40,7 @@ export function MeditationFlow({
   med,
   dark,
   streak,
+  defaultVersion = 'S21',
   onEndReached,
   onClose,
   onComplete,
@@ -46,6 +48,7 @@ export function MeditationFlow({
   med: Meditation
   dark: boolean
   streak: number
+  defaultVersion?: 'S21' | 'BDS' | 'PDV'
   onEndReached: (ended: boolean) => void
   onClose: () => void
   onComplete: (reflection: string) => void
@@ -53,6 +56,7 @@ export function MeditationFlow({
   const [step, setStep] = useState(0) // 0..3 = étapes, 4 = fin
   const [reflection, setReflection] = useState('')
   const [toast, setToast] = useState<string | null>(null)
+  const [accepted, setAccepted] = useState(false)
 
   useEffect(() => onEndReached(step === 4), [step, onEndReached])
   useEffect(() => {
@@ -64,7 +68,7 @@ export function MeditationFlow({
   const extra = stepContent(med)
   const next = () => setStep((s) => Math.min(4, s + 1))
 
-  if (step === 4) return <EndScreen med={med} streak={streak} onDone={() => onComplete(reflection.trim())} />
+  const finish = () => onComplete(reflection.trim())
 
   return (
     <div
@@ -73,10 +77,10 @@ export function MeditationFlow({
         dark ? 'bg-[#0A1120]' : 'bg-[linear-gradient(180deg,#F6F9FB_0%,#F1F5F8_60%,#EBF1F5_100%)]',
       )}
     >
-      <Stepper step={step} dark={dark} onGo={setStep} onClose={onClose} />
+      <Stepper step={step} dark={dark} onGo={setStep} onClose={step === 4 ? finish : onClose} />
 
       {step === 0 && <PauseStep dark={dark} onNext={next} />}
-      {step === 1 && <BibleStep med={med} dark={dark} onNext={next} onToast={setToast} />}
+      {step === 1 && <BibleStep med={med} dark={dark} defaultVersion={defaultVersion} onNext={next} onToast={setToast} />}
       {step === 2 && (
         <MediteStep
           med={med}
@@ -87,7 +91,21 @@ export function MeditationFlow({
           onNext={next}
         />
       )}
-      {step === 3 && <VisStep med={med} extra={extra} dark={dark} onDone={next} onToast={setToast} />}
+      {step === 3 && (
+        <VisStep
+          med={med}
+          extra={extra}
+          dark={dark}
+          onDone={() => {
+            setAccepted(true)
+            next()
+          }}
+          onToast={setToast}
+        />
+      )}
+      {step === 4 && (
+        <EndStep med={med} dark={dark} streak={streak} reflected={Boolean(reflection.trim())} accepted={accepted} onDone={finish} />
+      )}
 
       {toast && (
         <div className="pointer-events-none absolute inset-x-[16px] top-[124px] z-[70] rounded-[16px] bg-[#0B1630]/95 px-[14px] py-[11px] text-center text-[13px] font-medium text-white shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
@@ -365,15 +383,17 @@ const VERSIONS = [
 function BibleStep({
   med,
   dark,
+  defaultVersion,
   onNext,
   onToast,
 }: {
   med: Meditation
   dark: boolean
+  defaultVersion: 'S21' | 'BDS' | 'PDV'
   onNext: () => void
   onToast: (m: string) => void
 }) {
-  const [version, setVersion] = useState<(typeof VERSIONS)[number]['id']>('S21')
+  const [version, setVersion] = useState<(typeof VERSIONS)[number]['id']>(defaultVersion)
   const [color, setColor] = useState(COLORS[0])
   const [highlights, setHighlights] = useState<Record<number, Highlight>>(() =>
     med.id === 'today' ? { 2: { color: COLORS[0], range: [63, 109] as [number, number] } } : ({} as Record<number, Highlight>),
@@ -622,10 +642,10 @@ function MediteStep({
         >
           <Image
             src="/app/rdv-the-book.png"
-            alt="Couverture de RDV The Book"
-            width={194}
-            height={274}
-            className="absolute right-[6px] top-[16px] h-[190px] w-[135px] object-contain"
+            alt="Couverture de RDV The Book 2026"
+            width={289}
+            height={420}
+            className="absolute right-[12px] top-[18px] h-[180px] w-[124px] object-contain drop-shadow-[0_10px_14px_rgba(15,40,90,0.28)]"
           />
           <h2 className={cn('relative max-w-[215px] text-[19px] font-extrabold leading-[23px] tracking-[-0.025em]', dark ? 'text-white' : 'text-[#03031B]')}>
             Termine ta méditation dans RDV The Book
@@ -861,54 +881,151 @@ function VisStep({
 }
 
 /* ------------------------------------------------------------------ */
-/* Fin                                                                 */
+/* Fin (proposition, sans maquette)                                    */
 /* ------------------------------------------------------------------ */
 
-function EndScreen({ med, streak, onDone }: { med: Meditation; streak: number; onDone: () => void }) {
-  const [copied, setCopied] = useState(false)
-  const shareText = encodeURIComponent(`« ${med.keyVerse.text} » ${med.keyVerse.ref} — médité avec RDV The App`)
+const WEEK = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'] as const
+
+function EndStep({
+  med,
+  dark,
+  streak,
+  reflected,
+  accepted,
+  onDone,
+}: {
+  med: Meditation
+  dark: boolean
+  streak: number
+  reflected: boolean
+  accepted: boolean
+  onDone: () => void
+}) {
+  const isToday = med.id === 'today'
+  const ink = dark ? 'text-white' : 'text-[#03031B]'
+  const soft = dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]'
+  const card = dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.12)]'
+  const invite = encodeURIComponent(
+    isToday
+      ? `J’ai fait mon rendez-vous avec Dieu ce matin 🙏 ${streak} jours d’affilée ! « ${med.keyVerse.text} » (${med.keyVerse.ref}). Rejoins-moi sur RDV The App.`
+      : `J’ai rattrapé ma méditation « ${med.title} » 🙏 « ${med.keyVerse.text} » (${med.keyVerse.ref}). Rejoins-moi sur RDV The App.`,
+  )
+
+  const lived = [
+    { label: 'Silence', detail: '2 min avec Dieu', color: '#0B918D', tint: dark ? '#0F2A2C' : '#E3F8F6', done: true },
+    { label: med.passage, detail: 'Lu en entier', color: '#2F66DB', tint: dark ? '#13294A' : '#E8EFFE', done: true },
+    { label: 'Médite', detail: reflected ? 'Pensée gardée' : 'Question méditée', color: '#082253', tint: dark ? '#1A2540' : '#E9EEF6', done: true },
+    { label: 'Défi', detail: accepted ? 'Relevé !' : 'À vivre aujourd’hui', color: '#047857', tint: dark ? '#0E2A22' : '#E1F6EC', done: accepted },
+  ]
+
   return (
-    <div className="absolute inset-0 z-40 flex flex-col bg-[#0B1630] px-[20px] pb-[40px] pt-[70px] text-white animate-in fade-in duration-200">
-      <div className="flex flex-1 flex-col items-center text-center">
-        <span className="grid size-[64px] place-items-center rounded-full bg-[#12C981]">
-          <Check className="size-[32px]" strokeWidth={3} />
+    <StepBody
+      footerHeight={168}
+      footer={
+        <>
+          <a
+            href={`https://wa.me/?text=${invite}`}
+            target="_blank"
+            rel="noreferrer"
+            className="flex h-[46px] w-full items-center justify-center gap-[9px] rounded-full bg-[#22C35D] text-[15px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(34,195,93,0.9)] active:scale-[0.98]"
+          >
+            <Share2 className="size-[18px]" strokeWidth={2.2} /> Inviter un ami sur WhatsApp
+          </a>
+          <PrimaryButton onClick={onDone} className="mt-[10px]">
+            Retour à l’accueil
+          </PrimaryButton>
+          <p className={cn('mt-[9px] flex items-center justify-center gap-[6px] text-[12px]', soft)}>
+            <Bell className="size-[13px]" strokeWidth={2.2} /> Prochain rendez-vous demain à 06:30
+          </p>
+        </>
+      }
+    >
+      {/* Célébration */}
+      <div className="flex flex-col items-center text-center">
+        <span className="relative mt-[4px] grid size-[96px] place-items-center">
+          <span
+            aria-hidden
+            className="absolute inset-0 rounded-full bg-[#12C981]/15 motion-safe:animate-ping motion-safe:[animation-duration:2.4s] motion-safe:[animation-iteration-count:2]"
+          />
+          <span aria-hidden className="absolute inset-[8px] rounded-full bg-[#12C981]/20" />
+          <span className="relative grid size-[66px] place-items-center rounded-full bg-[linear-gradient(145deg,#1ED3A0,#0BB08C)] text-white shadow-[0_10px_24px_-10px_rgba(18,201,129,0.9)]">
+            <Check className="size-[34px]" strokeWidth={3} />
+          </span>
         </span>
-        <h2 className="mt-[18px] text-[28px] font-bold tracking-[-0.02em]">Bravo, c’est fait !</h2>
-        <p className="mt-[6px] text-[15px] text-white/75">
-          {med.id === 'today' ? `🔥 ${streak} jours d’affilée · comme 14 850 jeunes ce matin` : `${med.longDate} · rendez-vous rattrapé`}
+        <h2 className={cn('mt-[10px] text-[27px] font-extrabold leading-[32px] tracking-[-0.03em]', ink)}>
+          {isToday ? 'Bravo Sarah !' : 'C’est rattrapé !'}
+        </h2>
+        <p className={cn('mt-[4px] text-[14.5px] leading-[20px]', soft)}>
+          {isToday ? 'Ton rendez-vous avec Dieu est accompli.' : `${med.longDate} : ton rendez-vous est rattrapé.`}
         </p>
-
-        <figure className="mt-[26px] w-full rounded-[22px] bg-gradient-to-br from-[#3A82F4] via-[#2C6BE0] to-[#1E57BE] p-[22px] text-left">
-          <blockquote className="text-[19px] italic leading-[27px]" style={SERIF}>
-            « {med.keyVerse.text} »
-          </blockquote>
-          <figcaption className="mt-[12px] text-[13px] font-semibold text-white/80">{med.keyVerse.ref}</figcaption>
-        </figure>
-
-        <a
-          href={`https://wa.me/?text=${shareText}`}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-[18px] flex h-[48px] w-full items-center justify-center gap-[8px] rounded-full bg-[#128C7E] text-[15px] font-semibold"
-        >
-          <Share2 className="size-[18px]" /> Partager sur WhatsApp
-        </a>
-        <button
-          type="button"
-          onClick={() => {
-            void navigator.clipboard?.writeText(decodeURIComponent(shareText))
-            setCopied(true)
-          }}
-          className="mt-[10px] flex h-[44px] w-full items-center justify-center gap-[8px] rounded-full bg-white/10 text-[14px] font-medium"
-        >
-          {copied ? <Check className="size-[16px]" /> : <Copy className="size-[16px]" />}
-          {copied ? 'Copié' : 'Copier le verset'}
-        </button>
       </div>
-      <button type="button" onClick={onDone} className="h-[48px] w-full rounded-full bg-white text-[15px] font-semibold text-[#0B1630]">
-        Retour à l’accueil
-      </button>
-    </div>
+
+      {/* Série */}
+      <section className={cn('mt-[16px] rounded-[20px] border px-[14px] pb-[13px] pt-[12px]', card)}>
+        <div className="flex items-center gap-[12px]">
+          <span className={cn('grid size-[42px] shrink-0 place-items-center rounded-full text-[21px]', dark ? 'bg-[#3A2C10]' : 'bg-[#FFF1DC]')}>
+            🔥
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className={cn('text-[16.5px] font-bold leading-[21px]', ink)}>{isToday ? `${streak} jours d’affilée` : 'Ta série continue'}</p>
+            <p className={cn('text-[12px] leading-[16px]', soft)}>
+              {isToday ? '+1 aujourd’hui · record : 14 jours' : `${streak} jours d’affilée`}
+            </p>
+          </div>
+        </div>
+        <ol className="mt-[11px] grid grid-cols-7">
+          {WEEK.map((d, i) => {
+            const done = i <= 4
+            return (
+              <li key={d} className="flex flex-col items-center gap-[5px]">
+                <span className={cn('text-[10px]', i === 4 ? 'font-semibold text-[#1273F8]' : soft)}>{d}</span>
+                <span
+                  className={cn(
+                    'grid size-[24px] place-items-center rounded-full',
+                    done ? 'bg-[#69D5C2] text-white' : dark ? 'border border-[#2A354B] bg-[#1C2639]' : 'border border-[#E5E8EE] bg-[#F5F6F8]',
+                    i === 4 && 'ring-[2.5px] ring-[#1273F8] ring-offset-[2px]',
+                  )}
+                  style={i === 4 ? { ['--tw-ring-offset-color' as string]: dark ? '#121B2E' : '#fff' } : undefined}
+                >
+                  {done && <Check className="size-[13px]" strokeWidth={3} />}
+                </span>
+              </li>
+            )
+          })}
+        </ol>
+      </section>
+
+      {/* Ce que tu as vécu */}
+      <h3 className={cn('mt-[16px] text-[14px] font-bold', ink)}>Ce que tu as vécu</h3>
+      <ul className="mt-[8px] grid grid-cols-2 gap-[8px]">
+        {lived.map((x) => (
+          <li key={x.label} className={cn('flex items-center gap-[10px] rounded-[16px] border px-[10px] py-[9px]', card)}>
+            <span className="grid size-[28px] shrink-0 place-items-center rounded-full" style={{ background: x.tint, color: x.color }}>
+              {x.done ? <Check className="size-[15px]" strokeWidth={3} /> : <span className="size-[7px] rounded-full" style={{ background: x.color }} />}
+            </span>
+            <span className="min-w-0">
+              <span className={cn('block truncate text-[12.5px] font-semibold leading-[16px]', ink)}>{x.label}</span>
+              <span className={cn('block truncate text-[11px] leading-[14px]', soft)}>{x.detail}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      {/* Communauté */}
+      <div className={cn('mt-[14px] flex items-center justify-center gap-[10px] text-[12.5px]', soft)}>
+        <span className="flex">
+          {(['ci', 'cameroun', 'rdc', 'madagascar'] as const).map((id, i) => (
+            <span
+              key={id}
+              className={cn('grid size-[22px] place-items-center overflow-hidden rounded-full ring-2', dark ? 'ring-[#0A1120]' : 'ring-[#F1F5F8]', i > 0 && '-ml-[6px]')}
+            >
+              <Flag id={id} cover className="size-[22px] rounded-none ring-0" />
+            </span>
+          ))}
+        </span>
+        Avec 14 850 jeunes dans 14 pays ce matin
+      </div>
+    </StepBody>
   )
 }
 
