@@ -25,6 +25,13 @@ export type Meditation = {
   status: 'done' | 'missed'
   reflection?: string
   challengeDone?: boolean
+  /* Étape « Médite » : mot de l'auteur et renvoi au livre. */
+  authorWord?: string
+  authorVerse?: string
+  bookPage?: number
+  bookQuestions?: string[]
+  /* Étape « Vis-le » : verset court pour l'image à partager. */
+  storyVerse?: { text: string; ref: string }
 }
 
 export const TODAY: Meditation = {
@@ -39,10 +46,14 @@ export const TODAY: Meditation = {
   title: 'Choix radical',
   hook: 'Quel est le choix le plus radical que tu aies fait récemment ? Suivre Jésus, c’est parfois accepter de tout réorienter.',
   verses: [
-    { n: 1, t: 'C’est moi qui suis le vrai cep, et mon Père est le vigneron.' },
-    { n: 2, t: 'Tout sarment qui est en moi et qui ne porte pas de fruit, il l’enlève ; et tout sarment qui porte du fruit, il l’émonde afin qu’il porte encore plus de fruit.' },
-    { n: 4, t: 'Demeurez en moi et je demeurerai en vous. Le sarment ne peut pas de lui-même porter du fruit s’il ne demeure pas attaché au cep ; il en va de même pour vous si vous ne demeurez pas en moi.' },
+    { n: 1, t: '« Je suis le vrai cep, et mon Père est le vigneron.' },
+    { n: 2, t: 'Tout sarment qui, en moi, ne porte pas de fruit, il l’enlève ; tout sarment qui porte du fruit, il le purifie, afin qu’il porte encore plus de fruit.' },
+    { n: 3, t: 'Déjà vous êtes purs, à cause de la parole que je vous ai annoncée.' },
+    { n: 4, t: 'Demeurez en moi, et je demeurerai en vous. Comme le sarment ne peut de lui-même porter du fruit, s’il ne demeure attaché au cep, ainsi vous ne pouvez pas non plus, si vous ne demeurez en moi.' },
     { n: 5, t: 'Je suis le cep, vous êtes les sarments. Celui qui demeure en moi et en qui je demeure porte beaucoup de fruit, car sans moi vous ne pouvez rien faire.' },
+    { n: 6, t: 'Si quelqu’un ne demeure pas en moi, il est jeté dehors, comme le sarment, et il sèche ; puis on ramasse les sarments, on les jette au feu, et ils brûlent.' },
+    { n: 7, t: 'Si vous demeurez en moi, et que mes paroles demeurent en vous, demandez ce que vous voudrez, et cela vous sera accordé.' },
+    { n: 8, t: 'Si vous portez beaucoup de fruit, c’est ainsi que mon Père sera glorifié, et que vous serez mes disciples. »' },
   ],
   keyVerse: {
     ref: 'Jean 15.5',
@@ -52,9 +63,14 @@ export const TODAY: Meditation = {
   question: 'Quel est le choix le plus radical que tu aies fait récemment pour suivre Jésus ?',
   commentary:
     'Un sarment ne fait aucun effort pour produire du raisin : il reste simplement attaché au cep. Suivre Jésus, c’est parfois tout réorienter pour rester branché à lui.',
-  challenge: 'Repère une habitude qui t’éloigne de Jésus et remplace-la aujourd’hui par 5 minutes avec lui.',
+  challenge: 'Identifie une habitude qui t’éloigne de Jésus et décide aujourd’hui de la tailler.',
   prayerEnd: 'Père, donne-moi le courage des choix radicaux. Aide-moi à demeurer en toi aujourd’hui. Amen.',
   status: 'missed',
+  authorWord: 'Dieu est le vigneron : il taille pour que tu portes plus de fruit.',
+  authorVerse: '« Demeurez en moi, et je demeurerai en vous. »',
+  bookPage: 24,
+  bookQuestions: ['Quelle habitude Dieu veut-il tailler dans ta vie ?', 'Qu’est-ce qui t’empêche de rester attaché à Jésus ?'],
+  storyVerse: { text: '« Je suis le vrai cep… »', ref: 'Jean 15.1' },
 }
 
 const LSG = 'Louis Segond'
@@ -269,6 +285,18 @@ export const PAST: Meditation[] = [
 ]
 
 export const ALL_MEDITATIONS: Meditation[] = [TODAY, ...PAST]
+
+/* Valeurs par défaut des étapes Médite / Vis-le pour les jours passés. */
+export function stepContent(m: Meditation) {
+  const daysAgo = Math.max(0, ALL_MEDITATIONS.indexOf(m))
+  return {
+    authorWord: m.authorWord ?? m.commentary,
+    authorVerse: m.authorVerse ?? `« ${m.keyVerse.text} »`,
+    bookPage: m.bookPage ?? 24 - daysAgo,
+    bookQuestions: m.bookQuestions ?? [m.question],
+    storyVerse: m.storyVerse ?? { text: `« ${m.keyVerse.text} »`, ref: m.keyVerse.ref },
+  }
+}
 
 export function findMeditation(id: string) {
   return ALL_MEDITATIONS.find((m) => m.id === id) ?? TODAY

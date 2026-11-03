@@ -12,7 +12,7 @@ const SERIF = { fontFamily: 'Georgia, "Times New Roman", serif' }
 
 export const STEP_STYLES = [
   { name: 'Fais une pause', color: '#0B918D', tint: '#E7FAFA', darkTint: '#0F2A2C' },
-  { name: 'Lis la Bible', color: '#2F66DB', tint: '#ECF1FE', darkTint: '#13294A' },
+  { name: 'Lis ta Bible', color: '#2F66DB', tint: '#ECF1FE', darkTint: '#13294A' },
   { name: 'Médite', color: '#082253', tint: '#EDF1F8', darkTint: '#1A2540' },
   { name: 'Vis-le', color: '#047857', tint: '#E6F6EF', darkTint: '#0E2A22' },
 ] as const
