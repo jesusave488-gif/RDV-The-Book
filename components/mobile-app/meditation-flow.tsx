@@ -20,6 +20,7 @@ import {
 import { cn } from '@/lib/utils'
 import { daysLabel, stepContent, type JournalEntry, type Meditation } from '@/lib/mobile-app-data'
 import { Sheet } from './chrome'
+import { StorySheet, createStoryImage, type StoryImage } from './story-share'
 import { StreakRing, nextStreakGoal } from './today-live'
 import { ThoughtComposer } from './voice-note'
 import { Flag } from './flags'
@@ -845,21 +846,30 @@ function VisStep({
   onToast: (m: string) => void
 }) {
   const ink = dark ? 'text-white' : 'text-[#00000D]'
+  const [story, setStory] = useState<StoryImage | null>(null)
+  const [preparing, setPreparing] = useState(false)
 
-  async function share() {
-    const text = `${extra.storyVerse.text} ${extra.storyVerse.ref} — RDV The App`
+  // Libère l'image en mémoire quand l'aperçu se ferme ou que l'étape change.
+  const storyUrl = story?.url
+  useEffect(() => {
+    if (!storyUrl) return
+    return () => URL.revokeObjectURL(storyUrl)
+  }, [storyUrl])
+
+  async function prepareStory() {
+    if (preparing) return
+    setPreparing(true)
     try {
-      if (navigator.share) {
-        await navigator.share({ text })
-        return
-      }
+      setStory(await createStoryImage(extra.storyVerse))
     } catch {
-      return
+      onToast('L’image n’a pas pu être créée')
+    } finally {
+      setPreparing(false)
     }
-    onToast('Image prête pour ta story 📲')
   }
 
   return (
+    <>
     <StepBody
       footerHeight={accepted ? 96 : 124}
       footer={
@@ -961,14 +971,17 @@ function VisStep({
           <span className="text-[13.5px] text-white/80">{extra.storyVerse.ref}</span>
           <button
             type="button"
-            onClick={() => void share()}
-            className="flex h-[40px] shrink-0 items-center gap-[7px] rounded-full bg-white px-[14px] text-[13.5px] font-semibold text-[#0055FE] active:scale-[0.97]"
+            onClick={() => void prepareStory()}
+            disabled={preparing}
+            className="flex h-[40px] shrink-0 items-center gap-[7px] rounded-full bg-white px-[14px] text-[13.5px] font-semibold text-[#0055FE] active:scale-[0.97] disabled:opacity-70"
           >
             <Share className="size-[16px]" strokeWidth={2.3} /> Partager en story
           </button>
         </div>
       </section>
     </StepBody>
+    {story && <StorySheet image={story} dark={dark} onClose={() => setStory(null)} onToast={onToast} />}
+    </>
   )
 }
 
