@@ -437,6 +437,7 @@ export type PrayerPost = {
   /* Message écrit par la personne connectée, lié à sa prière du journal. */
   mine?: boolean
   prayerId?: string
+  answered?: boolean
 }
 
 export const POSTS: PrayerPost[] = [
@@ -444,6 +445,16 @@ export const POSTS: PrayerPost[] = [
   { id: 'e2', author: 'Kevin', country: 'RDC', time: 'il y a 5 h', avatar: '/app/avatar-kevin.jpg', text: 'Merci pour vos prières, mon père va mieux !', count: 112, prayed: true },
   { id: 'e3', author: 'Aïcha', country: 'Sénégal', time: 'il y a 7 h', text: 'Je commence un nouveau travail demain. Priez pour que je sois une lumière là-bas.', count: 36, prayed: false },
   { id: 'e4', author: 'Fidèle', country: 'Burkina Faso', time: 'hier', text: 'Pour ma petite sœur malade, merci de prier avec nous.', count: 74, prayed: false },
+  { id: 'e5', author: 'Prisca', country: 'Bénin', time: 'il y a 1 h', text: 'Je passe mon concours d’entrée à l’université samedi. Merci de prier pour moi.', count: 22, prayed: false },
+  { id: 'e6', author: 'Komi', country: 'Togo', time: 'il y a 3 h', text: 'Priez pour notre groupe de jeunes à Lomé, nous voulons inviter nos amis.', count: 31, prayed: false },
+  { id: 'e7', author: 'Marie-Ange', country: 'Côte d’Ivoire', time: 'il y a 4 h', text: 'Je cherche un emploi depuis six mois. Priez pour que je garde confiance.', count: 57, prayed: false },
+  { id: 'e8', author: 'Lionel', country: 'Gabon', time: 'il y a 6 h', text: 'Pour la réconciliation avec mon père, merci de prier avec moi.', count: 19, prayed: false },
+  { id: 'e9', author: 'Exaucé', country: 'Congo', time: 'il y a 8 h', text: 'Priez pour la santé de ma grand-mère à Brazzaville.', count: 28, prayed: false },
+  { id: 'e10', author: 'Mariama', country: 'Guinée', time: 'il y a 9 h', text: 'Je commence ma formation la semaine prochaine. Priez pour moi.', count: 16, prayed: false },
+  { id: 'e11', author: 'David', country: 'Mali', time: 'hier', text: 'Priez pour la paix dans ma ville et pour ma famille.', count: 63, prayed: false },
+  { id: 'e12', author: 'Ruth', country: 'Niger', time: 'hier', text: 'Merci de prier pour mes études, je veux rester fidèle.', count: 14, prayed: false },
+  { id: 'e13', author: 'Josué', country: 'Tchad', time: 'hier', text: 'Priez pour que je trouve les moyens de payer ma scolarité.', count: 25, prayed: false },
+  { id: 'e14', author: 'Hanta', country: 'Madagascar', time: 'hier', text: 'Priez pour notre église à Antananarivo et pour les jeunes qui la rejoignent.', count: 33, prayed: false },
 ]
 
 export const TESTIMONIES = [

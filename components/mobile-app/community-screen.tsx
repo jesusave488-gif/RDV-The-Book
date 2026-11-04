@@ -2,16 +2,15 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { ArrowRight, ChevronRight, EyeOff, Flag as FlagIcon, MoreHorizontal, PenLine, Play, Trash2, UsersRound } from 'lucide-react'
+import { ArrowRight, ChevronRight, EyeOff, Flag as FlagIcon, MoreHorizontal, PenLine, Play, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { COUNTRIES, TESTIMONIES, type CountryId, type PrayerPost } from '@/lib/mobile-app-data'
 import { ScreenTitle } from './chrome'
 import { Flag } from './flags'
-import { useCapture } from './capture'
 
 /* Écran « Communauté » : reproduction de la maquette (390 × 846). */
 
-export type WallFilter = 'all' | 'mine'
+export type WallFilter = 'all' | 'country' | 'mine'
 
 export function CommunityScreen({
   dark,
@@ -26,8 +25,10 @@ export function CommunityScreen({
   onHidePost,
   onReportPost,
   onRemovePost,
+  onOpenTestimonies,
 }: {
   dark: boolean
+  onOpenTestimonies: () => void
   initialCountry?: CountryId
   initialWallFilter?: WallFilter
   firstName: string
@@ -44,38 +45,23 @@ export function CommunityScreen({
   const [showAll, setShowAll] = useState(false)
   const [wallFilter, setWallFilter] = useState<WallFilter>(initialWallFilter)
   const [menuFor, setMenuFor] = useState<string | null>(null)
-  const capture = useCapture()
   const country = COUNTRIES.find((c) => c.id === countryId)!
   const ligueMessage = encodeURIComponent(`Bonjour, je suis ${firstName}, je viens de RDV The App et je souhaite contacter la Ligue ${country.ligue}.`)
   const myPosts = posts.filter((p) => p.mine)
-  const showingMine = wallFilter === 'mine' && myPosts.length > 0
+  // Si la dernière prière de la personne est retirée, on revient au mur complet.
+  const activeFilter: WallFilter = wallFilter === 'mine' && !myPosts.length ? 'all' : wallFilter
+  const filtered =
+    activeFilter === 'mine' ? myPosts : activeFilter === 'country' ? posts.filter((p) => p.country === country.name) : posts
 
   const ink = dark ? 'text-white' : 'text-[#02020B]'
   const soft = dark ? 'text-[#AAB4C8]' : 'text-[#586680]'
   const panel = dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.10)]'
-  const visible = showingMine ? myPosts : showAll ? posts : posts.slice(0, 2)
+  const visible = activeFilter === 'mine' || showAll ? filtered : filtered.slice(0, 2)
 
   return (
     <div className="pb-[120px] pt-[58px]">
       <div className="px-[14px]">
-        <ScreenTitle
-          title="Communauté"
-          subtitle="14 pays unis pour la même mission 🌍"
-          dark={dark}
-          action={
-            <button
-              type="button"
-              onClick={onCompose}
-              aria-label="Déposer un sujet de prière"
-              className={cn(
-                'mt-[1px] grid size-[43px] place-items-center rounded-full border',
-                dark ? 'border-[#1E2940] bg-[#121B2E] text-[#AAB4C8]' : 'border-[#E3EAF3] bg-[#EFF5FB] text-[#46526C]',
-              )}
-            >
-              <UsersRound className="size-[19px] fill-current" strokeWidth={2} />
-            </button>
-          }
-        />
+        <ScreenTitle title="Communauté" subtitle="14 pays unis pour la même mission 🌍" dark={dark} />
       </div>
 
       {/* Ligue du pays sélectionné */}
@@ -133,7 +119,11 @@ export function CommunityScreen({
             <button
               key={c.id}
               type="button"
-              onClick={() => setCountryId(c.id)}
+              onClick={() => {
+                setCountryId(c.id)
+                setWallFilter('country')
+                setShowAll(false)
+              }}
               aria-pressed={on}
               className={cn(
                 'flex h-[35.5px] shrink-0 items-center gap-[7px] rounded-[12px] border-[1.5px] pl-[8px] pr-[10px] text-left',
@@ -159,49 +149,58 @@ export function CommunityScreen({
         <SectionHeader
           title="Mur d’encouragement"
           dark={dark}
-          action={showAll ? 'Réduire' : 'Tout voir'}
-          onAction={() => {
-            setWallFilter('all')
-            setShowAll((v) => !v)
-          }}
+          action={activeFilter === 'mine' || filtered.length <= 2 ? undefined : showAll ? 'Réduire' : 'Tout voir'}
+          onAction={() => setShowAll((v) => !v)}
         />
 
-        {!capture && (
-          <button
-            type="button"
-            onClick={onCompose}
-            className={cn(
-              'mt-[11px] flex h-[44px] w-full items-center gap-[9px] rounded-[14px] px-[12px] text-left text-[13px] active:scale-[0.99]',
-              dark ? 'bg-[#1C2639] text-[#AAB4C8]' : 'bg-[#F2F5FA] text-[#586680]',
-            )}
-          >
-            <PenLine className="size-[16px] text-[#0168FF]" strokeWidth={2.2} /> Écrire ma prière sur le mur
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={onCompose}
+          className={cn(
+            'mt-[11px] flex h-[44px] w-full items-center gap-[9px] rounded-[14px] px-[12px] text-left text-[13px] active:scale-[0.99]',
+            dark ? 'bg-[#1C2639] text-[#AAB4C8]' : 'bg-[#F2F5FA] text-[#586680]',
+          )}
+        >
+          <PenLine className="size-[16px] text-[#0168FF]" strokeWidth={2.2} /> Écrire ma prière sur le mur
+        </button>
 
-        {myPosts.length > 0 && (
-          <div role="tablist" aria-label="Filtrer le mur" className={cn('mt-[10px] grid h-[32px] grid-cols-2 rounded-full', dark ? 'bg-[#1C2639]' : 'bg-[#E9EDF3]')}>
-            {(
-              [
-                ['all', 'Tout le mur'],
-                ['mine', `Mes prières (${myPosts.length})`],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={wallFilter === id}
-                onClick={() => setWallFilter(id)}
-                className={cn(
-                  'rounded-full text-[11.5px] font-semibold transition-colors',
-                  wallFilter === id ? 'bg-[#1272FF] text-white' : dark ? 'text-[#AAB4C8]' : 'text-[#565E6D]',
-                )}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+        <div
+          role="tablist"
+          aria-label="Filtrer le mur"
+          className={cn('mt-[10px] grid h-[32px] rounded-full', myPosts.length ? 'grid-cols-3' : 'grid-cols-2', dark ? 'bg-[#1C2639]' : 'bg-[#E9EDF3]')}
+        >
+          {(
+            [
+              ['all', 'Tous les pays'],
+              ['country', country.name],
+              ...(myPosts.length ? ([['mine', `Mes prières (${myPosts.length})`]] as const) : []),
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={activeFilter === id}
+              onClick={() => {
+                setWallFilter(id)
+                setShowAll(false)
+              }}
+              className={cn(
+                'min-w-0 truncate rounded-full px-[6px] text-[11.5px] font-semibold transition-colors',
+                activeFilter === id ? 'bg-[#1272FF] text-white' : dark ? 'text-[#AAB4C8]' : 'text-[#565E6D]',
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {!filtered.length && (
+          <p className={cn('mt-[16px] pb-[6px] text-center text-[13px] leading-[19px]', soft)}>
+            Pas encore de prière pour ce pays.
+            <br />
+            Écris la première !
+          </p>
         )}
 
         <ul className="mt-[13px]">
@@ -273,9 +272,17 @@ export function CommunityScreen({
                 </div>
                 <p className={cn('mt-[5px] text-[10.5px] leading-[15px]', dark ? 'text-[#E6EAF2]' : 'text-[#01000F]')}>{p.text}</p>
                 {p.mine ? (
-                  <p className={cn('mt-[8px] inline-flex h-[26.5px] items-center rounded-full px-[12px] text-[10.5px] font-semibold', dark ? 'bg-[#13294A] text-[#7DB0FF]' : 'bg-[#E6F0FE] text-[#0168FF]')}>
-                    🙏{' '}
-                    {p.count === 0 ? 'Partagée avec la communauté' : `${p.count} ${p.count > 1 ? 'personnes prient' : 'personne prie'} avec toi`}
+                  <p
+                    className={cn(
+                      'mt-[8px] inline-flex h-[26.5px] items-center rounded-full px-[12px] text-[10.5px] font-semibold',
+                      p.answered
+                        ? dark ? 'bg-[#0F3324] text-[#3DD68C]' : 'bg-[#E2FCED] text-[#069831]'
+                        : dark ? 'bg-[#13294A] text-[#7DB0FF]' : 'bg-[#E6F0FE] text-[#0168FF]',
+                    )}
+                  >
+                    {p.answered
+                      ? `🙌 Exaucée${p.count === 0 ? '' : ` · ${p.count} ${p.count > 1 ? 'personnes ont prié' : 'personne a prié'} avec toi`}`
+                      : `🙏 ${p.count === 0 ? 'Partagée avec la communauté' : `${p.count} ${p.count > 1 ? 'personnes prient' : 'personne prie'} avec toi`}`}
                   </p>
                 ) : (
                   <button
@@ -303,7 +310,7 @@ export function CommunityScreen({
       {/* Témoignages */}
       <section className={cn('mx-[12.5px] mt-[12.5px] rounded-[18px] border pb-[12px] pt-[12px]', dark ? 'border-[#1E2940] bg-[#121B2E]/70' : 'border-white/80 bg-white/60')}>
         <div className="px-[12.5px]">
-          <SectionHeader title="Témoignages" dark={dark} action="Tout voir" onAction={() => onPlay(TESTIMONIES[0].id)} />
+          <SectionHeader title="Témoignages" dark={dark} action="Tout voir" onAction={onOpenTestimonies} />
         </div>
         <div className="mt-[14px] flex gap-[7.5px] overflow-x-auto px-[10.5px] [scrollbar-width:none]">
           {TESTIMONIES.map((t) => (
@@ -340,15 +347,17 @@ function SectionHeader({
 }: {
   title: string
   dark: boolean
-  action: string
+  action?: string
   onAction: () => void
 }) {
   return (
     <div className="flex items-center justify-between">
       <h2 className={cn('text-[14.5px] font-bold tracking-[-0.02em]', dark ? 'text-white' : 'text-[#020310]')}>{title}</h2>
-      <button type="button" onClick={onAction} className="flex items-center gap-[4px] text-[11px] font-medium text-[#0062FD]">
-        {action} <ChevronRight className="size-[15px]" strokeWidth={2.4} />
-      </button>
+      {action && (
+        <button type="button" onClick={onAction} className="flex items-center gap-[4px] text-[11px] font-medium text-[#0062FD]">
+          {action} <ChevronRight className="size-[15px]" strokeWidth={2.4} />
+        </button>
+      )}
     </div>
   )
 }

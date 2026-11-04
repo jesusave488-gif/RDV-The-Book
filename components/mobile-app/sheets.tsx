@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { Mic, Pause, Play, Square, X } from 'lucide-react'
+import { ChevronLeft, Mic, Pause, Play, Square, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { TESTIMONIES } from '@/lib/mobile-app-data'
 import { Sheet } from './chrome'
@@ -158,6 +158,63 @@ export function PostSheet({
         Publier sur le mur
       </PrimaryButton>
     </Sheet>
+  )
+}
+
+/* Tous les témoignages, ouverts depuis « Tout voir » dans Communauté. */
+export function TestimonyList({
+  dark,
+  onPlay,
+  onClose,
+}: {
+  dark: boolean
+  onPlay: (id: string) => void
+  onClose: () => void
+}) {
+  return (
+    <div className={cn('absolute inset-0 z-40 overflow-y-auto px-[14px] pb-[40px] pt-[56px] [scrollbar-width:none] animate-in slide-in-from-right-6 fade-in duration-200', dark ? 'bg-[#0A1120]' : 'bg-[#F2F5FA]')}>
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Retour à la communauté"
+        className={cn('grid size-[44px] place-items-center rounded-full active:scale-95', dark ? 'bg-[#1C2639] text-white' : 'bg-white text-[#02173D] shadow-[0_2px_8px_rgba(15,30,60,0.10)]')}
+      >
+        <ChevronLeft className="size-[22px]" strokeWidth={2.4} />
+      </button>
+      <h1 className={cn('mt-[14px] text-[25.5px] font-extrabold leading-[30px] tracking-[-0.035em]', dark ? 'text-white' : 'text-[#000014]')}>Témoignages</h1>
+      <p className={cn('mt-[2px] text-[13px] leading-[18px]', dark ? 'text-[#94A0B8]' : 'text-[#5D6377]')}>
+        Ce que Dieu fait dans la vie de jeunes comme toi.
+      </p>
+      <ul className="mt-[16px] space-y-[10px]">
+        {TESTIMONIES.map((t) => (
+          <li key={t.id}>
+            <button
+              type="button"
+              onClick={() => onPlay(t.id)}
+              className={cn(
+                'flex w-full items-center gap-[12px] rounded-[16px] border p-[9px] text-left active:scale-[0.99]',
+                dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-[#EEF2F8] bg-white shadow-[0_2px_10px_-4px_rgba(15,30,60,0.08)]',
+              )}
+            >
+              <span className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-[12px] bg-[#1B1712]">
+                <Image src={t.image} alt="" fill sizes="84px" className="object-cover" />
+                <span className="absolute inset-0 grid place-items-center">
+                  <span className="grid size-[30px] place-items-center rounded-full bg-white/85 text-[#2A2A2A]">
+                    <Play className="size-[13px] translate-x-[1px] fill-current" />
+                  </span>
+                </span>
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className={cn('block text-[14px] font-semibold leading-[19px]', dark ? 'text-white' : 'text-[#02173D]')}>{t.quote}</span>
+                <span className={cn('mt-[5px] block text-[12px]', dark ? 'text-[#AAB4C8]' : 'text-[#616778]')}>
+                  {t.author} · {t.duration}
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 

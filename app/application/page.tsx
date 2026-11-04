@@ -25,7 +25,7 @@ import { ArchivesScreen } from '@/components/mobile-app/archives-screen'
 import { ArchiveDetail } from '@/components/mobile-app/archive-detail'
 import { CommunityScreen, type WallFilter } from '@/components/mobile-app/community-screen'
 import { MeditationFlow } from '@/components/mobile-app/meditation-flow'
-import { NoteSheet, PostSheet, PrayerSheet, TestimonyPlayer } from '@/components/mobile-app/sheets'
+import { NoteSheet, PostSheet, PrayerSheet, TestimonyList, TestimonyPlayer } from '@/components/mobile-app/sheets'
 import { CAPTURE_SCREENS, CaptureContext, type CaptureScreen } from '@/components/mobile-app/capture'
 import { DEFAULT_REMINDERS, ProfileSheet, hourLabel, type Appearance, type BibleVersion, type ReminderKind, type Reminders } from '@/components/mobile-app/profile-sheet'
 import { AccountFlow, IdentityScreen, WelcomeScreen, type AccountMode, type AccountReason } from '@/components/mobile-app/onboarding'
@@ -70,7 +70,7 @@ const SARAH_DONE = () => new Set(PAST.filter((m) => m.status === 'done').map((m)
 const SARAH_REFLECTIONS = () => Object.fromEntries(PAST.filter((m) => m.reflection).map((m) => [m.id, m.reflection!]))
 
 /* Session enregistrée sur l'appareil (pas de back-end dans le prototype). */
-const STORAGE_KEY = 'rdv-app-session-v1'
+const STORAGE_KEY = 'rdv-app-session-v2'
 
 type SavedSession = {
   user: AppUser
@@ -149,6 +149,7 @@ export default function MobileAppPrototype() {
   const [notification, setNotification] = useState<AppNotification | null>(null)
   const [persist, setPersist] = useState(false)
   const [wallFilter, setWallFilter] = useState<WallFilter>('all')
+  const [testimoniesOpen, setTestimoniesOpen] = useState(false)
   const [stage, setStage] = useState<Stage>('boot')
   const [user, setUser] = useState<AppUser>(SARAH)
   const [account, setAccount] = useState<{ mode: AccountMode; reason?: AccountReason } | null>(null)
@@ -280,6 +281,7 @@ export default function MobileAppPrototype() {
     setSheet(null)
     setVideoId(null)
     setWallFilter('all')
+    setTestimoniesOpen(false)
   }
 
   /* Bannière dans l'app, ou vraie notification du navigateur si l'app est en arrière-plan et autorisée. */
@@ -321,7 +323,7 @@ export default function MobileAppPrototype() {
   }
 
   /* Crée le message du mur lié à une prière du journal, puis simule un premier soutien. */
-  function publishPrayer(prayer: Pick<Prayer, 'id' | 'title' | 'detail'>) {
+  function publishPrayer(prayer: Pick<Prayer, 'id' | 'title' | 'detail' | 'answered'>) {
     const postId = `s${Date.now()}`
     setPosts((list) => [
       {
@@ -335,6 +337,7 @@ export default function MobileAppPrototype() {
         prayed: false,
         mine: true,
         prayerId: prayer.id,
+        answered: prayer.answered,
       },
       ...list,
     ])
@@ -522,15 +525,16 @@ export default function MobileAppPrototype() {
               withAccount('community', () => publishPrayer(prayer))
             }}
             onOpenWall={openMyPrayers}
-            onToggleAnswered={(id) =>
+            onToggleAnswered={(id) => {
+              const prayer = prayers.find((p) => p.id === id)!
+              const answered = !prayer.answered
               setPrayers((list) =>
-                list.map((p) =>
-                  p.id === id
-                    ? { ...p, answered: !p.answered, since: p.answered ? 'Depuis aujourd’hui' : 'Exaucée aujourd’hui' }
-                    : p,
-                ),
+                list.map((p) => (p.id === id ? { ...p, answered, since: answered ? 'Exaucée aujourd’hui' : 'Depuis aujourd’hui' } : p)),
               )
-            }
+              // Le mur suit le journal : la communauté voit la prière exaucée.
+              setPosts((list) => list.map((p) => (p.prayerId === id ? { ...p, answered } : p)))
+              if (answered && prayer.postId) setToast('Exaucée ! La communauté le voit sur le mur 🙌')
+            }}
             onOpenDay={setDetailId}
             onToast={setToast}
           />
@@ -552,6 +556,7 @@ export default function MobileAppPrototype() {
               setToast('Merci, ce message est signalé à l’équipe de ta Ligue')
             }}
             onRemovePost={removePost}
+            onOpenTestimonies={() => setTestimoniesOpen(true)}
             posts={posts}
             onTogglePray={(id) => withAccount('community', () => togglePray(id))}
             onCompose={() => withAccount('community', () => setSheet('post'))}
@@ -686,6 +691,7 @@ export default function MobileAppPrototype() {
           onToast={setToast}
         />
       )}
+      {testimoniesOpen && <TestimonyList dark={dark} onPlay={setVideoId} onClose={() => setTestimoniesOpen(false)} />}
       {videoId && <TestimonyPlayer id={videoId} onClose={() => setVideoId(null)} />}
         </>
       )}
