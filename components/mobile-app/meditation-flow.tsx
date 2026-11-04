@@ -724,7 +724,7 @@ function MediteStep({
             alt="Couverture de RDV The Book 2026"
             width={289}
             height={420}
-            className="absolute right-[12px] top-[18px] h-[180px] w-[124px] object-contain drop-shadow-[0_10px_14px_rgba(15,40,90,0.28)] max-[379px]:right-[10px] max-[379px]:h-[132px] max-[379px]:w-[92px]"
+            className="absolute right-[12px] top-[18px] h-[180px] w-[124px] object-contain drop-shadow-[0_10px_14px_rgba(15,40,90,0.28)] max-[379px]:right-[10px] max-[379px]:h-[120px] max-[379px]:w-[84px]"
           />
           <h2 className={cn('relative max-w-[215px] text-[19px] font-extrabold leading-[23px] tracking-[-0.025em] max-[379px]:max-w-[172px]', dark ? 'text-white' : 'text-[#03031B]')}>
             Termine ta méditation dans RDV The Book
@@ -732,7 +732,7 @@ function MediteStep({
           <span className={cn('relative mt-[9px] inline-flex rounded-full px-[10px] py-[3px] text-[12px] font-medium', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#C7E0FE]/70 text-[#1262CA]')}>
             Commentaire du jour · p. {extra.bookPage}
           </span>
-          <ol className="relative mt-[12px] max-w-[205px] space-y-[10px] max-[379px]:max-w-none">
+          <ol className="relative mt-[12px] max-w-[205px] space-y-[10px] max-[379px]:mt-[20px] max-[379px]:max-w-none">
             {extra.bookQuestions.map((q, i) => (
               <li key={q} className="flex gap-[10px]">
                 <span className={cn('grid size-[24px] shrink-0 place-items-center rounded-full text-[12px] font-bold', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#C3DDFE] text-[#0A3E9E]')}>
