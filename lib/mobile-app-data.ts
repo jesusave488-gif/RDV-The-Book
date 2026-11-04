@@ -313,7 +313,10 @@ export type JournalEntry = {
   ref: string
   quote: string
   body: string
-  chip?: { kind: 'audio'; duration: string } | { kind: 'challenge' }
+  chip?: { kind: 'audio'; duration: string; src?: string } | { kind: 'challenge' }
+  /* Réponses aux questions de RDV The Book (étape Médite). */
+  answers?: { question: string; answer: string }[]
+  bookPage?: number
 }
 
 export const JOURNAL_ENTRIES: JournalEntry[] = [

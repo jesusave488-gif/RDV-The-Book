@@ -4,14 +4,13 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import {
   ArrowRight,
-  ArrowUpRight,
   Bell,
   Bookmark,
   Check,
   Copy,
   Guitar,
-  Mic,
   Pause,
+  PenLine,
   Piano,
   Play,
   Share,
@@ -19,8 +18,9 @@ import {
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { daysLabel, stepContent, type Meditation } from '@/lib/mobile-app-data'
+import { daysLabel, stepContent, type JournalEntry, type Meditation } from '@/lib/mobile-app-data'
 import { Sheet } from './chrome'
+import { ThoughtComposer } from './voice-note'
 import { Flag } from './flags'
 import { useCapture } from './capture'
 
@@ -46,6 +46,10 @@ export function MeditationFlow({
   dailyReminder = { on: true, time: '06:30' },
   challengeReminder = { on: true, time: '14h00' },
   onChallengeReminder,
+  bookAnswers = [],
+  onSaveBookAnswers,
+  thoughts = [],
+  onSendThought,
   defaultVersion = 'S21',
   initialStep = 0,
   onEndReached,
@@ -60,11 +64,15 @@ export function MeditationFlow({
   dailyReminder?: { on: boolean; time: string }
   challengeReminder?: { on: boolean; time: string }
   onChallengeReminder?: (on: boolean) => void
+  bookAnswers?: string[]
+  onSaveBookAnswers?: (answers: string[]) => void
+  thoughts?: JournalEntry[]
+  onSendThought?: (thought: { text: string } | { audio: string; duration: string }) => void
   defaultVersion?: 'S21' | 'BDS' | 'PDV'
   initialStep?: number
   onEndReached: (ended: boolean) => void
   onClose: () => void
-  onComplete: (reflection: string) => void
+  onComplete: () => void
 }) {
   const capture = useCapture()
   const [step, setStep] = useState(initialStep) // 0..3 = étapes, 4 = fin
@@ -82,7 +90,8 @@ export function MeditationFlow({
   const extra = stepContent(med)
   const next = () => setStep((s) => Math.min(4, s + 1))
 
-  const finish = () => onComplete(reflection.trim())
+  const finish = () => onComplete()
+  const reflected = thoughts.length > 0 || bookAnswers.some((a) => a.trim())
 
   return (
     <div
@@ -102,7 +111,25 @@ export function MeditationFlow({
           dark={dark}
           reflection={reflection}
           onReflection={setReflection}
-          onNext={next}
+          bookAnswers={bookAnswers}
+          onSaveBookAnswers={(answers) => {
+            onSaveBookAnswers?.(answers)
+            setToast('Réponses enregistrées dans ton journal ✓')
+          }}
+          thoughts={thoughts}
+          onSendThought={(thought) => {
+            onSendThought?.(thought)
+            setToast('Envoyé dans ton journal ✓')
+          }}
+          onToast={setToast}
+          onNext={() => {
+            // Un texte écrit mais pas envoyé n'est pas perdu en passant à la suite.
+            if (reflection.trim()) {
+              onSendThought?.({ text: reflection.trim() })
+              setReflection('')
+            }
+            next()
+          }}
         />
       )}
       {step === 3 && (
@@ -120,7 +147,7 @@ export function MeditationFlow({
         />
       )}
       {step === 4 && (
-        <EndStep med={med} dark={dark} streak={streak} firstName={firstName} history={history} dailyReminder={dailyReminder} reflected={Boolean(reflection.trim())} accepted={accepted} onDone={finish} />
+        <EndStep med={med} dark={dark} streak={streak} firstName={firstName} history={history} dailyReminder={dailyReminder} reflected={reflected} accepted={accepted} onDone={finish} />
       )}
 
       {toast && (
@@ -626,6 +653,11 @@ function MediteStep({
   dark,
   reflection,
   onReflection,
+  bookAnswers,
+  onSaveBookAnswers,
+  thoughts,
+  onSendThought,
+  onToast,
   onNext,
 }: {
   med: Meditation
@@ -633,10 +665,17 @@ function MediteStep({
   dark: boolean
   reflection: string
   onReflection: (v: string) => void
+  bookAnswers: string[]
+  onSaveBookAnswers: (answers: string[]) => void
+  thoughts: JournalEntry[]
+  onSendThought: (thought: { text: string } | { audio: string; duration: string }) => void
+  onToast: (message: string) => void
   onNext: () => void
 }) {
   const [bookOpen, setBookOpen] = useState(false)
-  const [recording, setRecording] = useState(false)
+  const [drafts, setDrafts] = useState<string[]>(() => extra.bookQuestions.map((_, i) => bookAnswers[i] ?? ''))
+  const answered = bookAnswers.some((a) => a.trim())
+  const canSave = answered || drafts.some((d) => d.trim())
   const ink = dark ? 'text-white' : 'text-[#03031B]'
   const card = dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.10)]'
 
@@ -695,75 +734,78 @@ function MediteStep({
               </li>
             ))}
           </ol>
+          {answered && (
+            <p className={cn('relative mt-[12px] flex items-center gap-[6px] text-[12px] font-medium', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
+              <Check className="size-[13px]" strokeWidth={3} /> Réponses gardées dans ton journal
+            </p>
+          )}
           <button
             type="button"
             onClick={() => setBookOpen(true)}
-            className="relative mt-[18px] flex h-[44px] w-full items-center justify-center gap-[6px] rounded-full bg-[#0E76FA] text-[15px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(14,118,250,0.8)] active:scale-[0.98]"
+            className={cn(
+              'relative flex h-[44px] w-full items-center justify-center gap-[7px] rounded-full bg-[#0E76FA] text-[15px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(14,118,250,0.8)] active:scale-[0.98]',
+              answered ? 'mt-[10px]' : 'mt-[18px]',
+            )}
           >
-            Ouvrir RDV The Book <ArrowUpRight className="size-[17px]" strokeWidth={2.4} />
+            <PenLine className="size-[16px]" strokeWidth={2.4} /> {answered ? 'Modifier mes réponses' : 'Répondre aux questions'}
           </button>
         </section>
 
         {/* Pensée pour le journal */}
-        <section className={cn('mt-[14px] rounded-[20px] border px-[14px] pb-[14px] pt-[13px]', card)}>
-          <h2 className={cn('text-[14px] font-bold', ink)}>Garder une pensée dans mon journal</h2>
-          <div className="mt-[10px] flex items-center gap-[10px]">
-            <input
-              value={reflection}
-              onChange={(e) => onReflection(e.target.value)}
-              placeholder="Qu’est-ce que Dieu te dit aujourd’hui ?"
-              className={cn(
-                'h-[52px] min-w-0 flex-1 rounded-[18px] px-[14px] text-[13.5px] outline-none focus:ring-2 focus:ring-[#0E75F9]/40',
-                dark ? 'bg-[#1C2639] text-white placeholder:text-[#7E8AA3]' : 'bg-[#EEF1F5] text-[#03031B] placeholder:text-[#6B7A90]',
-              )}
-            />
-            <button
-              type="button"
-              onClick={() => {
-                if (recording && !reflection) onReflection('Note vocale · 0:12')
-                setRecording((r) => !r)
-              }}
-              aria-label={recording ? 'Arrêter l’enregistrement' : 'Dicter une note vocale'}
-              className={cn(
-                'grid size-[51px] shrink-0 place-items-center rounded-full text-white transition-colors',
-                recording ? 'animate-pulse bg-[#EF4444]' : 'bg-[#22C3BE]',
-              )}
-            >
-              <Mic className="size-[22px]" strokeWidth={2.2} />
-            </button>
-          </div>
-          {reflection && (
-            <p className="mt-[8px] flex items-center gap-[6px] text-[12px] text-[#047857]">
-              <Check className="size-[13px]" strokeWidth={3} /> Sera gardée dans ton journal
-            </p>
-          )}
-        </section>
+        <ThoughtComposer
+          dark={dark}
+          ink={ink}
+          card={card}
+          value={reflection}
+          onChange={onReflection}
+          thoughts={thoughts}
+          onSend={onSendThought}
+          onError={onToast}
+        />
       </StepBody>
 
       {bookOpen && (
         <Sheet title={`RDV The Book · page ${extra.bookPage}`} dark={dark} onClose={() => setBookOpen(false)}>
-          <div className={cn('rounded-[14px] border px-[16px] py-[14px]', dark ? 'border-[#2A354B] bg-[#0A1120]' : 'border-[#EDE6D6] bg-[#FFFCF5]')}>
+          <div className={cn('rounded-[14px] border px-[14px] py-[13px]', dark ? 'border-[#2A354B] bg-[#0A1120]' : 'border-[#EDE6D6] bg-[#FFFCF5]')}>
             <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#A35400]">{med.longDate}</p>
             <p className={cn('mt-[4px] text-[18px] font-bold', ink)} style={SERIF}>
               {med.title}
             </p>
             <p className={cn('text-[12.5px]', dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]')}>{med.passage}</p>
-            <ol className="mt-[10px] space-y-[10px]">
+            <ol className="mt-[12px] space-y-[12px]">
               {extra.bookQuestions.map((q, i) => (
                 <li key={q}>
-                  <p className={cn('text-[13.5px] font-semibold', ink)}>
+                  <label className={cn('block text-[13.5px] font-semibold leading-[18px]', ink)}>
                     {i + 1}. {q}
-                  </p>
-                  <div className={cn('mt-[8px] space-y-[10px]', dark ? 'border-[#2A354B]' : 'border-[#E7DFCB]')}>
-                    <div className="h-px bg-current opacity-15" />
-                    <div className="h-px bg-current opacity-15" />
-                  </div>
+                    <textarea
+                      rows={3}
+                      maxLength={600}
+                      value={drafts[i]}
+                      onChange={(e) => setDrafts((list) => list.map((d, n) => (n === i ? e.target.value : d)))}
+                      placeholder="Écris ta réponse…"
+                      className={cn(
+                        'mt-[7px] block w-full resize-none rounded-[12px] border p-[10px] text-[16px] font-normal leading-[22px] outline-none focus:border-[#0E75F9]',
+                        dark ? 'border-[#2A354B] bg-[#121B2E] text-white placeholder:text-[#7E8AA3]' : 'border-[#E7DFCB] bg-white text-[#03031B] placeholder:text-[#9A9383]',
+                      )}
+                    />
+                  </label>
                 </li>
               ))}
             </ol>
           </div>
-          <p className={cn('mt-[10px] text-[12px] leading-[17px]', dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]')}>
-            Tu as le livre papier ? Ouvre-le à la page {extra.bookPage} et écris tes réponses directement dedans.
+          <button
+            type="button"
+            disabled={!canSave}
+            onClick={() => {
+              onSaveBookAnswers(drafts.map((d) => d.trim()))
+              setBookOpen(false)
+            }}
+            className="mt-[12px] h-[48px] w-full rounded-full bg-[#0E76FA] text-[15px] font-semibold text-white transition-opacity active:scale-[0.98] disabled:opacity-40"
+          >
+            Enregistrer dans mon journal
+          </button>
+          <p className={cn('mt-[9px] text-center text-[12px] leading-[17px]', dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]')}>
+            Tu as le livre papier ? Tu peux aussi écrire à la page {extra.bookPage}.
           </p>
         </Sheet>
       )}

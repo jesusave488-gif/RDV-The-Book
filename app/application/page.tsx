@@ -12,6 +12,7 @@ import {
   PRAYERS,
   daysLabel,
   findMeditation,
+  stepContent,
   type CountryId,
   type JournalEntry,
   type Meditation,
@@ -83,6 +84,7 @@ type SavedSession = {
   reminders: Reminders
   appearance: Appearance
   version: BibleVersion
+  bookAnswers?: Record<string, string[]>
 }
 
 function readSession(): SavedSession | null {
@@ -101,7 +103,14 @@ function writeSession(session: SavedSession | null) {
     if (session) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(session))
     else window.localStorage.removeItem(STORAGE_KEY)
   } catch {
-    // Stockage indisponible (navigation privée, quota) : l'app continue sans enregistrer.
+    // Stockage plein : on garde au moins le reste en retirant le son des notes vocales.
+    if (!session) return
+    const entries = session.entries.map((e) => (e.chip?.kind === 'audio' ? { ...e, chip: { kind: 'audio' as const, duration: e.chip.duration } } : e))
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...session, entries }))
+    } catch {
+      // Stockage indisponible (navigation privée) : l'app continue sans enregistrer.
+    }
   }
 }
 
@@ -150,6 +159,7 @@ export default function MobileAppPrototype() {
   const [persist, setPersist] = useState(false)
   const [wallFilter, setWallFilter] = useState<WallFilter>('all')
   const [testimoniesOpen, setTestimoniesOpen] = useState(false)
+  const [bookAnswers, setBookAnswers] = useState<Record<string, string[]>>({})
   const [stage, setStage] = useState<Stage>('boot')
   const [user, setUser] = useState<AppUser>(SARAH)
   const [account, setAccount] = useState<{ mode: AccountMode; reason?: AccountReason } | null>(null)
@@ -192,6 +202,7 @@ export default function MobileAppPrototype() {
       setReminders({ ...DEFAULT_REMINDERS, ...saved.reminders })
       setAppearance(saved.appearance)
       setVersion(saved.version)
+      setBookAnswers(saved.bookAnswers ?? {})
     }
     setPersist(!pristine)
     setStage(pristine || t || saved ? 'app' : 'welcome')
@@ -225,10 +236,10 @@ export default function MobileAppPrototype() {
     if (!persist || stage === 'boot') return
     writeSession(
       stage === 'app'
-        ? { user, streak, done: [...done], reflections, entries, prayers, posts, reminders, appearance, version }
+        ? { user, streak, done: [...done], reflections, entries, prayers, posts, reminders, appearance, version, bookAnswers }
         : null,
     )
-  }, [persist, stage, user, streak, done, reflections, entries, prayers, posts, reminders, appearance, version])
+  }, [persist, stage, user, streak, done, reflections, entries, prayers, posts, reminders, appearance, version, bookAnswers])
 
   useEffect(() => {
     if (!notification) return
@@ -374,6 +385,7 @@ export default function MobileAppPrototype() {
     setStreak(data.streak)
     setDone(data.done)
     setReflections(data.reflections)
+    setBookAnswers({})
     setEntries(data.entries)
     setPrayers(data.prayers)
     setPosts(POSTS)
@@ -451,7 +463,35 @@ export default function MobileAppPrototype() {
           { icon: '🙏', label: 'Tu peux prier et publier avec la communauté' },
         ]
 
-  function completeFlow(id: string, reflection: string) {
+  /* Une pensée écrite ou vocale part tout de suite au journal. */
+  function sendThought(id: string, thought: { text: string } | { audio: string; duration: string }) {
+    const m = findMeditation(id)
+    const isText = 'text' in thought
+    const entry: JournalEntry = {
+      ...entryFor(m, isText ? thought.text : 'Note vocale'),
+      id: `t${Date.now()}`,
+      chip: isText ? undefined : { kind: 'audio', duration: thought.duration, src: thought.audio },
+    }
+    setEntries((list) => [entry, ...list].sort((a, b) => order(b) - order(a)))
+    setReflections((r) => ({ ...r, [id]: isText ? thought.text : `Note vocale · ${thought.duration}` }))
+  }
+
+  /* Les réponses de RDV The Book forment une seule entrée du journal, mise à jour à chaque enregistrement. */
+  function saveBookAnswers(id: string, answers: string[]) {
+    const m = findMeditation(id)
+    const content = stepContent(m)
+    const entryId = `book-${id}`
+    const filled = content.bookQuestions.map((question, i) => ({ question, answer: answers[i] ?? '' })).filter((a) => a.answer)
+    setBookAnswers((all) => ({ ...all, [id]: answers }))
+    setEntries((list) => {
+      const others = list.filter((e) => e.id !== entryId)
+      if (!filled.length) return others
+      const entry: JournalEntry = { ...entryFor(m, ''), id: entryId, answers: filled, bookPage: content.bookPage }
+      return [entry, ...others].sort((a, b) => order(b) - order(a))
+    })
+  }
+
+  function completeFlow(id: string) {
     const m = findMeditation(id)
     if (!done.has(id)) {
       setDone((prev) => new Set(prev).add(id))
@@ -460,14 +500,6 @@ export default function MobileAppPrototype() {
         // Première méditation d'un nouveau venu : le bon moment pour proposer le compte.
         if (!user.hasAccount) setAccount({ mode: 'signup', reason: 'streak' })
       }
-    }
-    if (reflection) {
-      setReflections((r) => ({ ...r, [id]: reflection }))
-      setEntries((list) => {
-        const existing = list.find((e) => e.medId === id)
-        const next = existing ? { ...existing, quote: reflection } : entryFor(m, reflection)
-        return [...list.filter((e) => e.medId !== id), next].sort((a, b) => order(b) - order(a))
-      })
     }
     setFlowId(null)
     setFlowStep(0)
@@ -576,6 +608,7 @@ export default function MobileAppPrototype() {
           m={findMeditation(detailId)}
           done={isDone(detailId)}
           reflection={reflections[detailId]}
+          answers={entries.find((e) => e.id === `book-${detailId}`)?.answers}
           dark={dark}
           onBack={() => setDetailId(null)}
           onStart={() => setFlowId(detailId)}
@@ -603,7 +636,11 @@ export default function MobileAppPrototype() {
             setFlowId(null)
             setFlowStep(0)
           }}
-          onComplete={(reflection) => completeFlow(flowId, reflection)}
+          bookAnswers={bookAnswers[flowId]}
+          onSaveBookAnswers={(answers) => saveBookAnswers(flowId, answers)}
+          thoughts={entries.filter((e) => e.medId === flowId && !e.answers && e.id.startsWith('t'))}
+          onSendThought={(thought) => sendThought(flowId, thought)}
+          onComplete={() => completeFlow(flowId)}
         />
       )}
 

@@ -1,11 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { Bookmark, Check, ChevronRight, CloudOff, Mic, Pause, Plus, Search, Share2, Sparkles } from 'lucide-react'
+import { BookOpen, Bookmark, Check, ChevronRight, CloudOff, Mic, Plus, Search, Share2, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { JournalEntry, Prayer } from '@/lib/mobile-app-data'
 import { SAVED_VERSES } from '@/lib/mobile-app-data'
 import { ScreenTitle } from './chrome'
+import { AudioChip } from './voice-note'
 
 /* Écran « Journal » : reproduction de la maquette (390 × 846). */
 
@@ -43,7 +44,6 @@ export function JournalScreen({
 }) {
   const [query, setQuery] = useState('')
   const [bookmarked, setBookmarked] = useState(true)
-  const [playing, setPlaying] = useState<string | null>(null)
 
   const q = query.trim().toLowerCase()
   const match = (...parts: string[]) => !q || parts.join(' ').toLowerCase().includes(q)
@@ -62,7 +62,9 @@ export function JournalScreen({
   ]
 
   const months = ['Septembre 2026', 'Août 2026'] as const
-  const visibleEntries = entries.filter((e) => match(e.ref, e.quote, e.body))
+  const visibleEntries = entries.filter((e) =>
+    match(e.ref, e.quote, e.body, ...(e.answers ?? []).flatMap((a) => [a.question, a.answer])),
+  )
   const verses = history ? SAVED_VERSES.filter((v) => match(v.ref, v.text)) : []
   const visiblePrayers = prayers.filter((p) => match(p.title, p.detail))
 
@@ -227,27 +229,33 @@ export function JournalScreen({
                         </div>
                         <div className="min-w-0 flex-1 pr-[14px] pt-[1px]">
                           <p className={cn('text-[12.5px] font-bold leading-[17px]', ink)}>{e.ref}</p>
-                          <p className={cn('mt-[2px] text-[12px] italic leading-[15px]', ink)} style={SERIF}>
-                            {e.quote}
-                          </p>
+                          {e.quote && (
+                            <p className={cn('mt-[2px] text-[12px] italic leading-[15px]', ink)} style={SERIF}>
+                              {e.quote}
+                            </p>
+                          )}
                           {e.body && (
                             <p className={cn('mt-[4px] line-clamp-2 text-[10px] leading-[14px]', soft)}>{e.body}</p>
                           )}
+                          {e.answers && (
+                            <div className="mt-[5px]">
+                              <p className="flex items-center gap-[4px] text-[10px] font-semibold text-[#4086F2]">
+                                <BookOpen className="size-[11px]" strokeWidth={2.4} /> RDV The Book · p. {e.bookPage}
+                              </p>
+                              <ul className="mt-[4px] space-y-[5px]">
+                                {e.answers.map((a) => (
+                                  <li key={a.question}>
+                                    <p className={cn('text-[10px] font-medium leading-[13px]', soft)}>{a.question}</p>
+                                    <p className={cn('mt-[1px] line-clamp-3 text-[12px] italic leading-[15px]', ink)} style={SERIF}>
+                                      {a.answer}
+                                    </p>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
                           {e.chip?.kind === 'audio' && (
-                            <button
-                              type="button"
-                              onClick={(ev) => {
-                                ev.stopPropagation()
-                                setPlaying((p) => (p === e.id ? null : e.id))
-                              }}
-                              className={cn(
-                                'mt-[7px] flex h-[23px] w-fit items-center gap-[5px] rounded-full px-[10px] text-[10.5px] font-semibold',
-                                dark ? 'bg-[#0D3436] text-[#3FD3C8]' : 'bg-[#D6F9FA] text-[#04A194]',
-                              )}
-                            >
-                              {playing === e.id ? <Pause className="size-[12px]" /> : <Mic className="size-[12px]" />}
-                              {playing === e.id ? 'Lecture…' : e.chip.duration}
-                            </button>
+                            <AudioChip src={e.chip.src} duration={e.chip.duration} dark={dark} className="mt-[7px]" />
                           )}
                           {e.chip?.kind === 'challenge' && (
                             <span

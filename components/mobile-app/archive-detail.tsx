@@ -21,6 +21,7 @@ export function ArchiveDetail({
   m,
   done,
   reflection,
+  answers,
   dark,
   onBack,
   onStart,
@@ -28,6 +29,7 @@ export function ArchiveDetail({
   m: Meditation
   done: boolean
   reflection?: string
+  answers?: { question: string; answer: string }[]
   dark: boolean
   onBack: () => void
   onStart: () => void
@@ -36,7 +38,7 @@ export function ArchiveDetail({
   const ink = dark ? 'text-white' : 'text-[#02173D]'
   const soft = dark ? 'text-[#AAB4C8]' : 'text-[#616778]'
   const card = dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-[#EEF2F8] bg-white shadow-[0_2px_10px_-4px_rgba(15,30,60,0.08)]'
-  const caughtUp = done && m.status === 'missed'
+  const caughtUp = done && m.status === 'missed' && m.id !== 'today'
   const shareText = encodeURIComponent(`« ${m.keyVerse.text} » ${m.keyVerse.ref} — médité avec RDV The App`)
 
   return (
@@ -159,6 +161,21 @@ export function ArchiveDetail({
                         </div>
                       ) : (
                         <p className={cn('mt-[6px] text-[12px]', soft)}>Ta réflexion apparaîtra ici quand tu l’auras écrite.</p>
+                      )}
+                      {answers && answers.length > 0 && (
+                        <div className={cn('mt-[8px] rounded-[10px] px-[10px] py-[8px]', dark ? 'bg-[#13294A]' : 'bg-[#ECF1FE]')}>
+                          <p className="text-[10.5px] font-semibold uppercase tracking-[0.04em] text-[#2F66DB]">Tes réponses · RDV The Book</p>
+                          <ul className="mt-[5px] space-y-[8px]">
+                            {answers.map((a) => (
+                              <li key={a.question}>
+                                <p className={cn('text-[12px] font-semibold leading-[16px]', ink)}>{a.question}</p>
+                                <p className={cn('mt-[2px] text-[13.5px] italic leading-[19px]', ink)} style={SERIF}>
+                                  {a.answer}
+                                </p>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       )}
                       <p className={cn('mt-[8px] text-[12.5px] leading-[18px]', soft)}>
                         <b className={ink}>Le commentaire :</b> {m.commentary}
