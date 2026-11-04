@@ -501,6 +501,7 @@ export default function MobileAppPrototype() {
             firstName={user.firstName}
             avatar={user.avatar ?? null}
             history={user.history}
+            countryId={user.countryId}
             onToggleDark={setDark}
             streak={streak}
             completed={isDone('today')}

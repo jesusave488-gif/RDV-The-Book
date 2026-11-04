@@ -3,7 +3,9 @@
 import Image from 'next/image'
 import { ArrowRight, Check, Moon, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { daysLabel } from '@/lib/mobile-app-data'
+import { daysLabel, type CountryId } from '@/lib/mobile-app-data'
+import { useCapture } from './capture'
+import { LiveCommunity, LiveStreak } from './today-live'
 
 /* Écran « Aujourd'hui » : reproduction de la maquette (390 × 846).
    Les cotes en px viennent directement de la capture de référence. */
@@ -17,6 +19,7 @@ export function TodayScreen({
   firstName = 'Sarah',
   avatar = '/app/avatar-sarah.jpg',
   history = true,
+  countryId = 'ci',
   onToggleDark,
   streak,
   completed,
@@ -31,6 +34,7 @@ export function TodayScreen({
   avatar?: string | null
   /* false pour un nouveau venu : les jours passés de la semaine ne sont pas cochés. */
   history?: boolean
+  countryId?: CountryId
   onToggleDark: (dark: boolean) => void
   streak: number
   completed: boolean
@@ -40,6 +44,8 @@ export function TodayScreen({
   onOpenDay: (id: string) => void
   onOpenProfile: () => void
 }) {
+  // L'export Figma garde les pastilles fixes de la maquette.
+  const capture = useCapture()
   return (
     <div className="px-[12.5px] pb-[120px] pt-[55px]">
       {/* En-tête : avatar, salutation, date, bascule jour/nuit */}
@@ -118,34 +124,47 @@ export function TodayScreen({
             dark ? 'border-[#09B4AC]/25 bg-[#09B4AC]/10' : 'border-[#D5EDED] bg-[#E9F5F5]',
           )}
         >
-          <span className="text-[17px] leading-none">🌍</span>
-          <span className="ml-[6px] size-[8px] shrink-0 rounded-full bg-[#09B4AC]" />
-          <span
-            className={cn(
-              'ml-[6px] whitespace-nowrap text-[9.5px] font-medium tracking-[-0.02em]',
-              dark ? 'text-white' : 'text-[#0B1630]',
-            )}
-          >
-            14 850 jeunes ce matin (14 pays)
-          </span>
+          {capture ? (
+            <>
+              <span className="text-[17px] leading-none">🌍</span>
+              <span className="ml-[6px] size-[8px] shrink-0 rounded-full bg-[#09B4AC]" />
+              <span
+                className={cn(
+                  'ml-[6px] whitespace-nowrap text-[9.5px] font-medium tracking-[-0.02em]',
+                  dark ? 'text-white' : 'text-[#0B1630]',
+                )}
+              >
+                14 850 jeunes ce matin (14 pays)
+              </span>
+            </>
+          ) : (
+            <LiveCommunity dark={dark} countryId={countryId} />
+          )}
         </button>
         <button
           type="button"
           onClick={onOpenJournal}
           className={cn(
-            'flex h-[40.5px] flex-1 items-center rounded-[13px] border pl-[11px] text-left transition-transform active:scale-[0.98]',
+            'flex h-[40.5px] min-w-0 flex-1 items-center rounded-[13px] border text-left transition-transform active:scale-[0.98]',
+            capture ? 'pl-[11px]' : 'pl-[6px] pr-[4px]',
             dark ? 'border-[#FF9F0A]/25 bg-[#FF9F0A]/10' : 'border-[#FAEBC1] bg-[#FDF5E4]',
           )}
         >
-          <span className="text-[16px] leading-none">🔥</span>
-          <span
-            className={cn(
-              'ml-[6px] whitespace-nowrap text-[10.5px] font-semibold tracking-[-0.01em]',
-              dark ? 'text-white' : 'text-[#000524]',
-            )}
-          >
-            {streak > 0 ? `${daysLabel(streak)} d’affilée` : 'Ta série démarre'}
-          </span>
+          {capture ? (
+            <>
+              <span className="text-[16px] leading-none">🔥</span>
+              <span
+                className={cn(
+                  'ml-[6px] whitespace-nowrap text-[10.5px] font-semibold tracking-[-0.01em]',
+                  dark ? 'text-white' : 'text-[#000524]',
+                )}
+              >
+                {streak > 0 ? `${daysLabel(streak)} d’affilée` : 'Ta série démarre'}
+              </span>
+            </>
+          ) : (
+            <LiveStreak dark={dark} streak={streak} />
+          )}
         </button>
       </div>
 
