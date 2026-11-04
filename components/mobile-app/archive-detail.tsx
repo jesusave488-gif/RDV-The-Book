@@ -164,7 +164,7 @@ export function ArchiveDetail({
                       )}
                       {answers && answers.length > 0 && (
                         <div className={cn('mt-[8px] rounded-[10px] px-[10px] py-[8px]', dark ? 'bg-[#13294A]' : 'bg-[#ECF1FE]')}>
-                          <p className="text-[10.5px] font-semibold uppercase tracking-[0.04em] text-[#2F66DB]">Tes réponses · RDV The Book</p>
+                          <p className="text-[10.5px] font-semibold uppercase tracking-[0.04em] text-[#2F66DB]">Tes réponses</p>
                           <ul className="mt-[5px] space-y-[8px]">
                             {answers.map((a) => (
                               <li key={a.question}>

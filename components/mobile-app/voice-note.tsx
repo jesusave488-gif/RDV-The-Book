@@ -15,7 +15,7 @@ export const durationLabel = (seconds: number) => `${Math.floor(seconds / 60)}:$
 
 type RecorderState = 'idle' | 'recording' | 'preview'
 
-function useVoiceRecorder(onError: (message: string) => void) {
+export function useVoiceRecorder(onError: (message: string) => void) {
   const [state, setState] = useState<RecorderState>('idle')
   const [seconds, setSeconds] = useState(0)
   const [audio, setAudio] = useState<string | null>(null)

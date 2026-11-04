@@ -648,7 +648,8 @@ export default function MobileAppPrototype() {
         <NoteSheet
           dark={dark}
           onClose={() => setSheet(null)}
-          onSave={(text, secs) => {
+          onToast={setToast}
+          onSave={(text, voice) => {
             setEntries((list) => [
               {
                 id: `n${Date.now()}`,
@@ -658,7 +659,7 @@ export default function MobileAppPrototype() {
                 ref: 'Note personnelle',
                 quote: text || 'Note vocale',
                 body: '',
-                chip: secs ? { kind: 'audio', duration: `0:${String(secs).padStart(2, '0')}` } : undefined,
+                chip: voice ? { kind: 'audio', duration: voice.duration, src: voice.audio } : undefined,
               },
               ...list,
             ])

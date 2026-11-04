@@ -20,6 +20,7 @@ import {
 import { cn } from '@/lib/utils'
 import { daysLabel, stepContent, type JournalEntry, type Meditation } from '@/lib/mobile-app-data'
 import { Sheet } from './chrome'
+import { StreakRing, nextStreakGoal } from './today-live'
 import { ThoughtComposer } from './voice-note'
 import { Flag } from './flags'
 import { useCapture } from './capture'
@@ -87,6 +88,9 @@ export function MeditationFlow({
     return () => clearTimeout(id)
   }, [toast])
 
+  // Un message de l'étape précédente ne doit pas masquer le haut de la suivante.
+  useEffect(() => setToast(null), [step])
+
   const extra = stepContent(med)
   const next = () => setStep((s) => Math.min(4, s + 1))
 
@@ -100,7 +104,8 @@ export function MeditationFlow({
         dark ? 'bg-[#0A1120]' : 'bg-[linear-gradient(180deg,#F6F9FB_0%,#F1F5F8_60%,#EBF1F5_100%)]',
       )}
     >
-      <Stepper step={step} dark={dark} onGo={setStep} onClose={step === 4 ? finish : onClose} />
+      {/* À la fin, plus de barre d'étapes : tout est accompli et « Retour à l'accueil » suffit. */}
+      {step !== 4 && <Stepper step={step} dark={dark} onGo={setStep} onClose={onClose} />}
 
       {step === 0 && <PauseStep dark={dark} onNext={next} />}
       {step === 1 && <BibleStep med={med} dark={dark} defaultVersion={defaultVersion} onNext={next} onToast={setToast} />}
@@ -137,17 +142,16 @@ export function MeditationFlow({
           med={med}
           extra={extra}
           dark={dark}
+          accepted={accepted}
           reminder={challengeReminder}
           onReminder={onChallengeReminder}
-          onDone={() => {
-            setAccepted(true)
-            next()
-          }}
+          onAccept={() => setAccepted(true)}
+          onFinish={next}
           onToast={setToast}
         />
       )}
       {step === 4 && (
-        <EndStep med={med} dark={dark} streak={streak} firstName={firstName} history={history} dailyReminder={dailyReminder} reflected={reflected} accepted={accepted} onDone={finish} />
+        <EndStep med={med} dark={dark} streak={streak} firstName={firstName} history={history} dailyReminder={dailyReminder} challengeReminder={challengeReminder} reflected={reflected} accepted={accepted} onDone={finish} />
       )}
 
       {toast && (
@@ -238,16 +242,18 @@ function StepBody({
   children,
   footer,
   footerHeight = 0,
+  top = 118,
 }: {
   children: React.ReactNode
   footer?: React.ReactNode
   footerHeight?: number
+  top?: number
 }) {
   const capture = useCapture()
   if (capture) {
     return (
       <>
-        <div className="flex-1 px-[15px] pt-[118px]">
+        <div className="flex-1 px-[15px]" style={{ paddingTop: top }}>
           <div className="pb-[16px] pt-[12px]">{children}</div>
         </div>
         {footer && (
@@ -261,8 +267,8 @@ function StepBody({
   return (
     <>
       <div
-        className="absolute inset-x-0 top-[118px] overflow-y-auto px-[15px] [scrollbar-width:none]"
-        style={{ bottom: footerHeight, maskImage: SCROLL_MASK, WebkitMaskImage: SCROLL_MASK }}
+        className="absolute inset-x-0 overflow-y-auto px-[15px] [scrollbar-width:none]"
+        style={{ top, bottom: footerHeight, maskImage: SCROLL_MASK, WebkitMaskImage: SCROLL_MASK }}
       >
         <div className="pb-[16px] pt-[12px]">{children}</div>
       </div>
@@ -722,7 +728,7 @@ function MediteStep({
             Termine ta méditation dans RDV The Book
           </h2>
           <span className={cn('relative mt-[9px] inline-flex rounded-full px-[10px] py-[3px] text-[12px] font-medium', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#C7E0FE]/70 text-[#1262CA]')}>
-            Page du jour · p. {extra.bookPage}
+            Commentaire du jour · p. {extra.bookPage}
           </span>
           <ol className="relative mt-[12px] max-w-[205px] space-y-[10px]">
             {extra.bookQuestions.map((q, i) => (
@@ -765,7 +771,7 @@ function MediteStep({
       </StepBody>
 
       {bookOpen && (
-        <Sheet title={`RDV The Book · page ${extra.bookPage}`} dark={dark} onClose={() => setBookOpen(false)}>
+        <Sheet title="Réponds aux questions" dark={dark} onClose={() => setBookOpen(false)}>
           <div className={cn('rounded-[14px] border px-[14px] py-[13px]', dark ? 'border-[#2A354B] bg-[#0A1120]' : 'border-[#EDE6D6] bg-[#FFFCF5]')}>
             <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#A35400]">{med.longDate}</p>
             <p className={cn('mt-[4px] text-[18px] font-bold', ink)} style={SERIF}>
@@ -805,7 +811,7 @@ function MediteStep({
             Enregistrer dans mon journal
           </button>
           <p className={cn('mt-[9px] text-center text-[12px] leading-[17px]', dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]')}>
-            Tu as le livre papier ? Tu peux aussi écrire à la page {extra.bookPage}.
+            Lis le commentaire du jour dans RDV The Book, page {extra.bookPage}.
           </p>
         </Sheet>
       )}
@@ -821,20 +827,23 @@ function VisStep({
   med,
   extra,
   dark,
+  accepted,
   reminder,
   onReminder,
-  onDone,
+  onAccept,
+  onFinish,
   onToast,
 }: {
   med: Meditation
   extra: ReturnType<typeof stepContent>
   dark: boolean
+  accepted: boolean
   reminder: { on: boolean; time: string }
   onReminder?: (on: boolean) => void
-  onDone: () => void
+  onAccept: () => void
+  onFinish: () => void
   onToast: (m: string) => void
 }) {
-  const [accepted, setAccepted] = useState(false)
   const ink = dark ? 'text-white' : 'text-[#00000D]'
 
   async function share() {
@@ -851,57 +860,65 @@ function VisStep({
   }
 
   return (
-    <StepBody>
-      {/* Défi */}
+    <StepBody
+      footerHeight={accepted ? 96 : 124}
+      footer={
+        accepted ? (
+          <PrimaryButton onClick={onFinish} color="#1273F8">
+            Terminer mon rendez-vous <ArrowRight className="size-[19px]" strokeWidth={2.4} />
+          </PrimaryButton>
+        ) : (
+          <>
+            <PrimaryButton onClick={onAccept} color="#0E9F76">
+              Je relève ce défi ! <ArrowRight className="size-[19px]" strokeWidth={2.4} />
+            </PrimaryButton>
+            <button type="button" onClick={onFinish} className={cn('mx-auto mt-[6px] block h-[36px] px-[12px] text-[13.5px] font-medium', dark ? 'text-[#AAB4C8]' : 'text-[#5E6B88]')}>
+              Terminer sans relever le défi
+            </button>
+          </>
+        )
+      }
+    >
+      {/* Le défi : il change d'état dès qu'on l'accepte */}
       <section
         className={cn(
-          'flex h-[215px] flex-col items-center rounded-[22px] px-[22px] pt-[18px] text-center',
-          dark ? 'bg-[#0E2A22]' : 'bg-[linear-gradient(180deg,#E4F8F6_0%,#EEFBF7_100%)]',
-        )}
-      >
-        <span className="relative grid size-[66px] place-items-center">
-          {[0, 45, 90, 135, 180, 225, 270, 315].filter((a) => a !== 90 && a !== 135 && a !== 45).map((a) => (
-            <span
-              key={a}
-              aria-hidden
-              className="absolute left-1/2 top-1/2 h-[3px] w-[9px] rounded-full bg-[#07D99F]"
-              style={{ transform: `translate(-50%,-50%) rotate(${a}deg) translateX(-34px)` }}
-            />
-          ))}
-          <span className={cn('grid size-[46px] place-items-center rounded-full', dark ? 'bg-[#123B30]' : 'bg-[#CFF5E8]')}>
-            <Leaves className="size-[28px] text-[#12C48F]" />
-          </span>
-        </span>
-        <p className="mt-[8px] text-[14.5px] font-semibold text-[#04BB9D]">Ton défi du jour</p>
-        <p className={cn('mt-[8px] text-[21px] font-extrabold leading-[26px] tracking-[-0.02em]', ink)}>{med.challenge}</p>
-      </section>
-
-      <button
-        type="button"
-        onClick={() => {
-          setAccepted(true)
-          setTimeout(onDone, 900)
-        }}
-        className={cn(
-          'mt-[15px] flex h-[56px] w-full items-center justify-center gap-[8px] rounded-full text-[17px] font-bold text-white transition-colors active:scale-[0.98]',
-          accepted ? 'bg-[#0E9F76]' : 'bg-[#14C494] shadow-[0_10px_22px_-12px_rgba(20,196,148,0.9)]',
+          'flex min-h-[218px] flex-col items-center justify-center rounded-[24px] px-[22px] py-[20px] text-center transition-colors duration-300',
+          accepted
+            ? 'bg-[linear-gradient(160deg,#14B98A_0%,#0B8F6A_100%)] text-white'
+            : dark
+              ? 'bg-[#0E2A22]'
+              : 'bg-[linear-gradient(180deg,#E4F8F6_0%,#EEFBF7_100%)]',
         )}
       >
         {accepted ? (
-          <>
-            <Check className="size-[20px]" strokeWidth={3} /> Défi relevé !
-          </>
+          <span className="grid size-[56px] place-items-center rounded-full bg-white/20 motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-300">
+            <Check className="size-[30px]" strokeWidth={3} />
+          </span>
         ) : (
-          <>
-            Je relève ce défi ! <ArrowRight className="size-[20px]" strokeWidth={2.4} />
-          </>
+          <span className="relative grid size-[56px] place-items-center">
+            {[0, 180, 225, 270, 315].map((a) => (
+              <span
+                key={a}
+                aria-hidden
+                className="absolute left-1/2 top-1/2 h-[3px] w-[8px] rounded-full bg-[#07D99F]"
+                style={{ transform: `translate(-50%,-50%) rotate(${a}deg) translateX(-30px)` }}
+              />
+            ))}
+            <span className={cn('grid size-[42px] place-items-center rounded-full', dark ? 'bg-[#123B30]' : 'bg-[#CFF5E8]')}>
+              <Leaves className="size-[26px] text-[#12C48F]" />
+            </span>
+          </span>
         )}
-      </button>
+        <p className={cn('mt-[10px] text-[14px] font-semibold', accepted ? 'text-white/90' : 'text-[#04A98D]')}>
+          {accepted ? 'Défi accepté' : 'Ton défi du jour'}
+        </p>
+        <p className={cn('mt-[6px] text-[21px] font-extrabold leading-[27px] tracking-[-0.02em]', accepted ? 'text-white' : ink)}>{med.challenge}</p>
+      </section>
 
       {/* Rappel */}
       <div
         className={cn(
-          'mt-[17px] flex h-[65px] items-center gap-[14px] rounded-[20px] border pl-[12px] pr-[14px]',
+          'mt-[12px] flex h-[65px] items-center gap-[14px] rounded-[20px] border pl-[12px] pr-[14px]',
           dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.10)]',
         )}
       >
@@ -929,39 +946,46 @@ function VisStep({
         </button>
       </div>
 
-      {/* Image-verset à partager */}
-      <section className="relative mt-[15px] h-[265px] overflow-hidden rounded-[22px] bg-[linear-gradient(200deg,#3A82F4_0%,#2C6BE0_45%,#1E57BE_100%)] px-[20px] pt-[18px] text-white">
-        <span aria-hidden className="absolute -right-[30px] top-[10px] h-[120px] w-[90px] rotate-[35deg] rounded-[60%_0] bg-white/[0.07]" />
-        <span aria-hidden className="absolute -left-[26px] top-[120px] h-[110px] w-[80px] -rotate-[30deg] rounded-[60%_0] bg-white/[0.06]" />
-        <span aria-hidden className="absolute right-[40px] bottom-[40px] h-[90px] w-[70px] rotate-[60deg] rounded-[60%_0] bg-white/[0.05]" />
-        <div className="relative">
-          <p className="flex items-center gap-[4px] text-[23px] font-extrabold leading-[24px] tracking-[-0.02em]">
-            RDV <Leaves className="size-[24px] text-white" />
-          </p>
-          <p className="text-[13.5px] leading-[17px] text-white/90">The App</p>
+      {/* Verset à partager : plus compact, il ne concurrence plus le défi */}
+      <section className="relative mt-[12px] overflow-hidden rounded-[22px] bg-[linear-gradient(200deg,#3A82F4_0%,#2C6BE0_45%,#1E57BE_100%)] px-[18px] pb-[15px] pt-[14px] text-white">
+        <span aria-hidden className="absolute -right-[26px] -top-[14px] h-[110px] w-[84px] rotate-[35deg] rounded-[60%_0] bg-white/[0.08]" />
+        <span aria-hidden className="absolute -left-[24px] bottom-[-30px] h-[96px] w-[72px] -rotate-[30deg] rounded-[60%_0] bg-white/[0.06]" />
+        <div className="relative flex items-center gap-[5px] text-[13px] font-extrabold tracking-[-0.01em]">
+          RDV <Leaves className="size-[15px]" />
+          <span className="ml-[2px] font-medium text-white/75">The App</span>
         </div>
-        <p className="relative mt-[20px] text-center text-[25px] italic leading-[31px]" style={SERIF}>
+        <p className="relative mt-[8px] text-[22px] italic leading-[28px]" style={SERIF}>
           {extra.storyVerse.text}
         </p>
-        <span aria-hidden className="relative mx-auto mt-[14px] block h-px w-[24px] bg-white/50" />
-        <p className="relative mt-[10px] text-center text-[15px] text-white/75">{extra.storyVerse.ref}</p>
-        <button
-          type="button"
-          onClick={() => void share()}
-          className="absolute inset-x-[21px] bottom-[18px] flex h-[49px] items-center justify-center gap-[10px] rounded-full bg-white/80 text-[15px] font-semibold text-[#0055FE] backdrop-blur active:scale-[0.98]"
-        >
-          <Share className="size-[19px]" strokeWidth={2.2} /> Partager en story
-        </button>
+        <div className="relative mt-[10px] flex items-center justify-between gap-[10px]">
+          <span className="text-[13.5px] text-white/80">{extra.storyVerse.ref}</span>
+          <button
+            type="button"
+            onClick={() => void share()}
+            className="flex h-[40px] shrink-0 items-center gap-[7px] rounded-full bg-white px-[14px] text-[13.5px] font-semibold text-[#0055FE] active:scale-[0.97]"
+          >
+            <Share className="size-[16px]" strokeWidth={2.3} /> Partager en story
+          </button>
+        </div>
       </section>
     </StepBody>
   )
 }
 
 /* ------------------------------------------------------------------ */
-/* Fin (proposition, sans maquette)                                    */
+/* Fin : célébration, série, puis ce qu'il reste à vivre aujourd'hui   */
 /* ------------------------------------------------------------------ */
 
 const WEEK = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'] as const
+const SPARKS = [
+  [-62, -34, '#FFC266'],
+  [-44, -60, '#7CE3CF'],
+  [0, -72, '#FFFFFF'],
+  [46, -58, '#FF9F0A'],
+  [64, -30, '#7DB0FF'],
+  [70, 12, '#FFC266'],
+  [-70, 14, '#7CE3CF'],
+] as const
 
 function EndStep({
   med,
@@ -970,6 +994,7 @@ function EndStep({
   firstName,
   history,
   dailyReminder,
+  challengeReminder,
   reflected,
   accepted,
   onDone,
@@ -980,6 +1005,7 @@ function EndStep({
   firstName: string
   history: boolean
   dailyReminder: { on: boolean; time: string }
+  challengeReminder: { on: boolean; time: string }
   reflected: boolean
   accepted: boolean
   onDone: () => void
@@ -987,127 +1013,123 @@ function EndStep({
   const isToday = med.id === 'today'
   const ink = dark ? 'text-white' : 'text-[#03031B]'
   const soft = dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]'
-  const card = dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.12)]'
   const invite = encodeURIComponent(
     isToday
       ? `J’ai fait mon rendez-vous avec Dieu ce matin 🙏 ${daysLabel(streak)} d’affilée ! « ${med.keyVerse.text} » (${med.keyVerse.ref}). Rejoins-moi sur RDV The App.`
       : `J’ai rattrapé ma méditation « ${med.title} » 🙏 « ${med.keyVerse.text} » (${med.keyVerse.ref}). Rejoins-moi sur RDV The App.`,
   )
-
-  const lived = [
-    { label: 'Silence', detail: '2 min avec Dieu', color: '#0B918D', tint: dark ? '#0F2A2C' : '#E3F8F6', done: true },
-    { label: med.passage, detail: 'Lu en entier', color: '#2F66DB', tint: dark ? '#13294A' : '#E8EFFE', done: true },
-    { label: 'Médite', detail: reflected ? 'Pensée gardée' : 'Question méditée', color: '#082253', tint: dark ? '#1A2540' : '#E9EEF6', done: true },
-    { label: 'Défi', detail: accepted ? 'Relevé !' : 'À vivre aujourd’hui', color: '#047857', tint: dark ? '#0E2A22' : '#E1F6EC', done: accepted },
-  ]
+  const streakDetail = isToday
+    ? history
+      ? `+1 aujourd’hui · objectif : ${daysLabel(nextStreakGoal(streak))}`
+      : 'Ton premier jour. Rendez-vous demain !'
+    : 'Ta série continue'
 
   return (
     <StepBody
-      footerHeight={168}
+      top={50}
+      footerHeight={160}
       footer={
         <>
+          <PrimaryButton onClick={onDone}>Retour à l’accueil</PrimaryButton>
           <a
             href={`https://wa.me/?text=${invite}`}
             target="_blank"
             rel="noreferrer"
-            className="flex h-[46px] w-full items-center justify-center gap-[9px] rounded-full bg-[#22C35D] text-[15px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(34,195,93,0.9)] active:scale-[0.98]"
+            className={cn(
+              'mt-[8px] flex h-[46px] w-full items-center justify-center gap-[9px] rounded-full border text-[14.5px] font-semibold active:scale-[0.98]',
+              dark ? 'border-[#22C35D]/40 bg-[#0F3324] text-[#3DD68C]' : 'border-[#BDEBCD] bg-white text-[#0B8F4A]',
+            )}
           >
-            <Share2 className="size-[18px]" strokeWidth={2.2} /> Inviter un ami sur WhatsApp
+            <Share2 className="size-[17px]" strokeWidth={2.2} /> Inviter un ami sur WhatsApp
           </a>
-          <PrimaryButton onClick={onDone} className="mt-[10px]">
-            Retour à l’accueil
-          </PrimaryButton>
-          <p className={cn('mt-[9px] flex items-center justify-center gap-[6px] text-[12px]', soft)}>
+          <p className={cn('mt-[8px] flex items-center justify-center gap-[6px] text-[12px]', soft)}>
             <Bell className="size-[13px]" strokeWidth={2.2} />
             {dailyReminder.on ? `Prochain rendez-vous demain à ${dailyReminder.time}` : 'Rappel quotidien désactivé'}
           </p>
         </>
       }
     >
-      {/* Célébration */}
-      <div className="flex flex-col items-center text-center">
-        <span className="relative mt-[4px] grid size-[96px] place-items-center">
-          <span
-            aria-hidden
-            className="absolute inset-0 rounded-full bg-[#12C981]/15 motion-safe:animate-ping motion-safe:[animation-duration:2.4s] motion-safe:[animation-iteration-count:2]"
-          />
-          <span aria-hidden className="absolute inset-[8px] rounded-full bg-[#12C981]/20" />
-          <span className="relative grid size-[66px] place-items-center rounded-full bg-[linear-gradient(145deg,#1ED3A0,#0BB08C)] text-white shadow-[0_10px_24px_-10px_rgba(18,201,129,0.9)]">
-            <Check className="size-[34px]" strokeWidth={3} />
+      {/* Célébration et série réunies dans une seule carte */}
+      <section className="relative overflow-hidden rounded-[26px] bg-[linear-gradient(165deg,#0F3A7A_0%,#001530_72%)] px-[16px] pb-[14px] pt-[20px] text-center text-white">
+        <span aria-hidden className="absolute left-1/2 top-[-70px] size-[240px] -translate-x-1/2 rounded-full bg-[#FF9F0A]/20 blur-3xl" />
+        <div className="relative mx-auto w-fit">
+          {SPARKS.map(([x, y, color], i) => (
+            <span
+              key={i}
+              aria-hidden
+              className="rdv-spark absolute left-1/2 top-1/2 size-[7px] rounded-full"
+              style={{ background: color, '--x': `${x}px`, '--y': `${y}px`, animationDelay: `${i * 40}ms` } as React.CSSProperties}
+            />
+          ))}
+          <StreakRing streak={streak} size={92} stroke={6} trackClass="stroke-white/15" flameClass="text-[40px]" />
+          <span className="absolute -bottom-[2px] -right-[2px] grid size-[32px] place-items-center rounded-full bg-[#12C981] text-white ring-[3px] ring-[#04234F]">
+            <Check className="size-[18px]" strokeWidth={3.2} />
           </span>
-        </span>
-        <h2 className={cn('mt-[10px] text-[27px] font-extrabold leading-[32px] tracking-[-0.03em]', ink)}>
-          {isToday ? `Bravo ${firstName} !` : 'C’est rattrapé !'}
+        </div>
+        <h2 className="relative mt-[12px] text-[28px] font-extrabold leading-[33px] tracking-[-0.03em]">
+          {isToday ? `Bravo ${firstName} !` : 'C’est rattrapé !'}
         </h2>
-        <p className={cn('mt-[4px] text-[14.5px] leading-[20px]', soft)}>
+        <p className="relative mt-[2px] text-[14px] leading-[20px] text-white/75">
           {isToday ? 'Ton rendez-vous avec Dieu est accompli.' : `${med.longDate} : ton rendez-vous est rattrapé.`}
         </p>
-      </div>
 
-      {/* Série */}
-      <section className={cn('mt-[16px] rounded-[20px] border px-[14px] pb-[13px] pt-[12px]', card)}>
-        <div className="flex items-center gap-[12px]">
-          <span className={cn('grid size-[42px] shrink-0 place-items-center rounded-full text-[21px]', dark ? 'bg-[#3A2C10]' : 'bg-[#FFF1DC]')}>
-            🔥
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className={cn('text-[16.5px] font-bold leading-[21px]', ink)}>{isToday ? `${daysLabel(streak)} d’affilée` : 'Ta série continue'}</p>
-            <p className={cn('text-[12px] leading-[16px]', soft)}>
-              {isToday
-                ? history
-                  ? '+1 aujourd’hui · record : 14 jours'
-                  : 'Ton premier jour. Rendez-vous demain !'
-                : `${daysLabel(streak)} d’affilée`}
-            </p>
-          </div>
+        <div className="relative mt-[14px] rounded-[18px] bg-white/[0.08] px-[12px] pb-[11px] pt-[10px]">
+          <p className="text-[16.5px] font-bold leading-[21px] text-[#FFC266]">{daysLabel(streak)} d’affilée</p>
+          <p className="text-[12px] leading-[16px] text-white/70">{streakDetail}</p>
+          <ol className="mt-[9px] grid grid-cols-7">
+            {WEEK.map((d, i) => {
+              const done = i === 4 || (history && i < 4)
+              return (
+                <li key={d} className="flex flex-col items-center gap-[4px]">
+                  <span className={cn('text-[10px]', i === 4 ? 'font-semibold text-white' : 'text-white/60')}>{d}</span>
+                  <span
+                    className={cn(
+                      'grid size-[23px] place-items-center rounded-full',
+                      done ? 'bg-[#69D5C2] text-[#00301F]' : 'border border-white/15 bg-white/[0.06]',
+                      i === 4 && 'ring-[2px] ring-white ring-offset-[2px] ring-offset-[#0B2A55]',
+                    )}
+                  >
+                    {done && <Check className="size-[13px]" strokeWidth={3} />}
+                  </span>
+                </li>
+              )
+            })}
+          </ol>
         </div>
-        <ol className="mt-[11px] grid grid-cols-7">
-          {WEEK.map((d, i) => {
-            const done = i === 4 || (history && i < 4)
-            return (
-              <li key={d} className="flex flex-col items-center gap-[5px]">
-                <span className={cn('text-[10px]', i === 4 ? 'font-semibold text-[#1273F8]' : soft)}>{d}</span>
-                <span
-                  className={cn(
-                    'grid size-[24px] place-items-center rounded-full',
-                    done ? 'bg-[#69D5C2] text-white' : dark ? 'border border-[#2A354B] bg-[#1C2639]' : 'border border-[#E5E8EE] bg-[#F5F6F8]',
-                    i === 4 && 'ring-[2.5px] ring-[#1273F8] ring-offset-[2px]',
-                  )}
-                  style={i === 4 ? { ['--tw-ring-offset-color' as string]: dark ? '#121B2E' : '#fff' } : undefined}
-                >
-                  {done && <Check className="size-[13px]" strokeWidth={3} />}
-                </span>
-              </li>
-            )
-          })}
-        </ol>
       </section>
 
-      {/* Ce que tu as vécu */}
-      <h3 className={cn('mt-[16px] text-[14px] font-bold', ink)}>Ce que tu as vécu</h3>
-      <ul className="mt-[8px] grid grid-cols-2 gap-[8px]">
-        {lived.map((x) => (
-          <li key={x.label} className={cn('flex items-center gap-[10px] rounded-[16px] border px-[10px] py-[9px]', card)}>
-            <span className="grid size-[28px] shrink-0 place-items-center rounded-full" style={{ background: x.tint, color: x.color }}>
-              {x.done ? <Check className="size-[15px]" strokeWidth={3} /> : <span className="size-[7px] rounded-full" style={{ background: x.color }} />}
-            </span>
-            <span className="min-w-0">
-              <span className={cn('block truncate text-[12.5px] font-semibold leading-[16px]', ink)}>{x.label}</span>
-              <span className={cn('block truncate text-[11px] leading-[14px]', soft)}>{x.detail}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
+      {/* Ce qu'il reste à vivre aujourd'hui */}
+      <section className={cn('mt-[12px] flex gap-[12px] rounded-[20px] border p-[14px]', dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.12)]')}>
+        <span className={cn('grid size-[42px] shrink-0 place-items-center rounded-full', dark ? 'bg-[#0E2A22]' : 'bg-[#DDF7EE]')}>
+          <Leaves className="size-[24px] text-[#12C48F]" />
+        </span>
+        <div className="min-w-0">
+          <p className={cn('text-[12px] font-semibold', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
+            {accepted ? 'Ton défi à vivre aujourd’hui' : 'Ton défi reste possible aujourd’hui'}
+          </p>
+          <p className={cn('mt-[2px] text-[14.5px] font-bold leading-[20px] tracking-[-0.01em]', ink)}>{med.challenge}</p>
+          {challengeReminder.on && (
+            <p className={cn('mt-[5px] flex items-center gap-[5px] text-[12px]', soft)}>
+              <Bell className="size-[12px]" strokeWidth={2.2} /> Rappel à {challengeReminder.time}
+            </p>
+          )}
+        </div>
+      </section>
 
-      {/* Communauté */}
-      <div className={cn('mt-[14px] flex items-center justify-center gap-[10px] text-[12.5px]', soft)}>
+      {reflected && (
+        <p className={cn('mt-[12px] flex items-center justify-center gap-[6px] text-[12.5px]', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
+          <Check className="size-[14px]" strokeWidth={3} /> Ta réflexion est gardée dans ton journal
+        </p>
+      )}
+
+      <div className={cn('mt-[10px] flex items-center justify-center gap-[9px] text-[12.5px]', soft)}>
         <span className="flex">
           {(['ci', 'cameroun', 'rdc', 'madagascar'] as const).map((id, i) => (
             <span
               key={id}
-              className={cn('grid size-[22px] place-items-center overflow-hidden rounded-full ring-2', dark ? 'ring-[#0A1120]' : 'ring-[#F1F5F8]', i > 0 && '-ml-[6px]')}
+              className={cn('grid size-[20px] place-items-center overflow-hidden rounded-full ring-2', dark ? 'ring-[#0A1120]' : 'ring-[#F1F5F8]', i > 0 && '-ml-[6px]')}
             >
-              <Flag id={id} cover className="size-[22px] rounded-none ring-0" />
+              <Flag id={id} cover className="size-[20px] rounded-none ring-0" />
             </span>
           ))}
         </span>

@@ -240,7 +240,7 @@ export function JournalScreen({
                           {e.answers && (
                             <div className="mt-[5px]">
                               <p className="flex items-center gap-[4px] text-[10px] font-semibold text-[#4086F2]">
-                                <BookOpen className="size-[11px]" strokeWidth={2.4} /> RDV The Book · p. {e.bookPage}
+                                <BookOpen className="size-[11px]" strokeWidth={2.4} /> Mes réponses du jour
                               </p>
                               <ul className="mt-[4px] space-y-[5px]">
                                 {e.answers.map((a) => (

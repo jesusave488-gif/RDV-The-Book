@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { COUNTRIES, daysLabel, type CountryId } from '@/lib/mobile-app-data'
+import { useCapture } from './capture'
 import { Flag } from './flags'
 
 /* Pastilles vivantes de l'accueil : le globe tourne, les messages défilent en boucle,
@@ -157,45 +158,68 @@ export function LiveCommunity({ dark, countryId }: { dark: boolean; countryId: C
   )
 }
 
+export const nextStreakGoal = (streak: number) => MILESTONES.find((m) => m > streak) ?? streak
+
+/* Flamme dans un anneau qui se remplit vers le prochain objectif de série. */
+export function StreakRing({
+  streak,
+  size,
+  stroke,
+  trackClass,
+  flameClass,
+}: {
+  streak: number
+  size: number
+  stroke: number
+  trackClass: string
+  flameClass: string
+}) {
+  const capture = useCapture()
+  const goal = nextStreakGoal(streak)
+  const target = goal > 0 ? Math.min(1, streak / goal) : 0
+  // L'anneau part de zéro et se remplit à l'affichage ; l'export Figma le montre déjà rempli.
+  const [progress, setProgress] = useState(capture ? target : 0)
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setProgress(target))
+    return () => cancelAnimationFrame(id)
+  }, [target])
+
+  const radius = (size - stroke) / 2
+  const circumference = 2 * Math.PI * radius
+  return (
+    <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
+      <svg viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 size-full -rotate-90" aria-hidden>
+        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" strokeWidth={stroke} className={trackClass} />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          stroke="#FF8A00"
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * (1 - progress)}
+          className="transition-[stroke-dashoffset] duration-1000 ease-out motion-reduce:transition-none"
+        />
+      </svg>
+      <span className={cn('rdv-flame relative leading-none', flameClass)}>🔥</span>
+    </span>
+  )
+}
+
 export function LiveStreak({ dark, streak }: { dark: boolean; streak: number }) {
   const reduced = useReducedMotion()
-  const goal = MILESTONES.find((m) => m > streak) ?? streak
+  const goal = nextStreakGoal(streak)
   const slides = useMemo(
     () => [streak > 0 ? `${daysLabel(streak)} d’affilée` : 'Ta série démarre', `Objectif : ${daysLabel(goal)}`],
     [streak, goal],
   )
   const loop = useLoop(slides.length, reduced, SLIDE_MS + 900)
 
-  const radius = 12
-  const circumference = 2 * Math.PI * radius
-  const target = goal > 0 ? Math.min(1, streak / goal) : 0
-  // L'anneau part de zéro et se remplit au chargement, puis suit la série.
-  const [progress, setProgress] = useState(0)
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setProgress(target))
-    return () => cancelAnimationFrame(id)
-  }, [target])
-
   return (
     <>
-      <span className="relative grid size-[28px] shrink-0 place-items-center">
-        <svg viewBox="0 0 28 28" className="absolute inset-0 size-full -rotate-90" aria-hidden>
-          <circle cx="14" cy="14" r={radius} fill="none" strokeWidth="2.5" className={dark ? 'stroke-white/15' : 'stroke-[#F6DDA8]'} />
-          <circle
-            cx="14"
-            cy="14"
-            r={radius}
-            fill="none"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            stroke="#FF8A00"
-            strokeDasharray={circumference}
-            strokeDashoffset={circumference * (1 - progress)}
-            className="transition-[stroke-dashoffset] duration-1000 ease-out motion-reduce:transition-none"
-          />
-        </svg>
-        <span className="rdv-flame relative text-[13px] leading-none">🔥</span>
-      </span>
+      <StreakRing streak={streak} size={28} stroke={2.5} trackClass={dark ? 'stroke-white/15' : 'stroke-[#F6DDA8]'} flameClass="text-[13px]" />
       <Carousel
         loop={loop}
         className={cn('ml-[5px] text-[10.5px] font-semibold tracking-[-0.01em]', dark ? 'text-white' : 'text-[#000524]')}

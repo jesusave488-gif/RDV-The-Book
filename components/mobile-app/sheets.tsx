@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { ChevronLeft, Mic, Pause, Play, Square, X } from 'lucide-react'
+import { ChevronLeft, Mic, Pause, Play, Square, Trash2, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { TESTIMONIES } from '@/lib/mobile-app-data'
 import { Sheet } from './chrome'
+import { AudioChip, durationLabel, useVoiceRecorder } from './voice-note'
 
 const field = (dark: boolean) =>
   cn(
@@ -31,20 +32,18 @@ export function NoteSheet({
   dark,
   onClose,
   onSave,
+  onToast,
 }: {
   dark: boolean
   onClose: () => void
-  onSave: (text: string, voiceSeconds: number) => void
+  onSave: (text: string, voice?: { audio: string; duration: string }) => void
+  onToast: (message: string) => void
 }) {
   const [text, setText] = useState('')
-  const [recording, setRecording] = useState(false)
-  const [seconds, setSeconds] = useState(0)
-
-  useEffect(() => {
-    if (!recording) return
-    const id = setInterval(() => setSeconds((s) => s + 1), 1000)
-    return () => clearInterval(id)
-  }, [recording])
+  const voice = useVoiceRecorder(onToast)
+  const recording = voice.state === 'recording'
+  const hasVoice = voice.state === 'preview' && Boolean(voice.audio)
+  const trash = cn('grid size-[42px] shrink-0 place-items-center rounded-full active:scale-95', dark ? 'bg-white/10 text-[#AAB4C8]' : 'bg-[#F0F2F6] text-[#5E6B88]')
 
   return (
     <Sheet title="Nouvelle note" dark={dark} onClose={onClose}>
@@ -56,25 +55,46 @@ export function NoteSheet({
         placeholder="Qu’est-ce que Dieu t’a dit aujourd’hui ?"
         className={field(dark)}
       />
-      <button
-        type="button"
-        onClick={() => setRecording((r) => !r)}
-        className={cn(
-          'mt-[10px] flex h-[42px] w-full items-center justify-center gap-[8px] rounded-full text-[13px] font-semibold',
-          recording ? 'bg-[#FDE8E8] text-[#D92D20]' : dark ? 'bg-[#0D3436] text-[#3FD3C8]' : 'bg-[#D6F9FA] text-[#04A194]',
-        )}
+      {voice.state === 'idle' && (
+        <button
+          type="button"
+          onClick={() => void voice.start()}
+          className={cn(
+            'mt-[10px] flex h-[44px] w-full items-center justify-center gap-[8px] rounded-full text-[13.5px] font-semibold active:scale-[0.98]',
+            dark ? 'bg-[#0D3436] text-[#3FD3C8]' : 'bg-[#D6F9FA] text-[#04A194]',
+          )}
+        >
+          <Mic className="size-[16px]" /> Ajouter une note vocale
+        </button>
+      )}
+      {recording && (
+        <div className="mt-[10px] flex items-center gap-[8px]">
+          <button type="button" onClick={voice.reset} aria-label="Annuler l’enregistrement" className={trash}>
+            <Trash2 className="size-[17px]" strokeWidth={2.2} />
+          </button>
+          <div role="status" className="flex h-[44px] min-w-0 flex-1 items-center gap-[8px] rounded-full bg-[#FDE8E8] px-[14px] text-[13.5px] font-semibold tabular-nums text-[#D92D20]">
+            <span className="size-[9px] shrink-0 rounded-full bg-[#EF4444] motion-safe:animate-pulse" />
+            <span className="truncate">Enregistrement · {durationLabel(voice.seconds)}</span>
+          </div>
+          <button type="button" onClick={voice.stop} aria-label="Arrêter l’enregistrement" className="grid size-[44px] shrink-0 place-items-center rounded-full bg-[#EF4444] text-white active:scale-95">
+            <Square className="size-[15px] fill-current" />
+          </button>
+        </div>
+      )}
+      {hasVoice && (
+        <div className="mt-[10px] flex items-center gap-[8px]">
+          <button type="button" onClick={voice.reset} aria-label="Supprimer cette note vocale" className={trash}>
+            <Trash2 className="size-[17px]" strokeWidth={2.2} />
+          </button>
+          <AudioChip src={voice.audio ?? undefined} duration={durationLabel(voice.seconds)} dark={dark} className="h-[42px] px-[14px] text-[13px]" />
+        </div>
+      )}
+      <PrimaryButton
+        disabled={recording || (!text.trim() && !hasVoice)}
+        onClick={() =>
+          onSave(text.trim(), hasVoice && voice.audio ? { audio: voice.audio, duration: durationLabel(voice.seconds) } : undefined)
+        }
       >
-        {recording ? (
-          <>
-            <Square className="size-[13px] fill-current" /> Arrêter · 0:{String(seconds).padStart(2, '0')}
-          </>
-        ) : (
-          <>
-            <Mic className="size-[15px]" /> {seconds ? `Note vocale enregistrée · 0:${String(seconds).padStart(2, '0')}` : 'Ajouter une note vocale'}
-          </>
-        )}
-      </button>
-      <PrimaryButton disabled={!text.trim() && !seconds} onClick={() => onSave(text.trim(), seconds)}>
         Enregistrer dans mon journal
       </PrimaryButton>
     </Sheet>
