@@ -89,10 +89,11 @@ export function PrayerSheet({
 }: {
   dark: boolean
   onClose: () => void
-  onSave: (title: string, detail: string) => void
+  onSave: (title: string, detail: string, share: boolean) => void
 }) {
   const [title, setTitle] = useState('')
   const [detail, setDetail] = useState('')
+  const [share, setShare] = useState(true)
   return (
     <Sheet title="Nouvelle prière" dark={dark} onClose={onClose}>
       <input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Pour qui, pour quoi ?" className={field(dark)} />
@@ -103,8 +104,26 @@ export function PrayerSheet({
         placeholder="Quelques mots (facultatif)"
         className={cn(field(dark), 'mt-[10px]')}
       />
-      <PrimaryButton disabled={!title.trim()} onClick={() => onSave(title.trim(), detail.trim())}>
-        Ajouter à mes prières
+      <div className="mt-[12px] flex items-center gap-[12px]">
+        <div className="min-w-0 flex-1">
+          <p className="text-[13.5px] font-semibold leading-[18px]">Partager sur le mur</p>
+          <p className={cn('text-[11.5px] leading-[16px]', dark ? 'text-[#AAB4C8]' : 'text-[#616778]')}>
+            {share ? 'Visible par les jeunes des 14 pays, avec ton prénom et ton pays.' : 'Reste privée, dans ton journal uniquement.'}
+          </p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={share}
+          aria-label="Partager sur le mur"
+          onClick={() => setShare((s) => !s)}
+          className={cn('relative h-[28px] w-[46px] shrink-0 rounded-full transition-colors', share ? 'bg-[#0777FE]' : dark ? 'bg-[#2A354B]' : 'bg-[#D7DDE5]')}
+        >
+          <span className="absolute top-[2px] size-[24px] rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.2)] transition-[left]" style={{ left: share ? 20 : 2 }} />
+        </button>
+      </div>
+      <PrimaryButton disabled={!title.trim()} onClick={() => onSave(title.trim(), detail.trim(), share)}>
+        {share ? 'Ajouter et partager' : 'Ajouter à mes prières'}
       </PrimaryButton>
     </Sheet>
   )

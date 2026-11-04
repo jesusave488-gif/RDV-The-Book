@@ -23,7 +23,11 @@ export function JournalScreen({
   onToast,
   history = true,
   onCreateAccount,
+  onSharePrayer,
+  onOpenWall,
 }: {
+  onSharePrayer: (id: string) => void
+  onOpenWall: () => void
   dark: boolean
   /* false pour un nouveau venu : compteurs à zéro, ni souvenir ni verset d'exemple. */
   history?: boolean
@@ -287,10 +291,30 @@ export function JournalScreen({
                       <div className="flex items-start justify-between gap-[10px]">
                         <div>
                           <p className={cn('text-[13.5px] font-bold', ink)}>{p.title}</p>
-                          <p className={cn('mt-[3px] text-[11.5px] leading-[16px]', soft)}>{p.detail}</p>
+                          {p.detail && <p className={cn('mt-[3px] text-[11.5px] leading-[16px]', soft)}>{p.detail}</p>}
                           <p className={cn('mt-[6px] text-[10.5px] font-medium', isAnswered ? 'text-[#0DAD64]' : 'text-[#4086F2]')}>
                             {p.since}
                           </p>
+                          <button
+                            type="button"
+                            onClick={() => (p.postId ? onOpenWall() : onSharePrayer(p.id))}
+                            className={cn(
+                              'mt-[7px] flex h-[30px] items-center gap-[5px] rounded-full px-[10px] text-[11px] font-semibold active:scale-[0.97]',
+                              p.postId
+                                ? dark ? 'bg-[#0F3324] text-[#3DD68C]' : 'bg-[#E2FCED] text-[#069831]'
+                                : dark ? 'bg-[#1C2639] text-[#AAB4C8]' : 'bg-[#F0F3F8] text-[#46526C]',
+                            )}
+                          >
+                            {p.postId ? (
+                              <>
+                                <Check className="size-[12px]" strokeWidth={3} /> Sur le mur · Voir
+                              </>
+                            ) : (
+                              <>
+                                <Share2 className="size-[12px]" strokeWidth={2.4} /> Partager sur le mur
+                              </>
+                            )}
+                          </button>
                         </div>
                         <button
                           type="button"

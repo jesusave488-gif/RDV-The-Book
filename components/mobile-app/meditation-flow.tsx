@@ -43,6 +43,9 @@ export function MeditationFlow({
   streak,
   firstName = 'Sarah',
   history = true,
+  dailyReminder = { on: true, time: '06:30' },
+  challengeReminder = { on: true, time: '14h00' },
+  onChallengeReminder,
   defaultVersion = 'S21',
   initialStep = 0,
   onEndReached,
@@ -54,6 +57,9 @@ export function MeditationFlow({
   streak: number
   firstName?: string
   history?: boolean
+  dailyReminder?: { on: boolean; time: string }
+  challengeReminder?: { on: boolean; time: string }
+  onChallengeReminder?: (on: boolean) => void
   defaultVersion?: 'S21' | 'BDS' | 'PDV'
   initialStep?: number
   onEndReached: (ended: boolean) => void
@@ -104,6 +110,8 @@ export function MeditationFlow({
           med={med}
           extra={extra}
           dark={dark}
+          reminder={challengeReminder}
+          onReminder={onChallengeReminder}
           onDone={() => {
             setAccepted(true)
             next()
@@ -112,7 +120,7 @@ export function MeditationFlow({
         />
       )}
       {step === 4 && (
-        <EndStep med={med} dark={dark} streak={streak} firstName={firstName} history={history} reflected={Boolean(reflection.trim())} accepted={accepted} onDone={finish} />
+        <EndStep med={med} dark={dark} streak={streak} firstName={firstName} history={history} dailyReminder={dailyReminder} reflected={Boolean(reflection.trim())} accepted={accepted} onDone={finish} />
       )}
 
       {toast && (
@@ -771,17 +779,20 @@ function VisStep({
   med,
   extra,
   dark,
+  reminder,
+  onReminder,
   onDone,
   onToast,
 }: {
   med: Meditation
   extra: ReturnType<typeof stepContent>
   dark: boolean
+  reminder: { on: boolean; time: string }
+  onReminder?: (on: boolean) => void
   onDone: () => void
   onToast: (m: string) => void
 }) {
   const [accepted, setAccepted] = useState(false)
-  const [reminder, setReminder] = useState(true)
   const ink = dark ? 'text-white' : 'text-[#00000D]'
 
   async function share() {
@@ -856,22 +867,22 @@ function VisStep({
           <Bell className="size-[20px] fill-[#0059FD] text-[#0059FD]" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className={cn('text-[14.5px] font-bold leading-[19px]', ink)}>Me le rappeler à 14h00</p>
+          <p className={cn('text-[14.5px] font-bold leading-[19px]', ink)}>Me le rappeler à {reminder.time}</p>
           <p className={cn('text-[12.5px] leading-[17px]', dark ? 'text-[#AAB4C8]' : 'text-[#616F88]')}>
-            {reminder ? 'Notification push activée' : 'Pas de rappel'}
+            {reminder.on ? 'Notification push activée' : 'Pas de rappel'}
           </p>
         </div>
         <button
           type="button"
           role="switch"
-          aria-checked={reminder}
-          aria-label="Rappel du défi à 14h00"
-          onClick={() => setReminder((r) => !r)}
-          className={cn('relative h-[31px] w-[51px] shrink-0 rounded-full transition-colors', reminder ? 'bg-[#19C88B]' : dark ? 'bg-[#2A354B]' : 'bg-[#D7DDE5]')}
+          aria-checked={reminder.on}
+          aria-label={`Rappel du défi à ${reminder.time}`}
+          onClick={() => onReminder?.(!reminder.on)}
+          className={cn('relative h-[31px] w-[51px] shrink-0 rounded-full transition-colors', reminder.on ? 'bg-[#19C88B]' : dark ? 'bg-[#2A354B]' : 'bg-[#D7DDE5]')}
         >
           <span
             className="absolute top-[2px] size-[27px] rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.2)] transition-[left]"
-            style={{ left: reminder ? 22 : 2 }}
+            style={{ left: reminder.on ? 22 : 2 }}
           />
         </button>
       </div>
@@ -916,6 +927,7 @@ function EndStep({
   streak,
   firstName,
   history,
+  dailyReminder,
   reflected,
   accepted,
   onDone,
@@ -925,6 +937,7 @@ function EndStep({
   streak: number
   firstName: string
   history: boolean
+  dailyReminder: { on: boolean; time: string }
   reflected: boolean
   accepted: boolean
   onDone: () => void
@@ -963,7 +976,8 @@ function EndStep({
             Retour à l’accueil
           </PrimaryButton>
           <p className={cn('mt-[9px] flex items-center justify-center gap-[6px] text-[12px]', soft)}>
-            <Bell className="size-[13px]" strokeWidth={2.2} /> Prochain rendez-vous demain à 06:30
+            <Bell className="size-[13px]" strokeWidth={2.2} />
+            {dailyReminder.on ? `Prochain rendez-vous demain à ${dailyReminder.time}` : 'Rappel quotidien désactivé'}
           </p>
         </>
       }

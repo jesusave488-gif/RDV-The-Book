@@ -15,24 +15,26 @@ import {
   type CountryId,
   type JournalEntry,
   type Meditation,
+  type Prayer,
+  type PrayerPost,
 } from '@/lib/mobile-app-data'
-import { HomeIndicator, StatusBar, TabBar, Toast, type AppTab } from '@/components/mobile-app/chrome'
+import { HomeIndicator, NotificationBanner, StatusBar, TabBar, Toast, type AppTab } from '@/components/mobile-app/chrome'
 import { TodayScreen } from '@/components/mobile-app/today-screen'
 import { JournalFab, JournalScreen, type JournalSegment } from '@/components/mobile-app/journal-screen'
 import { ArchivesScreen } from '@/components/mobile-app/archives-screen'
 import { ArchiveDetail } from '@/components/mobile-app/archive-detail'
-import { CommunityScreen } from '@/components/mobile-app/community-screen'
+import { CommunityScreen, type WallFilter } from '@/components/mobile-app/community-screen'
 import { MeditationFlow } from '@/components/mobile-app/meditation-flow'
 import { NoteSheet, PostSheet, PrayerSheet, TestimonyPlayer } from '@/components/mobile-app/sheets'
 import { CAPTURE_SCREENS, CaptureContext, type CaptureScreen } from '@/components/mobile-app/capture'
-import { ProfileSheet, type Appearance, type BibleVersion, type Reminders } from '@/components/mobile-app/profile-sheet'
+import { DEFAULT_REMINDERS, ProfileSheet, hourLabel, type Appearance, type BibleVersion, type ReminderKind, type Reminders } from '@/components/mobile-app/profile-sheet'
 import { AccountFlow, IdentityScreen, WelcomeScreen, type AccountMode, type AccountReason } from '@/components/mobile-app/onboarding'
 
 /* Prototype cliquable de l'app mobile (front uniquement).
    - Ordinateur : téléphone centré, mis à l'échelle de la fenêtre.
    - Téléphone : l'app en plein écran.
-   - Par défaut : l'écran de bienvenue s'ouvre au chargement.
-   - ?accueil=0 : passe l'accueil et ouvre l'app avec le compte de démonstration (Sarah).
+   - Par défaut : la session enregistrée sur l'appareil reprend, sinon l'écran de bienvenue s'ouvre.
+   - ?accueil=0 : passe l'accueil et ouvre l'app avec le compte de démonstration (Sarah), sans rien enregistrer.
    - ?nu=1 : l'écran seul (390 × 846), pour les comparaisons avec la maquette.
    - ?onglet=journal|archives|communaute : onglet ouvert au chargement. */
 
@@ -45,7 +47,7 @@ type Stage = 'boot' | 'welcome' | 'identity' | 'app'
 
 type AppUser = {
   firstName: string
-  fullName: string
+  lastName: string
   countryId: CountryId
   city?: string
   avatar?: string
@@ -56,7 +58,7 @@ type AppUser = {
 
 const SARAH: AppUser = {
   firstName: 'Sarah',
-  fullName: 'Sarah Kouassi',
+  lastName: 'Kouassi',
   countryId: 'ci',
   city: 'Abidjan',
   avatar: '/app/avatar-sarah.jpg',
@@ -66,6 +68,51 @@ const SARAH: AppUser = {
 
 const SARAH_DONE = () => new Set(PAST.filter((m) => m.status === 'done').map((m) => m.id))
 const SARAH_REFLECTIONS = () => Object.fromEntries(PAST.filter((m) => m.reflection).map((m) => [m.id, m.reflection!]))
+
+/* Session enregistrée sur l'appareil (pas de back-end dans le prototype). */
+const STORAGE_KEY = 'rdv-app-session-v1'
+
+type SavedSession = {
+  user: AppUser
+  streak: number
+  done: string[]
+  reflections: Record<string, string>
+  entries: JournalEntry[]
+  prayers: Prayer[]
+  posts: PrayerPost[]
+  reminders: Reminders
+  appearance: Appearance
+  version: BibleVersion
+}
+
+function readSession(): SavedSession | null {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    if (!raw) return null
+    const saved = JSON.parse(raw) as SavedSession
+    return saved.user?.firstName ? saved : null
+  } catch {
+    return null
+  }
+}
+
+function writeSession(session: SavedSession | null) {
+  try {
+    if (session) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(session))
+    else window.localStorage.removeItem(STORAGE_KEY)
+  } catch {
+    // Stockage indisponible (navigation privée, quota) : l'app continue sans enregistrer.
+  }
+}
+
+type AppNotification = { title: string; body: string; action?: () => void }
+
+const nowHHMM = () => {
+  const d = new Date()
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+}
+
+const PRAYER_FRIENDS = ['Esther', 'Kevin', 'Aïcha', 'Fidèle']
 
 /* Le contenu s'efface sous l'heure (haut) et juste avant la barre d'onglets (bas),
    pour qu'on ne le voie pas défiler derrière ni autour de la barre. */
@@ -92,11 +139,16 @@ const order = (e: JournalEntry) => (e.month === 'Septembre 2026' ? 100 : 0) + e.
 
 export default function MobileAppPrototype() {
   const [tab, setTab] = useState<AppTab>('today')
-  const [appearance, setAppearance] = useState<Appearance>('auto')
-  const dark = appearance === 'dark'
+  // Clair par défaut, comme les maquettes ; « Auto » reste au choix dans le profil.
+  const [appearance, setAppearance] = useState<Appearance>('light')
+  const [systemDark, setSystemDark] = useState(false)
+  const dark = appearance === 'dark' || (appearance === 'auto' && systemDark)
   const setDark = (d: boolean) => setAppearance(d ? 'dark' : 'light')
   const [version, setVersion] = useState<BibleVersion>('S21')
-  const [reminders, setReminders] = useState<Reminders>({ daily: true, challenge: true, community: true })
+  const [reminders, setReminders] = useState<Reminders>(DEFAULT_REMINDERS)
+  const [notification, setNotification] = useState<AppNotification | null>(null)
+  const [persist, setPersist] = useState(false)
+  const [wallFilter, setWallFilter] = useState<WallFilter>('all')
   const [stage, setStage] = useState<Stage>('boot')
   const [user, setUser] = useState<AppUser>(SARAH)
   const [account, setAccount] = useState<{ mode: AccountMode; reason?: AccountReason } | null>(null)
@@ -125,8 +177,30 @@ export default function MobileAppPrototype() {
     if (t) setTab(t)
     const cs = params.get('screen') as CaptureScreen | null
     const isCapture = params.get('capture') === '1' && Boolean(cs && cs in CAPTURE_SCREENS)
-    // Les liens directs et la capture Figma ouvrent l'app sans passer par l'accueil.
-    setStage(isCapture || t || params.get('nu') === '1' || params.get('accueil') === '0' ? 'app' : 'welcome')
+    // La capture Figma, la comparaison et ?accueil=0 ouvrent l'app telle que sur la maquette, sans rien enregistrer.
+    const pristine = isCapture || params.get('nu') === '1' || params.get('accueil') === '0'
+    const saved = pristine ? null : readSession()
+    if (saved) {
+      setUser(saved.user)
+      setStreak(saved.streak)
+      setDone(new Set(saved.done))
+      setReflections(saved.reflections)
+      setEntries(saved.entries)
+      setPrayers(saved.prayers)
+      setPosts(saved.posts)
+      setReminders({ ...DEFAULT_REMINDERS, ...saved.reminders })
+      setAppearance(saved.appearance)
+      setVersion(saved.version)
+    }
+    setPersist(!pristine)
+    setStage(pristine || t || saved ? 'app' : 'welcome')
+    // « Auto » suit le réglage clair ou sombre de l'appareil, sauf sur les vues fidèles à la maquette.
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)')
+    const followScheme = () => setSystemDark(scheme.matches)
+    if (!isCapture && params.get('nu') !== '1') {
+      followScheme()
+      scheme.addEventListener('change', followScheme)
+    }
     if (params.get('capture') === '1' && cs && cs in CAPTURE_SCREENS) {
       const conf = CAPTURE_SCREENS[cs]
       setCapture(cs)
@@ -139,8 +213,56 @@ export default function MobileAppPrototype() {
     const fit = () => setScale(Math.min(1, (window.innerHeight - 96) / (SCREEN_H + BEZEL * 2)))
     fit()
     window.addEventListener('resize', fit)
-    return () => window.removeEventListener('resize', fit)
+    return () => {
+      window.removeEventListener('resize', fit)
+      scheme.removeEventListener('change', followScheme)
+    }
   }, [])
+
+  /* Enregistre la session tant que quelqu'un utilise l'app ; l'efface au retour à l'accueil. */
+  useEffect(() => {
+    if (!persist || stage === 'boot') return
+    writeSession(
+      stage === 'app'
+        ? { user, streak, done: [...done], reflections, entries, prayers, posts, reminders, appearance, version }
+        : null,
+    )
+  }, [persist, stage, user, streak, done, reflections, entries, prayers, posts, reminders, appearance, version])
+
+  useEffect(() => {
+    if (!notification) return
+    const id = setTimeout(() => setNotification(null), 7000)
+    return () => clearTimeout(id)
+  }, [notification])
+
+  /* Déclenche les rappels à l'heure choisie, une fois par jour, tant que l'app est ouverte. */
+  const latest = useRef({ reminders, done, posts, stage })
+  const fired = useRef(new Set<string>())
+  useEffect(() => {
+    latest.current = { reminders, done, posts, stage }
+  })
+  useEffect(() => {
+    if (capture) return
+    const check = () => {
+      const { reminders: r, done: d, stage: s } = latest.current
+      if (s !== 'app') return
+      const time = nowHHMM()
+      const today = new Date().toDateString()
+      const once = (kind: ReminderKind, run: () => void) => {
+        const key = `${today}-${kind}-${time}`
+        if (fired.current.has(key)) return
+        fired.current.add(key)
+        run()
+      }
+      if (r.daily && r.dailyTime === time && !d.has('today')) once('daily', () => notify(reminderNotification('daily')))
+      if (r.challenge && r.challengeTime === time) once('challenge', () => notify(reminderNotification('challenge')))
+    }
+    check()
+    const id = setInterval(check, 5000)
+    return () => clearInterval(id)
+    // notify et reminderNotification ne lisent que des setters d'état.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [capture])
 
   useEffect(() => {
     if (!toast) return
@@ -157,10 +279,94 @@ export default function MobileAppPrototype() {
     setDetailId(null)
     setSheet(null)
     setVideoId(null)
+    setWallFilter('all')
+  }
+
+  /* Bannière dans l'app, ou vraie notification du navigateur si l'app est en arrière-plan et autorisée. */
+  function notify(n: AppNotification) {
+    if (document.hidden && 'Notification' in window && Notification.permission === 'granted') {
+      try {
+        const system = new Notification(n.title, { body: n.body, icon: '/icon.svg' })
+        system.onclick = () => {
+          window.focus()
+          n.action?.()
+        }
+        return
+      } catch {
+        // Certains navigateurs mobiles refusent ce constructeur : on garde la bannière.
+      }
+    }
+    setNotification(n)
+  }
+
+  function askNotifications() {
+    if ('Notification' in window && Notification.permission === 'default') void Notification.requestPermission()
+  }
+
+  function reminderNotification(kind: ReminderKind): AppNotification {
+    return kind === 'daily'
+      ? {
+          title: 'Ton rendez-vous du jour',
+          body: 'C’est l’heure de ton rendez-vous avec Dieu 🙏',
+          action: () => {
+            changeTab('today')
+            setFlowId('today')
+          },
+        }
+      : {
+          title: 'Ton défi du jour',
+          body: `N’oublie pas de vivre ton défi : ${findMeditation('today').challenge}`,
+          action: () => changeTab('today'),
+        }
+  }
+
+  /* Crée le message du mur lié à une prière du journal, puis simule un premier soutien. */
+  function publishPrayer(prayer: Pick<Prayer, 'id' | 'title' | 'detail'>) {
+    const postId = `s${Date.now()}`
+    setPosts((list) => [
+      {
+        id: postId,
+        author: user.firstName,
+        country: COUNTRIES.find((c) => c.id === user.countryId)!.name,
+        time: 'à l’instant',
+        avatar: user.avatar,
+        text: prayer.detail ? `${prayer.title} : ${prayer.detail}` : prayer.title,
+        count: 0,
+        prayed: false,
+        mine: true,
+        prayerId: prayer.id,
+      },
+      ...list,
+    ])
+    setPrayers((list) => list.map((p) => (p.id === prayer.id ? { ...p, postId } : p)))
+    setToast('Ta prière est sur le mur 🙏')
+    setTimeout(() => {
+      if (!latest.current.posts.some((p) => p.id === postId)) return
+      setPosts((list) => list.map((p) => (p.id === postId ? { ...p, count: p.count + 1 } : p)))
+      if (latest.current.reminders.community) {
+        const friend = PRAYER_FRIENDS[Math.floor(Math.random() * PRAYER_FRIENDS.length)]
+        notify({
+          title: 'Mur d’encouragement',
+          body: `${friend} prie avec toi 🙏`,
+          action: () => openMyPrayers(),
+        })
+      }
+    }, 8000)
+  }
+
+  function openMyPrayers() {
+    changeTab('community')
+    setWallFilter('mine')
+  }
+
+  function removePost(id: string) {
+    setPosts((list) => list.filter((p) => p.id !== id))
+    setPrayers((list) => list.map((p) => (p.postId === id ? { ...p, postId: undefined } : p)))
+    setToast('Retirée du mur. Elle reste dans ton journal.')
   }
 
   /* Remet l'app à l'état voulu quand on change de personne. */
-  function loadPerson(person: AppUser, data: { streak: number; done: Set<string>; reflections: Record<string, string>; entries: JournalEntry[]; prayers: typeof PRAYERS }) {
+  function loadPerson(person: AppUser, data: { streak: number; done: Set<string>; reflections: Record<string, string>; entries: JournalEntry[]; prayers: Prayer[] }) {
     setUser(person)
     setStreak(data.streak)
     setDone(data.done)
@@ -169,9 +375,10 @@ export default function MobileAppPrototype() {
     setPrayers(data.prayers)
     setPosts(POSTS)
     setSegment('reflections')
-    setAppearance('auto')
+    setAppearance('light')
     setVersion('S21')
-    setReminders({ daily: true, challenge: true, community: true })
+    setReminders(DEFAULT_REMINDERS)
+    setNotification(null)
     changeTab('today')
     setFlowStep(0)
     setAccount(null)
@@ -185,7 +392,7 @@ export default function MobileAppPrototype() {
 
   function enterAsNewcomer(firstName: string, countryId: CountryId) {
     loadPerson(
-      { firstName, fullName: firstName, countryId, hasAccount: false, history: false },
+      { firstName, lastName: '', countryId, hasAccount: false, history: false },
       { streak: 0, done: new Set(), reflections: {}, entries: [], prayers: [] },
     )
     setStage('app')
@@ -310,6 +517,11 @@ export default function MobileAppPrototype() {
             onSegment={setSegment}
             entries={entries}
             prayers={prayers}
+            onSharePrayer={(id) => {
+              const prayer = prayers.find((p) => p.id === id)!
+              withAccount('community', () => publishPrayer(prayer))
+            }}
+            onOpenWall={openMyPrayers}
             onToggleAnswered={(id) =>
               setPrayers((list) =>
                 list.map((p) =>
@@ -327,7 +539,19 @@ export default function MobileAppPrototype() {
         {tab === 'community' && (
           <CommunityScreen
             dark={dark}
-            initialCountry={user.history ? 'togo' : user.countryId}
+            // Sarah ouvre sur le Togo comme sur la maquette, tant qu'elle n'a pas changé de pays.
+            initialCountry={user.history && user.countryId === SARAH.countryId ? 'togo' : user.countryId}
+            initialWallFilter={wallFilter}
+            firstName={user.firstName}
+            onHidePost={(id) => {
+              setPosts((list) => list.filter((p) => p.id !== id))
+              setToast('Message masqué')
+            }}
+            onReportPost={(id) => {
+              setPosts((list) => list.filter((p) => p.id !== id))
+              setToast('Merci, ce message est signalé à l’équipe de ta Ligue')
+            }}
+            onRemovePost={removePost}
             posts={posts}
             onTogglePray={(id) => withAccount('community', () => togglePray(id))}
             onCompose={() => withAccount('community', () => setSheet('post'))}
@@ -360,6 +584,12 @@ export default function MobileAppPrototype() {
           dark={dark}
           firstName={user.firstName}
           history={user.history}
+          dailyReminder={{ on: reminders.daily, time: reminders.dailyTime }}
+          challengeReminder={{ on: reminders.challenge, time: hourLabel(reminders.challengeTime) }}
+          onChallengeReminder={(on) => {
+            if (on) askNotifications()
+            setReminders((r) => ({ ...r, challenge: on }))
+          }}
           streak={isDone('today') ? streak : streak + 1}
           defaultVersion={version}
           onEndReached={() => {}}
@@ -399,10 +629,12 @@ export default function MobileAppPrototype() {
         <PrayerSheet
           dark={dark}
           onClose={() => setSheet(null)}
-          onSave={(title, detail) => {
-            setPrayers((list) => [{ id: `p${Date.now()}`, title, detail, since: 'Depuis aujourd’hui', answered: false }, ...list])
+          onSave={(title, detail, share) => {
+            const prayer: Prayer = { id: `p${Date.now()}`, title, detail, since: 'Depuis aujourd’hui', answered: false }
+            setPrayers((list) => [prayer, ...list])
             setSheet(null)
             setToast('Prière ajoutée à ton journal 🙏')
+            if (share) withAccount('community', () => publishPrayer(prayer))
           }}
         />
       )}
@@ -411,21 +643,11 @@ export default function MobileAppPrototype() {
           dark={dark}
           onClose={() => setSheet(null)}
           onPublish={(text) => {
-            setPosts((list) => [
-              {
-                id: `s${Date.now()}`,
-                author: user.firstName,
-                country: COUNTRIES.find((c) => c.id === user.countryId)!.name,
-                time: 'à l’instant',
-                avatar: user.avatar,
-                text,
-                count: 0,
-                prayed: false,
-              },
-              ...list,
-            ])
+            // Une prière écrite sur le mur se retrouve aussi dans le journal.
+            const prayer: Prayer = { id: `p${Date.now()}`, title: text, detail: '', since: 'Depuis aujourd’hui', answered: false }
+            setPrayers((list) => [prayer, ...list])
+            publishPrayer(prayer)
             setSheet(null)
-            setToast('Ton sujet de prière est publié sur le mur')
           }}
         />
       )}
@@ -433,12 +655,24 @@ export default function MobileAppPrototype() {
         <ProfileSheet
           dark={dark}
           user={user}
+          onSaveProfile={(changes) => {
+            setUser((u) => ({ ...u, ...changes }))
+            // Les prières déjà sur le mur prennent le nouveau nom, pays et photo.
+            const country = COUNTRIES.find((c) => c.id === changes.countryId)!.name
+            setPosts((list) => list.map((p) => (p.mine ? { ...p, author: changes.firstName, country, avatar: changes.avatar } : p)))
+          }}
+          onNavigate={changeTab}
+          onTryReminder={(kind) => {
+            setToast(null)
+            setNotification(reminderNotification(kind))
+          }}
+          onAskNotifications={askNotifications}
           onCreateAccount={() => {
             setSheet(null)
             setAccount({ mode: 'signup', reason: 'profile' })
           }}
           onLogout={() => backToWelcome('Tu es déconnecté·e. À bientôt !')}
-          onDeleteAccount={() => backToWelcome('Ton compte a été supprimé')}
+          onDeleteAccount={() => backToWelcome(user.hasAccount ? 'Ton compte a été supprimé' : 'Tes données ont été effacées')}
           streak={streak}
           meditations={user.history ? 22 + (isDone('today') ? 1 : 0) : done.size}
           challenges={user.history ? 12 : done.size}
@@ -481,6 +715,18 @@ export default function MobileAppPrototype() {
       )}
 
       <Toast message={toast} />
+      {notification && !toast && (
+        <NotificationBanner
+          title={notification.title}
+          body={notification.body}
+          dark={dark}
+          onOpen={() => {
+            const action = notification.action
+            setNotification(null)
+            action?.()
+          }}
+        />
+      )}
 
       <div className={cn('pointer-events-none absolute inset-0 z-[75]', !bare && !capture && 'hidden lg:block')}>
         <StatusBar dark={darkChrome} />

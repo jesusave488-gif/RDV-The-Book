@@ -2,13 +2,16 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { ArrowRight, ChevronRight, MoreHorizontal, Play, UsersRound } from 'lucide-react'
+import { ArrowRight, ChevronRight, EyeOff, Flag as FlagIcon, MoreHorizontal, PenLine, Play, Trash2, UsersRound } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { COUNTRIES, TESTIMONIES, type CountryId, type PrayerPost } from '@/lib/mobile-app-data'
 import { ScreenTitle } from './chrome'
 import { Flag } from './flags'
+import { useCapture } from './capture'
 
 /* Écran « Communauté » : reproduction de la maquette (390 × 846). */
+
+export type WallFilter = 'all' | 'mine'
 
 export function CommunityScreen({
   dark,
@@ -18,9 +21,19 @@ export function CommunityScreen({
   onPlay,
   onToast,
   initialCountry = 'togo',
+  initialWallFilter = 'all',
+  firstName,
+  onHidePost,
+  onReportPost,
+  onRemovePost,
 }: {
   dark: boolean
   initialCountry?: CountryId
+  initialWallFilter?: WallFilter
+  firstName: string
+  onHidePost: (id: string) => void
+  onReportPost: (id: string) => void
+  onRemovePost: (id: string) => void
   posts: PrayerPost[]
   onTogglePray: (id: string) => void
   onCompose: () => void
@@ -29,12 +42,18 @@ export function CommunityScreen({
 }) {
   const [countryId, setCountryId] = useState<CountryId>(initialCountry)
   const [showAll, setShowAll] = useState(false)
+  const [wallFilter, setWallFilter] = useState<WallFilter>(initialWallFilter)
+  const [menuFor, setMenuFor] = useState<string | null>(null)
+  const capture = useCapture()
   const country = COUNTRIES.find((c) => c.id === countryId)!
+  const ligueMessage = encodeURIComponent(`Bonjour, je suis ${firstName}, je viens de RDV The App et je souhaite contacter la Ligue ${country.ligue}.`)
+  const myPosts = posts.filter((p) => p.mine)
+  const showingMine = wallFilter === 'mine' && myPosts.length > 0
 
   const ink = dark ? 'text-white' : 'text-[#02020B]'
   const soft = dark ? 'text-[#AAB4C8]' : 'text-[#586680]'
   const panel = dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.10)]'
-  const visible = showAll ? posts : posts.slice(0, 2)
+  const visible = showingMine ? myPosts : showAll ? posts : posts.slice(0, 2)
 
   return (
     <div className="pb-[120px] pt-[58px]">
@@ -93,15 +112,16 @@ export function CommunityScreen({
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() => onToast(`WhatsApp s’ouvre : Ligue ${country.ligue}`)}
+          <a
+            href={`https://wa.me/?text=${ligueMessage}`}
+            target="_blank"
+            rel="noreferrer"
             className="absolute left-[11.5px] top-[58px] flex h-[30.5px] items-center gap-[8px] rounded-full bg-[#22C35D] pl-[4px] pr-[12px] text-[11px] font-semibold text-white shadow-[0_4px_12px_-4px_rgba(34,195,93,0.6)] active:scale-[0.98]"
           >
             <WhatsAppGlyph />
             Contacter sur WhatsApp
             <ArrowRight className="ml-[6px] size-[14px]" strokeWidth={2.2} />
-          </button>
+          </a>
         </div>
       </div>
 
@@ -140,8 +160,50 @@ export function CommunityScreen({
           title="Mur d’encouragement"
           dark={dark}
           action={showAll ? 'Réduire' : 'Tout voir'}
-          onAction={() => setShowAll((v) => !v)}
+          onAction={() => {
+            setWallFilter('all')
+            setShowAll((v) => !v)
+          }}
         />
+
+        {!capture && (
+          <button
+            type="button"
+            onClick={onCompose}
+            className={cn(
+              'mt-[11px] flex h-[44px] w-full items-center gap-[9px] rounded-[14px] px-[12px] text-left text-[13px] active:scale-[0.99]',
+              dark ? 'bg-[#1C2639] text-[#AAB4C8]' : 'bg-[#F2F5FA] text-[#586680]',
+            )}
+          >
+            <PenLine className="size-[16px] text-[#0168FF]" strokeWidth={2.2} /> Écrire ma prière sur le mur
+          </button>
+        )}
+
+        {myPosts.length > 0 && (
+          <div role="tablist" aria-label="Filtrer le mur" className={cn('mt-[10px] grid h-[32px] grid-cols-2 rounded-full', dark ? 'bg-[#1C2639]' : 'bg-[#E9EDF3]')}>
+            {(
+              [
+                ['all', 'Tout le mur'],
+                ['mine', `Mes prières (${myPosts.length})`],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={wallFilter === id}
+                onClick={() => setWallFilter(id)}
+                className={cn(
+                  'rounded-full text-[11.5px] font-semibold transition-colors',
+                  wallFilter === id ? 'bg-[#1272FF] text-white' : dark ? 'text-[#AAB4C8]' : 'text-[#565E6D]',
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+
         <ul className="mt-[13px]">
           {visible.map((p, i) => (
             <li key={p.id} className={cn('flex gap-[13px]', i > 0 && cn('mt-[13px] border-t pt-[10px]', dark ? 'border-[#1E2940]' : 'border-[#F1F3F8]'))}>
@@ -155,36 +217,83 @@ export function CommunityScreen({
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className={cn('text-[12px] font-bold leading-[16px]', ink)}>{p.author}</p>
+                    <p className={cn('flex items-center gap-[6px] text-[12px] font-bold leading-[16px]', ink)}>
+                      {p.author}
+                      {p.mine && (
+                        <span className={cn('rounded-full px-[7px] text-[9.5px] font-semibold leading-[15px]', dark ? 'bg-[#13294A] text-[#7DB0FF]' : 'bg-[#E6F0FE] text-[#0168FF]')}>
+                          Toi
+                        </span>
+                      )}
+                    </p>
                     <p className={cn('text-[10.25px] leading-[15px]', soft)}>
                       {p.country} · {p.time}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    aria-label="Options"
-                    onClick={() => onToast('Options : masquer ou signaler ce message')}
-                    className={cn('-mr-[4px] -mt-[2px] grid size-[28px] place-items-center rounded-full', dark ? 'text-[#8C97AD]' : 'text-[#5E6B88]')}
-                  >
-                    <MoreHorizontal className="size-[18px]" />
-                  </button>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      aria-label="Options"
+                      aria-expanded={menuFor === p.id}
+                      onClick={() => setMenuFor((id) => (id === p.id ? null : p.id))}
+                      className={cn('-mr-[4px] -mt-[2px] grid size-[28px] place-items-center rounded-full', dark ? 'text-[#8C97AD]' : 'text-[#5E6B88]')}
+                    >
+                      <MoreHorizontal className="size-[18px]" />
+                    </button>
+                    {menuFor === p.id && (
+                      <div
+                        role="menu"
+                        className={cn(
+                          'absolute right-0 top-[28px] z-10 w-[190px] origin-top-right overflow-hidden rounded-[14px] border py-[4px] shadow-[0_14px_30px_-12px_rgba(10,20,50,0.4)] animate-in fade-in zoom-in-95 duration-150',
+                          dark ? 'border-[#2A354B] bg-[#1C2639]' : 'border-[#EEF2F8] bg-white',
+                        )}
+                      >
+                        {(p.mine
+                          ? [{ label: 'Retirer du mur', Icon: Trash2, run: () => onRemovePost(p.id) }]
+                          : [
+                              { label: 'Masquer ce message', Icon: EyeOff, run: () => onHidePost(p.id) },
+                              { label: 'Signaler ce message', Icon: FlagIcon, run: () => onReportPost(p.id) },
+                            ]
+                        ).map(({ label, Icon, run }) => (
+                          <button
+                            key={label}
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setMenuFor(null)
+                              run()
+                            }}
+                            className={cn('flex h-[42px] w-full items-center gap-[9px] px-[12px] text-left text-[13px] font-medium', ink)}
+                          >
+                            <Icon className="size-[15px]" strokeWidth={2.2} /> {label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
                 <p className={cn('mt-[5px] text-[10.5px] leading-[15px]', dark ? 'text-[#E6EAF2]' : 'text-[#01000F]')}>{p.text}</p>
-                <button
-                  type="button"
-                  onClick={() => onTogglePray(p.id)}
-                  aria-pressed={p.prayed}
-                  className={cn(
-                    'mt-[8px] inline-flex h-[26.5px] items-center rounded-full pl-[10px] pr-[14px] text-[10.5px] font-semibold transition-colors active:scale-[0.97]',
-                    p.prayed
-                      ? dark ? 'bg-[#0F3324] text-[#3DD68C]' : 'bg-[#E2FCED] text-[#069831]'
-                      : dark ? 'bg-[#3A2C10] text-[#FFB547]' : 'bg-[#FEF3DF] text-[#FF7400]',
-                  )}
-                >
-                  🙏 Je prie avec toi 🙏
-                  <span className={cn('mx-[10px] h-[14px] w-px', dark ? 'bg-white/15' : 'bg-black/10')} />
-                  <span className={cn('text-[11px] font-bold tabular-nums', dark ? 'text-white' : 'text-black')}>{p.count}</span>
-                </button>
+                {p.mine ? (
+                  <p className={cn('mt-[8px] inline-flex h-[26.5px] items-center rounded-full px-[12px] text-[10.5px] font-semibold', dark ? 'bg-[#13294A] text-[#7DB0FF]' : 'bg-[#E6F0FE] text-[#0168FF]')}>
+                    🙏{' '}
+                    {p.count === 0 ? 'Partagée avec la communauté' : `${p.count} ${p.count > 1 ? 'personnes prient' : 'personne prie'} avec toi`}
+                  </p>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onTogglePray(p.id)}
+                    aria-pressed={p.prayed}
+                    className={cn(
+                      'mt-[8px] inline-flex h-[26.5px] items-center rounded-full pl-[10px] pr-[14px] text-[10.5px] font-semibold transition-colors active:scale-[0.97]',
+                      p.prayed
+                        ? dark ? 'bg-[#0F3324] text-[#3DD68C]' : 'bg-[#E2FCED] text-[#069831]'
+                        : dark ? 'bg-[#3A2C10] text-[#FFB547]' : 'bg-[#FEF3DF] text-[#FF7400]',
+                    )}
+                  >
+                    🙏 Je prie avec toi 🙏
+                    <span className={cn('mx-[10px] h-[14px] w-px', dark ? 'bg-white/15' : 'bg-black/10')} />
+                    <span className={cn('text-[11px] font-bold tabular-nums', dark ? 'text-white' : 'text-black')}>{p.count}</span>
+                  </button>
+                )}
               </div>
             </li>
           ))}

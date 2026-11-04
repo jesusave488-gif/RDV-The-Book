@@ -373,7 +373,15 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
   },
 ]
 
-export type Prayer = { id: string; title: string; detail: string; since: string; answered: boolean }
+export type Prayer = {
+  id: string
+  title: string
+  detail: string
+  since: string
+  answered: boolean
+  /* Message du mur quand la prière est partagée. */
+  postId?: string
+}
 
 export const PRAYERS: Prayer[] = [
   { id: 'p1', title: 'La santé de ma mère', detail: 'Qu’elle se remette vite de son opération.', since: 'Depuis 3 semaines', answered: false },
@@ -426,6 +434,9 @@ export type PrayerPost = {
   text: string
   count: number
   prayed: boolean
+  /* Message écrit par la personne connectée, lié à sa prière du journal. */
+  mine?: boolean
+  prayerId?: string
 }
 
 export const POSTS: PrayerPost[] = [

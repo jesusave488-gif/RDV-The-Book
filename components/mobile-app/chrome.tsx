@@ -154,6 +154,41 @@ export function Toast({ message }: { message: string | null }) {
   )
 }
 
+/* Rappel affiché comme une notification du téléphone ; le toucher ouvre l'écran concerné. */
+export function NotificationBanner({
+  title,
+  body,
+  dark,
+  onOpen,
+}: {
+  title: string
+  body: string
+  dark: boolean
+  onOpen: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className={cn(
+        'absolute inset-x-[10px] top-[50px] z-[72] flex items-center gap-[11px] rounded-[20px] p-[11px] text-left shadow-[0_14px_34px_-14px_rgba(10,20,50,0.5)] backdrop-blur-xl animate-in slide-in-from-top-6 fade-in duration-300',
+        dark ? 'bg-[#1C2639]/95' : 'bg-white/95',
+      )}
+    >
+      <span className="grid size-[38px] shrink-0 place-items-center rounded-[10px] bg-[#0168FF] text-[15px] font-extrabold tracking-[-0.02em] text-white">
+        R
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className={cn('flex justify-between gap-[8px] text-[12.5px] font-semibold', dark ? 'text-white' : 'text-[#02173D]')}>
+          <span className="truncate">{title}</span>
+          <span className={cn('shrink-0 font-normal', dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]')}>maintenant</span>
+        </span>
+        <span className={cn('mt-[1px] block text-[13.5px] leading-[18px]', dark ? 'text-white' : 'text-[#02173D]')}>{body}</span>
+      </span>
+    </button>
+  )
+}
+
 /* Feuille modale qui monte du bas. */
 export function Sheet({
   title,
@@ -178,7 +213,7 @@ export function Sheet({
         role="dialog"
         aria-label={title}
         className={cn(
-          'relative rounded-t-[28px] px-[18px] pb-[34px] pt-[10px] animate-in slide-in-from-bottom-8 duration-300',
+          'relative max-h-[90%] overflow-y-auto rounded-t-[28px] px-[18px] pb-[34px] pt-[10px] [scrollbar-width:none] animate-in slide-in-from-bottom-8 duration-300',
           dark ? 'bg-[#121B2E] text-white' : 'bg-white text-[#02173D]',
         )}
       >
