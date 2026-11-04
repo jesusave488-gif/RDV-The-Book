@@ -19,7 +19,7 @@ import {
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { stepContent, type Meditation } from '@/lib/mobile-app-data'
+import { daysLabel, stepContent, type Meditation } from '@/lib/mobile-app-data'
 import { Sheet } from './chrome'
 import { Flag } from './flags'
 import { useCapture } from './capture'
@@ -41,6 +41,8 @@ export function MeditationFlow({
   med,
   dark,
   streak,
+  firstName = 'Sarah',
+  history = true,
   defaultVersion = 'S21',
   initialStep = 0,
   onEndReached,
@@ -50,6 +52,8 @@ export function MeditationFlow({
   med: Meditation
   dark: boolean
   streak: number
+  firstName?: string
+  history?: boolean
   defaultVersion?: 'S21' | 'BDS' | 'PDV'
   initialStep?: number
   onEndReached: (ended: boolean) => void
@@ -108,7 +112,7 @@ export function MeditationFlow({
         />
       )}
       {step === 4 && (
-        <EndStep med={med} dark={dark} streak={streak} reflected={Boolean(reflection.trim())} accepted={accepted} onDone={finish} />
+        <EndStep med={med} dark={dark} streak={streak} firstName={firstName} history={history} reflected={Boolean(reflection.trim())} accepted={accepted} onDone={finish} />
       )}
 
       {toast && (
@@ -910,6 +914,8 @@ function EndStep({
   med,
   dark,
   streak,
+  firstName,
+  history,
   reflected,
   accepted,
   onDone,
@@ -917,6 +923,8 @@ function EndStep({
   med: Meditation
   dark: boolean
   streak: number
+  firstName: string
+  history: boolean
   reflected: boolean
   accepted: boolean
   onDone: () => void
@@ -927,7 +935,7 @@ function EndStep({
   const card = dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.12)]'
   const invite = encodeURIComponent(
     isToday
-      ? `J’ai fait mon rendez-vous avec Dieu ce matin 🙏 ${streak} jours d’affilée ! « ${med.keyVerse.text} » (${med.keyVerse.ref}). Rejoins-moi sur RDV The App.`
+      ? `J’ai fait mon rendez-vous avec Dieu ce matin 🙏 ${daysLabel(streak)} d’affilée ! « ${med.keyVerse.text} » (${med.keyVerse.ref}). Rejoins-moi sur RDV The App.`
       : `J’ai rattrapé ma méditation « ${med.title} » 🙏 « ${med.keyVerse.text} » (${med.keyVerse.ref}). Rejoins-moi sur RDV The App.`,
   )
 
@@ -973,7 +981,7 @@ function EndStep({
           </span>
         </span>
         <h2 className={cn('mt-[10px] text-[27px] font-extrabold leading-[32px] tracking-[-0.03em]', ink)}>
-          {isToday ? 'Bravo Sarah !' : 'C’est rattrapé !'}
+          {isToday ? `Bravo ${firstName} !` : 'C’est rattrapé !'}
         </h2>
         <p className={cn('mt-[4px] text-[14.5px] leading-[20px]', soft)}>
           {isToday ? 'Ton rendez-vous avec Dieu est accompli.' : `${med.longDate} : ton rendez-vous est rattrapé.`}
@@ -987,15 +995,19 @@ function EndStep({
             🔥
           </span>
           <div className="min-w-0 flex-1">
-            <p className={cn('text-[16.5px] font-bold leading-[21px]', ink)}>{isToday ? `${streak} jours d’affilée` : 'Ta série continue'}</p>
+            <p className={cn('text-[16.5px] font-bold leading-[21px]', ink)}>{isToday ? `${daysLabel(streak)} d’affilée` : 'Ta série continue'}</p>
             <p className={cn('text-[12px] leading-[16px]', soft)}>
-              {isToday ? '+1 aujourd’hui · record : 14 jours' : `${streak} jours d’affilée`}
+              {isToday
+                ? history
+                  ? '+1 aujourd’hui · record : 14 jours'
+                  : 'Ton premier jour. Rendez-vous demain !'
+                : `${daysLabel(streak)} d’affilée`}
             </p>
           </div>
         </div>
         <ol className="mt-[11px] grid grid-cols-7">
           {WEEK.map((d, i) => {
-            const done = i <= 4
+            const done = i === 4 || (history && i < 4)
             return (
               <li key={d} className="flex flex-col items-center gap-[5px]">
                 <span className={cn('text-[10px]', i === 4 ? 'font-semibold text-[#1273F8]' : soft)}>{d}</span>
@@ -1050,7 +1062,7 @@ function EndStep({
 }
 
 /* Trois feuilles : l'emblème du parcours (pause, défi, logo). */
-function Leaves({ className }: { className?: string }) {
+export function Leaves({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
       <path d="M12 3.5c2.3 2.5 3.4 5.2 3.4 7.9S14.3 16.9 12 19c-2.3-2.1-3.4-4.9-3.4-7.6S9.7 6 12 3.5Z" />

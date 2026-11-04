@@ -1,15 +1,18 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import {
+  COUNTRIES,
   JOURNAL_ENTRIES,
   PAST,
   POSTS,
   PRAYERS,
+  daysLabel,
   findMeditation,
+  type CountryId,
   type JournalEntry,
   type Meditation,
 } from '@/lib/mobile-app-data'
@@ -23,10 +26,13 @@ import { MeditationFlow } from '@/components/mobile-app/meditation-flow'
 import { NoteSheet, PostSheet, PrayerSheet, TestimonyPlayer } from '@/components/mobile-app/sheets'
 import { CAPTURE_SCREENS, CaptureContext, type CaptureScreen } from '@/components/mobile-app/capture'
 import { ProfileSheet, type Appearance, type BibleVersion, type Reminders } from '@/components/mobile-app/profile-sheet'
+import { AccountFlow, IdentityScreen, WelcomeScreen, type AccountMode, type AccountReason } from '@/components/mobile-app/onboarding'
 
 /* Prototype cliquable de l'app mobile (front uniquement).
    - Ordinateur : téléphone centré, mis à l'échelle de la fenêtre.
    - Téléphone : l'app en plein écran.
+   - Par défaut : l'écran de bienvenue s'ouvre au chargement.
+   - ?accueil=0 : passe l'accueil et ouvre l'app avec le compte de démonstration (Sarah).
    - ?nu=1 : l'écran seul (390 × 846), pour les comparaisons avec la maquette.
    - ?onglet=journal|archives|communaute : onglet ouvert au chargement. */
 
@@ -35,7 +41,31 @@ const SCREEN_H = 846
 const BEZEL = 11
 
 type SheetKind = 'note' | 'prayer' | 'post' | 'profile' | null
+type Stage = 'boot' | 'welcome' | 'identity' | 'app'
 
+type AppUser = {
+  firstName: string
+  fullName: string
+  countryId: CountryId
+  city?: string
+  avatar?: string
+  hasAccount: boolean
+  /* true : compte existant avec son historique. false : nouveau venu, tout démarre à zéro. */
+  history: boolean
+}
+
+const SARAH: AppUser = {
+  firstName: 'Sarah',
+  fullName: 'Sarah Kouassi',
+  countryId: 'ci',
+  city: 'Abidjan',
+  avatar: '/app/avatar-sarah.jpg',
+  hasAccount: true,
+  history: true,
+}
+
+const SARAH_DONE = () => new Set(PAST.filter((m) => m.status === 'done').map((m) => m.id))
+const SARAH_REFLECTIONS = () => Object.fromEntries(PAST.filter((m) => m.reflection).map((m) => [m.id, m.reflection!]))
 
 /* Le contenu s'efface sous l'heure (haut) et juste avant la barre d'onglets (bas),
    pour qu'on ne le voie pas défiler derrière ni autour de la barre. */
@@ -67,11 +97,13 @@ export default function MobileAppPrototype() {
   const setDark = (d: boolean) => setAppearance(d ? 'dark' : 'light')
   const [version, setVersion] = useState<BibleVersion>('S21')
   const [reminders, setReminders] = useState<Reminders>({ daily: true, challenge: true, community: true })
+  const [stage, setStage] = useState<Stage>('boot')
+  const [user, setUser] = useState<AppUser>(SARAH)
+  const [account, setAccount] = useState<{ mode: AccountMode; reason?: AccountReason } | null>(null)
+  const afterAccount = useRef<(() => void) | null>(null)
   const [streak, setStreak] = useState(8)
-  const [done, setDone] = useState<Set<string>>(() => new Set(PAST.filter((m) => m.status === 'done').map((m) => m.id)))
-  const [reflections, setReflections] = useState<Record<string, string>>(() =>
-    Object.fromEntries(PAST.filter((m) => m.reflection).map((m) => [m.id, m.reflection!])),
-  )
+  const [done, setDone] = useState<Set<string>>(SARAH_DONE)
+  const [reflections, setReflections] = useState<Record<string, string>>(SARAH_REFLECTIONS)
   const [flowId, setFlowId] = useState<string | null>(null)
   const [detailId, setDetailId] = useState<string | null>(null)
   const [entries, setEntries] = useState(JOURNAL_ENTRIES)
@@ -92,6 +124,9 @@ export default function MobileAppPrototype() {
     const t = TAB_PARAM[params.get('onglet') ?? '']
     if (t) setTab(t)
     const cs = params.get('screen') as CaptureScreen | null
+    const isCapture = params.get('capture') === '1' && Boolean(cs && cs in CAPTURE_SCREENS)
+    // Les liens directs et la capture Figma ouvrent l'app sans passer par l'accueil.
+    setStage(isCapture || t || params.get('nu') === '1' || params.get('accueil') === '0' ? 'app' : 'welcome')
     if (params.get('capture') === '1' && cs && cs in CAPTURE_SCREENS) {
       const conf = CAPTURE_SCREENS[cs]
       setCapture(cs)
@@ -114,7 +149,7 @@ export default function MobileAppPrototype() {
   }, [toast])
 
   const isDone = (id: string) => done.has(id)
-  const darkChrome = dark || Boolean(videoId)
+  const darkChrome = dark || Boolean(videoId) || (stage === 'welcome' && !account)
 
   function changeTab(next: AppTab) {
     setTab(next)
@@ -124,11 +159,97 @@ export default function MobileAppPrototype() {
     setVideoId(null)
   }
 
+  /* Remet l'app à l'état voulu quand on change de personne. */
+  function loadPerson(person: AppUser, data: { streak: number; done: Set<string>; reflections: Record<string, string>; entries: JournalEntry[]; prayers: typeof PRAYERS }) {
+    setUser(person)
+    setStreak(data.streak)
+    setDone(data.done)
+    setReflections(data.reflections)
+    setEntries(data.entries)
+    setPrayers(data.prayers)
+    setPosts(POSTS)
+    setSegment('reflections')
+    setAppearance('auto')
+    setVersion('S21')
+    setReminders({ daily: true, challenge: true, community: true })
+    changeTab('today')
+    setFlowStep(0)
+    setAccount(null)
+    afterAccount.current = null
+  }
+
+  function enterAsSarah() {
+    loadPerson(SARAH, { streak: 8, done: SARAH_DONE(), reflections: SARAH_REFLECTIONS(), entries: JOURNAL_ENTRIES, prayers: PRAYERS })
+    setStage('app')
+  }
+
+  function enterAsNewcomer(firstName: string, countryId: CountryId) {
+    loadPerson(
+      { firstName, fullName: firstName, countryId, hasAccount: false, history: false },
+      { streak: 0, done: new Set(), reflections: {}, entries: [], prayers: [] },
+    )
+    setStage('app')
+  }
+
+  function backToWelcome(message?: string) {
+    loadPerson(SARAH, { streak: 8, done: SARAH_DONE(), reflections: SARAH_REFLECTIONS(), entries: JOURNAL_ENTRIES, prayers: PRAYERS })
+    setStage('welcome')
+    setToast(message ?? null)
+  }
+
+  /* Exécute l'action si la personne a un compte, sinon propose d'en créer un puis la reprend. */
+  function withAccount(reason: AccountReason, action: () => void) {
+    if (user.hasAccount) return action()
+    afterAccount.current = action
+    setAccount({ mode: 'signup', reason })
+  }
+
+  function togglePray(id: string) {
+    const p = posts.find((x) => x.id === id)!
+    setPosts((list) => list.map((x) => (x.id === id ? { ...x, prayed: !x.prayed, count: x.count + (x.prayed ? -1 : 1) } : x)))
+    if (!p.prayed) setToast(`Tu pries avec ${p.author} 🙏`)
+  }
+
+  function finishAccount() {
+    if (account?.mode === 'login') {
+      enterAsSarah()
+      return
+    }
+    const pending = afterAccount.current
+    afterAccount.current = null
+    setUser((u) => ({ ...u, hasAccount: true }))
+    setAccount(null)
+    setToast('Compte créé. Tout est sauvegardé ✓')
+    pending?.()
+  }
+
+  const accountSummary =
+    account?.mode === 'login'
+      ? [
+          { icon: '🔥', label: `${daysLabel(8)} d’affilée retrouvés` },
+          { icon: '📘', label: '22 méditations et ton journal' },
+          { icon: '🙏', label: `${PRAYERS.length} sujets de prière` },
+        ]
+      : [
+          { icon: '🔥', label: streak > 0 ? `Série de ${daysLabel(streak)} conservée` : 'Ta série est prête à démarrer' },
+          {
+            icon: '📘',
+            label: entries.length
+              ? `${entries.length} réflexion${entries.length > 1 ? 's' : ''} dans ton journal`
+              : 'Ton journal te suivra partout',
+          },
+          { icon: '🙏', label: 'Tu peux prier et publier avec la communauté' },
+        ]
+
   function completeFlow(id: string, reflection: string) {
     const m = findMeditation(id)
     if (!done.has(id)) {
       setDone((prev) => new Set(prev).add(id))
-      if (id === 'today') setStreak((n) => n + 1)
+      if (id === 'today') {
+        setStreak((n) => n + 1)
+        // Première méditation d'un nouveau venu : le bon moment pour proposer le compte.
+        if (!user.hasAccount) setAccount({ mode: 'signup', reason: 'streak' })
+      }
     }
     if (reflection) {
       setReflections((r) => ({ ...r, [id]: reflection }))
@@ -152,6 +273,13 @@ export default function MobileAppPrototype() {
       )}
       style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif' }}
     >
+      {stage === 'welcome' && (
+        <WelcomeScreen onStart={() => setStage('identity')} onLogin={() => setAccount({ mode: 'login' })} />
+      )}
+      {stage === 'identity' && <IdentityScreen onBack={() => setStage('welcome')} onDone={enterAsNewcomer} />}
+
+      {stage === 'app' && (
+        <>
       <div
         key={tab}
         className={cn(!capture && 'h-full overflow-y-auto [scrollbar-width:none]', capture && flowId && 'hidden')}
@@ -160,6 +288,9 @@ export default function MobileAppPrototype() {
         {tab === 'today' && (
           <TodayScreen
             dark={dark}
+            firstName={user.firstName}
+            avatar={user.avatar ?? null}
+            history={user.history}
             onToggleDark={setDark}
             streak={streak}
             completed={isDone('today')}
@@ -173,6 +304,8 @@ export default function MobileAppPrototype() {
         {tab === 'journal' && (
           <JournalScreen
             dark={dark}
+            history={user.history}
+            onCreateAccount={user.hasAccount ? undefined : () => setAccount({ mode: 'signup', reason: 'journal' })}
             segment={segment}
             onSegment={setSegment}
             entries={entries}
@@ -190,19 +323,14 @@ export default function MobileAppPrototype() {
             onToast={setToast}
           />
         )}
-        {tab === 'archives' && <ArchivesScreen dark={dark} isDone={isDone} onOpenDay={setDetailId} />}
+        {tab === 'archives' && <ArchivesScreen dark={dark} history={user.history} isDone={isDone} onOpenDay={setDetailId} />}
         {tab === 'community' && (
           <CommunityScreen
             dark={dark}
+            initialCountry={user.history ? 'togo' : user.countryId}
             posts={posts}
-            onTogglePray={(id) => {
-              const p = posts.find((x) => x.id === id)!
-              setPosts((list) =>
-                list.map((x) => (x.id === id ? { ...x, prayed: !x.prayed, count: x.count + (x.prayed ? -1 : 1) } : x)),
-              )
-              if (!p.prayed) setToast(`Tu pries avec ${p.author} 🙏`)
-            }}
-            onCompose={() => setSheet('post')}
+            onTogglePray={(id) => withAccount('community', () => togglePray(id))}
+            onCompose={() => withAccount('community', () => setSheet('post'))}
             onPlay={setVideoId}
             onToast={setToast}
           />
@@ -230,6 +358,8 @@ export default function MobileAppPrototype() {
           initialStep={flowStep}
           med={findMeditation(flowId)}
           dark={dark}
+          firstName={user.firstName}
+          history={user.history}
           streak={isDone('today') ? streak : streak + 1}
           defaultVersion={version}
           onEndReached={() => {}}
@@ -284,10 +414,10 @@ export default function MobileAppPrototype() {
             setPosts((list) => [
               {
                 id: `s${Date.now()}`,
-                author: 'Sarah',
-                country: 'Côte d’Ivoire',
+                author: user.firstName,
+                country: COUNTRIES.find((c) => c.id === user.countryId)!.name,
                 time: 'à l’instant',
-                avatar: '/app/avatar-sarah.jpg',
+                avatar: user.avatar,
                 text,
                 count: 0,
                 prayed: false,
@@ -302,9 +432,16 @@ export default function MobileAppPrototype() {
       {sheet === 'profile' && (
         <ProfileSheet
           dark={dark}
+          user={user}
+          onCreateAccount={() => {
+            setSheet(null)
+            setAccount({ mode: 'signup', reason: 'profile' })
+          }}
+          onLogout={() => backToWelcome('Tu es déconnecté·e. À bientôt !')}
+          onDeleteAccount={() => backToWelcome('Ton compte a été supprimé')}
           streak={streak}
-          meditations={22 + (isDone('today') ? 1 : 0)}
-          challenges={12}
+          meditations={user.history ? 22 + (isDone('today') ? 1 : 0) : done.size}
+          challenges={user.history ? 12 : done.size}
           reminders={reminders}
           onReminders={setReminders}
           appearance={appearance}
@@ -316,6 +453,32 @@ export default function MobileAppPrototype() {
         />
       )}
       {videoId && <TestimonyPlayer id={videoId} onClose={() => setVideoId(null)} />}
+        </>
+      )}
+
+      {account && (
+        <AccountFlow
+          key={`${account.mode}-${account.reason ?? 'direct'}`}
+          mode={account.mode}
+          reason={account.reason}
+          dark={dark}
+          streak={streak}
+          firstName={account.mode === 'login' ? SARAH.firstName : user.firstName}
+          avatar={account.mode === 'login' ? SARAH.avatar : user.avatar}
+          defaultCountry={account.mode === 'login' ? SARAH.countryId : user.countryId}
+          summary={accountSummary}
+          onClose={() => {
+            afterAccount.current = null
+            setAccount(null)
+          }}
+          onDone={finishAccount}
+          onStartInstead={() => {
+            setAccount(null)
+            setStage('identity')
+          }}
+          onToast={setToast}
+        />
+      )}
 
       <Toast message={toast} />
 
@@ -352,6 +515,23 @@ export default function MobileAppPrototype() {
         >
           <ChevronLeft className="size-4" /> Plateforme
         </Link>
+        <div className="flex items-center gap-2 text-[13px] font-medium text-[#4A5672]">
+          <span className="mr-1 text-[12px] text-[#7A849A]">Démo</span>
+          <button
+            type="button"
+            onClick={() => backToWelcome()}
+            className="rounded-full bg-white px-3.5 py-2 shadow-xs hover:text-[#0B1630]"
+          >
+            Voir l’accueil
+          </button>
+          <button
+            type="button"
+            onClick={enterAsSarah}
+            className="rounded-full bg-white px-3.5 py-2 shadow-xs hover:text-[#0B1630]"
+          >
+            Passer à l’app
+          </button>
+        </div>
       </header>
 
       <div

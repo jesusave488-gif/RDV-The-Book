@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { ArrowRight, Check, Moon, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { daysLabel } from '@/lib/mobile-app-data'
 
 /* Écran « Aujourd'hui » : reproduction de la maquette (390 × 846).
    Les cotes en px viennent directement de la capture de référence. */
@@ -13,6 +14,9 @@ const PAST_IDS = ['d31', 'd01', 'd02', 'd03'] // lun. -> jeu.
 
 export function TodayScreen({
   dark,
+  firstName = 'Sarah',
+  avatar = '/app/avatar-sarah.jpg',
+  history = true,
   onToggleDark,
   streak,
   completed,
@@ -23,6 +27,10 @@ export function TodayScreen({
   onOpenProfile,
 }: {
   dark: boolean
+  firstName?: string
+  avatar?: string | null
+  /* false pour un nouveau venu : les jours passés de la semaine ne sont pas cochés. */
+  history?: boolean
   onToggleDark: (dark: boolean) => void
   streak: number
   completed: boolean
@@ -45,7 +53,13 @@ export function TodayScreen({
             dark ? 'ring-[#1E2940]' : 'ring-white',
           )}
         >
-          <Image src="/app/avatar-sarah.jpg" alt="" fill sizes="53px" className="object-cover" />
+          {avatar ? (
+            <Image src={avatar} alt="" fill sizes="53px" className="object-cover" />
+          ) : (
+            <span className="grid size-full place-items-center bg-gradient-to-br from-[#3C76F1] to-[#10CFC9] text-[21px] font-bold text-white">
+              {firstName[0]?.toUpperCase()}
+            </span>
+          )}
         </button>
         <div className="ml-[12px] min-w-0 flex-1">
           <p
@@ -54,7 +68,7 @@ export function TodayScreen({
               dark ? 'text-white' : 'text-[#02173D]',
             )}
           >
-            Bonjour Sarah <span className="text-[14px] leading-none">☀️</span>
+            <span className="truncate">Bonjour {firstName}</span> <span className="text-[14px] leading-none">☀️</span>
           </p>
           <p className={cn('mt-[4px] text-[12.5px] leading-[16px] tracking-[-0.01em]', dark ? 'text-[#94A0B8]' : 'text-[#646E86]')}>
             Vendredi 4 Septembre 2026
@@ -130,7 +144,7 @@ export function TodayScreen({
               dark ? 'text-white' : 'text-[#000524]',
             )}
           >
-            {streak} jours d’affilée
+            {streak > 0 ? `${daysLabel(streak)} d’affilée` : 'Ta série démarre'}
           </span>
         </button>
       </div>
@@ -218,7 +232,7 @@ export function TodayScreen({
         </h3>
         <ol className="mt-[9px] grid grid-cols-7 px-[6.5px]">
           {WEEK.map((day, i) => {
-            const done = i < TODAY_INDEX || (i === TODAY_INDEX && completed)
+            const done = i < TODAY_INDEX ? history : i === TODAY_INDEX && completed
             const isToday = i === TODAY_INDEX && !completed
             return (
               <li key={day} className="flex flex-col items-center">
@@ -230,7 +244,13 @@ export function TodayScreen({
                   onClick={i === TODAY_INDEX ? onStart : i < TODAY_INDEX ? () => onOpenDay(PAST_IDS[i]) : undefined}
                   disabled={i > TODAY_INDEX}
                   aria-label={
-                    done ? `${day} : méditation faite` : isToday ? `${day} : aujourd’hui, à faire` : `${day} : à venir`
+                    done
+                      ? `${day} : méditation faite`
+                      : isToday
+                        ? `${day} : aujourd’hui, à faire`
+                        : i < TODAY_INDEX
+                          ? `${day} : méditation à découvrir`
+                          : `${day} : à venir`
                   }
                   className={cn(
                     'mt-[6px] grid size-[26.5px] place-items-center rounded-full transition-transform enabled:active:scale-90',

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Bookmark, Check, ChevronRight, Mic, Pause, Plus, Search, Share2, Sparkles } from 'lucide-react'
+import { Bookmark, Check, ChevronRight, CloudOff, Mic, Pause, Plus, Search, Share2, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { JournalEntry, Prayer } from '@/lib/mobile-app-data'
 import { SAVED_VERSES } from '@/lib/mobile-app-data'
@@ -21,8 +21,14 @@ export function JournalScreen({
   onToggleAnswered,
   onOpenDay,
   onToast,
+  history = true,
+  onCreateAccount,
 }: {
   dark: boolean
+  /* false pour un nouveau venu : compteurs à zéro, ni souvenir ni verset d'exemple. */
+  history?: boolean
+  /* Présent tant que la personne n'a pas de compte : affiche le rappel de sauvegarde. */
+  onCreateAccount?: () => void
   segment: JournalSegment
   onSegment: (s: JournalSegment) => void
   entries: JournalEntry[]
@@ -46,13 +52,15 @@ export function JournalScreen({
 
   const answered = prayers.filter((p) => p.answered).length
   const stats = [
-    { n: 19 + entries.length, label: 'réflexions', icon: '📘', bg: dark ? '#13294A' : '#E0F1FF', go: 'reflections' as const },
-    { n: 12, label: 'défis relevés', icon: '🏆', bg: dark ? '#3A2C10' : '#FFF1D6', go: null },
+    { n: (history ? 19 : 0) + entries.length, label: 'réflexions', icon: '📘', bg: dark ? '#13294A' : '#E0F1FF', go: 'reflections' as const },
+    { n: history ? 12 : 0, label: 'défis relevés', icon: '🏆', bg: dark ? '#3A2C10' : '#FFF1D6', go: null },
     { n: answered, label: 'prières exaucées', icon: '🙏', bg: dark ? '#0F3324' : '#DDF5E7', go: 'prayers' as const },
   ]
 
   const months = ['Septembre 2026', 'Août 2026'] as const
   const visibleEntries = entries.filter((e) => match(e.ref, e.quote, e.body))
+  const verses = history ? SAVED_VERSES.filter((v) => match(v.ref, v.text)) : []
+  const visiblePrayers = prayers.filter((p) => match(p.title, p.detail))
 
   return (
     <div className="px-[14px] pb-[190px] pt-[58px]">
@@ -60,13 +68,32 @@ export function JournalScreen({
         <ScreenTitle title="Journal" subtitle="Ta marche avec Dieu, jour après jour." dark={dark} />
       </div>
 
+      {onCreateAccount && (
+        <button
+          type="button"
+          onClick={onCreateAccount}
+          className={cn(
+            'mt-[12px] flex min-h-[44px] w-full items-center gap-[9px] rounded-[13px] px-[12px] py-[8px] text-left active:scale-[0.99]',
+            dark ? 'bg-[#13294A]' : 'bg-[#E6F0FE]',
+          )}
+        >
+          <CloudOff className={cn('size-[17px] shrink-0', dark ? 'text-[#7DB0FF]' : 'text-[#0168FF]')} strokeWidth={2.2} />
+          <span className={cn('min-w-0 flex-1 text-[12px] leading-[16px]', ink)}>Sauvegardé sur ce téléphone uniquement</span>
+          <span className={cn('shrink-0 text-[12px] font-semibold', dark ? 'text-[#7DB0FF]' : 'text-[#0168FF]')}>Créer un compte</span>
+        </button>
+      )}
+
       {/* Compteurs */}
       <div className="mt-[12px] grid grid-cols-3 gap-[10.5px]">
         {stats.map((s) => (
           <button
             key={s.label}
             type="button"
-            onClick={() => (s.go ? setSegment(s.go) : onToast('12 défis relevés depuis le 1er janvier 🎉'))}
+            onClick={() =>
+              s.go
+                ? setSegment(s.go)
+                : onToast(history ? '12 défis relevés depuis le 1er janvier 🎉' : 'Tes défis relevés apparaîtront ici')
+            }
             className={cn('flex h-[49.5px] items-center gap-[6px] rounded-[12.5px] border pl-[9px] text-left active:scale-[0.98]', card)}
           >
             <span className="grid size-[28px] shrink-0 place-items-center rounded-[8px] text-[15px]" style={{ background: s.bg }}>
@@ -132,7 +159,7 @@ export function JournalScreen({
       {segment === 'reflections' && (
         <>
           {/* Il y a 1 an */}
-          {match('Philippiens 4.6 Ne vous inquiétez de rien examens') && (
+          {history && match('Philippiens 4.6 Ne vous inquiétez de rien examens') && (
             <div
               className={cn(
                 'relative mt-[13.5px] h-[101px] rounded-[17px] border px-[14px] pt-[12px]',
@@ -237,7 +264,12 @@ export function JournalScreen({
               </section>
             )
           })}
-          {!visibleEntries.length && <Empty dark={dark} text="Aucune réflexion ne correspond à ta recherche." />}
+          {!visibleEntries.length && (
+            <Empty
+              dark={dark}
+              text={q ? 'Aucune réflexion ne correspond à ta recherche.' : 'Ta première réflexion apparaîtra ici.'}
+            />
+          )}
         </>
       )}
 
@@ -279,12 +311,19 @@ export function JournalScreen({
               </section>
             )
           })}
+          {!visiblePrayers.length && (
+            <Empty dark={dark} text={q ? 'Aucune prière ne correspond à ta recherche.' : 'Tes sujets de prière apparaîtront ici.'} />
+          )}
         </div>
       )}
 
-      {segment === 'verses' && (
+      {segment === 'verses' && !verses.length && (
+        <Empty dark={dark} text={q ? 'Aucun verset ne correspond à ta recherche.' : 'Tes versets gardés apparaîtront ici.'} />
+      )}
+
+      {segment === 'verses' && verses.length > 0 && (
         <ul className="mt-[14px] space-y-[9px]">
-          {SAVED_VERSES.filter((v) => match(v.ref, v.text)).map((v) => (
+          {verses.map((v) => (
             <li key={v.ref} className={cn('rounded-[15px] border p-[14px]', card)}>
               <p className={cn('text-[15px] italic leading-[21px]', ink)} style={SERIF}>
                 « {v.text} »

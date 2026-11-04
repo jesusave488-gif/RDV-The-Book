@@ -18,11 +18,15 @@ export function ArchivesScreen({
   dark,
   isDone,
   onOpenDay,
+  history = true,
 }: {
   dark: boolean
   isDone: (id: string) => boolean
   onOpenDay: (id: string) => void
+  /* false pour un nouveau venu : les jours passés sont à découvrir, pas « à rattraper ». */
+  history?: boolean
 }) {
+  const pendingLabel = history ? 'À rattraper' : 'À découvrir'
   const [filter, setFilter] = useState<Filter>('all')
   const [query, setQuery] = useState('')
 
@@ -69,7 +73,7 @@ export function ArchivesScreen({
         {(
           [
             ['all', 'Toutes'],
-            ['missed', `À rattraper (${missedCount})`],
+            ['missed', history ? `À rattraper (${missedCount})` : pendingLabel],
             ['done', 'Méditées'],
           ] as const
         ).map(([id, label]) => (
@@ -114,7 +118,7 @@ export function ArchivesScreen({
                   <Check className="size-[13px]" strokeWidth={3} /> Méditée · voir le récapitulatif
                 </>
               ) : (
-                <span className="text-[#FFC266]">À rattraper · voir le récapitulatif</span>
+                <span className="text-[#FFC266]">{pendingLabel} · voir le récapitulatif</span>
               )}
             </span>
           </span>
@@ -128,7 +132,7 @@ export function ArchivesScreen({
               <h2 className={cn('mt-[18px] text-[15.5px] font-bold leading-[20px] tracking-[-0.01em]', ink)}>{g.title}</h2>
               <ul className="mt-[10px] space-y-[8px]">
                 {g.items.map((m) => (
-                  <ArchiveRow key={m.id} m={m} done={isDone(m.id)} dark={dark} onOpen={() => onOpenDay(m.id)} />
+                  <ArchiveRow key={m.id} m={m} done={isDone(m.id)} pendingLabel={pendingLabel} dark={dark} onOpen={() => onOpenDay(m.id)} />
                 ))}
               </ul>
             </section>
@@ -144,7 +148,19 @@ export function ArchivesScreen({
   )
 }
 
-function ArchiveRow({ m, done, dark, onOpen }: { m: Meditation; done: boolean; dark: boolean; onOpen: () => void }) {
+function ArchiveRow({
+  m,
+  done,
+  pendingLabel,
+  dark,
+  onOpen,
+}: {
+  m: Meditation
+  done: boolean
+  pendingLabel: string
+  dark: boolean
+  onOpen: () => void
+}) {
   return (
     <li>
       <button
@@ -180,7 +196,7 @@ function ArchiveRow({ m, done, dark, onOpen }: { m: Meditation; done: boolean; d
                 dark ? 'bg-[#3A2C10] text-[#FFB547]' : 'bg-[#FFF1DC] text-[#C76A00]',
               )}
             >
-              À rattraper
+              {pendingLabel}
             </span>
           )}
         </span>

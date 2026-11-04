@@ -1,8 +1,10 @@
 'use client'
 
 import Image from 'next/image'
-import { Bell, BookOpen, ChevronRight, CircleDot, Globe, HelpCircle, Info, LogOut, Moon, Trophy, Users, X } from 'lucide-react'
+import { useState } from 'react'
+import { Bell, BookOpen, ChevronRight, CircleDot, Globe, HelpCircle, Info, LogOut, Moon, ShieldCheck, Trash2, Trophy, Users, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { COUNTRIES, daysLabel, type CountryId } from '@/lib/mobile-app-data'
 import { Flag } from './flags'
 
 /* Feuille « Profil », ouverte depuis l'avatar de l'accueil (maquette 390 × 846). */
@@ -14,8 +16,20 @@ export type Reminders = { daily: boolean; challenge: boolean; community: boolean
 const APPEARANCE_LABEL: Record<Appearance, string> = { auto: 'Auto', light: 'Clair', dark: 'Sombre' }
 const VERSION_LABEL: Record<BibleVersion, string> = { S21: 'Segond 21', BDS: 'Semeur', PDV: 'Parole de Vie' }
 
+export type ProfileUser = {
+  fullName: string
+  countryId: CountryId
+  city?: string
+  avatar?: string
+  hasAccount: boolean
+}
+
 export function ProfileSheet({
   dark,
+  user,
+  onCreateAccount,
+  onLogout,
+  onDeleteAccount,
   streak,
   meditations,
   challenges,
@@ -29,6 +43,10 @@ export function ProfileSheet({
   onToast,
 }: {
   dark: boolean
+  user: ProfileUser
+  onCreateAccount: () => void
+  onLogout: () => void
+  onDeleteAccount: () => void
   streak: number
   meditations: number
   challenges: number
@@ -42,6 +60,8 @@ export function ProfileSheet({
   onToast: (m: string) => void
 }) {
   const cycle = <T,>(list: T[], cur: T) => list[(list.indexOf(cur) + 1) % list.length]
+  const [confirmDelete, setConfirmDelete] = useState(false)
+  const country = COUNTRIES.find((c) => c.id === user.countryId)!
 
   return (
     <div className="absolute inset-0 z-[60]">
@@ -59,12 +79,19 @@ export function ProfileSheet({
         {/* Identité */}
         <div className="relative mt-[11.5px] flex items-center">
           <span className={cn('relative size-[82px] shrink-0 rounded-full p-[4px]', dark ? 'bg-[#1E2940]' : 'bg-[#E3ECF6]')}>
-            <Image src="/app/avatar-sarah.jpg" alt="Sarah" width={74} height={74} className="size-[74px] rounded-full object-cover" />
+            {user.avatar ? (
+              <Image src={user.avatar} alt={user.fullName} width={74} height={74} className="size-[74px] rounded-full object-cover" />
+            ) : (
+              <span className="grid size-[74px] place-items-center rounded-full bg-gradient-to-br from-[#3C76F1] to-[#10CFC9] text-[30px] font-bold text-white">
+                {user.fullName[0]?.toUpperCase()}
+              </span>
+            )}
           </span>
-          <div className="ml-[13px] min-w-0">
-            <p className={cn('text-[21.5px] font-extrabold leading-[26px] tracking-[-0.02em]', dark ? 'text-white' : 'text-[#01021D]')}>Sarah Kouassi</p>
+          <div className="ml-[13px] min-w-0 pr-[34px]">
+            <p className={cn('truncate text-[21.5px] font-extrabold leading-[26px] tracking-[-0.02em]', dark ? 'text-white' : 'text-[#01021D]')}>{user.fullName}</p>
             <p className={cn('mt-[5px] flex items-center gap-[8px] text-[13.5px]', dark ? 'text-[#AAB4C8]' : 'text-[#4D5C76]')}>
-              <Flag id="ci" className="h-[15px] w-[22px]" /> Côte d’Ivoire · Abidjan
+              <Flag id={user.countryId} className="h-[15px] w-[22px]" /> {country.name}
+              {user.city ? ` · ${user.city}` : ''}
             </p>
           </div>
           <button
@@ -80,15 +107,34 @@ export function ProfileSheet({
         {/* Compteurs */}
         <div className="mt-[8px] flex gap-[10px]">
           <span className={cn('flex h-[30.5px] w-[100px] items-center justify-center gap-[7px] rounded-full text-[13px] font-semibold', dark ? 'bg-[#3A2C10] text-[#FFC266]' : 'bg-[#FAEFDC] text-[#8A4A0F]')}>
-            🔥 {streak} jours
+            🔥 {daysLabel(streak)}
           </span>
           <span className={cn('flex h-[30.5px] flex-1 items-center justify-center gap-[7px] rounded-full text-[13px] font-semibold', dark ? 'bg-[#13294A] text-[#7DB0FF]' : 'bg-[#E2EFFE] text-[#0068FC]')}>
-            <BookOpen className="size-[16px] fill-current" strokeWidth={1.6} /> {meditations} méditations
+            <BookOpen className="size-[16px] fill-current" strokeWidth={1.6} /> {meditations} méditation{meditations > 1 ? 's' : ''}
           </span>
           <span className={cn('flex h-[30.5px] w-[99px] items-center justify-center gap-[7px] rounded-full text-[13px] font-semibold', dark ? 'bg-[#0F3324] text-[#3DD68C]' : 'bg-[#DBF7EE] text-[#088873]')}>
-            <Trophy className="size-[15px] fill-current" strokeWidth={1.6} /> {challenges} défis
+            <Trophy className="size-[15px] fill-current" strokeWidth={1.6} /> {challenges} défi{challenges > 1 ? 's' : ''}
           </span>
         </div>
+
+        {!user.hasAccount && (
+          <section className={cn('mt-[14px] rounded-[20px] p-[15px]', dark ? 'bg-[#13294A]' : 'bg-[#E6F0FE]')}>
+            <p className={cn('flex items-center gap-[8px] text-[14.5px] font-bold', dark ? 'text-white' : 'text-[#02173D]')}>
+              <ShieldCheck className={cn('size-[18px]', dark ? 'text-[#7DB0FF]' : 'text-[#0168FF]')} strokeWidth={2.2} />
+              Garde ta série et ton journal
+            </p>
+            <p className={cn('mt-[4px] text-[13px] leading-[18px]', dark ? 'text-[#C6D3EA]' : 'text-[#4D5C76]')}>
+              Aujourd’hui, tout reste sur ce téléphone. Crée ton compte pour le retrouver partout.
+            </p>
+            <button
+              type="button"
+              onClick={onCreateAccount}
+              className="mt-[11px] h-[44px] w-full rounded-full bg-[#0168FF] text-[14.5px] font-semibold text-white active:scale-[0.98]"
+            >
+              Créer mon compte
+            </button>
+          </section>
+        )}
 
         {/* Rappels */}
         <Group title="Rappels" dark={dark} className="mt-[18px]">
@@ -136,7 +182,7 @@ export function ProfileSheet({
             label="Ma Ligue locale"
             value="WhatsApp"
             dark={dark}
-            onClick={() => onToast('WhatsApp s’ouvre : Ligue de Côte d’Ivoire')}
+            onClick={() => onToast(`WhatsApp s’ouvre : Ligue ${country.ligue}`)}
           />
           <LinkRow
             icon={<HelpCircle className="size-[16px] fill-current text-[#0079FF] [&>path]:stroke-white [&>circle+path]:stroke-white" strokeWidth={2} />}
@@ -153,20 +199,61 @@ export function ProfileSheet({
           />
         </Group>
 
-        <button
-          type="button"
-          onClick={() => {
-            onClose()
-            onToast('Déconnexion (démo)')
-          }}
-          className={cn(
-            'mt-[19.5px] flex h-[47px] w-full items-center gap-[16px] rounded-[18px] pl-[22px] text-[14.5px] font-semibold active:scale-[0.99]',
-            dark ? 'bg-[#3A1414] text-[#FF6B6B]' : 'bg-[#FDEAEA] text-[#E0141B]',
-          )}
-        >
-          <LogOut className="size-[19px]" strokeWidth={2.2} /> Se déconnecter
-        </button>
+        {user.hasAccount && (
+          <>
+            <button
+              type="button"
+              onClick={onLogout}
+              className={cn(
+                'mt-[19.5px] flex h-[47px] w-full items-center gap-[16px] rounded-[18px] pl-[22px] text-[14.5px] font-semibold active:scale-[0.99]',
+                dark ? 'bg-[#3A1414] text-[#FF6B6B]' : 'bg-[#FDEAEA] text-[#E0141B]',
+              )}
+            >
+              <LogOut className="size-[19px]" strokeWidth={2.2} /> Se déconnecter
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmDelete(true)}
+              className={cn(
+                'mt-[6px] flex h-[44px] w-full items-center justify-center gap-[8px] text-[13px] font-medium active:opacity-70',
+                dark ? 'text-[#AAB4C8]' : 'text-[#5A6781]',
+              )}
+            >
+              <Trash2 className="size-[15px]" strokeWidth={2.2} /> Supprimer mon compte
+            </button>
+          </>
+        )}
       </div>
+
+      {confirmDelete && (
+        <div className="absolute inset-0 z-10 grid place-items-center px-[28px]">
+          <button type="button" aria-label="Annuler" onClick={() => setConfirmDelete(false)} className="absolute inset-0 bg-black/50 animate-in fade-in duration-200" />
+          <div
+            role="alertdialog"
+            aria-label="Supprimer mon compte"
+            className={cn('relative w-full rounded-[22px] p-[20px] text-center animate-in fade-in zoom-in-95 duration-200', dark ? 'bg-[#121B2E]' : 'bg-white')}
+          >
+            <h2 className={cn('text-[18px] font-bold', dark ? 'text-white' : 'text-[#02173D]')}>Supprimer ton compte ?</h2>
+            <p className={cn('mt-[7px] text-[14px] leading-[20px]', dark ? 'text-[#AAB4C8]' : 'text-[#5A6781]')}>
+              Ta série, ton journal et tes prières seront définitivement effacés.
+            </p>
+            <button
+              type="button"
+              onClick={onDeleteAccount}
+              className="mt-[16px] h-[46px] w-full rounded-full bg-[#E0141B] text-[15px] font-semibold text-white active:scale-[0.98]"
+            >
+              Supprimer définitivement
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmDelete(false)}
+              className={cn('mt-[4px] h-[44px] w-full text-[15px] font-semibold', dark ? 'text-white' : 'text-[#02173D]')}
+            >
+              Annuler
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

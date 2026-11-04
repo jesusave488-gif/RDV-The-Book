@@ -397,22 +397,25 @@ export type CountryId =
   | 'benin' | 'togo' | 'ci' | 'rdc' | 'cameroun' | 'burkina' | 'senegal'
   | 'gabon' | 'congo' | 'guinee' | 'mali' | 'niger' | 'tchad' | 'madagascar'
 
-export const COUNTRIES: { id: CountryId; name: string; city: string; youth: string }[] = [
-  { id: 'benin', name: 'Bénin', city: 'Cotonou', youth: '1 920' },
-  { id: 'togo', name: 'Togo', city: 'Lomé', youth: '1 240' },
-  { id: 'ci', name: 'Côte d’Ivoire', city: 'Abidjan', youth: '3 410' },
-  { id: 'rdc', name: 'RDC', city: 'Kinshasa', youth: '2 870' },
-  { id: 'cameroun', name: 'Cameroun', city: 'Yaoundé', youth: '2 150' },
-  { id: 'burkina', name: 'Burkina Faso', city: 'Ouagadougou', youth: '1 640' },
-  { id: 'senegal', name: 'Sénégal', city: 'Dakar', youth: '1 410' },
-  { id: 'madagascar', name: 'Madagascar', city: 'Antananarivo', youth: '1 060' },
-  { id: 'congo', name: 'Congo', city: 'Brazzaville', youth: '940' },
-  { id: 'guinee', name: 'Guinée', city: 'Conakry', youth: '880' },
-  { id: 'mali', name: 'Mali', city: 'Bamako', youth: '760' },
-  { id: 'gabon', name: 'Gabon', city: 'Libreville', youth: '620' },
-  { id: 'niger', name: 'Niger', city: 'Niamey', youth: '540' },
-  { id: 'tchad', name: 'Tchad', city: 'N’Djamena', youth: '480' },
+export const COUNTRIES: { id: CountryId; name: string; city: string; youth: string; dial: string; ligue: string }[] = [
+  { id: 'benin', name: 'Bénin', city: 'Cotonou', youth: '1 920', dial: '+229', ligue: 'du Bénin' },
+  { id: 'togo', name: 'Togo', city: 'Lomé', youth: '1 240', dial: '+228', ligue: 'du Togo' },
+  { id: 'ci', name: 'Côte d’Ivoire', city: 'Abidjan', youth: '3 410', dial: '+225', ligue: 'de Côte d’Ivoire' },
+  { id: 'rdc', name: 'RDC', city: 'Kinshasa', youth: '2 870', dial: '+243', ligue: 'de la RDC' },
+  { id: 'cameroun', name: 'Cameroun', city: 'Yaoundé', youth: '2 150', dial: '+237', ligue: 'du Cameroun' },
+  { id: 'burkina', name: 'Burkina Faso', city: 'Ouagadougou', youth: '1 640', dial: '+226', ligue: 'du Burkina Faso' },
+  { id: 'senegal', name: 'Sénégal', city: 'Dakar', youth: '1 410', dial: '+221', ligue: 'du Sénégal' },
+  { id: 'madagascar', name: 'Madagascar', city: 'Antananarivo', youth: '1 060', dial: '+261', ligue: 'de Madagascar' },
+  { id: 'congo', name: 'Congo', city: 'Brazzaville', youth: '940', dial: '+242', ligue: 'du Congo' },
+  { id: 'guinee', name: 'Guinée', city: 'Conakry', youth: '880', dial: '+224', ligue: 'de Guinée' },
+  { id: 'mali', name: 'Mali', city: 'Bamako', youth: '760', dial: '+223', ligue: 'du Mali' },
+  { id: 'gabon', name: 'Gabon', city: 'Libreville', youth: '620', dial: '+241', ligue: 'du Gabon' },
+  { id: 'niger', name: 'Niger', city: 'Niamey', youth: '540', dial: '+227', ligue: 'du Niger' },
+  { id: 'tchad', name: 'Tchad', city: 'N’Djamena', youth: '480', dial: '+235', ligue: 'du Tchad' },
 ]
+
+/* « 1 jour », « 8 jours » */
+export const daysLabel = (n: number) => `${n} jour${n > 1 ? 's' : ''}`
 
 export type PrayerPost = {
   id: string

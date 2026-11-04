@@ -17,15 +17,17 @@ export function CommunityScreen({
   onCompose,
   onPlay,
   onToast,
+  initialCountry = 'togo',
 }: {
   dark: boolean
+  initialCountry?: CountryId
   posts: PrayerPost[]
   onTogglePray: (id: string) => void
   onCompose: () => void
   onPlay: (testimonyId: string) => void
   onToast: (msg: string) => void
 }) {
-  const [countryId, setCountryId] = useState<CountryId>('togo')
+  const [countryId, setCountryId] = useState<CountryId>(initialCountry)
   const [showAll, setShowAll] = useState(false)
   const country = COUNTRIES.find((c) => c.id === countryId)!
 
@@ -93,7 +95,7 @@ export function CommunityScreen({
           </div>
           <button
             type="button"
-            onClick={() => onToast(`WhatsApp s’ouvre : Ligue ${country.name === 'RDC' ? 'de la RDC' : `du ${country.name}`}`)}
+            onClick={() => onToast(`WhatsApp s’ouvre : Ligue ${country.ligue}`)}
             className="absolute left-[11.5px] top-[58px] flex h-[30.5px] items-center gap-[8px] rounded-full bg-[#22C35D] pl-[4px] pr-[12px] text-[11px] font-semibold text-white shadow-[0_4px_12px_-4px_rgba(34,195,93,0.6)] active:scale-[0.98]"
           >
             <WhatsAppGlyph />
