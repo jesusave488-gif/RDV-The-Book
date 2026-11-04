@@ -126,7 +126,7 @@ export function PhotoCropper({
 
   return (
     <div role="dialog" aria-label="Cadrer ma photo" className="absolute inset-0 z-[62] flex flex-col overflow-hidden bg-black text-white animate-in fade-in duration-200">
-      <header className="relative z-10 flex items-center justify-between px-[8px] pb-[6px] pt-[52px]">
+      <header className="relative z-10 flex items-center justify-between bg-black px-[8px] pb-[6px] pt-[52px]">
         <button type="button" onClick={onCancel} className="h-[44px] px-[12px] text-[15px] font-medium active:opacity-70">
           Annuler
         </button>
