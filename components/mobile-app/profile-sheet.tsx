@@ -1,12 +1,13 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Bell, BookOpen, Camera, Check, ChevronDown, ChevronRight, CircleDot, Globe, HelpCircle, Info, LogOut, Moon, Pencil, ShieldCheck, Trash2, Trophy, Users, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { COUNTRIES, daysLabel, type CountryId } from '@/lib/mobile-app-data'
 import { Sheet, type AppTab } from './chrome'
 import { Flag } from './flags'
+import { PhotoCropper, loadImage } from './photo-cropper'
 
 /* Feuille « Profil », ouverte depuis l'avatar de l'accueil (maquette 390 × 846).
    Chaque réglage agit réellement sur l'app et reste enregistré sur l'appareil. */
@@ -607,27 +608,6 @@ function OptionSheet<T extends string>({
   )
 }
 
-/* Réduit la photo choisie pour qu'elle tienne dans l'enregistrement local. */
-function resizePhoto(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file)
-    const img = new window.Image()
-    img.onload = () => {
-      const side = Math.min(img.width, img.height)
-      const canvas = document.createElement('canvas')
-      canvas.width = canvas.height = 240
-      canvas.getContext('2d')!.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 240, 240)
-      URL.revokeObjectURL(url)
-      resolve(canvas.toDataURL('image/jpeg', 0.82))
-    }
-    img.onerror = () => {
-      URL.revokeObjectURL(url)
-      reject(new Error('image illisible'))
-    }
-    img.src = url
-  })
-}
-
 function EditSheet({
   dark,
   user,
@@ -647,9 +627,19 @@ function EditSheet({
   const [city, setCity] = useState(user.city ?? '')
   const [avatar, setAvatar] = useState(user.avatar)
   const fileInput = useRef<HTMLInputElement>(null)
+  // Photo importée, gardée le temps de la modification pour pouvoir la recadrer.
+  const [original, setOriginal] = useState<HTMLImageElement | null>(null)
+  const [cropping, setCropping] = useState(false)
   const label = cn('mt-[11px] block text-[13px] font-semibold', inkOf(dark))
 
+  const originalUrl = original?.src
+  useEffect(() => {
+    if (!originalUrl) return
+    return () => URL.revokeObjectURL(originalUrl)
+  }, [originalUrl])
+
   return (
+    <>
     <Sheet title="Modifier mon profil" dark={dark} onClose={onClose}>
       <div className="flex items-center gap-[12px]">
         <span className={cn('rounded-full p-[3px]', dark ? 'bg-[#1E2940]' : 'bg-[#E3ECF6]')}>
@@ -663,11 +653,25 @@ function EditSheet({
           >
             <Camera className="size-[17px]" strokeWidth={2.2} /> Changer ma photo
           </button>
-          {avatar && (
-            <button type="button" onClick={() => setAvatar(undefined)} className={cn('h-[32px] px-[14px] text-[13px] font-medium', softOf(dark))}>
-              Retirer la photo
-            </button>
-          )}
+          <div className="flex">
+            {avatar && original && (
+              <button type="button" onClick={() => setCropping(true)} className="h-[36px] pl-[14px] text-[13px] font-semibold text-[#0168FF]">
+                Recadrer
+              </button>
+            )}
+            {avatar && (
+              <button
+                type="button"
+                onClick={() => {
+                  setAvatar(undefined)
+                  setOriginal(null)
+                }}
+                className={cn('h-[36px] px-[14px] text-[13px] font-medium', softOf(dark))}
+              >
+                Retirer la photo
+              </button>
+            )}
+          </div>
         </div>
         <input
           ref={fileInput}
@@ -679,9 +683,12 @@ function EditSheet({
             const file = e.target.files?.[0]
             e.target.value = ''
             if (!file) return
+            const url = URL.createObjectURL(file)
             try {
-              setAvatar(await resizePhoto(file))
+              setOriginal(await loadImage(url))
+              setCropping(true)
             } catch {
+              URL.revokeObjectURL(url)
               onToast('Cette image n’a pas pu être ouverte')
             }
           }}
@@ -727,6 +734,17 @@ function EditSheet({
         Enregistrer
       </button>
     </Sheet>
+    {cropping && original && (
+      <PhotoCropper
+        image={original}
+        onCancel={() => setCropping(false)}
+        onConfirm={(dataUrl) => {
+          setAvatar(dataUrl)
+          setCropping(false)
+        }}
+      />
+    )}
+    </>
   )
 }
 
