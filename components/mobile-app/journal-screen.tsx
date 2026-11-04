@@ -107,7 +107,7 @@ export function JournalScreen({
             </span>
             <span className="min-w-0">
               <span className={cn('block text-[18px] font-bold leading-[20px] tracking-[-0.01em]', ink)}>{s.n}</span>
-              <span className={cn('block whitespace-nowrap text-[8.5px] leading-[12px] tracking-[-0.01em]', dark ? 'text-[#AAB4C8]' : 'text-[#585A6F]')}>
+              <span className={cn('block whitespace-nowrap text-[8.5px] leading-[12px] tracking-[-0.01em] max-[379px]:whitespace-normal max-[379px]:leading-[10px]', dark ? 'text-[#AAB4C8]' : 'text-[#585A6F]')}>
                 {s.label}
               </span>
             </span>

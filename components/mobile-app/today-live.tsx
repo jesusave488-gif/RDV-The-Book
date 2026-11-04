@@ -134,21 +134,29 @@ export function LiveCommunity({ dark, countryId }: { dark: boolean; countryId: C
   return (
     <>
       <SpinningGlobe />
-      <span className="relative ml-[6px] grid size-[8px] shrink-0 place-items-center" aria-hidden>
+      <span className="relative ml-[6px] grid size-[8px] shrink-0 place-items-center max-[379px]:ml-[5px]" aria-hidden>
         <span className="rdv-live-ping absolute inset-0 rounded-full bg-[#09B4AC]" />
         <span className="relative size-[8px] rounded-full bg-[#09B4AC]" />
       </span>
       <Carousel
         loop={loop}
-        className={cn('ml-[6px] text-[9.5px] font-medium tracking-[-0.02em]', ink)}
+        className={cn('ml-[6px] text-[9.5px] font-medium tracking-[-0.02em] max-[379px]:ml-[5px] max-[379px]:text-[9px]', ink)}
         render={(index) => {
           const slide = slides[index]
-          if (!slide) return <span className="tabular-nums">{groupThousands(count)} jeunes ce matin (14 pays)</span>
+          // Sur les petits écrans, on retire les mots secondaires pour que le message reste entier.
+          if (!slide) {
+            return (
+              <span className="tabular-nums">
+                {groupThousands(count)} jeunes ce matin<span className="max-[379px]:hidden"> (14 pays)</span>
+              </span>
+            )
+          }
           return (
             <>
               <Flag id={slide.id} className="h-[10px] w-[14px] shrink-0 rounded-[2px]" />
               <span className="truncate tabular-nums">
-                {slide.youth} jeunes · {slide.name}
+                {slide.youth}
+                <span className="max-[379px]:hidden"> jeunes</span> · {slide.name}
               </span>
             </>
           )

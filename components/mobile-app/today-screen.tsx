@@ -120,7 +120,7 @@ export function TodayScreen({
           type="button"
           onClick={onOpenCommunity}
           className={cn(
-            'flex h-[40.5px] w-[198px] shrink-0 items-center rounded-[13px] border pl-[9px] text-left transition-transform active:scale-[0.98]',
+            'flex h-[40.5px] w-[198px] shrink-0 items-center rounded-[13px] border pl-[9px] text-left transition-transform active:scale-[0.98] max-[379px]:w-[180px] max-[379px]:pl-[7px]',
             dark ? 'border-[#09B4AC]/25 bg-[#09B4AC]/10' : 'border-[#D5EDED] bg-[#E9F5F5]',
           )}
         >

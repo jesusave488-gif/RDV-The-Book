@@ -31,7 +31,8 @@ import { useCapture } from './capture'
 
 const STEP_LABELS = ['Fais une pause', 'Lis ta Bible', 'Médite', 'Vis-le'] as const
 const SERIF = { fontFamily: 'Georgia, "Times New Roman", serif' }
-const STEP_X = [47, 129, 210, 291] // centres des pastilles (px)
+const STEP_X = [47, 129, 210, 291] // centres des pastilles (px, sur un écran de 390)
+const stepPercent = (px: number) => `${(px / 390) * 100}%` // s'adapte aux écrans plus étroits
 
 const SCROLL_MASK =
   'linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%)'
@@ -187,7 +188,7 @@ function Stepper({
           key={i}
           aria-hidden
           className={cn('absolute top-[75.5px] h-[2px] rounded-full', dark ? 'bg-[#1E2940]' : 'bg-[#E3E9F0]')}
-          style={{ left: STEP_X[i] + 22, width: STEP_X[i + 1] - STEP_X[i] - 44 }}
+          style={{ left: `calc(${stepPercent(STEP_X[i])} + 22px)`, width: `calc(${stepPercent(STEP_X[i + 1] - STEP_X[i])} - 44px)` }}
         />
       ))}
       <ol className="contents">
@@ -195,7 +196,7 @@ function Stepper({
           const done = i < step
           const current = i === step
           return (
-            <li key={label} className="absolute top-[60.5px] flex w-[80px] -translate-x-1/2 flex-col items-center" style={{ left: STEP_X[i] }}>
+            <li key={label} className="absolute top-[60.5px] flex w-[80px] -translate-x-1/2 flex-col items-center" style={{ left: stepPercent(STEP_X[i]) }}>
               <button
                 type="button"
                 disabled={!done}
@@ -723,15 +724,15 @@ function MediteStep({
             alt="Couverture de RDV The Book 2026"
             width={289}
             height={420}
-            className="absolute right-[12px] top-[18px] h-[180px] w-[124px] object-contain drop-shadow-[0_10px_14px_rgba(15,40,90,0.28)]"
+            className="absolute right-[12px] top-[18px] h-[180px] w-[124px] object-contain drop-shadow-[0_10px_14px_rgba(15,40,90,0.28)] max-[379px]:right-[10px] max-[379px]:h-[132px] max-[379px]:w-[92px]"
           />
-          <h2 className={cn('relative max-w-[215px] text-[19px] font-extrabold leading-[23px] tracking-[-0.025em]', dark ? 'text-white' : 'text-[#03031B]')}>
+          <h2 className={cn('relative max-w-[215px] text-[19px] font-extrabold leading-[23px] tracking-[-0.025em] max-[379px]:max-w-[172px]', dark ? 'text-white' : 'text-[#03031B]')}>
             Termine ta méditation dans RDV The Book
           </h2>
           <span className={cn('relative mt-[9px] inline-flex rounded-full px-[10px] py-[3px] text-[12px] font-medium', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#C7E0FE]/70 text-[#1262CA]')}>
             Commentaire du jour · p. {extra.bookPage}
           </span>
-          <ol className="relative mt-[12px] max-w-[205px] space-y-[10px]">
+          <ol className="relative mt-[12px] max-w-[205px] space-y-[10px] max-[379px]:max-w-none">
             {extra.bookQuestions.map((q, i) => (
               <li key={q} className="flex gap-[10px]">
                 <span className={cn('grid size-[24px] shrink-0 place-items-center rounded-full text-[12px] font-bold', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#C3DDFE] text-[#0A3E9E]')}>
