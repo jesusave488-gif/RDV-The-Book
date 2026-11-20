@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ArrowDown, ArrowUp, Check, ExternalLink, Music, Pause, Play, Plus, Smartphone, Trash2, UploadCloud, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, Check, ExternalLink, Music, Pause, Play, Plus, Smartphone, Trash2, Type, UploadCloud, X } from 'lucide-react'
 import { DashboardSidebar } from '@/components/dashboard-sidebar'
+import { LyricsEditor, lyricsStatus } from '@/components/lyrics-editor'
 import { cn } from '@/lib/utils'
 import {
   PAUSE_MAX,
@@ -25,6 +26,8 @@ export default function CantiquesPage() {
   const [previewId, setPreviewId] = useState<string | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [toast, setToast] = useState<string | null>(null)
+  const [lyricsId, setLyricsId] = useState<string | null>(null)
+  const lyricsFor = library.find((c) => c.id === lyricsId) ?? null
 
   const selected = selection.map((id) => library.find((c) => c.id === id)).filter((c): c is Cantique => Boolean(c))
   const full = selected.length >= PAUSE_MAX
@@ -125,7 +128,7 @@ export default function CantiquesPage() {
               </span>
             </div>
             <p className="mt-1 text-[13px] text-[var(--ink-3)]">
-              Ils apparaissent dans cet ordre, sous le cercle de respiration. Le premier est le plus visible.
+              Ils apparaissent dans cet ordre, sous la prière du jour. Pendant le chant, les paroles défilent à l’écran.
             </p>
 
             <ol className="mt-4 space-y-2.5">
@@ -173,8 +176,9 @@ export default function CantiquesPage() {
             <div className="mt-5 rounded-2xl border border-[#FAEBC1] bg-[#FDF8EC] p-4 text-[12.5px] leading-[18px] text-[#6B5A2E]">
               <p className="font-semibold text-[#4D3F17]">Droits de diffusion</p>
               <p className="mt-1">
-                N’ajoutez que des enregistrements que la Ligue possède ou qu’elle a le droit de diffuser. Les 4 cantiques fournis sont
-                sous licence libre : leurs crédits figurent dans la bibliothèque et dans « À propos » de l’app.
+                N’ajoutez que des enregistrements que la Ligue possède ou qu’elle a le droit de diffuser. Les 4 chants fournis servent à
+                la démonstration : l’accord de leurs interprètes est à obtenir avant la publication de l’app. Il en va de même pour les
+                paroles des chants récents.
               </p>
             </div>
           </section>
@@ -197,18 +201,16 @@ export default function CantiquesPage() {
                       <p className="text-[12px] text-[var(--ink-3)]">
                         {durationLabel(c.duration)} · {c.subtitle}
                       </p>
-                      {c.credit && (
-                        <p className="mt-1 text-[11px] leading-[15px] text-[var(--ink-3)]">
-                          {c.credit.text} ·{' '}
-                          <a href={c.credit.licenseUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-                            {c.credit.license}
-                          </a>{' '}
-                          ·{' '}
-                          <a href={c.credit.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-                            Wikimedia Commons
-                          </a>
-                        </p>
-                      )}
+                      {c.credit && <p className="mt-1 text-[11px] leading-[15px] text-[var(--ink-3)]">{c.credit.text}</p>}
+                      <button
+                        type="button"
+                        onClick={() => setLyricsId(c.id)}
+                        className="mt-2 inline-flex h-7 items-center gap-1.5 rounded-full border border-[var(--hairline)] px-2.5 text-[12px] font-semibold text-[var(--ink-2)] hover:bg-[var(--paper)]"
+                      >
+                        <Type className="size-3.5" />
+                        Paroles
+                        <span className={cn('font-medium', lyricsStatus(c).tone)}>· {lyricsStatus(c).label}</span>
+                      </button>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
                       {inPause ? (
@@ -254,6 +256,22 @@ export default function CantiquesPage() {
           </section>
         </main>
       </div>
+
+      {lyricsFor && (
+        <LyricsEditor
+          cantique={lyricsFor}
+          onClose={() => setLyricsId(null)}
+          onSaved={(message) => {
+            setLyricsId(null)
+            setToast(message)
+          }}
+          onBeforePlay={() => {
+            audioRef.current?.pause()
+            audioRef.current = null
+            setPreviewId(null)
+          }}
+        />
+      )}
 
       {toast && (
         <div

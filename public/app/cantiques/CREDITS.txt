@@ -1,15 +1,16 @@
-Cantiques de l'étape « Fais une pause »
+Chants de l'étape « Fais une pause » (prototype RDV The App)
 
-Enregistrements à l'orgue de Richard MS Irwin, publiés sur Wikimedia Commons sous licence
-Creative Commons Attribution - Partage dans les mêmes conditions 4.0 (CC BY-SA 4.0) :
-https://creativecommons.org/licenses/by-sa/4.0/
-Les mélodies sont du domaine public. Les fichiers sont les versions MP3 fournies par Wikimedia Commons, sans modification.
+Enregistrements fournis par l'équipe RDV pour la démonstration. Ils appartiennent à leurs
+interprètes et éditeurs : leur accord est à obtenir avant toute publication de l'app.
+Fichiers réencodés en MP3 96 kbit/s, volume égalisé.
 
-quel-ami-fidele.mp3  « What a Friend We Have in Jesus » (mélodie de Charles C. Converse)
-  https://commons.wikimedia.org/wiki/File:HWW_What_A_Friend_We_Have_In_Jesus.ogg
-grace-etonnante.mp3  « Amazing Grace » (mélodie traditionnelle)
-  https://commons.wikimedia.org/wiki/File:HWW_Amazing_Grace.ogg
-tel-que-je-suis.mp3  « Just as I Am », air Saffron Walden (mélodie d'Arthur Henry Brown)
-  https://commons.wikimedia.org/wiki/File:HWW_Just_as_I_am_Saffron_Walden.ogg
-a-toi-la-gloire.mp3  « Thine Be the Glory » (mélodie de G. F. Haendel)
-  https://commons.wikimedia.org/wiki/File:HWW_Thine_be_the_glory.ogg
+grace-infinie.mp3               « Grâce infinie », Stéphane Quéry
+merci.mp3                       « Merci », Rija Rasolondraibe
+quel-ami-fidele-et-tendre.mp3   « Quel ami fidèle et tendre » (interprète à préciser)
+                                Paroles d'Émile Bonnard (1855-1933), d'après Joseph M. Scriven : domaine public
+                                Mélodie de Charles C. Converse : domaine public
+a-l-agneau-a-toi-la-gloire.mp3  « À l'Agneau » et « À toi la gloire », Exo
+                                Paroles de « À toi la gloire » d'Edmond Budry (1854-1932) : domaine public
+
+Paroles fournies dans l'app : seulement celles du domaine public. Les paroles des chants
+récents sont à saisir sur la plateforme (page « Cantiques de la pause ») avec l'accord de leurs auteurs.

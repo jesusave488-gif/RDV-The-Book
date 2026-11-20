@@ -428,14 +428,15 @@ export function ProfileSheet({
             {BUILT_IN_CANTIQUES.map((c) =>
               c.credit ? (
                 <li key={c.id}>
-                  {c.title} : {c.credit.text},{' '}
-                  <a href={c.credit.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-                    Wikimedia Commons
-                  </a>
-                  ,{' '}
-                  <a href={c.credit.licenseUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-                    {c.credit.license}
-                  </a>
+                  {c.credit.text}
+                  {c.credit.sourceUrl && c.credit.license ? (
+                    <>
+                      ,{' '}
+                      <a href={c.credit.licenseUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                        {c.credit.license}
+                      </a>
+                    </>
+                  ) : null}
                   .
                 </li>
               ) : null,

@@ -82,10 +82,10 @@ export const BLOCK_META: Record<
     badgeColor: 'bg-[#EDF1F8] text-[#082253] border-[#C5D6FB]',
   },
   audio: {
-    label: 'Silence & Ambiance d’Adoration',
+    label: 'Cantiques de la pause',
     icon: Music,
-    placeholder: 'Piano Doux, Guitare Acoustique · 5 univers musicaux d’adoration…',
-    helper: 'Ambiance sonore apaisante pour la pause',
+    placeholder: 'Les cantiques sont choisis sur la page « Cantiques de la pause ».',
+    helper: 'Chants avec paroles qui défilent',
     badgeColor: 'bg-[#ECF1FE] text-[#3C76F1] border-[#C5D6FB]',
   },
   bible: {
@@ -237,19 +237,19 @@ export function createStandard4Steps(title = 'Choix radical', day = 31): Step[] 
           id: uid('block'),
           kind: 'text',
           value:
-            'Prends une inspiration profonde. Éloigne les notifications et le bruit ambiant. Ce rendez-vous est entre toi et le Créateur de l’univers.',
+            'Prends un temps pour prier et mettre ton cœur devant Dieu. Ce rendez-vous est entre toi et lui.',
         },
         {
           id: uid('block'),
           kind: 'prayer',
-          caption: 'Prière pour commencer',
+          caption: 'Prière du jour (affichée dans la pause)',
           value:
             '« Seigneur, me voici devant toi ce matin. Calme mon esprit agité et dépose ta paix en moi. Que ton Esprit dispose mon cœur à écouter ta Parole. Amen. »',
         },
         {
           id: uid('block'),
           kind: 'audio',
-          value: 'Piano Doux (Mélodie apaisante pour calmer l’esprit) · Guitare Acoustique',
+          value: 'Les 4 cantiques de la pause, choisis sur la page « Cantiques de la pause »',
         },
       ],
     },
