@@ -172,7 +172,7 @@ export function PostSheet({
         className={field(dark)}
       />
       <p className={cn('mt-[8px] text-[11.5px] leading-[16px]', dark ? 'text-[#AAB4C8]' : 'text-[#616778]')}>
-        Visible par les jeunes des 14 pays, avec ton prénom et ton pays. Les messages sont relus par l’équipe de ta ligue.
+        Visible par les jeunes des 14 pays, avec ton prénom et ton pays. Les messages sont relus par l’équipe RDV.
       </p>
       <PrimaryButton disabled={!text.trim()} onClick={() => onPublish(text.trim())}>
         Publier sur le mur
