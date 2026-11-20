@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { ArrowRight, Check, Moon, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { daysLabel, type CountryId } from '@/lib/mobile-app-data'
+import { TODAY, daysLabel, type CountryId, type Meditation } from '@/lib/mobile-app-data'
 import { useCapture } from './capture'
 import { LiveCommunity, LiveStreak } from './today-live'
 
@@ -15,6 +15,7 @@ const TODAY_INDEX = 4 // vendredi
 const PAST_IDS = ['d31', 'd01', 'd02', 'd03'] // lun. -> jeu.
 
 export function TodayScreen({
+  med = TODAY,
   dark,
   firstName = 'Sarah',
   avatar = '/app/avatar-sarah.jpg',
@@ -29,6 +30,8 @@ export function TodayScreen({
   onOpenDay,
   onOpenProfile,
 }: {
+  /* Méditation affichée sur la carte du jour (la plateforme y montre le jour en cours d'écriture). */
+  med?: Meditation
   dark: boolean
   firstName?: string
   avatar?: string | null
@@ -172,11 +175,11 @@ export function TodayScreen({
       <button
         type="button"
         onClick={onStart}
-        aria-label="Ouvrir la méditation du jour : Choix radical"
+        aria-label={`Ouvrir la méditation du jour : ${med.title}`}
         className="relative mt-[11px] block h-[371px] w-full overflow-hidden rounded-[21px] bg-[#001530] text-left transition-transform active:scale-[0.99]"
       >
         <Image
-          src="/app/today-hero.jpg"
+          src={med.image || '/app/today-hero.jpg'}
           alt=""
           width={509}
           height={300}
@@ -193,17 +196,16 @@ export function TodayScreen({
         />
         <div className="absolute inset-x-[15.5px] bottom-[14px]">
           <span className="inline-flex h-[23px] items-center rounded-full bg-[#3464BD] px-[10px] text-[11px] font-medium text-white">
-            Jean 15.1-8 (Segond 21 / BDS)
+            {med.id === 'today' ? 'Jean 15.1-8 (Segond 21 / BDS)' : med.passage}
           </span>
           <h2 className="mt-[6px] text-[35px] font-bold leading-[41px] tracking-[-0.035em] text-white">
-            Choix radical
+            {med.title}
           </h2>
           <p
             className="mt-[7px] max-w-[275px] text-[14px] italic leading-[21px] text-white"
             style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
           >
-            Quel est le choix le plus radical que tu aies fait récemment ? Suivre Jésus, c’est parfois
-            accepter de tout réorienter.
+            {med.hook}
           </p>
         </div>
       </button>

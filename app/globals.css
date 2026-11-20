@@ -529,3 +529,14 @@
     display: none;
   }
 }
+
+/* =========================================================
+   PLATEFORME — palette Mac (gris système, un seul bleu d'action)
+   ========================================================= */
+.platform {
+  --ink: #1D1D1F;
+  --ink-2: #424245;
+  --ink-3: #86868B;
+  --paper: #F5F5F7;
+  --hairline: rgba(0, 0, 0, 0.08);
+}

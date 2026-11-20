@@ -1,9 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
-import { ArrowDown, ArrowUp, Check, ExternalLink, Music, Pause, Play, Plus, Smartphone, Trash2, Type, UploadCloud, X } from 'lucide-react'
-import { DashboardSidebar } from '@/components/dashboard-sidebar'
+import { ArrowDown, ArrowUp, Check, Music, Pause, Play, Plus, Trash2, Type, UploadCloud, X } from 'lucide-react'
+import { PlatformShell, Toolbar, ToolbarTitle } from '@/components/platform/shell'
 import { LyricsEditor, lyricsStatus } from '@/components/lyrics-editor'
 import { cn } from '@/lib/utils'
 import {
@@ -92,29 +91,11 @@ export default function CantiquesPage() {
   }
 
   return (
-    <div className="landing flex min-h-dvh flex-col bg-[#FBFBFD] text-[var(--ink)] lg:flex-row">
-      <DashboardSidebar />
-
+    <PlatformShell>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="glass-nav sticky top-0 z-30 px-5 py-3">
-          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3">
-            <div>
-              <h1 className="headline text-[22px] tracking-tight sm:text-[24px]">Cantiques de la pause</h1>
-              <p className="text-[12px] text-[var(--ink-3)]">
-                Les jeunes en choisissent un pendant l’étape « Fais une pause ».
-              </p>
-            </div>
-            <Link
-              href="/application"
-              target="_blank"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--hairline)] bg-white px-4 py-2 text-[13px] font-semibold text-[var(--ink)] shadow-2xs hover:bg-[var(--paper)]"
-            >
-              <Smartphone className="size-4" />
-              Voir dans l’app
-              <ExternalLink className="size-3.5 text-[var(--ink-3)]" />
-            </Link>
-          </div>
-        </header>
+        <Toolbar>
+          <ToolbarTitle sub="Les jeunes en choisissent un pendant l’étape « Fais une pause ».">Cantiques de la pause</ToolbarTitle>
+        </Toolbar>
 
         <main className="mx-auto grid w-full max-w-[1200px] flex-1 gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           {/* Sélection affichée dans l'app */}
@@ -281,7 +262,7 @@ export default function CantiquesPage() {
           {toast}
         </div>
       )}
-    </div>
+    </PlatformShell>
   )
 }
 
