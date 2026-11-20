@@ -151,16 +151,15 @@ export function ArchiveDetail({
 
                   {i === 2 && (
                     <>
-                      <p className={cn('text-[13.5px] font-semibold leading-[19px]', ink)}>{m.question}</p>
                       {reflection ? (
-                        <div className={cn('mt-[8px] rounded-[10px] px-[10px] py-[8px]', dark ? 'bg-[#13294A]' : 'bg-[#ECF1FE]')}>
+                        <div className={cn('rounded-[10px] px-[10px] py-[8px]', dark ? 'bg-[#13294A]' : 'bg-[#ECF1FE]')}>
                           <p className="text-[10.5px] font-semibold uppercase tracking-[0.04em] text-[#2F66DB]">Ta réflexion</p>
                           <p className={cn('mt-[3px] text-[13.5px] italic leading-[19px]', ink)} style={SERIF}>
                             {reflection}
                           </p>
                         </div>
                       ) : (
-                        <p className={cn('mt-[6px] text-[12px]', soft)}>Ta réflexion apparaîtra ici quand tu l’auras écrite.</p>
+                        <p className={cn('text-[12px]', soft)}>Ta réflexion apparaîtra ici quand tu l’auras écrite.</p>
                       )}
                       {answers && answers.length > 0 && (
                         <div className={cn('mt-[8px] rounded-[10px] px-[10px] py-[8px]', dark ? 'bg-[#13294A]' : 'bg-[#ECF1FE]')}>
@@ -204,9 +203,6 @@ export function ArchiveDetail({
                           )}
                         </span>
                       )}
-                      <p className={cn('mt-[10px] text-[14px] italic leading-[20px]', soft)} style={SERIF}>
-                        {m.prayerEnd}
-                      </p>
                     </>
                   )}
                 </div>
