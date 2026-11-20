@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import {
   ArrowRight,
@@ -8,13 +8,13 @@ import {
   Bookmark,
   Check,
   Copy,
-  Guitar,
   Pause,
+  Music,
   PenLine,
-  Piano,
   Play,
   Share,
   Share2,
+  VolumeX,
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -25,6 +25,7 @@ import { StreakRing, nextStreakGoal } from './today-live'
 import { ThoughtComposer } from './voice-note'
 import { Flag } from './flags'
 import { useCapture } from './capture'
+import { durationLabel, readLastCantique, saveLastCantique, useCantiques, type Cantique } from '@/lib/cantiques'
 
 /* Parcours en 4 étapes, reproduit d'après les maquettes (390 × 846) :
    Fais une pause · Lis ta Bible · Médite · Vis-le, puis l'écran de fin. */
@@ -313,84 +314,243 @@ function PrimaryButton({
 /* 1 · Fais une pause                                                  */
 /* ------------------------------------------------------------------ */
 
+/* Baisse le son en un peu plus d'une demi-seconde puis arrête la lecture.
+   Sur iPhone le volume n'est pas réglable par le site : la lecture s'arrête alors à la fin du délai. */
+function fadeOut(audio: HTMLAudioElement) {
+  audio.onended = null
+  audio.ontimeupdate = null
+  audio.onerror = null
+  const start = audio.volume
+  let tick = 0
+  const id = setInterval(() => {
+    tick += 1
+    audio.volume = Math.max(0, start * (1 - tick / 8))
+    if (tick >= 8) {
+      clearInterval(id)
+      audio.pause()
+    }
+  }, 70)
+}
+
 function PauseStep({ dark, onNext }: { dark: boolean; onNext: () => void }) {
   const capture = useCapture()
+  const { pause: cantiques, ready } = useCantiques()
   const [duration, setDuration] = useState<60 | 120>(120)
   const [left, setLeft] = useState(102) // 01:42 comme sur la maquette
   const [running, setRunning] = useState(true)
-  const [music, setMusic] = useState<'piano' | 'guitar' | null>('piano')
   const [inhale, setInhale] = useState(true)
+  // Cantique en cours ; null = respiration en silence avec le minuteur de 1 ou 2 min.
+  const [songId, setSongId] = useState<string | null>(capture ? 'quel-ami-fidele' : null)
+  const [songLeft, setSongLeft] = useState<number | null>(capture ? 102 : null)
+  const [songEnded, setSongEnded] = useState(false)
+  const [problem, setProblem] = useState<string | null>(null)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const resumed = useRef(false)
+  const song = cantiques.find((c) => c.id === songId) ?? null
+
+  const stopAudio = () => {
+    const audio = audioRef.current
+    audioRef.current = null
+    if (audio) fadeOut(audio)
+  }
+
+  const playSong = (c: Cantique) => {
+    stopAudio()
+    const audio = new Audio(c.src)
+    audio.preload = 'auto'
+    audioRef.current = audio
+    audio.ontimeupdate = () => {
+      const total = Number.isFinite(audio.duration) ? audio.duration : c.duration
+      setSongLeft(Math.max(0, total - audio.currentTime))
+    }
+    audio.onended = () => {
+      setSongEnded(true)
+      setSongLeft(0)
+      setRunning(false)
+    }
+    audio.onerror = () => {
+      if (audioRef.current !== audio) return
+      audioRef.current = null
+      setSongId(null)
+      setProblem('Ce cantique n’a pas pu être lu. Vérifie ta connexion.')
+    }
+    setProblem(null)
+    setSongId(c.id)
+    setSongLeft(c.duration)
+    setSongEnded(false)
+    setRunning(true)
+    saveLastCantique(c.id)
+    // Si le navigateur refuse de lancer le son tout seul, le cantique reste choisi, en pause.
+    audio.play().catch(() => {
+      if (audioRef.current === audio) setRunning(false)
+    })
+  }
+
+  const backToSilence = () => {
+    stopAudio()
+    setSongId(null)
+    setSongLeft(null)
+    setSongEnded(false)
+    setLeft(duration)
+    setRunning(true)
+    saveLastCantique(null)
+  }
+
+  // Reprend le dernier cantique choisi, une fois la liste de la plateforme chargée.
+  useEffect(() => {
+    if (capture || !ready || resumed.current) return
+    resumed.current = true
+    const last = readLastCantique()
+    const c = cantiques.find((x) => x.id === last)
+    if (c) playSong(c)
+    // playSong ne dépend que de setters et de refs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, capture, cantiques])
+
+  // En quittant l'étape, la musique baisse doucement au lieu de se couper net.
+  useEffect(
+    () => () => {
+      const audio = audioRef.current
+      audioRef.current = null
+      if (audio) fadeOut(audio)
+    },
+    [],
+  )
 
   useEffect(() => {
     if (!running || capture) return
-    const t = setInterval(() => setLeft((l) => (l <= 1 ? 0 : l - 1)), 1000)
+    const t = song ? null : setInterval(() => setLeft((l) => (l <= 1 ? 0 : l - 1)), 1000)
     const b = setInterval(() => setInhale((v) => !v), 4000)
     return () => {
-      clearInterval(t)
+      if (t) clearInterval(t)
       clearInterval(b)
     }
-  }, [running, capture])
+  }, [running, capture, song])
 
   useEffect(() => {
-    if (left === 0) setRunning(false)
-  }, [left])
+    if (left === 0 && !song) setRunning(false)
+  }, [left, song])
 
-  const mm = String(Math.floor(left / 60)).padStart(2, '0')
-  const ss = String(left % 60).padStart(2, '0')
+  const toggleCircle = () => {
+    const audio = audioRef.current
+    if (song && audio) {
+      if (songEnded) {
+        audio.currentTime = 0
+        setSongEnded(false)
+        void audio.play().catch(() => undefined)
+        setRunning(true)
+      } else if (audio.paused) {
+        void audio.play().catch(() => undefined)
+        setRunning(true)
+      } else {
+        audio.pause()
+        setRunning(false)
+      }
+      return
+    }
+    if (left === 0) {
+      setLeft(duration)
+      setRunning(true)
+    } else setRunning((r) => !r)
+  }
+
+  const shown = song ? Math.ceil(songLeft ?? song.duration) : left
+  const mm = String(Math.floor(shown / 60)).padStart(2, '0')
+  const ss = String(shown % 60).padStart(2, '0')
+  const finished = song ? songEnded : left === 0
   const ink = dark ? 'text-white' : 'text-[#000018]'
+  const muted = dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]'
 
   return (
     <StepBody
-      footerHeight={160}
+      footerHeight={208}
       footer={
         <>
-          <div
-            className={cn(
-              'flex h-[42px] items-center rounded-full border p-[3px]',
-              dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-[#E4EAF0] bg-white shadow-[0_2px_10px_-6px_rgba(15,30,60,0.15)]',
+          <div className="flex h-[26px] items-center justify-between">
+            <p className={cn('text-[13px] font-semibold', ink)}>Un cantique pour ta pause</p>
+            {song ? (
+              <button
+                type="button"
+                onClick={backToSilence}
+                className={cn('flex h-full items-center gap-[5px] rounded-full px-[9px] text-[12px] font-semibold', muted)}
+              >
+                <VolumeX className="size-[14px]" strokeWidth={2.2} />
+                Silence
+              </button>
+            ) : (
+              <div className="flex h-full items-center gap-[4px]">
+                {([60, 120] as const).map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    aria-pressed={duration === d}
+                    onClick={() => {
+                      setDuration(d)
+                      setLeft(d)
+                      setRunning(true)
+                    }}
+                    className={cn(
+                      'h-full rounded-full px-[10px] text-[12px] font-semibold',
+                      duration === d ? (dark ? 'bg-[#13294A] text-white' : 'bg-[#E5EFFE] text-[#2A3B55]') : muted,
+                    )}
+                  >
+                    {d / 60} min
+                  </button>
+                ))}
+              </div>
             )}
-          >
-            {(
-              [
-                ['piano', 'Piano', Piano],
-                ['guitar', 'Guitare', Guitar],
-              ] as const
-            ).map(([id, label, Icon]) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={music === id}
-                onClick={() => setMusic((m) => (m === id ? null : id))}
-                className={cn(
-                  'flex h-full items-center gap-[7px] rounded-full px-[14px] text-[13px] font-semibold',
-                  music === id ? (dark ? 'bg-[#13294A] text-[#7DB0FF]' : 'bg-[#E6EFFE] text-[#004CFC]') : dark ? 'text-[#AAB4C8]' : 'text-[#4A607D]',
-                )}
-              >
-                <Icon className="size-[17px]" strokeWidth={2.2} />
-                {label}
-              </button>
-            ))}
-            <span className={cn('mx-auto h-[22px] w-px', dark ? 'bg-[#2A354B]' : 'bg-[#E1E7EE]')} />
-            {([60, 120] as const).map((d) => (
-              <button
-                key={d}
-                type="button"
-                aria-pressed={duration === d}
-                onClick={() => {
-                  setDuration(d)
-                  setLeft(d)
-                  setRunning(true)
-                }}
-                className={cn(
-                  'h-full rounded-full px-[16px] text-[13px] font-semibold',
-                  duration === d ? (dark ? 'bg-[#13294A] text-white' : 'bg-[#E5EFFE] text-[#2A3B55]') : dark ? 'text-[#AAB4C8]' : 'text-[#4A607D]',
-                )}
-              >
-                {d / 60} min
-              </button>
-            ))}
           </div>
-          <PrimaryButton onClick={onNext} color="#2C81F6" className="mt-[16px]">
+
+          {cantiques.length ? (
+            <div className="-mx-[17px] mt-[8px] flex snap-x snap-mandatory scroll-px-[17px] gap-[8px] overflow-x-auto px-[17px] [scrollbar-width:none]">
+              {cantiques.map((c) => {
+                const active = c.id === songId
+                const playing = active && running && !songEnded
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-pressed={active}
+                    aria-label={`${playing ? 'Mettre en pause' : 'Écouter'} : ${c.title}, ${durationLabel(c.duration)}`}
+                    onClick={() => (active ? toggleCircle() : playSong(c))}
+                    className={cn(
+                      'flex h-[60px] w-[176px] shrink-0 snap-start items-center gap-[9px] rounded-[16px] border px-[10px] text-left transition-[transform,background-color,border-color] active:scale-[0.97]',
+                      active
+                        ? dark
+                          ? 'border-[#3D8BFF]/60 bg-[#13294A]'
+                          : 'border-[#9CC0FF] bg-[#EEF4FF]'
+                        : dark
+                          ? 'border-[#1E2940] bg-[#121B2E]'
+                          : 'border-[#E4EAF0] bg-white shadow-[0_2px_10px_-6px_rgba(15,30,60,0.15)]',
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        'grid size-[34px] shrink-0 place-items-center rounded-full',
+                        active ? 'bg-[#0168FF] text-white' : dark ? 'bg-[#1C2639] text-[#7DB0FF]' : 'bg-[#EAF2FF] text-[#0168FF]',
+                      )}
+                    >
+                      {playing ? (
+                        <Pause className="size-[15px]" fill="currentColor" strokeWidth={0} />
+                      ) : (
+                        <Play className="ml-[2px] size-[15px]" fill="currentColor" strokeWidth={0} />
+                      )}
+                    </span>
+                    <span className="min-w-0">
+                      <span className={cn('line-clamp-2 text-[12.5px] font-semibold leading-[15px]', ink)}>{c.title}</span>
+                      <span className={cn('mt-[2px] block text-[11px] tabular-nums', muted)}>{durationLabel(c.duration)}</span>
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
+            <p className={cn('mt-[8px] flex h-[60px] items-center text-[13px]', muted)}>
+              Pas encore de cantique : respire en silence.
+            </p>
+          )}
+
+          <PrimaryButton onClick={onNext} color="#2C81F6" className="mt-[14px]">
             Je suis prêt(e) <ArrowRight className="size-[19px]" strokeWidth={2.4} />
           </PrimaryButton>
         </>
@@ -398,16 +558,16 @@ function PauseStep({ dark, onNext }: { dark: boolean; onNext: () => void }) {
     >
       <div className="text-center">
         <h2 className={cn('mt-[14px] text-[28px] font-extrabold leading-[34px] tracking-[-0.03em]', ink)}>Respire. Dieu est là.</h2>
-        <p className={cn('mx-auto mt-[10px] max-w-[260px] text-[15.5px] leading-[21px]', dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]')}>
+        <p className={cn('mx-auto mt-[10px] max-w-[260px] text-[15.5px] leading-[21px]', muted)}>
           Inspire… expire… laisse le bruit de la journée s’éloigner.
         </p>
       </div>
 
       <button
         type="button"
-        onClick={() => setRunning((r) => (left === 0 ? (setLeft(duration), true) : !r))}
-        aria-label={running ? 'Mettre la respiration en pause' : 'Reprendre la respiration'}
-        className="relative mx-auto mt-[20px] grid size-[292px] place-items-center"
+        onClick={toggleCircle}
+        aria-label={running ? 'Mettre la pause en attente' : 'Reprendre la pause'}
+        className="relative mx-auto mt-[20px] grid size-[292px] place-items-center [@media(max-height:760px)]:mt-[12px] [@media(max-height:760px)]:size-[224px]"
       >
         <span
           aria-hidden
@@ -416,23 +576,34 @@ function PauseStep({ dark, onNext }: { dark: boolean; onNext: () => void }) {
         />
         <span
           aria-hidden
-          className="absolute inset-[17px] rounded-full bg-[#5FE0D7]/45 transition-transform duration-[4000ms] ease-in-out motion-reduce:transition-none"
+          className="absolute inset-[17px] rounded-full bg-[#5FE0D7]/45 transition-transform duration-[4000ms] ease-in-out motion-reduce:transition-none [@media(max-height:760px)]:inset-[13px]"
           style={{ transform: `scale(${running && !inhale ? 0.93 : 1})` }}
         />
         <span
           aria-hidden
-          className={cn('absolute inset-[40px] rounded-full shadow-[inset_0_0_30px_rgba(46,211,198,0.25)]', dark ? 'bg-[#0F2A2C]' : 'bg-[#DFF8F6]')}
+          className={cn(
+            'absolute inset-[40px] rounded-full shadow-[inset_0_0_30px_rgba(46,211,198,0.25)] [@media(max-height:760px)]:inset-[30px]',
+            dark ? 'bg-[#0F2A2C]' : 'bg-[#DFF8F6]',
+          )}
         />
         <span className="relative flex flex-col items-center">
-          <Leaves className="size-[34px] text-[#3FD9CB]" />
+          <Leaves className="size-[34px] text-[#3FD9CB] [@media(max-height:760px)]:size-[28px]" />
           <span className="mt-[6px] text-[17px] font-semibold text-[#0AA7AB]">
-            {left === 0 ? 'Amen' : !running ? 'En pause' : inhale ? 'Inspire' : 'Expire'}
+            {finished ? 'Amen' : !running ? 'En pause' : inhale ? 'Inspire' : 'Expire'}
           </span>
-          <span className={cn('mt-[2px] text-[44px] font-extrabold tabular-nums tracking-[-0.02em]', ink)}>
+          <span className={cn('mt-[2px] text-[44px] font-extrabold tabular-nums tracking-[-0.02em] [@media(max-height:760px)]:text-[36px]', ink)}>
             {mm}:{ss}
           </span>
+          {song && (
+            <span className="mt-[2px] flex max-w-[180px] items-center gap-[5px] text-[12.5px] font-medium text-[#0AA7AB] [@media(max-height:760px)]:max-w-[150px]">
+              <Music className="size-[13px] shrink-0" strokeWidth={2.2} />
+              <span className="truncate">{song.title}</span>
+            </span>
+          )}
         </span>
       </button>
+
+      {problem && <p className={cn('mt-[10px] text-center text-[13px]', muted)}>{problem}</p>}
     </StepBody>
   )
 }

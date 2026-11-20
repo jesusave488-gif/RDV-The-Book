@@ -12,6 +12,7 @@ import {
   Plus,
   Globe,
   Smartphone,
+  Music,
 } from 'lucide-react'
 
 type NavItem = {
@@ -24,6 +25,7 @@ type NavItem = {
 const navItems: NavItem[] = [
   { label: 'Méditations', href: '/dashboard', icon: BookMarked, badge: '365' },
   { label: 'Médias & Images', href: '/medias', icon: ImageIcon },
+  { label: 'Cantiques de la pause', href: '/cantiques', icon: Music },
   { label: 'Communauté', href: '/communaute', icon: MessageSquareHeart },
   { label: 'Portail Ligues Pays', href: '/ligue', icon: Globe, badge: '14' },
   { label: 'Statistiques', href: '/statistiques', icon: BarChart3 },

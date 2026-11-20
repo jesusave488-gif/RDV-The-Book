@@ -8,6 +8,7 @@ import { COUNTRIES, daysLabel, type CountryId } from '@/lib/mobile-app-data'
 import { Sheet, type AppTab } from './chrome'
 import { Flag } from './flags'
 import { PhotoCropper, loadImage } from './photo-cropper'
+import { BUILT_IN_CANTIQUES } from '@/lib/cantiques'
 
 /* Feuille « Profil », ouverte depuis l'avatar de l'accueil (maquette 390 × 846).
    Chaque réglage agit réellement sur l'app et reste enregistré sur l'appareil. */
@@ -422,6 +423,24 @@ export function ProfileSheet({
           </p>
           <h3 className={cn('mt-[14px] text-[13.5px] font-bold', inkOf(dark))}>Présente dans 14 pays</h3>
           <p className={cn('mt-[4px] text-[13px] leading-[19px]', softOf(dark))}>{SORTED_COUNTRIES.map((c) => c.name).join(' · ')}</p>
+          <h3 className={cn('mt-[14px] text-[13.5px] font-bold', inkOf(dark))}>Crédits musicaux</h3>
+          <ul className={cn('mt-[4px] space-y-[4px] text-[12px] leading-[17px]', softOf(dark))}>
+            {BUILT_IN_CANTIQUES.map((c) =>
+              c.credit ? (
+                <li key={c.id}>
+                  {c.title} : {c.credit.text},{' '}
+                  <a href={c.credit.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                    Wikimedia Commons
+                  </a>
+                  ,{' '}
+                  <a href={c.credit.licenseUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                    {c.credit.license}
+                  </a>
+                  .
+                </li>
+              ) : null,
+            )}
+          </ul>
           <p className={cn('mt-[14px] text-[12px]', softOf(dark))}>Version de démonstration</p>
         </Sheet>
       )}
