@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, LogIn, Smartphone } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Leaves } from '@/components/mobile-app/meditation-flow'
 import { PhonePreview } from '@/components/platform/phone-preview'
 import { PLATFORM_FONT } from '@/components/platform/shell'
@@ -38,16 +38,6 @@ export default function LandingPage() {
             </span>
             <span className="text-[16px] font-bold tracking-[-0.02em]">RDV The App</span>
           </Link>
-          <nav className="flex items-center gap-[8px]">
-            <Link href="/application" className="hidden h-[40px] items-center gap-[7px] rounded-full px-[14px] text-[14px] font-semibold text-white/80 hover:bg-white/10 hover:text-white sm:flex">
-              <Smartphone className="size-[16px]" />
-              Voir l’app
-            </Link>
-            <Link href="/connexion" className="flex h-[40px] items-center gap-[7px] rounded-full bg-white px-[18px] text-[14px] font-semibold text-[#001530] hover:bg-white/90">
-              <LogIn className="size-[16px]" />
-              Se connecter
-            </Link>
-          </nav>
         </header>
 
         <div className="relative grid flex-1 items-center gap-[40px] px-[20px] pb-[40px] pt-[16px] sm:px-[40px] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:px-[80px]">
