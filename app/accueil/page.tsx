@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, BookOpenCheck, ChevronRight, Flag, MessageCircleHeart, MessageSquareWarning, PenLine, Plus, Video } from 'lucide-react'
+import { ArrowRight, BookOpenCheck, ChevronRight, Flag, MessageCircleHeart, PenLine, Plus, Video } from 'lucide-react'
 import { Band, Button, Card, PlatformShell, StatusBadge, readSession } from '@/components/platform/shell'
 import { cn } from '@/lib/utils'
 import {
@@ -16,7 +16,6 @@ import {
   completion,
   iso,
   longDate,
-  openNotes,
   parseIso,
   shortDate,
   usePlatformDays,
@@ -37,17 +36,15 @@ export default function AccueilPage() {
   const upcoming = useMemo(() => Array.from({ length: 7 }, (_, i) => day(addDays(DEMO_TODAY, i + 1))), [day])
   const todo = useMemo(() => {
     const review: DayDraft[] = []
-    const changes: DayDraft[] = []
     const drafts: DayDraft[] = []
     let next: string | null = null
     for (let i = 1; i <= 90; i += 1) {
       const d = day(addDays(DEMO_TODAY, i))
       if (d.status === 'review') review.push(d)
-      if (d.status === 'changes') changes.push(d)
       if (d.status === 'draft') drafts.push(d)
       if (!next && (d.status === 'todo' || d.status === 'draft')) next = d.date
     }
-    return { review, changes, drafts, next }
+    return { review, drafts, next }
   }, [day])
 
   return (
@@ -77,7 +74,7 @@ export default function AccueilPage() {
 
       <main className="grid w-full grid-cols-1 gap-[16px] px-[20px] pb-[48px] pt-[20px] sm:px-[28px] xl:px-[40px] lg:grid-cols-3 [&>*]:min-w-0">
         <ActivityCard className="lg:col-span-2" />
-        <TodoCard review={todo.review} changes={todo.changes} drafts={todo.drafts} />
+        <TodoCard review={todo.review} drafts={todo.drafts} />
         <JourneyCard className="lg:col-span-2" />
         <MiniCalendar day={day} ready={ready} />
       </main>
@@ -160,7 +157,6 @@ const PASTEL: Record<DayDraft['status'], string> = {
   published: '#D6F5E6',
   scheduled: '#DCE9FF',
   review: '#E8DEFF',
-  changes: '#FFDDDF',
   draft: '#FFE7C7',
   todo: 'transparent',
 }
@@ -234,7 +230,7 @@ function Figure({ value, label }: { value: string; label: string }) {
 
 /* ---------------- À faire ---------------- */
 
-function TodoCard({ review, changes, drafts }: { review: DayDraft[]; changes: DayDraft[]; drafts: DayDraft[] }) {
+function TodoCard({ review, drafts }: { review: DayDraft[]; drafts: DayDraft[] }) {
   const rows: { icon: React.ReactNode; tint: string; color: string; title: string; detail: string; href?: string }[] = [
     ...(review.length
       ? [
@@ -244,21 +240,10 @@ function TodoCard({ review, changes, drafts }: { review: DayDraft[]; changes: Da
             color: '#8B5CF6',
             title: `${review.length} méditation${review.length > 1 ? 's' : ''} à relire`,
             detail: review.map((d) => shortDate(d.date)).join(' · '),
-            href: `/relecture?date=${review[0].date}`,
+            href: `/editeur?date=${review[0].date}`,
           },
         ]
       : []),
-    ...changes.map((d) => {
-      const n = openNotes(d).length
-      return {
-        icon: <MessageSquareWarning className="size-[18px]" />,
-        tint: 'var(--tint-red)',
-        color: '#E5484D',
-        title: `${shortDate(d.date)} : à corriger`,
-        detail: `${d.title || 'Sans titre'} · ${n} remarque${n > 1 ? 's' : ''} du relecteur`,
-        href: `/editeur?date=${d.date}`,
-      }
-    }),
     ...drafts.slice(0, 2).map((d) => ({
       icon: <PenLine className="size-[18px]" />,
       tint: 'var(--tint-orange)',
@@ -419,7 +404,7 @@ function MiniCalendar({ day, ready }: { day: (date: string) => DayDraft; ready: 
         })}
       </ol>
       <ul className="mt-[12px] flex flex-wrap gap-[6px]">
-        {(['published', 'scheduled', 'review', 'changes', 'draft', 'todo'] as const).map((s) => (
+        {(['published', 'scheduled', 'review', 'draft', 'todo'] as const).map((s) => (
           <li key={s}>
             <StatusBadge color={STATUS[s].dot} tint={STATUS[s].tint} label={STATUS[s].label} className="h-[20px] text-[10.5px]" />
           </li>

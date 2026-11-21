@@ -11,7 +11,7 @@ import { DEMO_TODAY, MONTHS, STATUS, addDays, completion, iso, parseIso, shortDa
 /* Plateforme · Calendrier : les 365 matins, l'état de chacun, et un clic pour écrire. */
 
 const WEEK = ['Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.', 'Dim.']
-const LEGEND: DayStatus[] = ['published', 'scheduled', 'review', 'changes', 'draft', 'todo']
+const LEGEND: DayStatus[] = ['published', 'scheduled', 'review', 'draft', 'todo']
 
 export default function CalendrierPage() {
   const { day, ready } = usePlatformDays()

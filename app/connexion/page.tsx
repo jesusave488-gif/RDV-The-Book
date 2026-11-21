@@ -48,8 +48,7 @@ export default function ConnexionPage() {
 
   const enter = (name: string, mail: string, via: 'form' | 'google') => {
     setBusy(via)
-    // Prototype : une adresse de relecteur (ex. ruth.b@… ou relecture@…) ouvre la plateforme en relecture.
-    saveSession({ name, email: mail, role: /relect|ruth/i.test(mail) ? 'relecture' : 'redaction' })
+    saveSession({ name, email: mail })
     router.push('/accueil')
   }
 

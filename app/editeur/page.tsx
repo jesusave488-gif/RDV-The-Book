@@ -3,8 +3,8 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Check, ChevronLeft, ChevronRight, Info, Lock, MessageSquareWarning } from 'lucide-react'
-import { Band, Button, Card, PlatformShell, SERIF, StatusBadge, useSession, type Role } from '@/components/platform/shell'
+import { Check, ChevronLeft, ChevronRight, Info } from 'lucide-react'
+import { Band, Button, PlatformShell, SERIF, StatusBadge } from '@/components/platform/shell'
 import { PhonePreview } from '@/components/platform/phone-preview'
 import { ImagePicker } from '@/components/platform/image-picker'
 import { cn } from '@/lib/utils'
@@ -19,18 +19,11 @@ import {
   longDate,
   lookupPassage,
   missingFields,
-  openNotes,
-  REVIEW_FIELDS,
   saveDay,
-  sendToReview,
-  setNoteDone,
-  takeBack,
-  timeLabel,
   usePlatformDays,
   toMeditation,
   type DayDraft,
   type DayStatus,
-  type ReviewNote,
   type SectionId,
 } from '@/lib/platform-store'
 
@@ -55,9 +48,6 @@ function Editor() {
   const [section, setSection] = useState<SectionId>('card')
   const [savedAt, setSavedAt] = useState<string | null>(null)
   const { day } = usePlatformDays()
-  const session = useSession()
-  const role: Role = session?.role ?? 'redaction'
-  const me = session?.name ?? 'Équipe de rédaction'
   // Où chaque photo a déjà servi (hors ce jour), pour éviter les répétitions.
   const usage = useMemo(() => {
     const map = new Map<string, string[]>()
@@ -105,22 +95,17 @@ function Editor() {
       ...patch,
       // Le premier mot écrit transforme un jour « à rédiger » en brouillon.
       status: draft.status === 'todo' ? 'draft' : draft.status,
-      author: draft.author || me,
+      author: draft.author || 'Équipe de rédaction',
     }
     setDraft(next)
     persist(next)
   }
 
-  // Changement d'étape du circuit (envoi, reprise…) : enregistré tout de suite.
-  const apply = (next: DayDraft) => {
-    setDraft(next)
-    persist(next, true)
-  }
   const setStatus = (status: DayStatus) => {
     if (!draft) return
-    if (status === 'review') return apply(sendToReview(draft, me))
-    if (status === 'draft' && draft.status === 'review') return apply(takeBack(draft, me))
-    apply({ ...draft, status })
+    const next = { ...draft, status }
+    setDraft(next)
+    persist(next, true)
   }
 
   const missing = useMemo(() => (draft ? missingFields(draft) : null), [draft])
@@ -135,10 +120,6 @@ function Editor() {
   }
 
   const complete = isComplete(draft)
-  const notes = openNotes(draft)
-  // Pendant la relecture, le rédacteur ne modifie plus la méditation (il peut la reprendre).
-  const locked = draft.status === 'review' && role === 'redaction'
-  const notesFor = (sid: SectionId) => (draft.review?.notes ?? []).filter((n) => REVIEW_FIELDS.find((f) => f.id === n.field)?.section === sid)
   const missingCount = Object.values(missing).flat().length
   const past = date < DEMO_TODAY
   const go = (delta: number) => router.push(`/editeur?date=${addDays(date, delta)}`)
@@ -169,24 +150,12 @@ function Editor() {
             {savedAt && <span>· Enregistré à {savedAt}</span>}
           </span>
         }
-        actions={
-          <StatusActions
-            status={draft.status}
-            role={role}
-            date={date}
-            complete={complete}
-            missingCount={missingCount}
-            openNotes={notes.length}
-            past={past}
-            onStatus={setStatus}
-          />
-        }
+        actions={<StatusActions status={draft.status} complete={complete} missingCount={missingCount} past={past} onStatus={setStatus} />}
       >
         {/* Les 5 parties, aux couleurs des étapes de l'app */}
         <ol aria-label="Parties de la méditation" className="-mx-[20px] mt-[20px] flex gap-[10px] overflow-x-auto px-[20px] [scrollbar-width:none] sm:-mx-[28px] sm:px-[28px] xl:-mx-[40px] xl:px-[40px]">
           {SECTIONS.map((s) => {
             const left = missing[s.id].length
-            const remarks = notesFor(s.id).filter((n) => !n.done).length
             const on = section === s.id
             return (
               <li key={s.id} className="min-w-[170px] flex-1">
@@ -203,11 +172,7 @@ function Editor() {
                     <span className="grid size-[24px] place-items-center rounded-full text-[11.5px] font-bold text-white" style={{ background: s.color }}>
                       {s.step ?? '★'}
                     </span>
-                    {remarks ? (
-                      <span className="rounded-full bg-[#E5484D] px-[8px] py-[1px] text-[11.5px] font-bold text-white">
-                        {remarks} remarque{remarks > 1 ? 's' : ''}
-                      </span>
-                    ) : left ? (
+                    {left ? (
                       <span className={cn('text-[11.5px] font-semibold', on ? 'text-[#8C97AD]' : 'text-white/55')} title={`À compléter : ${missing[s.id].join(', ')}`}>
                         {left} à remplir
                       </span>
@@ -234,17 +199,7 @@ function Editor() {
             </p>
           )}
 
-          <CircuitBanner d={draft} role={role} openNotes={notes.length} />
-
-          <SectionNotes
-            notes={notesFor(section)}
-            canResolve={draft.status === 'changes'}
-            onResolve={(n, done) => apply(setNoteDone(draft, n.id, done))}
-          />
-
-          <fieldset disabled={locked} className={cn('min-w-0', locked && 'opacity-75')}>
-            <SectionForm section={section} draft={draft} update={update} usage={usage} />
-          </fieldset>
+          <SectionForm section={section} draft={draft} update={update} usage={usage} />
 
           <div className="mt-[20px] flex justify-between">
             {index > 0 ? (
@@ -262,8 +217,6 @@ function Editor() {
               </Button>
             )}
           </div>
-
-          <EditorHistory d={draft} />
         </main>
 
         {/* Aperçu de l'app */}
@@ -281,24 +234,17 @@ function Editor() {
   )
 }
 
-/* Une seule action principale, selon l'étape du circuit et le rôle :
-   le rédacteur envoie en relecture ; le relecteur relit, renvoie ou valide. */
+/* Une seule action principale, selon l'étape du circuit : rédaction → relecture → programmée → publiée. */
 function StatusActions({
   status,
-  role,
-  date,
   complete,
   missingCount,
-  openNotes,
   past,
   onStatus,
 }: {
   status: DayStatus
-  role: Role
-  date: string
   complete: boolean
   missingCount: number
-  openNotes: number
   past: boolean
   onStatus: (s: DayStatus) => void
 }) {
@@ -313,33 +259,11 @@ function StatusActions({
     )
   }
   if (status === 'review') {
-    return role === 'relecture' ? (
-      <Button variant="primary" href={`/relecture?date=${date}`}>
-        Relire cette méditation
-      </Button>
-    ) : (
-      <div className="flex items-center gap-[8px]">
-        <span className="hidden text-[13px] text-white/70 sm:inline">En relecture</span>
-        <Button onBand onClick={() => onStatus('draft')}>Reprendre en brouillon</Button>
-      </div>
-    )
-  }
-  if (status === 'changes') {
-    const blocked = !complete || openNotes > 0 || past
     return (
-      <div className="flex items-center gap-[10px]">
-        {openNotes > 0 && (
-          <span className="hidden text-[13px] text-white/70 sm:inline">
-            {openNotes} remarque{openNotes > 1 ? 's' : ''} à corriger
-          </span>
-        )}
-        <Button
-          variant="primary"
-          disabled={blocked}
-          title={openNotes ? 'Cochez chaque remarque une fois corrigée.' : !complete ? incomplete : undefined}
-          onClick={() => onStatus('review')}
-        >
-          Renvoyer en relecture
+      <div className="flex items-center gap-[8px]">
+        <Button onBand onClick={() => onStatus('draft')}>Renvoyer en brouillon</Button>
+        <Button variant="primary" disabled={!complete || past} title={!complete ? incomplete : undefined} onClick={() => onStatus('scheduled')}>
+          Valider et programmer
         </Button>
       </div>
     )
@@ -347,93 +271,10 @@ function StatusActions({
   return (
     <div className="flex items-center gap-[10px]">
       {!complete && <span className="hidden text-[13px] text-white/70 sm:inline">{incomplete}</span>}
-      <Button variant="primary" disabled={!complete || past} title={!complete ? incomplete : undefined} onClick={() => onStatus('review')}>
+      <Button variant="primary" disabled={!complete} title={!complete ? incomplete : undefined} onClick={() => onStatus('review')}>
         Envoyer en relecture
       </Button>
     </div>
-  )
-}
-
-/* Où en est la méditation dans le circuit, en une phrase. */
-function CircuitBanner({ d, role, openNotes }: { d: DayDraft; role: Role; openNotes: number }) {
-  const at = d.history?.[d.history.length - 1]?.at
-  if (d.status === 'review') {
-    return (
-      <p className="mb-[16px] flex items-start gap-[9px] rounded-[16px] bg-[var(--tint-purple)] px-[14px] py-[11px] text-[13.5px] leading-[19px] text-[var(--purple-text)]">
-        <Lock className="mt-[2px] size-[15px] shrink-0" />
-        {role === 'relecture' ? (
-          <span>
-            {d.review?.sentBy ?? d.author} vous l’a envoyée en relecture{at ? ` le ${timeLabel(at)}` : ''}.{' '}
-            <Link href={`/relecture?date=${d.date}`} className="font-semibold underline underline-offset-2">
-              Ouvrir la relecture
-            </Link>
-          </span>
-        ) : (
-          <span>
-            En relecture{at ? ` depuis le ${timeLabel(at)}` : ''}. Elle ne peut plus être modifiée, sauf en la reprenant en brouillon.
-          </span>
-        )}
-      </p>
-    )
-  }
-  if (d.status === 'changes') {
-    const by = [...(d.history ?? [])].reverse().find((h) => h.text.startsWith('a renvoyé'))?.by ?? 'Le relecteur'
-    return (
-      <p className="mb-[16px] flex items-start gap-[9px] rounded-[16px] bg-[var(--tint-red)] px-[14px] py-[11px] text-[13.5px] leading-[19px] text-[var(--red-text)]">
-        <MessageSquareWarning className="mt-[2px] size-[15px] shrink-0" />
-        <span>
-          {by} a renvoyé cette méditation{openNotes ? ` : ${openNotes} remarque${openNotes > 1 ? 's' : ''} à corriger` : ', toutes les remarques sont corrigées'}. Les remarques apparaissent dans chaque partie ;
-          cochez-les une fois corrigées, puis renvoyez en relecture.
-        </span>
-      </p>
-    )
-  }
-  return null
-}
-
-/* Remarques du relecteur pour la partie ouverte. */
-function SectionNotes({ notes, canResolve, onResolve }: { notes: ReviewNote[]; canResolve: boolean; onResolve: (n: ReviewNote, done: boolean) => void }) {
-  if (!notes.length) return null
-  return (
-    <ul className="mb-[16px] space-y-[8px]">
-      {notes.map((n) => {
-        const label = REVIEW_FIELDS.find((f) => f.id === n.field)?.label
-        return (
-          <li key={n.id} className={cn('flex items-start gap-[10px] rounded-[16px] px-[14px] py-[11px] text-[13.5px] leading-[19px]', n.done ? 'bg-[var(--field)] text-[var(--ink-2)]' : 'bg-[var(--tint-red)] text-[var(--red-text)]')}>
-            <span className="min-w-0 flex-1 break-words">
-              <span className="block text-[11.5px] font-bold uppercase tracking-[0.05em] opacity-80">
-                {label} · remarque de {n.by}
-              </span>
-              <span className={cn(n.done && 'line-through decoration-1')}>{n.text}</span>
-            </span>
-            {canResolve && (
-              <label className="flex shrink-0 cursor-pointer items-center gap-[6px] rounded-full bg-[var(--surface)] px-[10px] py-[5px] text-[12.5px] font-semibold text-[var(--ink)] shadow-[var(--shadow)]">
-                <input type="checkbox" checked={!!n.done} onChange={(e) => onResolve(n, e.target.checked)} className="size-[15px] accent-[#12C981]" />
-                Corrigé
-              </label>
-            )}
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
-
-function EditorHistory({ d }: { d: DayDraft }) {
-  if (!d.history?.length) return null
-  return (
-    <Card as="section" className="mt-[24px] p-[18px]">
-      <h2 className="text-[15px] font-bold">Historique</h2>
-      <ol className="mt-[10px] space-y-[8px] border-l-2 border-[var(--line)] pl-[14px]">
-        {[...d.history].reverse().map((h, i) => (
-          <li key={i} className="relative text-[13px]">
-            <span className="absolute -left-[20px] top-[5px] size-[10px] rounded-full border-2 border-[var(--surface)] bg-[#0168FF]" />
-            <b>{h.by}</b> {h.text}
-            <span className="block text-[12px] text-[var(--ink-3)]">{timeLabel(h.at)}</span>
-          </li>
-        ))}
-      </ol>
-    </Card>
   )
 }
 
