@@ -3,8 +3,27 @@
 import { Suspense, useMemo, useState } from 'react'
 import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { ArrowDown, ArrowUp, Eye, EyeOff, Flag as FlagIcon, Loader2, RotateCcw, Search, Trash2, UploadCloud, Video } from 'lucide-react'
-import { Band, Button, Card, PlatformShell } from '@/components/platform/shell'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Ban,
+  Check,
+  CircleDollarSign,
+  Eye,
+  EyeOff,
+  Flag as FlagIcon,
+  HeartHandshake,
+  Loader2,
+  Phone,
+  Play,
+  RotateCcw,
+  Search,
+  ShieldCheck,
+  Trash2,
+  UploadCloud,
+  Video,
+} from 'lucide-react'
+import { Band, Card, PlatformShell } from '@/components/platform/shell'
 import { Flag } from '@/components/mobile-app/flags'
 import { cn } from '@/lib/utils'
 import { COUNTRIES, type CountryId, type PrayerPost } from '@/lib/mobile-app-data'
@@ -21,7 +40,9 @@ import {
   saveVideo,
   useTestimonies,
   useWall,
+  type Report,
   type Testimony,
+  type WallModeration,
 } from '@/lib/community-store'
 
 /* Plateforme · Communauté. Les sujets de prière sont publiés tout de suite dans l'app ;
@@ -29,6 +50,7 @@ import {
 
 type Tab = 'signales' | 'mur' | 'retires' | 'temoignages'
 
+const nf = new Intl.NumberFormat('fr-FR')
 const countryId = (name: string): CountryId | undefined => COUNTRIES.find((c) => c.name === name)?.id
 
 export default function CommunautePage() {
@@ -47,22 +69,21 @@ function Communaute() {
   const pending = pendingReports(wall)
   const online = WALL_POSTS.filter((p) => !wall.removed[p.id])
   const removed = WALL_POSTS.filter((p) => wall.removed[p.id])
-  const requested = params.get('onglet') as Tab | null
-  // Par défaut, l'onglet des signalements : c'est ce qui demande une action.
-  const tab: Tab = requested ?? 'signales'
-  const go = (t: Tab) => router.replace(`/communaute?onglet=${t}`)
+  // Par défaut, les signalements : c'est ce qui demande une action.
+  const tab = (params.get('onglet') as Tab | null) ?? 'signales'
+  const go = (t: Tab) => router.replace(`/communaute?onglet=${t}`, { scroll: false })
 
-  const tabs: { id: Tab; label: string; count: number; tint: string; dot: string }[] = [
-    { id: 'signales', label: 'Signalés', count: pending.length, tint: '#FFDDDF', dot: '#E5484D' },
-    { id: 'mur', label: 'Mur d’encouragement', count: online.length, tint: '#D6F5E6', dot: '#12C981' },
-    { id: 'retires', label: 'Retirés', count: removed.length, tint: '#E6EAF0', dot: '#8C97AD' },
-    { id: 'temoignages', label: 'Témoignages vidéo', count: testimonies.filter((t) => t.published).length, tint: '#DCE9FF', dot: '#0168FF' },
+  const tabs: { id: Tab; label: string; count: number; alert?: boolean }[] = [
+    { id: 'signales', label: 'Signalés', count: pending.length, alert: pending.length > 0 },
+    { id: 'mur', label: 'Mur d’encouragement', count: online.length },
+    { id: 'retires', label: 'Retirés', count: removed.length },
+    { id: 'temoignages', label: 'Témoignages vidéo', count: testimonies.length },
   ]
 
   return (
     <PlatformShell>
       <Band title="Communauté" sub="Les sujets de prière sont publiés tout de suite dans l’app. L’équipe vérifie ceux que les jeunes signalent.">
-        <div role="tablist" className="mt-[20px] grid gap-[10px] sm:grid-cols-2 xl:grid-cols-4">
+        <div role="tablist" className="-mx-[4px] mt-[18px] flex gap-[6px] overflow-x-auto px-[4px] pb-[2px] [scrollbar-width:none]">
           {tabs.map((t) => {
             const on = t.id === tab
             return (
@@ -73,14 +94,17 @@ function Communaute() {
                 aria-selected={on}
                 onClick={() => go(t.id)}
                 className={cn(
-                  'flex items-center justify-between rounded-[18px] px-[16px] py-[14px] text-left text-[#0B1630] transition-[transform,box-shadow] hover:-translate-y-[2px]',
-                  on ? '-translate-y-[2px] shadow-[0_14px_30px_-16px_rgba(0,0,0,0.8)] ring-[3px] ring-white' : '',
+                  'flex h-[42px] shrink-0 items-center gap-[8px] rounded-full pl-[16px] pr-[8px] text-[14px] font-semibold transition-colors',
+                  on ? 'bg-white text-[#001530]' : 'bg-white/[0.07] text-white/80 ring-1 ring-white/10 hover:bg-white/[0.12] hover:text-white',
                 )}
-                style={{ background: t.tint }}
               >
-                <span className="text-[14.5px] font-bold tracking-[-0.015em]">{t.label}</span>
-                <span className="flex items-center gap-[6px] text-[22px] font-bold tabular-nums">
-                  <span className="size-[8px] rounded-full" style={{ background: t.dot }} />
+                {t.label}
+                <span
+                  className={cn(
+                    'grid h-[26px] min-w-[26px] place-items-center rounded-full px-[7px] text-[12.5px] font-bold tabular-nums',
+                    t.alert ? 'bg-[#E5484D] text-white' : on ? 'bg-[#EEF2F7] text-[#001530]' : 'bg-white/10 text-white',
+                  )}
+                >
                   {t.count}
                 </span>
               </button>
@@ -89,163 +113,263 @@ function Communaute() {
         </div>
       </Band>
 
-      <main className="w-full px-[20px] pb-[48px] pt-[22px] sm:px-[28px] xl:px-[40px]">
-        {tab === 'signales' && <Reported ids={pending} reports={wall.reports} />}
-        {tab === 'mur' && <Wall posts={online} />}
-        {tab === 'retires' && <Removed posts={removed} />}
-        {tab === 'temoignages' && <Testimonies list={testimonies} />}
-      </main>
+      <div className="grid w-full grid-cols-1 items-start gap-[18px] px-[20px] pb-[48px] pt-[20px] sm:px-[28px] lg:grid-cols-[minmax(0,1fr)_340px] xl:px-[40px] [&>*]:min-w-0">
+        <main>
+          {tab === 'signales' && <Reported ids={pending} reports={wall.reports} />}
+          {tab === 'mur' && <Wall posts={online} />}
+          {tab === 'retires' && <Removed posts={removed} wall={wall} />}
+          {tab === 'temoignages' && <Testimonies list={testimonies} />}
+        </main>
+        <aside className="space-y-[16px] lg:sticky lg:top-[20px]">
+          {tab === 'temoignages' ? (
+            <AddTestimony onAdded={(t) => saveTestimonies([t, ...testimonies])} />
+          ) : (
+            <>
+              <Rules />
+              <WeekFigures wall={wall} online={online} />
+            </>
+          )}
+        </aside>
+      </div>
     </PlatformShell>
   )
 }
 
 /* ---------------- Messages ---------------- */
 
-function PostCard({ p, children, highlight }: { p: PrayerPost; children?: React.ReactNode; highlight?: React.ReactNode }) {
+function Author({ p }: { p: PrayerPost }) {
   const cid = countryId(p.country)
   return (
-    <Card className="flex flex-col p-[16px]">
-      <div className="flex items-center gap-[10px]">
-        {p.avatar ? (
-          <Image src={p.avatar} alt="" width={36} height={36} className="size-[36px] rounded-full object-cover" />
-        ) : (
-          <span className="grid size-[36px] place-items-center rounded-full bg-[var(--tint-blue)] text-[14px] font-bold text-[#0168FF]">{p.author[0]}</span>
-        )}
-        <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-[6px] text-[14px] font-semibold">
-            {p.author} {cid && <Flag id={cid} className="h-[11px] w-[16px] rounded-[2px]" />}
-          </p>
-          <p className="text-[12px] text-[var(--ink-2)]">
-            {p.country} · {p.time}
-          </p>
-        </div>
-        <span className="text-[12px] font-semibold text-[var(--ink-2)]">🙏 {p.count}</span>
-      </div>
-      <p className="mt-[10px] break-words text-[15px] leading-[22px]">{p.text}</p>
-      {highlight}
-      {children && <div className="mt-auto flex flex-wrap justify-end gap-[8px] pt-[14px]">{children}</div>}
-    </Card>
-  )
-}
-
-function Reported({ ids, reports }: { ids: string[]; reports: Record<string, { count: number; reasons: string[]; at: number }> }) {
-  const posts = ids.map((id) => WALL_POSTS.find((p) => p.id === id)).filter((p): p is PrayerPost => Boolean(p))
-  if (!posts.length) return <EmptyState emoji="🎉" text="Aucun message signalé. Le mur est calme." />
-  return (
-    <>
-      <p className="mb-[14px] text-[14px] text-[var(--ink-2)]">
-        Ces messages restent visibles jusqu’à votre décision. Retirez-les s’ils ne respectent pas le mur (numéro de téléphone, demande d’argent, propos blessants…).
-      </p>
-      <div className="grid gap-[14px] lg:grid-cols-2">
-        {posts.map((p) => {
-          const r = reports[p.id]
-          const reasons = [...new Set(r.reasons)]
-          return (
-            <PostCard
-              key={p.id}
-              p={p}
-              highlight={
-                <p className="mt-[10px] flex items-center gap-[7px] rounded-[12px] bg-[var(--tint-red)] px-[11px] py-[7px] text-[12.5px] font-semibold text-[var(--red-text)]">
-                  <FlagIcon className="size-[14px]" />
-                  {r.count} signalement{r.count > 1 ? 's' : ''} · {reasons.join(', ')}
-                </p>
-              }
-            >
-              <Button onClick={() => keepPost(p.id)}>
-                <Eye className="size-[15px]" />
-                Laisser en ligne
-              </Button>
-              <button
-                type="button"
-                onClick={() => removePost(p.id)}
-                className="inline-flex h-[40px] items-center gap-[7px] rounded-full bg-[#E5484D] px-[18px] text-[13.5px] font-semibold text-white hover:bg-[#D13A3F] active:scale-[0.98]"
-              >
-                <EyeOff className="size-[15px]" />
-                Retirer du mur
-              </button>
-            </PostCard>
-          )
-        })}
-      </div>
-    </>
-  )
-}
-
-function Wall({ posts }: { posts: PrayerPost[] }) {
-  const [country, setCountry] = useState<string>('all')
-  const [query, setQuery] = useState('')
-  const shown = posts.filter(
-    (p) => (country === 'all' || p.country === country) && `${p.author} ${p.text}`.toLowerCase().includes(query.trim().toLowerCase()),
-  )
-  return (
-    <>
-      <div className="mb-[16px] flex flex-wrap items-center gap-[10px]">
-        <span className="relative">
-          <Search className="pointer-events-none absolute left-[13px] top-1/2 size-[16px] -translate-y-1/2 text-[var(--ink-3)]" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Chercher un message"
-            aria-label="Chercher un message"
-            className="h-[40px] w-[240px] rounded-full bg-[var(--surface)] pl-[38px] pr-[14px] text-[13.5px] shadow-[var(--shadow)] outline-none placeholder:text-[var(--ink-3)] focus:ring-[3px] focus:ring-[#0168FF]/25"
-          />
-        </span>
-        <div className="flex flex-wrap gap-[6px]">
-          {['all', ...COUNTRIES.map((c) => c.name)].map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => setCountry(c)}
-              className={cn(
-                'h-[32px] rounded-full px-[12px] text-[12.5px] font-semibold transition-colors',
-                country === c ? 'bg-[#0168FF] text-white' : 'bg-[var(--surface)] text-[var(--ink-2)] shadow-[var(--shadow)] hover:text-[var(--ink)]',
-              )}
-            >
-              {c === 'all' ? 'Tous les pays' : c}
-            </button>
-          ))}
-        </div>
-      </div>
-      {shown.length ? (
-        <div className="grid gap-[14px] md:grid-cols-2 2xl:grid-cols-3">
-          {shown.map((p) => (
-            <PostCard key={p.id} p={p}>
-              <Button variant="plain" onClick={() => removePost(p.id)}>
-                <EyeOff className="size-[15px]" />
-                Retirer
-              </Button>
-            </PostCard>
-          ))}
-        </div>
+    <div className="flex items-center gap-[10px]">
+      {p.avatar ? (
+        <Image src={p.avatar} alt="" width={38} height={38} className="size-[38px] rounded-full object-cover" />
       ) : (
-        <EmptyState emoji="🔍" text="Aucun message pour ce filtre." />
+        <span className="grid size-[38px] place-items-center rounded-full bg-[var(--tint-blue)] text-[15px] font-bold text-[#0168FF]">{p.author[0]}</span>
       )}
-    </>
-  )
-}
-
-function Removed({ posts }: { posts: PrayerPost[] }) {
-  if (!posts.length) return <EmptyState emoji="🌿" text="Aucun message retiré." />
-  return (
-    <div className="grid gap-[14px] md:grid-cols-2 2xl:grid-cols-3">
-      {posts.map((p) => (
-        <PostCard key={p.id} p={p}>
-          <Button onClick={() => restorePost(p.id)}>
-            <RotateCcw className="size-[15px]" />
-            Remettre en ligne
-          </Button>
-        </PostCard>
-      ))}
+      <div className="min-w-0 flex-1">
+        <p className="flex items-center gap-[6px] text-[14.5px] font-semibold">
+          {p.author} {cid && <Flag id={cid} className="h-[11px] w-[16px] rounded-[2px]" />}
+        </p>
+        <p className="text-[12px] text-[var(--ink-2)]">
+          {p.country} · {p.time}
+        </p>
+      </div>
+      <span className="rounded-full bg-[var(--field)] px-[9px] py-[3px] text-[12px] font-semibold text-[var(--ink-2)]" title="Jeunes qui ont prié pour ce sujet">
+        🙏 {p.count}
+      </span>
     </div>
   )
 }
 
-function EmptyState({ emoji, text }: { emoji: string; text: string }) {
+function Reported({ ids, reports }: { ids: string[]; reports: Record<string, Report> }) {
+  const posts = ids.map((id) => WALL_POSTS.find((p) => p.id === id)).filter((p): p is PrayerPost => Boolean(p))
+  if (!posts.length) return <EmptyState icon={<ShieldCheck className="size-[28px]" />} title="Aucun message signalé" text="Le mur est calme. Les nouveaux signalements des jeunes apparaîtront ici." />
   return (
-    <Card className="grid place-items-center px-[20px] py-[60px] text-center">
-      <span className="text-[34px]">{emoji}</span>
-      <p className="mt-[8px] text-[15px] font-semibold">{text}</p>
+    <section>
+      <p className="mb-[12px] text-[14px] text-[var(--ink-2)]">
+        {posts.length} message{posts.length > 1 ? 's' : ''} à examiner. Ils restent visibles dans l’app jusqu’à votre décision.
+      </p>
+      <ul className="space-y-[12px]">
+        {posts.map((p) => {
+          const r = reports[p.id]
+          const reasons = [...new Set(r.reasons)]
+          return (
+            <li key={p.id}>
+              <Card className="grid gap-[16px] p-[18px] md:grid-cols-[minmax(0,1fr)_190px]">
+                <div className="min-w-0">
+                  <Author p={p} />
+                  <blockquote className="mt-[12px] break-words border-l-[3px] border-[#E5484D]/50 pl-[12px] text-[16px] leading-[24px]">{p.text}</blockquote>
+                  <p className="mt-[12px] inline-flex items-center gap-[7px] rounded-full bg-[var(--tint-red)] px-[11px] py-[5px] text-[12.5px] font-semibold text-[var(--red-text)]">
+                    <FlagIcon className="size-[13px]" />
+                    {r.count} signalement{r.count > 1 ? 's' : ''} · {reasons.join(', ')}
+                  </p>
+                </div>
+                <div className="flex flex-col gap-[8px] md:justify-center">
+                  <button
+                    type="button"
+                    onClick={() => removePost(p.id)}
+                    className="inline-flex h-[42px] items-center justify-center gap-[7px] rounded-full bg-[#E5484D] px-[16px] text-[14px] font-semibold text-white hover:bg-[#D13A3F] active:scale-[0.98]"
+                  >
+                    <EyeOff className="size-[16px]" />
+                    Retirer du mur
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => keepPost(p.id)}
+                    className="inline-flex h-[42px] items-center justify-center gap-[7px] rounded-full bg-[var(--field)] px-[16px] text-[14px] font-semibold hover:bg-[var(--tint-green)] active:scale-[0.98]"
+                  >
+                    <Check className="size-[16px]" strokeWidth={2.6} />
+                    Laisser en ligne
+                  </button>
+                </div>
+              </Card>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+function Toolbar({ query, setQuery, country, setCountry, count, noun }: { query: string; setQuery: (v: string) => void; country: string; setCountry: (v: string) => void; count: number; noun: string }) {
+  return (
+    <div className="mb-[14px] flex flex-wrap items-center gap-[10px]">
+      <span className="relative min-w-[200px] flex-1">
+        <Search className="pointer-events-none absolute left-[13px] top-1/2 size-[16px] -translate-y-1/2 text-[var(--ink-3)]" />
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Chercher un prénom ou un mot"
+          aria-label="Chercher un message"
+          className="h-[42px] w-full rounded-full bg-[var(--surface)] pl-[38px] pr-[14px] text-[14px] shadow-[var(--shadow)] outline-none placeholder:text-[var(--ink-3)] focus:ring-[3px] focus:ring-[#0168FF]/25"
+        />
+      </span>
+      <select
+        value={country}
+        onChange={(e) => setCountry(e.target.value)}
+        aria-label="Pays"
+        className="h-[42px] rounded-full bg-[var(--surface)] px-[16px] text-[14px] font-semibold shadow-[var(--shadow)] outline-none focus:ring-[3px] focus:ring-[#0168FF]/25"
+      >
+        <option value="all">Tous les pays</option>
+        {COUNTRIES.map((c) => (
+          <option key={c.id} value={c.name}>
+            {c.name}
+          </option>
+        ))}
+      </select>
+      <span className="text-[13px] text-[var(--ink-2)]">
+        {count} {noun}
+      </span>
+    </div>
+  )
+}
+
+const matches = (p: PrayerPost, country: string, query: string) =>
+  (country === 'all' || p.country === country) && `${p.author} ${p.text}`.toLowerCase().includes(query.trim().toLowerCase())
+
+function Wall({ posts }: { posts: PrayerPost[] }) {
+  const [country, setCountry] = useState('all')
+  const [query, setQuery] = useState('')
+  const shown = posts.filter((p) => matches(p, country, query))
+  return (
+    <section>
+      <Toolbar query={query} setQuery={setQuery} country={country} setCountry={setCountry} count={shown.length} noun={shown.length > 1 ? 'messages en ligne' : 'message en ligne'} />
+      {shown.length ? (
+        <ul className="grid gap-[12px] xl:grid-cols-2">
+          {shown.map((p) => (
+            <li key={p.id}>
+              <Card className="flex h-full flex-col p-[16px]">
+                <Author p={p} />
+                <p className="mt-[10px] break-words text-[15px] leading-[22px]">{p.text}</p>
+                <div className="mt-auto flex justify-end pt-[12px]">
+                  <button
+                    type="button"
+                    onClick={() => removePost(p.id)}
+                    className="inline-flex h-[34px] items-center gap-[6px] rounded-full px-[12px] text-[13px] font-semibold text-[var(--ink-2)] hover:bg-[var(--tint-red)] hover:text-[var(--red-text)]"
+                  >
+                    <EyeOff className="size-[15px]" />
+                    Retirer
+                  </button>
+                </div>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <EmptyState icon={<Search className="size-[26px]" />} title="Aucun message" text="Rien ne correspond à cette recherche." />
+      )}
+    </section>
+  )
+}
+
+function Removed({ posts, wall }: { posts: PrayerPost[]; wall: WallModeration }) {
+  if (!posts.length) return <EmptyState icon={<EyeOff className="size-[26px]" />} title="Aucun message retiré" text="Les messages retirés du mur apparaîtront ici, et pourront être remis en ligne." />
+  return (
+    <ul className="grid gap-[12px] xl:grid-cols-2">
+      {posts.map((p) => {
+        const reasons = wall.reports[p.id] ? [...new Set(wall.reports[p.id].reasons)].join(', ') : null
+        return (
+          <li key={p.id}>
+            <Card className="flex h-full flex-col p-[16px]">
+              <Author p={p} />
+              <p className="mt-[10px] break-words text-[15px] leading-[22px] text-[var(--ink-2)] line-through decoration-[var(--ink-3)]/40">{p.text}</p>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-[8px] pt-[12px]">
+                <span className="text-[12px] text-[var(--ink-3)]">{reasons ? `Signalé : ${reasons}` : 'Retiré par l’équipe'}</span>
+                <button
+                  type="button"
+                  onClick={() => restorePost(p.id)}
+                  className="inline-flex h-[34px] items-center gap-[6px] rounded-full bg-[var(--field)] px-[12px] text-[13px] font-semibold hover:bg-[var(--tint-green)]"
+                >
+                  <RotateCcw className="size-[14px]" />
+                  Remettre en ligne
+                </button>
+              </div>
+            </Card>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+function EmptyState({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
+  return (
+    <Card className="grid place-items-center px-[20px] py-[56px] text-center">
+      <span className="grid size-[60px] place-items-center rounded-full bg-[var(--tint-green)] text-[#12C981]">{icon}</span>
+      <p className="mt-[12px] text-[16px] font-bold">{title}</p>
+      <p className="mt-[4px] max-w-[360px] text-[13.5px] text-[var(--ink-2)]">{text}</p>
     </Card>
+  )
+}
+
+/* ---------------- Colonne de droite ---------------- */
+
+function Rules() {
+  const rules = [
+    { icon: <Phone className="size-[16px]" />, text: 'Numéro de téléphone, adresse ou lien', action: 'Retirer', bad: true },
+    { icon: <CircleDollarSign className="size-[16px]" />, text: 'Demande d’argent ou publicité', action: 'Retirer', bad: true },
+    { icon: <Ban className="size-[16px]" />, text: 'Propos blessants, moqueries, contenu choquant', action: 'Retirer', bad: true },
+    { icon: <HeartHandshake className="size-[16px]" />, text: 'Sujet sincère, même hors sujet ou maladroit', action: 'Laisser', bad: false },
+  ]
+  return (
+    <Card as="section" className="p-[18px]">
+      <h2 className="text-[15px] font-bold">Règles du mur</h2>
+      <p className="mt-[2px] text-[12.5px] text-[var(--ink-2)]">Pour décider vite, et de la même façon dans les 14 pays.</p>
+      <ul className="mt-[12px] space-y-[8px]">
+        {rules.map((r) => (
+          <li key={r.text} className="flex items-center gap-[10px] rounded-[14px] bg-[var(--field)] px-[10px] py-[8px]">
+            <span className={cn('grid size-[30px] shrink-0 place-items-center rounded-full', r.bad ? 'bg-[var(--tint-red)] text-[var(--red-text)]' : 'bg-[var(--tint-green)] text-[var(--green-text)]')}>{r.icon}</span>
+            <span className="min-w-0 flex-1 text-[12.5px] leading-[17px]">{r.text}</span>
+            <span className={cn('text-[11.5px] font-bold', r.bad ? 'text-[var(--red-text)]' : 'text-[var(--green-text)]')}>{r.action}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  )
+}
+
+function WeekFigures({ wall, online }: { wall: WallModeration; online: PrayerPost[] }) {
+  const prayers = online.reduce((s, p) => s + p.count, 0)
+  const handled = Object.keys(wall.kept).length + Object.keys(wall.removed).length
+  return (
+    <Card as="section" className="p-[18px]">
+      <h2 className="text-[15px] font-bold">Sur le mur</h2>
+      <div className="mt-[12px] grid grid-cols-2 gap-[8px]">
+        <Figure value={nf.format(online.length)} label="messages en ligne" tint="var(--tint-green)" />
+        <Figure value={nf.format(prayers)} label="prières reçues 🙏" tint="var(--tint-blue)" />
+        <Figure value={nf.format(handled)} label="signalements traités" tint="var(--tint-purple)" />
+        <Figure value={nf.format(Object.keys(wall.removed).length)} label="messages retirés" tint="var(--tint-grey)" />
+      </div>
+    </Card>
+  )
+}
+
+function Figure({ value, label, tint }: { value: string; label: string; tint: string }) {
+  return (
+    <div className="rounded-[14px] px-[12px] py-[10px]" style={{ background: tint }}>
+      <p className="text-[20px] font-bold tabular-nums">{value}</p>
+      <p className="text-[11.5px] leading-[15px] text-[var(--ink-2)]">{label}</p>
+    </div>
   )
 }
 
@@ -265,54 +389,57 @@ function Testimonies({ list }: { list: Testimony[] }) {
     if (t.hasVideo) await deleteVideo(t.id).catch(() => undefined)
   }
 
+  if (!list.length) return <EmptyState icon={<Video className="size-[26px]" />} title="Aucun témoignage" text="Importez une première vidéo avec le formulaire à droite." />
   return (
-    <div className="grid gap-[20px] xl:grid-cols-[minmax(0,1fr)_400px]">
-      <section>
-        <p className="mb-[14px] text-[14px] text-[var(--ink-2)]">Ils apparaissent dans cet ordre dans la Communauté de l’app. Seuls les témoignages visibles sont montrés aux jeunes.</p>
-        <ol className="space-y-[12px]">
-          {list.map((t, i) => (
-            <li key={t.id}>
-              <Card className={cn('flex flex-wrap items-center gap-[14px] p-[12px]', !t.published && 'opacity-60')}>
-                <span className="relative aspect-video w-[150px] shrink-0 overflow-hidden rounded-[14px] bg-[var(--field)]">
-                  <Image src={t.image} alt="" fill sizes="150px" className="object-cover" />
-                  <span className="absolute bottom-[6px] right-[6px] rounded-full bg-black/60 px-[7px] py-[1px] text-[11px] font-semibold text-white">{t.duration}</span>
+    <section>
+      <p className="mb-[12px] text-[14px] text-[var(--ink-2)]">Dans cet ordre dans la Communauté de l’app. Seuls les témoignages visibles sont montrés aux jeunes.</p>
+      <ol className="grid gap-[14px] sm:grid-cols-2 xl:grid-cols-3">
+        {list.map((t, i) => (
+          <li key={t.id}>
+            <Card className="flex h-full flex-col overflow-hidden">
+              <span className="relative block aspect-video bg-[#1B1712]">
+                <Image src={t.image} alt="" fill sizes="420px" className={cn('object-cover', !t.published && 'opacity-40 grayscale')} />
+                <span className="absolute left-[10px] top-[10px] grid size-[24px] place-items-center rounded-full bg-white text-[12px] font-bold text-[#001530]">{i + 1}</span>
+                <span className="absolute bottom-[10px] right-[10px] rounded-full bg-black/60 px-[8px] py-[2px] text-[11.5px] font-semibold text-white">{t.duration}</span>
+                <span className="absolute inset-0 m-auto grid size-[46px] place-items-center rounded-full bg-white/85 text-[#1B1712]">
+                  <Play className="ml-[2px] size-[18px] fill-current" />
                 </span>
-                <div className="min-w-[200px] flex-1">
-                  <p className="break-words text-[15px] font-semibold leading-[21px]">“{t.quote}”</p>
-                  <p className="mt-[2px] text-[12.5px] text-[var(--ink-2)]">
-                    {t.author} · {t.country}
-                    {t.hasVideo ? ' · vidéo importée' : ''}
-                  </p>
-                </div>
-                <div className="flex items-center gap-[4px]">
-                  <IconButton label="Monter" disabled={i === 0} onClick={() => move(i, -1)}>
-                    <ArrowUp className="size-[16px]" />
-                  </IconButton>
-                  <IconButton label="Descendre" disabled={i === list.length - 1} onClick={() => move(i, 1)}>
-                    <ArrowDown className="size-[16px]" />
-                  </IconButton>
+                {!t.published && <span className="absolute right-[10px] top-[10px] rounded-full bg-black/70 px-[8px] py-[2px] text-[11.5px] font-semibold text-white">Masqué</span>}
+              </span>
+              <div className="flex flex-1 flex-col p-[14px]">
+                <p className="break-words text-[15px] font-semibold leading-[21px]">“{t.quote}”</p>
+                <p className="mt-[4px] text-[12.5px] text-[var(--ink-2)]">
+                  {t.author} · {t.country}
+                  {t.hasVideo ? ' · vidéo importée' : ''}
+                </p>
+                <div className="mt-auto flex items-center gap-[4px] pt-[12px]">
                   <button
                     type="button"
                     onClick={() => toggle(t)}
                     className={cn(
-                      'ml-[4px] inline-flex h-[34px] items-center gap-[6px] rounded-full px-[12px] text-[12.5px] font-semibold',
+                      'inline-flex h-[34px] flex-1 items-center justify-center gap-[6px] rounded-full px-[12px] text-[12.5px] font-semibold',
                       t.published ? 'bg-[var(--tint-green)] text-[var(--green-text)]' : 'bg-[var(--field)] text-[var(--ink-2)]',
                     )}
                   >
                     {t.published ? <Eye className="size-[14px]" /> : <EyeOff className="size-[14px]" />}
                     {t.published ? 'Visible dans l’app' : 'Masqué'}
                   </button>
+                  <IconButton label="Avancer" disabled={i === 0} onClick={() => move(i, -1)}>
+                    <ArrowLeft className="size-[16px]" />
+                  </IconButton>
+                  <IconButton label="Reculer" disabled={i === list.length - 1} onClick={() => move(i, 1)}>
+                    <ArrowRight className="size-[16px]" />
+                  </IconButton>
                   <IconButton label={`Supprimer le témoignage de ${t.author}`} onClick={() => void remove(t)}>
                     <Trash2 className="size-[16px]" />
                   </IconButton>
                 </div>
-              </Card>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <AddTestimony onAdded={(t) => saveTestimonies([t, ...list])} />
-    </div>
+              </div>
+            </Card>
+          </li>
+        ))}
+      </ol>
+    </section>
   )
 }
 
@@ -324,7 +451,7 @@ function IconButton({ label, onClick, disabled, children }: { label: string; onC
       disabled={disabled}
       aria-label={label}
       title={label}
-      className="grid size-[34px] place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--field)] disabled:opacity-30"
+      className="grid size-[34px] shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--field)] disabled:opacity-30"
     >
       {children}
     </button>
@@ -363,7 +490,7 @@ function AddTestimony({ onAdded }: { onAdded: (t: Testimony) => void }) {
   const field = 'mt-[6px] h-[42px] w-full rounded-[12px] bg-[var(--field)] px-[12px] text-[14px] text-[var(--ink)] outline-none placeholder:text-[var(--ink-3)] focus:ring-[3px] focus:ring-[#0168FF]/25'
 
   return (
-    <Card as="section" className="h-fit p-[18px] xl:sticky xl:top-[20px]">
+    <Card as="section" className="p-[18px]">
       <h2 className="flex items-center gap-[8px] text-[16px] font-bold">
         <Video className="size-[18px] text-[#0168FF]" />
         Ajouter un témoignage
@@ -392,7 +519,7 @@ function AddTestimony({ onAdded }: { onAdded: (t: Testimony) => void }) {
             </select>
           </label>
         </div>
-        {error && <p className="text-[12.5px] text-[#C2410C]">{error}</p>}
+        {error && <p className="text-[12.5px] text-[var(--red-text)]">{error}</p>}
         <p className="text-[12px] leading-[17px] text-[var(--ink-3)]">Avant d’importer, assurez-vous que la personne filmée a donné son accord pour être vue dans l’app.</p>
         <button
           type="submit"
