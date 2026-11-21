@@ -98,24 +98,25 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
   return (
     <div className={cn('platform min-h-dvh bg-[var(--bg)] text-[var(--ink)] antialiased', dark && 'dark')} style={PLATFORM_FONT}>
       <header className="bg-[var(--band)] text-white">
-        <div className="flex h-[64px] w-full items-center gap-[16px] px-[20px] sm:px-[28px] xl:px-[40px]">
+        <div className="flex w-full flex-wrap items-center gap-x-[16px] gap-y-[8px] px-[20px] py-[14px] sm:px-[28px] md:h-[64px] md:flex-nowrap md:py-0 xl:px-[40px]">
           <Link href="/accueil" className="flex shrink-0 items-center gap-[9px]" aria-label="RDV The App · accueil de l’équipe">
             <span className="grid size-[34px] place-items-center rounded-[11px] bg-[#0168FF] shadow-[0_6px_16px_-8px_#0168FF]">
               <Leaves className="size-[19px] text-white" />
             </span>
-            <span className="leading-[16px] max-sm:hidden">
+            <span className="leading-[16px] max-lg:hidden">
               <span className="block text-[14.5px] font-bold tracking-[-0.02em]">RDV The App</span>
               <span className="block text-[11.5px] text-white/55">Espace équipe</span>
             </span>
           </Link>
 
-          <nav aria-label="Plateforme" className="flex min-w-0 flex-1 gap-[2px] overflow-x-auto px-[4px] [scrollbar-width:none] lg:justify-center">
+          <nav aria-label="Plateforme" className="flex min-w-0 flex-1 overflow-x-auto px-[4px] [scrollbar-width:none] max-md:order-last max-md:basis-full max-md:px-0">
+            <span className="flex gap-[2px] md:mx-auto">
             {NAV.map((item) =>
               item.soon ? (
                 <span
                   key={item.href}
                   title="Cette page arrive dans la prochaine étape."
-                  className="flex h-[36px] shrink-0 cursor-default items-center gap-[6px] rounded-full px-[13px] text-[13.5px] font-medium text-white/35"
+                  className="hidden h-[36px] shrink-0 cursor-default items-center gap-[6px] rounded-full px-[12px] text-[13.5px] font-medium text-white/35 xl:flex"
                 >
                   {item.label}
                   <span className="rounded-full bg-white/10 px-[6px] py-[1px] text-[10px] font-semibold text-white/55">bientôt</span>
@@ -139,9 +140,10 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
                 </Link>
               ),
             )}
+            </span>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-[8px]">
+          <div className="ml-auto flex shrink-0 items-center gap-[8px] md:ml-0">
             <Link
               href="/application"
               target="_blank"

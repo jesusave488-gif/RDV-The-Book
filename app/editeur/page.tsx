@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { Check, ChevronLeft, ChevronRight, Info } from 'lucide-react'
 import { Band, Button, PlatformShell, SERIF, StatusBadge } from '@/components/platform/shell'
 import { PhonePreview } from '@/components/platform/phone-preview'
-import { PhotoPicker } from '@/components/platform/photo-picker'
+import { ImagePicker } from '@/components/platform/image-picker'
 import { cn } from '@/lib/utils'
 import {
   DEMO_PASSAGES,
@@ -305,8 +305,8 @@ function SectionForm({
             onChange={(hook) => update({ hook })}
           />
         </Group>
-        <Group title="Photo" note="Une photo nouvelle chaque jour : celles déjà utilisées sont signalées.">
-          <PhotoPicker value={draft.image} credit={draft.imageCredit} usage={usage} onChange={(image, imageCredit) => update({ image, imageCredit })} />
+        <Group title="Image">
+          <ImagePicker value={draft.image} usage={usage} onChange={(image) => update({ image })} />
         </Group>
       </Pane>
     )

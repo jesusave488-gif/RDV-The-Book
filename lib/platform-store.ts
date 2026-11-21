@@ -19,8 +19,6 @@ export const STATUS: Record<DayStatus, { label: string; dot: string; text: strin
   todo: { label: 'À rédiger', dot: '#A0AABB', text: 'var(--grey-text)', tint: 'var(--tint-grey)' },
 }
 
-export type ImageCredit = { author: string; authorUrl: string; source: 'Unsplash' | 'Pexels'; pageUrl: string }
-
 export type DayDraft = {
   date: string
   status: DayStatus
@@ -29,8 +27,6 @@ export type DayDraft = {
   title: string
   hook: string
   image: string
-  /* Crédit de la photo quand elle vient d'Unsplash ou de Pexels. */
-  imageCredit?: ImageCredit
   /* 1 · Fais une pause */
   prayer: string
   /* 2 · Lis ta Bible */

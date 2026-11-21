@@ -66,9 +66,9 @@ export default function AccueilPage() {
         }
       >
         {/* Ce matin + les 7 jours suivants */}
-        <div className="-mx-[20px] mt-[22px] flex snap-x gap-[12px] overflow-x-auto px-[20px] pb-[4px] [scrollbar-width:none] sm:-mx-[28px] sm:px-[28px] xl:-mx-[40px] xl:px-[40px]">
+        <div className="mt-[22px] flex gap-[12px] max-md:-mx-[20px] max-md:snap-x max-md:scroll-px-[20px] max-md:overflow-x-auto max-md:px-[20px] max-md:pb-[4px] max-md:[scrollbar-width:none]">
           <MorningCard d={morning} />
-          {ready && upcoming.map((d) => <DayCard key={d.date} d={d} />)}
+          {ready && upcoming.map((d, i) => <DayCard key={d.date} d={d} className={FIT[i]} />)}
         </div>
       </Band>
 
@@ -88,7 +88,7 @@ function MorningCard({ d }: { d: DayDraft }) {
   return (
     <Link
       href={`/editeur?date=${d.date}`}
-      className="relative flex h-[178px] min-w-[250px] flex-[1.35] snap-start flex-col justify-end overflow-hidden rounded-[20px] bg-[#0B2347] p-[14px] ring-1 ring-white/10 transition-transform hover:-translate-y-[2px]"
+      className="relative flex h-[178px] min-w-[250px] flex-[1.35] snap-start md:min-w-0 flex-col justify-end overflow-hidden rounded-[20px] bg-[#0B2347] p-[14px] ring-1 ring-white/10 transition-transform hover:-translate-y-[2px]"
     >
       {d.image && <Image src={d.image} alt="" fill sizes="260px" className="object-cover opacity-70" />}
       <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,21,48,0)_20%,rgba(0,21,48,0.92)_75%)]" />
@@ -104,14 +104,17 @@ function MorningCard({ d }: { d: DayDraft }) {
   )
 }
 
-function DayCard({ d }: { d: DayDraft }) {
+/* Combien de jours tiennent à côté de « Ce matin » selon la largeur (le reste est dans le calendrier). */
+const FIT = ['', '', '', 'md:max-lg:hidden', 'md:max-xl:hidden', 'md:max-2xl:hidden', 'md:max-[1800px]:hidden']
+
+function DayCard({ d, className }: { d: DayDraft; className?: string }) {
   const s = STATUS[d.status]
   const pct = Math.round(completion(d) * 100)
   if (d.status === 'todo') {
     return (
       <Link
         href={`/editeur?date=${d.date}`}
-        className="group flex h-[178px] min-w-[180px] flex-1 snap-start flex-col rounded-[20px] border border-dashed border-white/20 p-[14px] transition-colors hover:border-white/40 hover:bg-white/[0.04]"
+        className={cn('group flex h-[178px] min-w-[180px] flex-1 snap-start flex-col rounded-[20px] border border-dashed border-white/20 p-[14px] transition-colors hover:border-white/40 hover:bg-white/[0.04] md:min-w-0', className)}
       >
         <span className="inline-flex h-[24px] w-fit items-center rounded-full bg-white/10 px-[10px] text-[11.5px] font-semibold text-white/80">{shortDate(d.date)}</span>
         <span className="mt-[10px] text-[15px] font-semibold text-white/55">À rédiger</span>
@@ -125,7 +128,7 @@ function DayCard({ d }: { d: DayDraft }) {
   return (
     <Link
       href={`/editeur?date=${d.date}`}
-      className="flex h-[178px] min-w-[180px] flex-1 snap-start flex-col rounded-[20px] p-[14px] text-[#0B1630] transition-transform hover:-translate-y-[2px]"
+      className={cn('flex h-[178px] min-w-[180px] flex-1 snap-start flex-col rounded-[20px] p-[14px] text-[#0B1630] transition-transform hover:-translate-y-[2px] md:min-w-0', className)}
       style={{ background: PASTEL[d.status] }}
     >
       <span className="flex items-center justify-between gap-[6px]">
