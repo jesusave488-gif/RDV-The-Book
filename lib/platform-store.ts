@@ -19,6 +19,8 @@ export const STATUS: Record<DayStatus, { label: string; dot: string; text: strin
   todo: { label: 'À rédiger', dot: '#A0AABB', text: 'var(--grey-text)', tint: 'var(--tint-grey)' },
 }
 
+export type ImageCredit = { author: string; authorUrl: string; source: 'Unsplash' | 'Pexels'; pageUrl: string }
+
 export type DayDraft = {
   date: string
   status: DayStatus
@@ -27,6 +29,8 @@ export type DayDraft = {
   title: string
   hook: string
   image: string
+  /* Crédit de la photo quand elle vient d'Unsplash ou de Pexels. */
+  imageCredit?: ImageCredit
   /* 1 · Fais une pause */
   prayer: string
   /* 2 · Lis ta Bible */
@@ -430,3 +434,13 @@ export const WEEK_ACTIVITY: { date: string; started: number; finished: number }[
 
 /* Ce qui attend l'équipe hors calendrier (pages Communauté à venir). */
 export const COMMUNITY_TODO = { wall: 5, reported: 1, testimonies: 1 }
+
+/* Jours (hors celui donné) où une photo a déjà servi : on évite qu'une image revienne trop souvent. */
+export function usedOn(day: (date: string) => DayDraft, src: string, except?: string): string[] {
+  if (!src) return []
+  const out: string[] = []
+  for (let date = '2026-08-01'; date <= '2026-12-31'; date = addDays(date, 1)) {
+    if (date !== except && day(date).image === src) out.push(date)
+  }
+  return out
+}

@@ -1,17 +1,16 @@
 'use client'
 
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Check, ChevronLeft, ChevronRight, ImagePlus, Info } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Info } from 'lucide-react'
 import { Band, Button, PlatformShell, SERIF, StatusBadge } from '@/components/platform/shell'
 import { PhonePreview } from '@/components/platform/phone-preview'
+import { PhotoPicker } from '@/components/platform/photo-picker'
 import { cn } from '@/lib/utils'
 import {
   DEMO_PASSAGES,
   DEMO_TODAY,
-  IMAGE_LIBRARY,
   SECTIONS,
   STATUS,
   addDays,
@@ -21,6 +20,7 @@ import {
   lookupPassage,
   missingFields,
   saveDay,
+  usePlatformDays,
   toMeditation,
   type DayDraft,
   type DayStatus,
@@ -47,6 +47,17 @@ function Editor() {
   const [draft, setDraft] = useState<DayDraft | null>(null)
   const [section, setSection] = useState<SectionId>('card')
   const [savedAt, setSavedAt] = useState<string | null>(null)
+  const { day } = usePlatformDays()
+  // Où chaque photo a déjà servi (hors ce jour), pour éviter les répétitions.
+  const usage = useMemo(() => {
+    const map = new Map<string, string[]>()
+    for (let d = '2026-08-01'; d <= '2026-12-31'; d = addDays(d, 1)) {
+      if (d === date) continue
+      const img = day(d).image
+      if (img) map.set(img, [...(map.get(img) ?? []), d])
+    }
+    return map
+  }, [day, date])
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // Charge le jour demandé (après le montage : les données vivent dans ce navigateur).
@@ -142,7 +153,7 @@ function Editor() {
         actions={<StatusActions status={draft.status} complete={complete} missingCount={missingCount} past={past} onStatus={setStatus} />}
       >
         {/* Les 5 parties, aux couleurs des étapes de l'app */}
-        <ol aria-label="Parties de la méditation" className="-mx-[20px] mt-[20px] flex gap-[10px] overflow-x-auto px-[20px] [scrollbar-width:none] sm:-mx-[28px] sm:px-[28px]">
+        <ol aria-label="Parties de la méditation" className="-mx-[20px] mt-[20px] flex gap-[10px] overflow-x-auto px-[20px] [scrollbar-width:none] sm:-mx-[28px] sm:px-[28px] xl:-mx-[40px] xl:px-[40px]">
           {SECTIONS.map((s) => {
             const left = missing[s.id].length
             const on = section === s.id
@@ -179,7 +190,7 @@ function Editor() {
         </ol>
       </Band>
 
-      <div className="mx-auto flex max-w-[1320px] gap-[28px] px-[20px] pb-[48px] pt-[22px] sm:px-[28px]">
+      <div className="flex w-full gap-[28px] px-[20px] pb-[48px] pt-[22px] sm:px-[28px] xl:px-[40px]">
         <main className="min-w-0 flex-1">
           {past && draft.status === 'published' && (
             <p className="mb-[16px] flex items-start gap-[8px] rounded-[16px] bg-[var(--tint-blue)] px-[14px] py-[11px] text-[13px] leading-[18px] text-[var(--blue-text)]">
@@ -188,7 +199,7 @@ function Editor() {
             </p>
           )}
 
-          <SectionForm section={section} draft={draft} update={update} />
+          <SectionForm section={section} draft={draft} update={update} usage={usage} />
 
           <div className="mt-[20px] flex justify-between">
             {index > 0 ? (
@@ -269,7 +280,17 @@ function StatusActions({
 
 /* ---------------- Formulaires ---------------- */
 
-function SectionForm({ section, draft, update }: { section: SectionId; draft: DayDraft; update: (p: Partial<DayDraft>) => void }) {
+function SectionForm({
+  section,
+  draft,
+  update,
+  usage,
+}: {
+  section: SectionId
+  draft: DayDraft
+  update: (p: Partial<DayDraft>) => void
+  usage: Map<string, string[]>
+}) {
   if (section === 'card') {
     return (
       <Pane title="Carte du jour" intro="La première chose que voit le jeune le matin, sur l’écran d’accueil.">
@@ -284,8 +305,8 @@ function SectionForm({ section, draft, update }: { section: SectionId; draft: Da
             onChange={(hook) => update({ hook })}
           />
         </Group>
-        <Group title="Image">
-          <ImagePicker value={draft.image} onChange={(image) => update({ image })} />
+        <Group title="Photo" note="Une photo nouvelle chaque jour : celles déjà utilisées sont signalées.">
+          <PhotoPicker value={draft.image} credit={draft.imageCredit} usage={usage} onChange={(image, imageCredit) => update({ image, imageCredit })} />
         </Group>
       </Pane>
     )
@@ -532,70 +553,5 @@ function Field({
         </span>
       )}
     </label>
-  )
-}
-
-function ImagePicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  const [error, setError] = useState<string | null>(null)
-  const custom = value && !IMAGE_LIBRARY.includes(value) ? [value] : []
-
-  // L'image importée est réduite à 1200 px de large pour rester légère sur les téléphones.
-  const importFile = (file: File | undefined) => {
-    setError(null)
-    if (!file) return
-    if (!file.type.startsWith('image/')) return setError('Choisissez une image (JPG ou PNG).')
-    const url = URL.createObjectURL(file)
-    const img = new window.Image()
-    img.onload = () => {
-      const scale = Math.min(1, 1200 / img.width)
-      const canvas = document.createElement('canvas')
-      canvas.width = Math.round(img.width * scale)
-      canvas.height = Math.round(img.height * scale)
-      canvas.getContext('2d')?.drawImage(img, 0, 0, canvas.width, canvas.height)
-      URL.revokeObjectURL(url)
-      onChange(canvas.toDataURL('image/jpeg', 0.82))
-    }
-    img.onerror = () => {
-      URL.revokeObjectURL(url)
-      setError('Cette image n’a pas pu être lue.')
-    }
-    img.src = url
-  }
-
-  return (
-    <div className="p-[14px]">
-      <div role="radiogroup" aria-label="Image du jour" className="grid grid-cols-3 gap-[8px] sm:grid-cols-5">
-        {[...custom, ...IMAGE_LIBRARY].map((src) => {
-          const on = value === src
-          return (
-            <button
-              key={src.slice(0, 80)}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              aria-label={src.startsWith('data:') ? 'Image importée' : src.split('/').pop()}
-              onClick={() => onChange(src)}
-              className={cn(
-                'relative aspect-[4/3] overflow-hidden rounded-[14px] bg-[var(--field)] outline-none transition-shadow focus-visible:ring-[3px] focus-visible:ring-[#0168FF]/40',
-                on ? 'ring-[2.5px] ring-[#0168FF] ring-offset-2 ring-offset-[var(--surface)]' : 'hover:opacity-90',
-              )}
-            >
-              <Image src={src} alt="" fill sizes="140px" className="object-cover" />
-              {on && (
-                <span className="absolute right-[5px] top-[5px] grid size-[18px] place-items-center rounded-full bg-[#0168FF] text-white shadow">
-                  <Check className="size-[11px]" strokeWidth={3.2} />
-                </span>
-              )}
-            </button>
-          )
-        })}
-        <label className="flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-[4px] rounded-[14px] border border-dashed border-[var(--ink-3)]/50 text-[12px] font-semibold text-[#0168FF] hover:bg-[var(--tint-blue)]">
-          <ImagePlus className="size-[18px]" />
-          Importer
-          <input type="file" accept="image/*" className="sr-only" onChange={(e) => importFile(e.target.files?.[0])} />
-        </label>
-      </div>
-      {error && <p className="mt-[8px] text-[12.5px] text-[#C2410C]">{error}</p>}
-    </div>
   )
 }

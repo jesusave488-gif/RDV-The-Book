@@ -3,23 +3,24 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Eye, EyeOff, Loader2 } from 'lucide-react'
+import { Eye, EyeOff, Loader2, Moon, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Leaves } from '@/components/mobile-app/meditation-flow'
-import { PLATFORM_FONT, saveSession } from '@/components/platform/shell'
+import { PLATFORM_FONT, saveSession, usePlatformTheme } from '@/components/platform/shell'
 
 /* Connexion de l'équipe de rédaction (seule l'équipe utilise la plateforme).
+   Plein écran, aux couleurs de la plateforme : bleu nuit à gauche, cartes pastel des étapes.
    Prototype : aucun serveur, n'importe quel e-mail et mot de passe ouvrent la plateforme. */
 
 const STEPS = [
-  { n: 1, title: 'Rédige', text: 'la méditation du jour et ses 4 étapes' },
-  { n: 2, title: 'Relis', text: 'le fond biblique avant validation' },
-  { n: 3, title: 'Programme', text: 'la publication de 05:00 dans les 14 pays' },
+  { n: 1, title: 'Rédige', text: 'La méditation du jour et ses 4 étapes.', tint: '#DCE9FF', dot: '#0168FF' },
+  { n: 2, title: 'Relis', text: 'Le fond biblique, avant validation.', tint: '#E8DEFF', dot: '#8B5CF6' },
+  { n: 3, title: 'Programme', text: 'La publication de 05:00, dans les 14 pays.', tint: '#D6F5E6', dot: '#12C981' },
 ]
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-/* « esther.n@llb.org » → « Esther N. » */
+/* « esther.ndiaye@llb.org » → « Esther N. » */
 function nameFromEmail(email: string) {
   const parts = email.split('@')[0].split(/[._-]+/).filter(Boolean)
   if (!parts.length) return 'Équipe RDV'
@@ -29,6 +30,7 @@ function nameFromEmail(email: string) {
 
 export default function ConnexionPage() {
   const router = useRouter()
+  const { dark, setDark } = usePlatformTheme()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
@@ -37,7 +39,7 @@ export default function ConnexionPage() {
   const [notice, setNotice] = useState<string | null>(null)
   const [step, setStep] = useState(0)
 
-  // Les 3 cartes s'allument tour à tour, comme un aperçu du travail de l'équipe.
+  // Les 3 cartes s'allument tour à tour : un aperçu du travail de l'équipe.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = setInterval(() => setStep((s) => (s + 1) % STEPS.length), 2600)
@@ -47,7 +49,7 @@ export default function ConnexionPage() {
   const enter = (name: string, mail: string, via: 'form' | 'google') => {
     setBusy(via)
     saveSession({ name, email: mail })
-    setTimeout(() => router.push('/accueil'), 500)
+    router.push('/accueil')
   }
 
   const submit = (e: React.FormEvent) => {
@@ -70,164 +72,178 @@ export default function ConnexionPage() {
     setNotice(`Un lien pour choisir un nouveau mot de passe a été envoyé à ${email.trim()}.`)
   }
 
+  const field = (invalid?: boolean) =>
+    cn(
+      'h-[46px] w-full rounded-[14px] border bg-[var(--field)] px-[15px] text-[14.5px] font-normal text-[var(--ink)] outline-none transition-[border-color,background-color,box-shadow] placeholder:text-[var(--ink-3)] focus:bg-[var(--surface)] focus:ring-[4px] focus:ring-[#0168FF]/15',
+      invalid ? 'border-[#E5484D]' : 'border-transparent focus:border-[#0168FF]',
+    )
+
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-[#0A1120] p-[12px] sm:p-[28px]" style={PLATFORM_FONT}>
-      <div className="grid w-full max-w-[1080px] overflow-hidden rounded-[30px] bg-white p-[8px] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-        {/* Panneau de gauche : l'univers de l'app */}
-        <section
-          aria-label="RDV The App"
-          className="relative flex min-h-[260px] flex-col overflow-hidden rounded-[24px] p-[24px] text-white sm:p-[32px] lg:min-h-[640px]"
-          style={{
-            background:
-              'radial-gradient(120% 80% at 15% 0%, #9CC8FF 0%, rgba(156,200,255,0) 55%), radial-gradient(90% 70% at 100% 100%, #001A6E 0%, rgba(0,26,110,0) 60%), radial-gradient(60% 50% at 85% 35%, rgba(63,217,203,0.45) 0%, rgba(63,217,203,0) 70%), linear-gradient(160deg, #3C8DFF 0%, #0168FF 45%, #0A3FC2 100%)',
-          }}
-        >
-          <Leaves className="pointer-events-none absolute -right-[60px] top-[60px] size-[300px] text-white/[0.07]" />
-          <div className="flex items-center gap-[9px]">
-            <span className="grid size-[34px] place-items-center rounded-[11px] bg-white/20 backdrop-blur">
-              <Leaves className="size-[19px]" />
-            </span>
-            <span className="text-[16px] font-bold tracking-[-0.02em]">RDV The App</span>
-          </div>
+    <main className={cn('platform grid min-h-dvh bg-[var(--surface)] text-[var(--ink)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]', dark && 'dark')} style={PLATFORM_FONT}>
+      {/* Gauche : le bandeau bleu nuit de la plateforme */}
+      <section aria-label="RDV The App" className="relative flex flex-col overflow-hidden bg-[var(--band)] px-[24px] py-[24px] text-white sm:px-[40px] sm:py-[32px] lg:min-h-dvh xl:px-[56px]">
+        {/* Lueurs bleues, comme sur la carte du jour */}
+        <span aria-hidden className="pointer-events-none absolute -left-[20%] -top-[30%] size-[70vmax] rounded-full bg-[radial-gradient(closest-side,rgba(1,104,255,0.35),rgba(1,104,255,0))]" />
+        <span aria-hidden className="pointer-events-none absolute -bottom-[35%] -right-[25%] size-[60vmax] rounded-full bg-[radial-gradient(closest-side,rgba(63,217,203,0.18),rgba(63,217,203,0))]" />
+        <Leaves className="pointer-events-none absolute -right-[40px] top-[12%] size-[260px] text-white/[0.05]" />
 
-          <div className="mt-auto pt-[40px]">
-            <span className="inline-flex h-[32px] items-center gap-[6px] rounded-full bg-white/20 px-[13px] text-[13px] font-medium backdrop-blur">
-              Espace de l’équipe 🌿
-            </span>
-            <h1 className="mt-[14px] max-w-[440px] text-[34px] font-bold leading-[38px] tracking-[-0.035em] sm:text-[44px] sm:leading-[48px]">
-              Prépare le rendez-vous de demain
-            </h1>
-            <p className="mt-[10px] max-w-[420px] text-[15px] leading-[22px] text-white/80">
-              Chaque matin, des milliers de jeunes ouvrent leur Bible avec RDV. Voici comment l’équipe le prépare.
-            </p>
+        <div className="relative flex items-center gap-[9px]">
+          <span className="grid size-[32px] place-items-center rounded-[10px] bg-[#0168FF] shadow-[0_6px_16px_-8px_#0168FF]">
+            <Leaves className="size-[18px]" />
+          </span>
+          <span className="leading-[15px]">
+            <span className="block text-[14.5px] font-bold tracking-[-0.02em]">RDV The App</span>
+            <span className="block text-[11.5px] text-white/55">Espace équipe</span>
+          </span>
+        </div>
 
-            <ol className="mt-[24px] grid gap-[10px] max-sm:hidden sm:grid-cols-3">
-              {STEPS.map((s, i) => {
-                const on = i === step
-                return (
-                  <li
-                    key={s.n}
-                    className={cn(
-                      'flex min-h-[132px] flex-col rounded-[18px] p-[14px] transition-[background-color,color] duration-500',
-                      on ? 'bg-white text-[#0B1630]' : 'bg-white/15 text-white backdrop-blur',
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        'grid size-[26px] place-items-center rounded-full text-[12px] font-bold transition-colors duration-500',
-                        on ? 'bg-[#0168FF] text-white' : 'border border-white/50',
-                      )}
-                    >
+        <div className="relative mt-auto max-w-[560px] pt-[32px] lg:pt-[48px]">
+          <span className="inline-flex h-[28px] items-center gap-[6px] rounded-full bg-white/10 px-[12px] text-[12.5px] font-medium ring-1 ring-white/10">
+            <span className="size-[6px] rounded-full bg-[#12C981]" />
+            Ligue pour la Lecture de la Bible · 14 pays
+          </span>
+          <h1 className="mt-[14px] text-[28px] font-bold leading-[33px] tracking-[-0.03em] sm:text-[34px] sm:leading-[39px]">Prépare le rendez-vous de demain</h1>
+          <p className="mt-[8px] max-w-[460px] text-[14.5px] leading-[21px] text-white/65">
+            Chaque matin, des milliers de jeunes ouvrent leur Bible avec RDV. Voici comment l’équipe le prépare.
+          </p>
+
+          <ol className="mt-[22px] grid gap-[10px] max-sm:hidden sm:grid-cols-3">
+            {STEPS.map((s, i) => {
+              const on = i === step
+              return (
+                <li
+                  key={s.n}
+                  className={cn(
+                    'flex min-h-[118px] flex-col rounded-[18px] p-[13px] text-[#0B1630] transition-[transform,opacity,box-shadow] duration-500',
+                    on ? '-translate-y-[6px] shadow-[0_16px_32px_-14px_rgba(0,0,0,0.85)] ring-2 ring-white' : '',
+                  )}
+                  style={{ background: s.tint }}
+                >
+                  <span className="flex items-center justify-between">
+                    <span className="grid size-[24px] place-items-center rounded-full text-[11.5px] font-bold text-white" style={{ background: s.dot }}>
                       {s.n}
                     </span>
-                    <span className="mt-auto pt-[16px] text-[15px] font-bold tracking-[-0.01em]">{s.title}</span>
-                    <span className={cn('text-[12.5px] leading-[17px]', on ? 'text-[#5E7088]' : 'text-white/75')}>{s.text}</span>
-                  </li>
-                )
-              })}
-            </ol>
-          </div>
-        </section>
+                    {on && <span className="size-[7px] animate-pulse rounded-full" style={{ background: s.dot }} />}
+                  </span>
+                  <span className="mt-auto pt-[12px] text-[14.5px] font-bold tracking-[-0.01em]">{s.title}</span>
+                  <span className="text-[12px] leading-[16px] text-[#4A5672]">{s.text}</span>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
+      </section>
 
-        {/* Formulaire */}
-        <section className="flex items-center justify-center px-[16px] py-[32px] sm:px-[40px]">
-          <form onSubmit={submit} noValidate className="w-full max-w-[380px]">
-            <h2 className="text-center text-[30px] font-bold tracking-[-0.03em] text-[#0B1630]">Connexion</h2>
-            <p className="mt-[6px] text-center text-[14px] text-[#5E7088]">Bon retour parmi l’équipe de rédaction.</p>
-
-            <label className="mt-[28px] block text-[13px] font-semibold text-[#0B1630]">
-              Adresse e-mail
-              <input
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="prenom.nom@llb.org"
-                aria-invalid={!!errors.email}
-                className={cn(
-                  'mt-[7px] h-[50px] w-full rounded-[14px] border bg-[#F1F5F9] px-[16px] text-[15px] font-normal text-[#0B1630] outline-none transition-[border-color,background-color,box-shadow] placeholder:text-[#9AA5B8] focus:bg-white focus:ring-[4px] focus:ring-[#0168FF]/15',
-                  errors.email ? 'border-[#E5484D]' : 'border-transparent focus:border-[#0168FF]',
-                )}
-              />
-            </label>
-            {errors.email && <p className="mt-[6px] text-[12.5px] text-[#C62A2F]">{errors.email}</p>}
-
-            <label className="mt-[16px] block text-[13px] font-semibold text-[#0B1630]">
-              Mot de passe
-              <span className="relative mt-[7px] block">
-                <input
-                  type={show ? 'text' : 'password'}
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••"
-                  aria-invalid={!!errors.password}
-                  className={cn(
-                    'h-[50px] w-full rounded-[14px] border bg-[#F1F5F9] pl-[16px] pr-[48px] text-[15px] font-normal text-[#0B1630] outline-none transition-[border-color,background-color,box-shadow] placeholder:text-[#9AA5B8] focus:bg-white focus:ring-[4px] focus:ring-[#0168FF]/15',
-                    errors.password ? 'border-[#E5484D]' : 'border-transparent focus:border-[#0168FF]',
-                  )}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShow((v) => !v)}
-                  aria-label={show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-                  className="absolute right-[6px] top-1/2 grid size-[38px] -translate-y-1/2 place-items-center rounded-full text-[#8C97AD] hover:text-[#0B1630]"
-                >
-                  {show ? <EyeOff className="size-[18px]" /> : <Eye className="size-[18px]" />}
-                </button>
-              </span>
-            </label>
-            {errors.password && <p className="mt-[6px] text-[12.5px] text-[#C62A2F]">{errors.password}</p>}
-
-            <div className="mt-[10px] flex justify-end">
-              <button type="button" onClick={forgot} className="text-[13px] font-medium text-[#0168FF] hover:underline">
-                Mot de passe oublié ?
+      {/* Droite : le formulaire */}
+      <section className="relative flex items-center justify-center bg-[var(--bg)] px-[20px] py-[40px] sm:px-[40px] lg:bg-[var(--surface)]">
+        <div role="radiogroup" aria-label="Apparence" className="absolute right-[20px] top-[20px] flex h-[34px] items-center gap-[2px] rounded-full bg-[var(--field)] p-[3px]">
+          {([false, true] as const).map((night) => {
+            const Icon = night ? Moon : Sun
+            return (
+              <button
+                key={String(night)}
+                type="button"
+                role="radio"
+                aria-checked={dark === night}
+                aria-label={night ? 'Mode sombre' : 'Mode clair'}
+                onClick={() => setDark(night)}
+                className={cn('grid h-[28px] w-[30px] place-items-center rounded-full transition-colors', dark === night ? 'bg-[#0168FF] text-white' : 'text-[var(--ink-3)] hover:text-[var(--ink)]')}
+              >
+                <Icon className="size-[14px]" strokeWidth={2.2} />
               </button>
-            </div>
-            {notice && <p className="mt-[8px] rounded-[12px] bg-[#EAF2FF] px-[12px] py-[9px] text-[13px] leading-[18px] text-[#1D3F7A]">{notice}</p>}
+            )
+          })}
+        </div>
 
-            <button
-              type="submit"
-              disabled={!!busy}
-              className="mt-[18px] flex h-[52px] w-full items-center justify-center gap-[8px] rounded-full bg-[#0168FF] text-[16px] font-semibold text-white shadow-[0_10px_24px_-12px_#0168FF] transition-[background-color,transform] hover:bg-[#005CE6] active:scale-[0.98] disabled:opacity-70"
-            >
-              {busy === 'form' && <Loader2 className="size-[18px] animate-spin" />}
-              Se connecter
+        <form onSubmit={submit} noValidate className="w-full max-w-[360px]">
+          <h2 className="text-[26px] font-bold tracking-[-0.03em]">Connexion</h2>
+          <p className="mt-[4px] text-[14px] text-[var(--ink-2)]">Bon retour parmi l’équipe de rédaction.</p>
+
+          <label className="mt-[26px] block text-[13px] font-semibold">
+            Adresse e-mail
+            <input
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="prenom.nom@llb.org"
+              aria-invalid={!!errors.email}
+              className={cn(field(!!errors.email), 'mt-[7px]')}
+            />
+          </label>
+          {errors.email && <p className="mt-[6px] text-[12.5px] text-[#E5484D]">{errors.email}</p>}
+
+          <label className="mt-[14px] block text-[13px] font-semibold">
+            Mot de passe
+            <span className="relative mt-[7px] block">
+              <input
+                type={show ? 'text' : 'password'}
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••••"
+                aria-invalid={!!errors.password}
+                className={cn(field(!!errors.password), 'pr-[46px]')}
+              />
+              <button
+                type="button"
+                onClick={() => setShow((v) => !v)}
+                aria-label={show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                className="absolute right-[5px] top-1/2 grid size-[36px] -translate-y-1/2 place-items-center rounded-full text-[var(--ink-3)] hover:text-[var(--ink)]"
+              >
+                {show ? <EyeOff className="size-[17px]" /> : <Eye className="size-[17px]" />}
+              </button>
+            </span>
+          </label>
+          {errors.password && <p className="mt-[6px] text-[12.5px] text-[#E5484D]">{errors.password}</p>}
+
+          <div className="mt-[10px] flex justify-end">
+            <button type="button" onClick={forgot} className="text-[13px] font-semibold text-[#0168FF] hover:underline">
+              Mot de passe oublié ?
             </button>
+          </div>
+          {notice && <p className="mt-[8px] rounded-[12px] bg-[var(--tint-blue)] px-[12px] py-[9px] text-[13px] leading-[18px] text-[var(--blue-text)]">{notice}</p>}
 
-            <div className="my-[20px] flex items-center gap-[12px] text-[12.5px] text-[#8C97AD]">
-              <span className="h-px flex-1 bg-[#E4EAF0]" />
-              ou
-              <span className="h-px flex-1 bg-[#E4EAF0]" />
-            </div>
+          <button
+            type="submit"
+            disabled={!!busy}
+            className="mt-[16px] flex h-[48px] w-full items-center justify-center gap-[8px] rounded-full bg-[#0168FF] text-[15px] font-semibold text-white shadow-[0_10px_24px_-12px_#0168FF] transition-[background-color,transform] hover:bg-[#005CE6] active:scale-[0.98] disabled:opacity-70"
+          >
+            {busy === 'form' && <Loader2 className="size-[17px] animate-spin" />}
+            Se connecter
+          </button>
 
-            <button
-              type="button"
-              disabled={!!busy}
-              onClick={() => enter('Esther N.', 'esther.n@gmail.com', 'google')}
-              className="flex h-[52px] w-full items-center justify-center gap-[10px] rounded-full border border-[#E4EAF0] bg-white text-[15px] font-semibold text-[#0B1630] transition-[background-color,transform] hover:bg-[#F6F8FB] active:scale-[0.98] disabled:opacity-70"
-            >
-              {busy === 'google' ? <Loader2 className="size-[18px] animate-spin" /> : <GoogleLogo />}
-              Se connecter avec Google
-            </button>
+          <div className="my-[18px] flex items-center gap-[12px] text-[12.5px] text-[var(--ink-3)]">
+            <span className="h-px flex-1 bg-[var(--line)]" />
+            ou
+            <span className="h-px flex-1 bg-[var(--line)]" />
+          </div>
 
-            <p className="mt-[24px] text-center text-[12.5px] leading-[18px] text-[#8C97AD]">
-              Pas encore de compte ? Demandez une invitation à l’administrateur de l’équipe.
-              <br />
-              <Link href="/" className="font-medium text-[#0168FF] hover:underline">
-                Retour au site
-              </Link>
-            </p>
-          </form>
-        </section>
-      </div>
+          <button
+            type="button"
+            disabled={!!busy}
+            onClick={() => enter('Esther N.', 'esther.n@gmail.com', 'google')}
+            className="flex h-[48px] w-full items-center justify-center gap-[10px] rounded-full border border-[var(--line)] bg-[var(--surface)] text-[14.5px] font-semibold transition-[background-color,transform] hover:bg-[var(--field)] active:scale-[0.98] disabled:opacity-70"
+          >
+            {busy === 'google' ? <Loader2 className="size-[17px] animate-spin" /> : <GoogleLogo />}
+            Se connecter avec Google
+          </button>
+
+          <p className="mt-[22px] text-[12.5px] leading-[18px] text-[var(--ink-3)]">
+            Pas encore de compte ? Demandez une invitation à l’administrateur de l’équipe.{' '}
+            <Link href="/" className="font-semibold text-[#0168FF] hover:underline">
+              Retour au site
+            </Link>
+          </p>
+        </form>
+      </section>
     </main>
   )
 }
 
 function GoogleLogo() {
   return (
-    <svg viewBox="0 0 24 24" className="size-[19px]" aria-hidden>
+    <svg viewBox="0 0 24 24" className="size-[18px]" aria-hidden>
       <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1Z" />
       <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23Z" />
       <path fill="#FBBC05" d="M5.84 14.1A6.6 6.6 0 0 1 5.5 12c0-.73.13-1.44.34-2.1V7.06H2.18A11 11 0 0 0 1 12c0 1.78.43 3.45 1.18 4.94l3.66-2.84Z" />

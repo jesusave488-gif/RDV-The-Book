@@ -95,7 +95,7 @@ export default function CantiquesPage() {
       <div className="flex min-w-0 flex-1 flex-col">
         <Band title="Cantiques de la pause" sub="Les jeunes en choisissent un pendant l’étape « Fais une pause ». Leurs paroles défilent pendant le chant." />
 
-        <main className="mx-auto grid w-full max-w-[1200px] flex-1 gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <main className="grid w-full flex-1 gap-6 px-5 py-6 sm:px-7 xl:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           {/* Sélection affichée dans l'app */}
           <section aria-labelledby="pause-title" className="min-w-0">
             <div className="flex items-baseline justify-between gap-3">

@@ -98,7 +98,7 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
   return (
     <div className={cn('platform min-h-dvh bg-[var(--bg)] text-[var(--ink)] antialiased', dark && 'dark')} style={PLATFORM_FONT}>
       <header className="bg-[var(--band)] text-white">
-        <div className="mx-auto flex h-[64px] max-w-[1320px] items-center gap-[16px] px-[20px] sm:px-[28px]">
+        <div className="flex h-[64px] w-full items-center gap-[16px] px-[20px] sm:px-[28px] xl:px-[40px]">
           <Link href="/accueil" className="flex shrink-0 items-center gap-[9px]" aria-label="RDV The App · accueil de l’équipe">
             <span className="grid size-[34px] place-items-center rounded-[11px] bg-[#0168FF] shadow-[0_6px_16px_-8px_#0168FF]">
               <Leaves className="size-[19px] text-white" />
@@ -205,10 +205,10 @@ export function Band({
 }) {
   return (
     <section className={cn('bg-[var(--band)] text-white', className)}>
-      <div className="mx-auto max-w-[1320px] px-[20px] pb-[26px] pt-[14px] sm:px-[28px]">
+      <div className="w-full px-[20px] pb-[26px] pt-[14px] sm:px-[28px] xl:px-[40px]">
         <div className="flex flex-wrap items-end justify-between gap-[14px]">
           <div className="min-w-0">
-            <h1 className="text-[26px] font-bold leading-[32px] tracking-[-0.03em] sm:text-[30px] sm:leading-[36px]">{title}</h1>
+            <h1 className="text-[24px] font-bold leading-[30px] tracking-[-0.03em] sm:text-[27px] sm:leading-[33px]">{title}</h1>
             {sub && <p className="mt-[4px] text-[14px] text-white/60">{sub}</p>}
           </div>
           {actions && <div className="flex flex-wrap items-center gap-[8px]">{actions}</div>}
