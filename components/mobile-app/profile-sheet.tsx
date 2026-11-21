@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { Bell, BookOpen, Camera, Check, ChevronDown, ChevronRight, CircleDot, Globe, HelpCircle, Info, LogOut, Moon, Pencil, ShieldCheck, Trash2, Trophy, Users, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { COUNTRIES, daysLabel, type CountryId } from '@/lib/mobile-app-data'
+import { useLigues, whatsappLink } from '@/lib/community-store'
 import { Sheet, type AppTab } from './chrome'
 import { Flag } from './flags'
 import { PhotoCropper, loadImage } from './photo-cropper'
@@ -97,9 +98,8 @@ export function ProfileSheet({
   const [confirmDelete, setConfirmDelete] = useState(false)
   const country = COUNTRIES.find((c) => c.id === user.countryId)!
   const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ')
-  const ligueMessage = encodeURIComponent(
-    `Bonjour, je suis ${user.firstName}, je viens de RDV The App et je souhaite contacter la Ligue ${country.ligue}.`,
-  )
+  const ligue = useLigues()[user.countryId]
+  const ligueHref = whatsappLink(ligue, `Bonjour, je suis ${user.firstName}, je viens de RDV The App et je souhaite contacter la Ligue ${country.ligue}.`)
 
   function toggleReminder(kind: 'daily' | 'challenge' | 'community', on: boolean) {
     if (on) onAskNotifications()
@@ -370,12 +370,12 @@ export function ProfileSheet({
             <div>
               <p className={cn('text-[16px] font-bold', inkOf(dark))}>Ligue {country.ligue}</p>
               <p className={cn('text-[13px]', softOf(dark))}>
-                {country.city} · {country.youth} jeunes ce matin
+                {ligue.city || country.city} · {country.youth} jeunes ce matin
               </p>
             </div>
           </div>
           <a
-            href={`https://wa.me/?text=${ligueMessage}`}
+            href={ligueHref}
             target="_blank"
             rel="noreferrer"
             className="mt-[16px] flex h-[48px] w-full items-center justify-center gap-[9px] rounded-full bg-[#22C35D] text-[15px] font-semibold text-white active:scale-[0.98]"
@@ -407,7 +407,7 @@ export function ProfileSheet({
             ))}
           </ul>
           <a
-            href={`https://wa.me/?text=${ligueMessage}`}
+            href={ligueHref}
             target="_blank"
             rel="noreferrer"
             className={cn('mt-[12px] flex h-[46px] w-full items-center justify-center gap-[9px] rounded-full text-[14.5px] font-semibold active:scale-[0.98]', dark ? 'bg-[#13294A] text-[#7DB0FF]' : 'bg-[#E6F0FE] text-[#0168FF]')}

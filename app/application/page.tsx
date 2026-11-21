@@ -19,6 +19,7 @@ import {
   type Prayer,
   type PrayerPost,
 } from '@/lib/mobile-app-data'
+import { reportPost, useWall } from '@/lib/community-store'
 import { HomeIndicator, NotificationBanner, StatusBar, TabBar, Toast, type AppTab } from '@/components/mobile-app/chrome'
 import { TodayScreen } from '@/components/mobile-app/today-screen'
 import { JournalFab, JournalScreen, type JournalSegment } from '@/components/mobile-app/journal-screen'
@@ -172,6 +173,8 @@ export default function MobileAppPrototype() {
   const [entries, setEntries] = useState(JOURNAL_ENTRIES)
   const [prayers, setPrayers] = useState(PRAYERS)
   const [posts, setPosts] = useState(POSTS)
+  // Messages retirés du mur par l’équipe (page Communauté de la plateforme).
+  const wall = useWall()
   const [segment, setSegment] = useState<JournalSegment>('reflections')
   const [sheet, setSheet] = useState<SheetKind>(null)
   const [videoId, setVideoId] = useState<string | null>(null)
@@ -585,12 +588,14 @@ export default function MobileAppPrototype() {
               setToast('Message masqué')
             }}
             onReportPost={(id) => {
+              // Le signalement part à l'équipe (page Communauté) ; le message disparaît pour la personne qui signale.
+              reportPost(id)
               setPosts((list) => list.filter((p) => p.id !== id))
               setToast('Merci, ce message est signalé à l’équipe de ta Ligue')
             }}
             onRemovePost={removePost}
             onOpenTestimonies={() => setTestimoniesOpen(true)}
-            posts={posts}
+            posts={posts.filter((p) => !wall.removed[p.id])}
             onTogglePray={(id) => withAccount('community', () => togglePray(id))}
             onCompose={() => withAccount('community', () => setSheet('post'))}
             onPlay={setVideoId}

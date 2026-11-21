@@ -7,7 +7,6 @@ import { ArrowRight, BookOpenCheck, ChevronRight, Flag, MessageCircleHeart, PenL
 import { Band, Button, Card, PlatformShell, StatusBadge, readSession } from '@/components/platform/shell'
 import { cn } from '@/lib/utils'
 import {
-  COMMUNITY_TODO,
   DEMO_TODAY,
   MONTHS,
   STATUS,
@@ -21,6 +20,7 @@ import {
   usePlatformDays,
   type DayDraft,
 } from '@/lib/platform-store'
+import { pendingReports, useLigues, useTestimonies, useWall, whatsappDigits } from '@/lib/community-store'
 
 /* Plateforme · Accueil de l'équipe : ce matin dans l'app, les jours qui viennent,
    ce qui attend l'équipe, et comment les jeunes ont vécu la semaine. */
@@ -231,6 +231,10 @@ function Figure({ value, label }: { value: string; label: string }) {
 /* ---------------- À faire ---------------- */
 
 function TodoCard({ review, drafts }: { review: DayDraft[]; drafts: DayDraft[] }) {
+  const reported = pendingReports(useWall()).length
+  const ligues = useLigues()
+  const missingNumbers = Object.values(ligues).filter((l) => whatsappDigits(l.whatsapp).length < 8).length
+  const hidden = useTestimonies().filter((t) => !t.published).length
   const rows: { icon: React.ReactNode; tint: string; color: string; title: string; detail: string; href?: string }[] = [
     ...(review.length
       ? [
@@ -252,27 +256,42 @@ function TodoCard({ review, drafts }: { review: DayDraft[]; drafts: DayDraft[] }
       detail: `${d.title || 'Sans titre'} · ${Math.round(completion(d) * 100)} % rempli`,
       href: `/editeur?date=${d.date}`,
     })),
-    {
-      icon: <MessageCircleHeart className="size-[18px]" />,
-      tint: 'var(--tint-teal)',
-      color: '#0AA7AB',
-      title: `${COMMUNITY_TODO.wall} messages du mur à relire`,
-      detail: 'Sujets de prière des jeunes · page Communauté bientôt',
-    },
-    {
-      icon: <Flag className="size-[18px]" />,
-      tint: '#FDE7E8',
-      color: '#E5484D',
-      title: `${COMMUNITY_TODO.reported} message signalé`,
-      detail: 'À vérifier en priorité',
-    },
-    {
-      icon: <Video className="size-[18px]" />,
-      tint: 'var(--tint-blue)',
-      color: '#0168FF',
-      title: `${COMMUNITY_TODO.testimonies} témoignage vidéo à publier`,
-      detail: 'Grâce · Togo · 1 min 24',
-    },
+    ...(reported
+      ? [
+          {
+            icon: <Flag className="size-[18px]" />,
+            tint: 'var(--tint-red)',
+            color: '#E5484D',
+            title: `${reported} message${reported > 1 ? 's' : ''} signalé${reported > 1 ? 's' : ''} sur le mur`,
+            detail: 'À vérifier en priorité : laisser en ligne ou retirer',
+            href: '/communaute?onglet=signales',
+          },
+        ]
+      : []),
+    ...(missingNumbers
+      ? [
+          {
+            icon: <MessageCircleHeart className="size-[18px]" />,
+            tint: 'var(--tint-teal)',
+            color: '#0AA7AB',
+            title: `${missingNumbers} Ligue${missingNumbers > 1 ? 's' : ''} sans numéro WhatsApp`,
+            detail: 'Le bouton WhatsApp de l’app ne mène à personne',
+            href: '/ligues',
+          },
+        ]
+      : []),
+    ...(hidden
+      ? [
+          {
+            icon: <Video className="size-[18px]" />,
+            tint: 'var(--tint-blue)',
+            color: '#0168FF',
+            title: `${hidden} témoignage${hidden > 1 ? 's' : ''} masqué${hidden > 1 ? 's' : ''}`,
+            detail: 'Pas encore visible dans l’app',
+            href: '/communaute?onglet=temoignages',
+          },
+        ]
+      : []),
   ]
   return (
     <Card as="section" className="p-[20px]">

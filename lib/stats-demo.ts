@@ -1,0 +1,73 @@
+/* Chiffres de démonstration de la page Statistiques. Dans la vraie app, ce sont des comptages
+   anonymes envoyés par les téléphones (« quelqu'un a terminé l'étape 3 »), jamais le contenu
+   des journaux. Les 7 derniers jours reprennent ceux de l'accueil. */
+
+import { COUNTRIES, type CountryId } from '@/lib/mobile-app-data'
+import { BUILT_IN_CANTIQUES } from '@/lib/cantiques'
+import { DEMO_TODAY, WEEK_ACTIVITY, addDays, parseIso } from '@/lib/platform-store'
+
+export type DayStats = {
+  date: string
+  started: number
+  /* Jeunes arrivés à chaque étape : pause, Bible, Médite, Vis-le. */
+  steps: [number, number, number, number]
+  finished: number
+  challenges: number
+  bookAnswers: number
+  shares: number
+  catchUps: number
+}
+
+// Hasard reproductible : les mêmes chiffres à chaque visite.
+const noise = (i: number, salt = 1) => {
+  const x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453
+  return x - Math.floor(x)
+}
+
+export const FIRST_DAY = '2026-08-01'
+
+function build(): DayStats[] {
+  const out: DayStats[] = []
+  for (let i = 0, date = FIRST_DAY; date <= DEMO_TODAY; i += 1, date = addDays(date, 1)) {
+    const known = WEEK_ACTIVITY.find((w) => w.date === date)
+    const sunday = parseIso(date).weekday === 0
+    const started = known?.started ?? Math.round((10400 + i * 95) * (sunday ? 0.8 : 1) + noise(i) * 900)
+    const finished = known?.finished ?? Math.round(started * (0.72 + noise(i, 2) * 0.12))
+    const bible = Math.round(started * (0.95 + noise(i, 3) * 0.03))
+    const medite = Math.round(finished + (bible - finished) * (0.35 + noise(i, 4) * 0.3))
+    out.push({
+      date,
+      started,
+      steps: [started, bible, medite, finished],
+      finished,
+      challenges: Math.round(finished * (0.5 + noise(i, 5) * 0.15)),
+      bookAnswers: Math.round(started * (0.32 + noise(i, 6) * 0.1)),
+      shares: Math.round(finished * (0.09 + noise(i, 7) * 0.06)),
+      catchUps: Math.round(started * (0.05 + noise(i, 8) * 0.04)),
+    })
+  }
+  return out
+}
+
+export const DAILY: DayStats[] = build()
+
+export const COUNTRY_STATS: { id: CountryId; youth: number; completion: number; trend: number }[] = COUNTRIES.map((c, i) => ({
+  id: c.id,
+  youth: Number(c.youth.replace(/\s/g, '')),
+  completion: Math.round(74 + noise(i, 9) * 17),
+  trend: Math.round((noise(i, 10) - 0.35) * 14),
+}))
+
+export const TOP_VERSES: { ref: string; text: string; count: number }[] = [
+  { ref: 'Jean 15.5', text: 'Je suis le cep, vous êtes les sarments… sans moi vous ne pouvez rien faire.', count: 4812 },
+  { ref: 'Philippiens 4.6', text: 'Ne vous inquiétez de rien ; mais en toute chose faites connaître vos besoins à Dieu.', count: 3954 },
+  { ref: 'Josué 1.9', text: 'L’Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras.', count: 3610 },
+  { ref: 'Psaume 23.2', text: 'Il me dirige près des eaux paisibles.', count: 2877 },
+  { ref: 'Matthieu 6.33', text: 'Cherchez premièrement le royaume et la justice de Dieu.', count: 2540 },
+]
+
+export const HYMN_PLAYS: { title: string; subtitle: string; plays: number }[] = BUILT_IN_CANTIQUES.map((c, i) => ({
+  title: c.title,
+  subtitle: c.subtitle,
+  plays: [21430, 17860, 15210, 9940][i] ?? 5000,
+}))

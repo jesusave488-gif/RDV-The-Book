@@ -6,7 +6,8 @@ import { usePathname, useRouter } from 'next/navigation'
 import { LogOut, Moon, Smartphone, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Leaves } from '@/components/mobile-app/meditation-flow'
-import { COMMUNITY_TODO, DEMO_TODAY, addDays, usePlatformDays } from '@/lib/platform-store'
+import { DEMO_TODAY, addDays, usePlatformDays } from '@/lib/platform-store'
+import { pendingReports, useWall } from '@/lib/community-store'
 
 /* Cadre commun de la plateforme, dans l'identité de l'app des jeunes : bandeau bleu nuit
    (comme la carte du jour), bleu RDV pour l'action, couleurs des 4 étapes en teintes douces,
@@ -21,9 +22,9 @@ const NAV: NavItem[] = [
   { label: 'Accueil', href: '/accueil' },
   { label: 'Calendrier', href: '/calendrier' },
   { label: 'Cantiques', href: '/cantiques' },
-  { label: 'Communauté', href: '/communaute', soon: true },
-  { label: 'Ligues', href: '/ligues', soon: true },
-  { label: 'Statistiques', href: '/statistiques', soon: true },
+  { label: 'Communauté', href: '/communaute' },
+  { label: 'Ligues', href: '/ligues' },
+  { label: 'Statistiques', href: '/statistiques' },
 ]
 
 /* ---------------- Thème et session (gardés dans ce navigateur) ---------------- */
@@ -82,11 +83,12 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
   useEffect(() => setSession(readSession()), [])
   // Compteurs du menu : méditations à relire, messages qui attendent l'équipe.
   const { day } = usePlatformDays()
+  const wall = useWall()
   const badges = useMemo(() => {
     let review = 0
     for (let i = -7; i <= 90; i += 1) if (day(addDays(DEMO_TODAY, i)).status === 'review') review += 1
-    return { '/calendrier': review, '/communaute': COMMUNITY_TODO.wall + COMMUNITY_TODO.reported } as Record<string, number>
-  }, [day])
+    return { '/calendrier': review, '/communaute': pendingReports(wall).length } as Record<string, number>
+  }, [day, wall])
   const active = (href: string) => pathname === href || (href === '/calendrier' && pathname.startsWith('/editeur'))
   const initials = (session?.name ?? 'EN')
     .split(/\s+/)

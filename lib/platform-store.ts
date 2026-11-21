@@ -430,8 +430,6 @@ export const WEEK_ACTIVITY: { date: string; started: number; finished: number }[
   { date: '2026-09-04', started: 14850, finished: 12420 },
 ]
 
-/* Ce qui attend l'équipe hors calendrier (pages Communauté à venir). */
-export const COMMUNITY_TODO = { wall: 5, reported: 1, testimonies: 1 }
 
 /* Jours (hors celui donné) où une photo a déjà servi : on évite qu'une image revienne trop souvent. */
 export function usedOn(day: (date: string) => DayDraft, src: string, except?: string): string[] {

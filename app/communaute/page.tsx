@@ -1,685 +1,408 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { Suspense, useMemo, useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
-import {
-  MessageSquareHeart,
-  Search,
-  CheckCircle2,
-  X,
-  Star,
-  ShieldCheck,
-  Heart,
-  Send,
-  Sparkles,
-  Filter,
-  Flame,
-  Globe,
-  Trash2,
-  Check,
-  MessageCircle,
-  Clock,
-  Pin,
-  ChevronDown,
-  UserCheck,
-  Bell,
-  Radio,
-  Share2,
-  ArrowRight,
-  ShieldAlert,
-  HelpCircle,
-  BookOpen,
-  Award,
-  Users,
-  Compass,
-  Phone,
-  Lock,
-  Forward,
-} from 'lucide-react'
-import { DashboardSidebar } from '@/components/dashboard-sidebar'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { ArrowDown, ArrowUp, Eye, EyeOff, Flag as FlagIcon, Loader2, RotateCcw, Search, Trash2, UploadCloud, Video } from 'lucide-react'
+import { Band, Button, Card, PlatformShell } from '@/components/platform/shell'
+import { Flag } from '@/components/mobile-app/flags'
 import { cn } from '@/lib/utils'
-
+import { COUNTRIES, type CountryId, type PrayerPost } from '@/lib/mobile-app-data'
 import {
-  NATIONAL_COMMUNITIES,
-  NationalCommunity,
-  PastoralPrayerRequest,
-  PublicContribution,
-  INITIAL_PASTORAL_REQUESTS,
-} from '@/lib/national-communities'
+  WALL_POSTS,
+  deleteVideo,
+  durationLabel,
+  inspectVideo,
+  keepPost,
+  pendingReports,
+  removePost,
+  restorePost,
+  saveTestimonies,
+  saveVideo,
+  useTestimonies,
+  useWall,
+  type Testimony,
+} from '@/lib/community-store'
 
-const INITIAL_PUBLIC_CONTRIBUTIONS: PublicContribution[] = [
-  {
-    id: 'c1',
-    author: 'Paul Mawuto Mensah',
-    age: 22,
-    city: 'Lomé',
-    country: 'Togo',
-    countryId: 'togo',
-    flag: '🇹🇬',
-    kind: 'testimony',
-    stepTitle: 'Étape 4 (Prie & Agis)',
-    meditationTitle: 'Choix radical',
-    meditationDate: '31 août 2026',
-    content:
-      'Dans mon quartier à Lomé, j’ai décidé après cette méditation d’abandonner un groupe de jeunes qui m’entraînait dans les jeux d’argent. Ce matin, j’ai partagé mon repas avec un apprenti mécanicien. La paix dans mon cœur n’a pas de prix.',
-    status: 'approved',
-    isSpotlight: true,
-    dateSubmitted: 'Il y a 1h',
-  },
-  {
-    id: 'c2',
-    author: 'Ablavi Sedjro',
-    age: 19,
-    city: 'Kpalimé',
-    country: 'Togo',
-    countryId: 'togo',
-    flag: '🇹🇬',
-    kind: 'reflection',
-    stepTitle: 'Étape 3 (Médite)',
-    meditationTitle: 'La vraie vigne (Jean 15)',
-    meditationDate: '31 août 2026',
-    content:
-      'Le verset 5 me touche profondément : séparée de Jésus, je ne peux rien faire. À l’université pendant les révisions, je m’appuie sur Lui chaque matin avant mes cours.',
-    status: 'approved',
-    isSpotlight: false,
-    dateSubmitted: 'Il y a 2h',
-  },
-  {
-    id: 'c3',
-    author: 'Koffi Agbeve',
-    age: 20,
-    city: 'Kara',
-    country: 'Togo',
-    countryId: 'togo',
-    flag: '🇹🇬',
-    kind: 'prayer',
-    stepTitle: 'Étape 4 (Prie & Agis)',
-    meditationTitle: 'Choix radical',
-    meditationDate: '31 août 2026',
-    content:
-      'Priez pour ma recherche de stage à Kara et pour que Dieu donne la santé à mon grand-père qui est souffrant au village.',
-    status: 'approved',
-    prayerCount: 42,
-    dateSubmitted: 'Il y a 3h',
-  },
-  {
-    id: 'c4',
-    author: 'Esther Kouamé',
-    age: 21,
-    city: 'Abidjan',
-    country: 'Côte d’Ivoire',
-    countryId: 'cote-ivoire',
-    flag: '🇨🇮',
-    kind: 'testimony',
-    stepTitle: 'Étape 4 (Prie & Agis)',
-    meditationTitle: 'Choix radical',
-    meditationDate: '31 août 2026',
-    content:
-      'Témoigner de ma foi sur le campus d’Abidjan est parfois intimidant. Aujourd’hui, j’ai prié avec ma colocataire qui traverse un deuil. Dieu était présent.',
-    status: 'approved',
-    isSpotlight: true,
-    dateSubmitted: 'Il y a 4h',
-  },
-  {
-    id: 'c5',
-    author: 'Samuel Agossou',
-    age: 19,
-    city: 'Cotonou',
-    country: 'Bénin',
-    countryId: 'benin',
-    flag: '🇧🇯',
-    kind: 'reflection',
-    stepTitle: 'Étape 3 (Médite)',
-    meditationTitle: 'Choix radical',
-    meditationDate: '31 août 2026',
-    content:
-      'J’ai compris ce matin que porter du fruit demande d’être émondé par le Père. Les épreuves actuelles ne sont pas là pour me détruire, mais pour me purifier.',
-    status: 'pending',
-    isSpotlight: false,
-    dateSubmitted: 'Il y a 25 min',
-  },
-]
+/* Plateforme · Communauté. Les sujets de prière sont publiés tout de suite dans l'app ;
+   l'équipe examine ceux que les jeunes signalent et gère les témoignages vidéo. */
+
+type Tab = 'signales' | 'mur' | 'retires' | 'temoignages'
+
+const countryId = (name: string): CountryId | undefined => COUNTRIES.find((c) => c.name === name)?.id
 
 export default function CommunautePage() {
-  const [selectedCommunityId, setSelectedCommunityId] = useState<string>('global')
-  const [mainView, setMainView] = useState<'pastoral' | 'public'>('pastoral')
-  const [searchQuery, setSearchQuery] = useState('')
-  const [toastMessage, setToastMessage] = useState<string | null>(null)
-
-  const [pastoralRequests, setPastoralRequests] = useState<PastoralPrayerRequest[]>(
-    INITIAL_PASTORAL_REQUESTS,
+  return (
+    <Suspense fallback={null}>
+      <Communaute />
+    </Suspense>
   )
-  const [publicContributions, setPublicContributions] = useState<PublicContribution[]>(
-    INITIAL_PUBLIC_CONTRIBUTIONS,
+}
+
+function Communaute() {
+  const params = useSearchParams()
+  const router = useRouter()
+  const wall = useWall()
+  const testimonies = useTestimonies()
+  const pending = pendingReports(wall)
+  const online = WALL_POSTS.filter((p) => !wall.removed[p.id])
+  const removed = WALL_POSTS.filter((p) => wall.removed[p.id])
+  const requested = params.get('onglet') as Tab | null
+  // Par défaut, l'onglet des signalements : c'est ce qui demande une action.
+  const tab: Tab = requested ?? 'signales'
+  const go = (t: Tab) => router.replace(`/communaute?onglet=${t}`)
+
+  const tabs: { id: Tab; label: string; count: number; tint: string; dot: string }[] = [
+    { id: 'signales', label: 'Signalés', count: pending.length, tint: '#FFDDDF', dot: '#E5484D' },
+    { id: 'mur', label: 'Mur d’encouragement', count: online.length, tint: '#D6F5E6', dot: '#12C981' },
+    { id: 'retires', label: 'Retirés', count: removed.length, tint: '#E6EAF0', dot: '#8C97AD' },
+    { id: 'temoignages', label: 'Témoignages vidéo', count: testimonies.filter((t) => t.published).length, tint: '#DCE9FF', dot: '#0168FF' },
+  ]
+
+  return (
+    <PlatformShell>
+      <Band title="Communauté" sub="Les sujets de prière sont publiés tout de suite dans l’app. L’équipe vérifie ceux que les jeunes signalent.">
+        <div role="tablist" className="mt-[20px] grid gap-[10px] sm:grid-cols-2 xl:grid-cols-4">
+          {tabs.map((t) => {
+            const on = t.id === tab
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => go(t.id)}
+                className={cn(
+                  'flex items-center justify-between rounded-[18px] px-[16px] py-[14px] text-left text-[#0B1630] transition-[transform,box-shadow] hover:-translate-y-[2px]',
+                  on ? '-translate-y-[2px] shadow-[0_14px_30px_-16px_rgba(0,0,0,0.8)] ring-[3px] ring-white' : '',
+                )}
+                style={{ background: t.tint }}
+              >
+                <span className="text-[14.5px] font-bold tracking-[-0.015em]">{t.label}</span>
+                <span className="flex items-center gap-[6px] text-[22px] font-bold tabular-nums">
+                  <span className="size-[8px] rounded-full" style={{ background: t.dot }} />
+                  {t.count}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      </Band>
+
+      <main className="w-full px-[20px] pb-[48px] pt-[22px] sm:px-[28px] xl:px-[40px]">
+        {tab === 'signales' && <Reported ids={pending} reports={wall.reports} />}
+        {tab === 'mur' && <Wall posts={online} />}
+        {tab === 'retires' && <Removed posts={removed} />}
+        {tab === 'temoignages' && <Testimonies list={testimonies} />}
+      </main>
+    </PlatformShell>
   )
+}
 
-  const [showBroadcastModal, setShowBroadcastModal] = useState(false)
-  const [broadcastMessage, setBroadcastMessage] = useState(
-    '« Que la paix de Christ règne dans vos cœurs. » (Colossiens 3:15) — Bonne méditation à toute la jeunesse RDV !',
+/* ---------------- Messages ---------------- */
+
+function PostCard({ p, children, highlight }: { p: PrayerPost; children?: React.ReactNode; highlight?: React.ReactNode }) {
+  const cid = countryId(p.country)
+  return (
+    <Card className="flex flex-col p-[16px]">
+      <div className="flex items-center gap-[10px]">
+        {p.avatar ? (
+          <Image src={p.avatar} alt="" width={36} height={36} className="size-[36px] rounded-full object-cover" />
+        ) : (
+          <span className="grid size-[36px] place-items-center rounded-full bg-[var(--tint-blue)] text-[14px] font-bold text-[#0168FF]">{p.author[0]}</span>
+        )}
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-[6px] text-[14px] font-semibold">
+            {p.author} {cid && <Flag id={cid} className="h-[11px] w-[16px] rounded-[2px]" />}
+          </p>
+          <p className="text-[12px] text-[var(--ink-2)]">
+            {p.country} · {p.time}
+          </p>
+        </div>
+        <span className="text-[12px] font-semibold text-[var(--ink-2)]">🙏 {p.count}</span>
+      </div>
+      <p className="mt-[10px] break-words text-[15px] leading-[22px]">{p.text}</p>
+      {highlight}
+      {children && <div className="mt-auto flex flex-wrap justify-end gap-[8px] pt-[14px]">{children}</div>}
+    </Card>
   )
+}
 
-  function showToast(msg: string) {
-    setToastMessage(msg)
-    setTimeout(() => {
-      setToastMessage((curr) => (curr === msg ? null : curr))
-    }, 3500)
+function Reported({ ids, reports }: { ids: string[]; reports: Record<string, { count: number; reasons: string[]; at: number }> }) {
+  const posts = ids.map((id) => WALL_POSTS.find((p) => p.id === id)).filter((p): p is PrayerPost => Boolean(p))
+  if (!posts.length) return <EmptyState emoji="🎉" text="Aucun message signalé. Le mur est calme." />
+  return (
+    <>
+      <p className="mb-[14px] text-[14px] text-[var(--ink-2)]">
+        Ces messages restent visibles jusqu’à votre décision. Retirez-les s’ils ne respectent pas le mur (numéro de téléphone, demande d’argent, propos blessants…).
+      </p>
+      <div className="grid gap-[14px] lg:grid-cols-2">
+        {posts.map((p) => {
+          const r = reports[p.id]
+          const reasons = [...new Set(r.reasons)]
+          return (
+            <PostCard
+              key={p.id}
+              p={p}
+              highlight={
+                <p className="mt-[10px] flex items-center gap-[7px] rounded-[12px] bg-[var(--tint-red)] px-[11px] py-[7px] text-[12.5px] font-semibold text-[var(--red-text)]">
+                  <FlagIcon className="size-[14px]" />
+                  {r.count} signalement{r.count > 1 ? 's' : ''} · {reasons.join(', ')}
+                </p>
+              }
+            >
+              <Button onClick={() => keepPost(p.id)}>
+                <Eye className="size-[15px]" />
+                Laisser en ligne
+              </Button>
+              <button
+                type="button"
+                onClick={() => removePost(p.id)}
+                className="inline-flex h-[40px] items-center gap-[7px] rounded-full bg-[#E5484D] px-[18px] text-[13.5px] font-semibold text-white hover:bg-[#D13A3F] active:scale-[0.98]"
+              >
+                <EyeOff className="size-[15px]" />
+                Retirer du mur
+              </button>
+            </PostCard>
+          )
+        })}
+      </div>
+    </>
+  )
+}
+
+function Wall({ posts }: { posts: PrayerPost[] }) {
+  const [country, setCountry] = useState<string>('all')
+  const [query, setQuery] = useState('')
+  const shown = posts.filter(
+    (p) => (country === 'all' || p.country === country) && `${p.author} ${p.text}`.toLowerCase().includes(query.trim().toLowerCase()),
+  )
+  return (
+    <>
+      <div className="mb-[16px] flex flex-wrap items-center gap-[10px]">
+        <span className="relative">
+          <Search className="pointer-events-none absolute left-[13px] top-1/2 size-[16px] -translate-y-1/2 text-[var(--ink-3)]" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Chercher un message"
+            aria-label="Chercher un message"
+            className="h-[40px] w-[240px] rounded-full bg-[var(--surface)] pl-[38px] pr-[14px] text-[13.5px] shadow-[var(--shadow)] outline-none placeholder:text-[var(--ink-3)] focus:ring-[3px] focus:ring-[#0168FF]/25"
+          />
+        </span>
+        <div className="flex flex-wrap gap-[6px]">
+          {['all', ...COUNTRIES.map((c) => c.name)].map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCountry(c)}
+              className={cn(
+                'h-[32px] rounded-full px-[12px] text-[12.5px] font-semibold transition-colors',
+                country === c ? 'bg-[#0168FF] text-white' : 'bg-[var(--surface)] text-[var(--ink-2)] shadow-[var(--shadow)] hover:text-[var(--ink)]',
+              )}
+            >
+              {c === 'all' ? 'Tous les pays' : c}
+            </button>
+          ))}
+        </div>
+      </div>
+      {shown.length ? (
+        <div className="grid gap-[14px] md:grid-cols-2 2xl:grid-cols-3">
+          {shown.map((p) => (
+            <PostCard key={p.id} p={p}>
+              <Button variant="plain" onClick={() => removePost(p.id)}>
+                <EyeOff className="size-[15px]" />
+                Retirer
+              </Button>
+            </PostCard>
+          ))}
+        </div>
+      ) : (
+        <EmptyState emoji="🔍" text="Aucun message pour ce filtre." />
+      )}
+    </>
+  )
+}
+
+function Removed({ posts }: { posts: PrayerPost[] }) {
+  if (!posts.length) return <EmptyState emoji="🌿" text="Aucun message retiré." />
+  return (
+    <div className="grid gap-[14px] md:grid-cols-2 2xl:grid-cols-3">
+      {posts.map((p) => (
+        <PostCard key={p.id} p={p}>
+          <Button onClick={() => restorePost(p.id)}>
+            <RotateCcw className="size-[15px]" />
+            Remettre en ligne
+          </Button>
+        </PostCard>
+      ))}
+    </div>
+  )
+}
+
+function EmptyState({ emoji, text }: { emoji: string; text: string }) {
+  return (
+    <Card className="grid place-items-center px-[20px] py-[60px] text-center">
+      <span className="text-[34px]">{emoji}</span>
+      <p className="mt-[8px] text-[15px] font-semibold">{text}</p>
+    </Card>
+  )
+}
+
+/* ---------------- Témoignages vidéo ---------------- */
+
+function Testimonies({ list }: { list: Testimony[] }) {
+  const move = (i: number, delta: number) => {
+    const next = [...list]
+    const [item] = next.splice(i, 1)
+    next.splice(i + delta, 0, item)
+    saveTestimonies(next)
   }
-
-  const activeCommunity = useMemo(() => {
-    return (
-      NATIONAL_COMMUNITIES.find((c) => c.id === selectedCommunityId) ||
-      NATIONAL_COMMUNITIES[0]
-    )
-  }, [selectedCommunityId])
-
-  const filteredPastoralRequests = useMemo(() => {
-    return pastoralRequests.filter((r) => {
-      const matchCountry =
-        selectedCommunityId === 'global' || r.countryId === selectedCommunityId
-      if (!matchCountry) return false
-      const q = searchQuery.toLowerCase().trim()
-      if (!q) return true
-      return (
-        r.author.toLowerCase().includes(q) ||
-        r.city.toLowerCase().includes(q) ||
-        r.subject.toLowerCase().includes(q) ||
-        r.phone.includes(q)
-      )
-    })
-  }, [pastoralRequests, selectedCommunityId, searchQuery])
-
-  const filteredPublicContributions = useMemo(() => {
-    return publicContributions.filter((c) => {
-      const matchCountry =
-        selectedCommunityId === 'global' || c.countryId === selectedCommunityId
-      if (!matchCountry) return false
-      const q = searchQuery.toLowerCase().trim()
-      if (!q) return true
-      return (
-        c.author.toLowerCase().includes(q) ||
-        c.city.toLowerCase().includes(q) ||
-        c.content.toLowerCase().includes(q) ||
-        c.meditationTitle.toLowerCase().includes(q)
-      )
-    })
-  }, [publicContributions, selectedCommunityId, searchQuery])
-
-  const pendingPastoralCount = useMemo(() => {
-    return pastoralRequests.filter((r) => {
-      const matchCountry =
-        selectedCommunityId === 'global' || r.countryId === selectedCommunityId
-      return matchCountry && !r.isHandled
-    }).length
-  }, [pastoralRequests, selectedCommunityId])
-
-  const pendingTransmissionCount = useMemo(() => {
-    return pastoralRequests.filter((r) => {
-      const matchCountry =
-        selectedCommunityId === 'global' || r.countryId === selectedCommunityId
-      return matchCountry && !r.transmittedToNationalLigue
-    }).length
-  }, [pastoralRequests, selectedCommunityId])
-
-  const pendingPublicCount = useMemo(() => {
-    return publicContributions.filter((c) => {
-      const matchCountry =
-        selectedCommunityId === 'global' || c.countryId === selectedCommunityId
-      return matchCountry && c.status === 'pending'
-    }).length
-  }, [publicContributions, selectedCommunityId])
-
-  function handlePrayForPastoral(id: string, author: string) {
-    setPastoralRequests((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, prayedByTeam: true } : r)),
-    )
-    showToast(`Prière enregistrée pour ${author}.`)
-  }
-
-  function handleToggleHandledPastoral(id: string) {
-    setPastoralRequests((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, isHandled: !r.isHandled } : r)),
-    )
-    showToast(`Statut d’accompagnement mis à jour.`)
-  }
-
-  function handleMarkTransmitted(id: string, country: string) {
-    setPastoralRequests((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, transmittedToNationalLigue: true } : r)),
-    )
-    showToast(`Transmis à la Ligue Nationale ${country}.`)
-  }
-
-  function handleBatchTransmitAll() {
-    setPastoralRequests((prev) =>
-      prev.map((r) => {
-        const match =
-          selectedCommunityId === 'global' || r.countryId === selectedCommunityId
-        return match ? { ...r, transmittedToNationalLigue: true } : r
-      }),
-    )
-    showToast(`Toutes les requêtes en attente ont été transmises aux Ligues Nationales.`)
-  }
-
-  function handleApprove(id: string, author: string) {
-    setPublicContributions((prev) =>
-      prev.map((c) => (c.id === id ? { ...c, status: 'approved' } : c)),
-    )
-    showToast(`Contribution de ${author} validée pour l’application.`)
-  }
-
-  function handleToggleSpotlight(id: string, author: string) {
-    setPublicContributions((prev) =>
-      prev.map((c) => {
-        if (c.id === id) {
-          const willSpotlight = !c.isSpotlight
-          return { ...c, isSpotlight: willSpotlight, status: 'approved' }
-        }
-        if (selectedCommunityId !== 'global' && c.countryId === selectedCommunityId) {
-          return { ...c, isSpotlight: false }
-        }
-        return c
-      }),
-    )
-    showToast(`Mise en avant ajustée pour ${author}.`)
-  }
-
-  function handleReject(id: string, author: string) {
-    setPublicContributions((prev) => prev.filter((c) => c.id !== id))
-    showToast(`Contribution de ${author} retirée.`)
+  const toggle = (t: Testimony) => saveTestimonies(list.map((x) => (x.id === t.id ? { ...x, published: !x.published } : x)))
+  const remove = async (t: Testimony) => {
+    if (!window.confirm(`Supprimer le témoignage de ${t.author} ?`)) return
+    saveTestimonies(list.filter((x) => x.id !== t.id))
+    if (t.hasVideo) await deleteVideo(t.id).catch(() => undefined)
   }
 
   return (
-    <div className="landing flex min-h-dvh flex-col bg-[#FBFBFD] text-[var(--ink)] lg:flex-row">
-      <DashboardSidebar />
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        {/* Sticky Control Topbar */}
-        <div className="glass-nav sticky top-0 z-30">
-          <header className="px-5 py-3 border-b border-[var(--hairline)]">
-            <div className="mx-auto flex max-w-[1560px] flex-wrap items-center justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <h1 className="headline text-[22px] sm:text-[24px] tracking-tight">
-                    Pastorale &amp; Communautés
-                  </h1>
-                  <span className="rounded-full bg-[var(--paper)] border border-[var(--hairline)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-2)]">
-                    14 pays partenaires
-                  </span>
-                </div>
-                <p className="text-[12px] text-[var(--ink-3)]">
-                  Suivi des requêtes de prière des jeunes et relais vers les secrétariats nationaux
-                </p>
-              </div>
-
-              {/* Right Action Pills */}
-              <div className="flex flex-wrap items-center gap-2">
-                <Link
-                  href={`/ligue?pays=${activeCommunity.id !== 'global' ? activeCommunity.id : 'cote-ivoire'}&pin=${activeCommunity.pinCode}`}
-                  target="_blank"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-white px-3.5 text-[12px] font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:border-[var(--ink)]/20 shadow-2xs"
-                >
-                  <Globe className="size-3.5 text-[#3C76F1]" />
-                  <span>Portail Pays ({activeCommunity.shortName})</span>
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={() => setShowBroadcastModal(true)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#3C76F1] px-4 text-[13px] font-medium text-white shadow-[0_4px_12px_-2px_rgba(60,118,241,0.35)] hover:bg-[#2F66DB] active:scale-[0.98]"
-                >
-                  <Radio className="size-3.5 text-white" />
-                  <span>Diffuser un message</span>
-                </button>
-              </div>
-            </div>
-          </header>
-
-          {/* 14 Pays Horizontal Selector */}
-          <div className="px-5 py-2.5 border-b border-[var(--hairline)] bg-white/70">
-            <div className="mx-auto max-w-[1560px] flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-              {NATIONAL_COMMUNITIES.map((c) => {
-                const isSelected = selectedCommunityId === c.id
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => setSelectedCommunityId(c.id)}
-                    className={`shrink-0 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-all ${
-                      isSelected
-                        ? 'bg-[var(--ink)] text-white shadow-xs'
-                        : 'bg-[var(--paper)] text-[var(--ink-2)] hover:bg-[#F0F2F6] hover:text-[var(--ink)]'
-                    }`}
-                  >
-                    <span>{c.flag}</span>
-                    <span>{c.shortName}</span>
-                    <span
-                      className={`rounded-full px-1.5 py-0.2 text-[10px] font-semibold ${
-                        isSelected
-                          ? 'bg-white/20 text-white'
-                          : 'bg-white text-[var(--ink-3)]'
-                      }`}
-                    >
-                      {c.activeYouthToday}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
-          {/* View Mode Segmented Bar */}
-          <div className="px-5 py-2.5 border-b border-[var(--hairline)] bg-[var(--paper)]">
-            <div className="mx-auto max-w-[1560px] flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center rounded-full bg-[#E5E8EE]/70 p-1 text-[12px] font-semibold">
-                <button
-                  type="button"
-                  onClick={() => setMainView('pastoral')}
-                  className={`flex items-center gap-2 rounded-full px-4 py-1.5 transition-all ${
-                    mainView === 'pastoral'
-                      ? 'bg-white text-[var(--ink)] shadow-xs'
-                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  <Lock className="size-3.5" />
-                  <span>Requêtes Pastorales Confidentielles</span>
-                  {pendingPastoralCount > 0 && (
-                    <span className="rounded-full bg-[#FF4040] text-white px-2 py-0.2 text-[10px] font-bold">
-                      {pendingPastoralCount}
-                    </span>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setMainView('public')}
-                  className={`flex items-center gap-2 rounded-full px-4 py-1.5 transition-all ${
-                    mainView === 'public'
-                      ? 'bg-white text-[var(--ink)] shadow-xs'
-                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  <Users className="size-3.5" />
-                  <span>Témoignages &amp; Mur Public</span>
-                  {pendingPublicCount > 0 && (
-                    <span className="rounded-full bg-[#FF9F0A] text-white px-2 py-0.2 text-[10px] font-bold">
-                      {pendingPublicCount}
-                    </span>
-                  )}
-                </button>
-              </div>
-
-              {/* Search input */}
-              <div className="relative w-full sm:w-64">
-                <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-[var(--ink-3)]" />
-                <input
-                  type="search"
-                  placeholder="Rechercher par prénom, ville…"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-9 w-full rounded-full border border-[var(--hairline)] bg-white pl-8 pr-3 text-[12px] text-[var(--ink)] outline-none focus:border-[#3C76F1]"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Main Content List */}
-        <main className="mx-auto w-full max-w-4xl flex-1 px-5 py-7 sm:px-8 space-y-5">
-          {/* VIEW 1: PASTORAL PRIVATE REQUESTS */}
-          {mainView === 'pastoral' && (
-            <div className="space-y-4">
-              {/* Batch action banner */}
-              {pendingTransmissionCount > 0 && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[var(--hairline)] bg-white p-4 shadow-xs">
-                  <div className="flex items-center gap-2 text-[13px] text-[var(--ink)]">
-                    <Lock className="size-4 text-[#3C76F1]" />
-                    <span>
-                      {pendingTransmissionCount} requête(s) en attente de relais vers les Ligues Nationales.
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleBatchTransmitAll}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#3C76F1] px-4 py-1.5 text-[12px] font-medium text-white shadow-xs hover:bg-[#2F66DB]"
-                  >
-                    <Forward className="size-3.5" />
-                    <span>Tout transmettre</span>
-                  </button>
-                </div>
-              )}
-
-              {filteredPastoralRequests.length === 0 ? (
-                <div className="rounded-[28px] border border-dashed border-[var(--hairline)] bg-white p-12 text-center">
-                  <CheckCircle2 className="size-8 text-[#1DB954] mx-auto mb-2" />
-                  <p className="text-[15px] font-semibold text-[var(--ink)]">
-                    Toutes les requêtes de {activeCommunity.shortName} sont prises en charge
+    <div className="grid gap-[20px] xl:grid-cols-[minmax(0,1fr)_400px]">
+      <section>
+        <p className="mb-[14px] text-[14px] text-[var(--ink-2)]">Ils apparaissent dans cet ordre dans la Communauté de l’app. Seuls les témoignages visibles sont montrés aux jeunes.</p>
+        <ol className="space-y-[12px]">
+          {list.map((t, i) => (
+            <li key={t.id}>
+              <Card className={cn('flex flex-wrap items-center gap-[14px] p-[12px]', !t.published && 'opacity-60')}>
+                <span className="relative aspect-video w-[150px] shrink-0 overflow-hidden rounded-[14px] bg-[var(--field)]">
+                  <Image src={t.image} alt="" fill sizes="150px" className="object-cover" />
+                  <span className="absolute bottom-[6px] right-[6px] rounded-full bg-black/60 px-[7px] py-[1px] text-[11px] font-semibold text-white">{t.duration}</span>
+                </span>
+                <div className="min-w-[200px] flex-1">
+                  <p className="break-words text-[15px] font-semibold leading-[21px]">“{t.quote}”</p>
+                  <p className="mt-[2px] text-[12.5px] text-[var(--ink-2)]">
+                    {t.author} · {t.country}
+                    {t.hasVideo ? ' · vidéo importée' : ''}
                   </p>
                 </div>
-              ) : (
-                filteredPastoralRequests.map((req) => (
-                  <article
-                    key={req.id}
-                    className={`rounded-[24px] border border-[var(--hairline)] bg-white p-5 sm:p-6 shadow-[0_4px_20px_-4px_rgba(11,22,48,0.03)] space-y-4 transition-all hover:border-[var(--ink)]/15 ${
-                      req.isHandled ? 'opacity-85' : ''
-                    }`}
+                <div className="flex items-center gap-[4px]">
+                  <IconButton label="Monter" disabled={i === 0} onClick={() => move(i, -1)}>
+                    <ArrowUp className="size-[16px]" />
+                  </IconButton>
+                  <IconButton label="Descendre" disabled={i === list.length - 1} onClick={() => move(i, 1)}>
+                    <ArrowDown className="size-[16px]" />
+                  </IconButton>
+                  <button
+                    type="button"
+                    onClick={() => toggle(t)}
+                    className={cn(
+                      'ml-[4px] inline-flex h-[34px] items-center gap-[6px] rounded-full px-[12px] text-[12.5px] font-semibold',
+                      t.published ? 'bg-[var(--tint-green)] text-[var(--green-text)]' : 'bg-[var(--field)] text-[var(--ink-2)]',
+                    )}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--hairline)] pb-3">
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-2xl">{req.flag}</span>
-                        <div>
-                          <p className="text-[14px] font-semibold text-[var(--ink)]">
-                            {req.author} · {req.age} ans
-                          </p>
-                          <p className="text-[12px] text-[var(--ink-3)]">
-                            {req.city} ({req.country}) · WhatsApp : {req.phone}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        {req.prayedByTeam && (
-                          <span className="rounded-full bg-[#E9F7EF] px-2.5 py-0.5 text-[11px] font-semibold text-[#1E824C]">
-                            ✓ Prié par l’équipe
-                          </span>
-                        )}
-                        {req.transmittedToNationalLigue ? (
-                          <span className="rounded-full bg-[#ECF1FE] px-2.5 py-0.5 text-[11px] font-semibold text-[#3C76F1]">
-                            Relayé LLB {req.country}
-                          </span>
-                        ) : (
-                          <span className="rounded-full bg-[#FFF4E5] px-2.5 py-0.5 text-[11px] font-semibold text-[#C76A00]">
-                            En attente de relais
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="space-y-1">
-                      <p className="text-[14px] leading-relaxed text-[var(--ink)]">{req.subject}</p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--hairline)] pt-3 text-[12px]">
-                      <span className="text-[var(--ink-3)]">Reçu {req.dateSubmitted}</span>
-
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handlePrayForPastoral(req.id, req.author)}
-                          className="rounded-full border border-[var(--hairline)] bg-[var(--paper)] px-3 py-1 font-medium text-[var(--ink-2)] hover:bg-white"
-                        >
-                          🙏 Intercéder
-                        </button>
-                        {!req.transmittedToNationalLigue && (
-                          <button
-                            type="button"
-                            onClick={() => handleMarkTransmitted(req.id, req.country)}
-                            className="rounded-full border border-[#C5D6FB] bg-[#ECF1FE] px-3 py-1 font-medium text-[#3C76F1] hover:bg-white"
-                          >
-                            Transmettre LLB pays
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => handleToggleHandledPastoral(req.id)}
-                          className={`rounded-full px-3 py-1 font-medium transition-colors ${
-                            req.isHandled
-                              ? 'bg-[var(--paper)] text-[var(--ink-3)]'
-                              : 'bg-[#082253] text-white'
-                          }`}
-                        >
-                          {req.isHandled ? 'Marquer non traité' : 'Classer traité'}
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                ))
-              )}
-            </div>
-          )}
-
-          {/* VIEW 2: PUBLIC TESTIMONIES & REFLECTIONS */}
-          {mainView === 'public' && (
-            <div className="space-y-4">
-              {filteredPublicContributions.length === 0 ? (
-                <div className="rounded-[28px] border border-dashed border-[var(--hairline)] bg-white p-12 text-center">
-                  <p className="text-[14px] font-semibold text-[var(--ink)]">
-                    Aucune contribution publique pour ce filtre
-                  </p>
+                    {t.published ? <Eye className="size-[14px]" /> : <EyeOff className="size-[14px]" />}
+                    {t.published ? 'Visible dans l’app' : 'Masqué'}
+                  </button>
+                  <IconButton label={`Supprimer le témoignage de ${t.author}`} onClick={() => void remove(t)}>
+                    <Trash2 className="size-[16px]" />
+                  </IconButton>
                 </div>
-              ) : (
-                filteredPublicContributions.map((c) => (
-                  <article
-                    key={c.id}
-                    className="rounded-[24px] border border-[var(--hairline)] bg-white p-5 sm:p-6 shadow-[0_4px_20px_-4px_rgba(11,22,48,0.03)] space-y-3"
-                  >
-                    <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
-                      <div className="flex items-center gap-2">
-                        <span>{c.flag}</span>
-                        <p className="text-[14px] font-semibold text-[var(--ink)]">
-                          {c.author} ({c.city}, {c.country})
-                        </p>
-                        <span className="text-[11px] text-[var(--ink-3)]">· {c.stepTitle}</span>
-                      </div>
-
-                      <div className="flex items-center gap-1.5">
-                        {c.isSpotlight && (
-                          <span className="rounded-full bg-[#FFF4E5] px-2.5 py-0.5 text-[10px] font-semibold text-[#C76A00]">
-                            ★ Coup de cœur
-                          </span>
-                        )}
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
-                            c.status === 'approved'
-                              ? 'bg-[#E9F7EF] text-[#1E824C]'
-                              : 'bg-[#FFF4E5] text-[#C76A00]'
-                          }`}
-                        >
-                          {c.status === 'approved' ? 'Validé' : 'En modération'}
-                        </span>
-                      </div>
-                    </div>
-
-                    <p className="text-[13px] leading-relaxed text-[var(--ink-2)]">« {c.content} »</p>
-
-                    <div className="flex items-center justify-between border-t border-[var(--hairline)] pt-3 text-[12px]">
-                      <span className="text-[var(--ink-3)]">
-                        Méditation : {c.meditationTitle} · {c.dateSubmitted}
-                      </span>
-
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handleToggleSpotlight(c.id, c.author)}
-                          className="rounded-full border border-[var(--hairline)] bg-[var(--paper)] px-3 py-1 font-medium text-[var(--ink-2)] hover:bg-white"
-                        >
-                          {c.isSpotlight ? 'Retirer coup de cœur' : '★ Mettre en avant'}
-                        </button>
-                        {c.status === 'pending' && (
-                          <button
-                            type="button"
-                            onClick={() => handleApprove(c.id, c.author)}
-                            className="rounded-full bg-[#3C76F1] px-3.5 py-1 font-medium text-white shadow-xs"
-                          >
-                            Approuver
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => handleReject(c.id, c.author)}
-                          className="rounded-full border border-[var(--hairline)] px-2.5 py-1 text-[var(--ink-3)] hover:text-[#FF4040]"
-                        >
-                          Supprimer
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                ))
-              )}
-            </div>
-          )}
-        </main>
-      </div>
-
-      {/* TOAST FEEDBACK */}
-      {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--ink)] px-5 py-2.5 text-[13px] font-medium text-white shadow-xl animate-in fade-in slide-in-from-bottom-2">
-          <Check className="size-4 text-[#1DB954]" strokeWidth={2.5} />
-          <span>{toastMessage}</span>
-        </div>
-      )}
-
-      {/* Broadcast Modal */}
-      {showBroadcastModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-[28px] border border-[var(--hairline)] bg-white p-6 shadow-2xl animate-in zoom-in-95 space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-[16px] font-bold text-[var(--ink)]">
-                Diffuser un encouragement pastoral
-              </h3>
-              <button
-                type="button"
-                onClick={() => setShowBroadcastModal(false)}
-                className="grid size-7 place-items-center rounded-full text-[var(--ink-3)] hover:bg-[var(--paper)]"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)] mb-1.5">
-                Message envoyé aux jeunes ({activeCommunity.name})
-              </label>
-              <textarea
-                rows={3}
-                value={broadcastMessage}
-                onChange={(e) => setBroadcastMessage(e.target.value)}
-                className="w-full resize-none rounded-2xl border border-[var(--hairline)] bg-[var(--paper)] p-3 text-[13px] text-[var(--ink)] outline-none focus:border-[#3C76F1]"
-              />
-            </div>
-
-            <div className="flex items-center justify-end gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => setShowBroadcastModal(false)}
-                className="rounded-full px-4 py-1.5 text-[13px] font-medium text-[var(--ink-3)] hover:text-[var(--ink)]"
-              >
-                Annuler
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowBroadcastModal(false)
-                  showToast(`Message diffusé aux jeunes de la LLB ${activeCommunity.shortName}.`)
-                }}
-                className="rounded-full bg-[#3C76F1] px-5 py-2 text-[13px] font-medium text-white shadow-xs hover:bg-[#2F66DB]"
-              >
-                Diffuser maintenant
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+              </Card>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <AddTestimony onAdded={(t) => saveTestimonies([t, ...list])} />
     </div>
+  )
+}
+
+function IconButton({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      title={label}
+      className="grid size-[34px] place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--field)] disabled:opacity-30"
+    >
+      {children}
+    </button>
+  )
+}
+
+function AddTestimony({ onAdded }: { onAdded: (t: Testimony) => void }) {
+  const [file, setFile] = useState<File | null>(null)
+  const [quote, setQuote] = useState('')
+  const [author, setAuthor] = useState('')
+  const [country, setCountry] = useState<string>(COUNTRIES[0].name)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const ready = useMemo(() => !!file && quote.trim() && author.trim(), [file, quote, author])
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!file || !ready) return
+    setBusy(true)
+    setError(null)
+    try {
+      const { duration, poster } = await inspectVideo(file)
+      const id = `t-${Date.now()}`
+      await saveVideo(id, file)
+      onAdded({ id, image: poster, quote: quote.trim(), author: author.trim(), country, duration: durationLabel(duration), published: true, hasVideo: true, addedAt: Date.now() })
+      setFile(null)
+      setQuote('')
+      setAuthor('')
+    } catch {
+      setError('Cette vidéo n’a pas pu être lue. Essayez un fichier MP4.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const field = 'mt-[6px] h-[42px] w-full rounded-[12px] bg-[var(--field)] px-[12px] text-[14px] text-[var(--ink)] outline-none placeholder:text-[var(--ink-3)] focus:ring-[3px] focus:ring-[#0168FF]/25'
+
+  return (
+    <Card as="section" className="h-fit p-[18px] xl:sticky xl:top-[20px]">
+      <h2 className="flex items-center gap-[8px] text-[16px] font-bold">
+        <Video className="size-[18px] text-[#0168FF]" />
+        Ajouter un témoignage
+      </h2>
+      <form onSubmit={submit} className="mt-[12px] space-y-[12px]">
+        <label className={cn('flex cursor-pointer items-center gap-[10px] rounded-[14px] border-2 border-dashed px-[14px] py-[14px] text-[13px]', file ? 'border-[#0168FF]/50 bg-[var(--tint-blue)]' : 'border-[var(--line)] hover:bg-[var(--field)]')}>
+          <UploadCloud className="size-[20px] shrink-0 text-[#0168FF]" />
+          <span className="min-w-0 flex-1 truncate">{file ? `${file.name} · ${(file.size / 1024 / 1024).toFixed(1)} Mo` : 'Choisir la vidéo (MP4, 2 min maximum conseillé)'}</span>
+          <input type="file" accept="video/*" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+        </label>
+        <label className="block text-[13px] font-semibold">
+          Phrase du témoignage
+          <input value={quote} onChange={(e) => setQuote(e.target.value)} maxLength={70} placeholder="Ex. : Comment RDV a changé ma vie de prière" className={field} />
+        </label>
+        <div className="grid grid-cols-2 gap-[10px]">
+          <label className="block text-[13px] font-semibold">
+            Prénom
+            <input value={author} onChange={(e) => setAuthor(e.target.value)} maxLength={20} placeholder="Ex. : Grâce" className={field} />
+          </label>
+          <label className="block text-[13px] font-semibold">
+            Pays
+            <select value={country} onChange={(e) => setCountry(e.target.value)} className={field}>
+              {COUNTRIES.map((c) => (
+                <option key={c.id}>{c.name}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {error && <p className="text-[12.5px] text-[#C2410C]">{error}</p>}
+        <p className="text-[12px] leading-[17px] text-[var(--ink-3)]">Avant d’importer, assurez-vous que la personne filmée a donné son accord pour être vue dans l’app.</p>
+        <button
+          type="submit"
+          disabled={!ready || busy}
+          className="flex h-[44px] w-full items-center justify-center gap-[8px] rounded-full bg-[#0168FF] text-[14px] font-semibold text-white hover:bg-[#005CE6] disabled:opacity-40"
+        >
+          {busy && <Loader2 className="size-[16px] animate-spin" />}
+          Importer le témoignage
+        </button>
+      </form>
+    </Card>
   )
 }

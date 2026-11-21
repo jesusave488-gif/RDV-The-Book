@@ -4,7 +4,8 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { ArrowRight, ChevronRight, EyeOff, Flag as FlagIcon, MoreHorizontal, PenLine, Play, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { COUNTRIES, TESTIMONIES, type CountryId, type PrayerPost } from '@/lib/mobile-app-data'
+import { COUNTRIES, type CountryId, type PrayerPost } from '@/lib/mobile-app-data'
+import { useLigues, useTestimonies, whatsappLink } from '@/lib/community-store'
 import { ScreenTitle } from './chrome'
 import { Flag } from './flags'
 
@@ -46,7 +47,10 @@ export function CommunityScreen({
   const [wallFilter, setWallFilter] = useState<WallFilter>(initialWallFilter)
   const [menuFor, setMenuFor] = useState<string | null>(null)
   const country = COUNTRIES.find((c) => c.id === countryId)!
-  const ligueMessage = encodeURIComponent(`Bonjour, je suis ${firstName}, je viens de RDV The App et je souhaite contacter la Ligue ${country.ligue}.`)
+  // Ville, numéro WhatsApp et photo réglés par l'équipe sur la plateforme (page Ligues).
+  const ligue = useLigues()[countryId]
+  const testimonies = useTestimonies().filter((t) => t.published)
+  const ligueHref = whatsappLink(ligue, `Bonjour, je suis ${firstName}, je viens de RDV The App et je souhaite contacter la Ligue ${country.ligue}.`)
   const myPosts = posts.filter((p) => p.mine)
   // Si la dernière prière de la personne est retirée, on revient au mur complet.
   const activeFilter: WallFilter = wallFilter === 'mine' && !myPosts.length ? 'all' : wallFilter
@@ -72,9 +76,9 @@ export function CommunityScreen({
             dark ? 'border-[#1E2940] bg-[#13213B]' : 'border-white bg-[#EAF2FC]',
           )}
         >
-          {countryId === 'togo' ? (
+          {ligue.photo ? (
             <Image
-              src="/app/community-togo.jpg"
+              src={ligue.photo}
               alt=""
               width={229}
               height={138}
@@ -94,12 +98,12 @@ export function CommunityScreen({
                 {country.name} <Flag id={countryId} className="h-[13px] w-[18px] rounded-[2px]" />
               </p>
               <p className={cn('mt-[3px] text-[11px] leading-[15px]', dark ? 'text-[#AAB4C8]' : 'text-[#3F4C6A]')}>
-                Ligue locale · {country.city}
+                Ligue locale · {ligue.city || country.city}
               </p>
             </div>
           </div>
           <a
-            href={`https://wa.me/?text=${ligueMessage}`}
+            href={ligueHref}
             target="_blank"
             rel="noreferrer"
             className="absolute left-[11.5px] top-[58px] flex h-[30.5px] items-center gap-[8px] rounded-full bg-[#22C35D] pl-[4px] pr-[12px] text-[11px] font-semibold text-white shadow-[0_4px_12px_-4px_rgba(34,195,93,0.6)] active:scale-[0.98]"
@@ -313,12 +317,12 @@ export function CommunityScreen({
           <SectionHeader title="Témoignages" dark={dark} action="Tout voir" onAction={onOpenTestimonies} />
         </div>
         <div className="mt-[14px] flex gap-[7.5px] overflow-x-auto px-[10.5px] [scrollbar-width:none]">
-          {TESTIMONIES.map((t) => (
+          {testimonies.map((t, i) => (
             <button
               key={t.id}
               type="button"
               onClick={() => onPlay(t.id)}
-              style={{ width: t.id === 't1' ? 168.5 : 147 }}
+              style={{ width: i === 0 ? 168.5 : 147 }}
               className="relative h-[142px] shrink-0 overflow-hidden rounded-[14px] bg-[#1B1712] text-left active:scale-[0.98]"
             >
               <Image src={t.image} alt="" width={240} height={130} className="absolute inset-x-0 top-0 h-[92px] w-full object-cover" />
@@ -327,7 +331,7 @@ export function CommunityScreen({
                 className="absolute inset-0"
                 style={{ background: 'linear-gradient(180deg, rgba(27,23,18,0) 30%, rgba(27,23,18,0.75) 55%, #1B1712 68%)' }}
               />
-              <span className="absolute bottom-[9px] left-[10px] right-[40px] text-[10.5px] font-semibold leading-[14px] text-white">{t.quote}</span>
+              <span className="absolute bottom-[9px] left-[10px] right-[40px] line-clamp-3 text-[10.5px] font-semibold leading-[14px] text-white">“{t.quote}”</span>
               <span className="absolute bottom-[9px] right-[9px] grid size-[27px] place-items-center rounded-full bg-white/85 text-[#2A2A2A]">
                 <Play className="size-[12px] translate-x-[1px] fill-current" />
               </span>

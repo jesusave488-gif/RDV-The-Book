@@ -1,615 +1,368 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import {
-  BarChart3,
-  Users,
-  Globe,
-  Flame,
-  Share2,
-  TrendingUp,
-  BookOpen,
-  Calendar,
-  Download,
-  CheckCircle2,
-  Filter,
-  Sparkles,
-  Heart,
-  MessageCircle,
-  Clock,
-  ChevronDown,
-  X,
-  FileText,
-  ShieldCheck,
-  Smartphone,
-  Award,
-  ArrowUpRight,
-  Compass,
-} from 'lucide-react'
-import { DashboardSidebar } from '@/components/dashboard-sidebar'
-import { PrintStatisticsReportModal } from '@/components/print-statistics-report-modal'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, PenLine } from 'lucide-react'
+import { Band, Card, PlatformShell } from '@/components/platform/shell'
+import { Flag } from '@/components/mobile-app/flags'
 import { cn } from '@/lib/utils'
+import { COUNTRIES } from '@/lib/mobile-app-data'
+import { DEMO_TODAY, longDate, shortDate, usePlatformDays } from '@/lib/platform-store'
+import { COUNTRY_STATS, DAILY, HYMN_PLAYS, TOP_VERSES, type DayStats } from '@/lib/stats-demo'
 
-type TimePeriod = 'today' | '7days' | '30days' | 'year'
+/* Plateforme · Statistiques : comment les jeunes vivent les méditations. */
 
-interface CountryStat {
-  code: string
-  name: string
-  flag: string
-  activeUsers: number
-  shareWhatsApp: number
-  completionRate: string
-  trend: string
-}
-
-const COUNTRIES_DATA: CountryStat[] = [
-  { code: 'BJ', name: 'Bénin', flag: '🇧🇯', activeUsers: 4210, shareWhatsApp: 3840, completionRate: '78%', trend: '+14%' },
-  { code: 'CI', name: 'Côte d’Ivoire', flag: '🇨🇮', activeUsers: 3890, shareWhatsApp: 3210, completionRate: '74%', trend: '+18%' },
-  { code: 'CD', name: 'Rép. Dém. du Congo', flag: '🇨🇩', activeUsers: 3420, shareWhatsApp: 2950, completionRate: '72%', trend: '+22%' },
-  { code: 'CM', name: 'Cameroun', flag: '🇨🇲', activeUsers: 2750, shareWhatsApp: 2190, completionRate: '76%', trend: '+11%' },
-  { code: 'TG', name: 'Togo', flag: '🇹🇬', activeUsers: 1980, shareWhatsApp: 1820, completionRate: '79%', trend: '+16%' },
-  { code: 'BF', name: 'Burkina Faso', flag: '🇧🇫', activeUsers: 1640, shareWhatsApp: 1410, completionRate: '71%', trend: '+9%' },
-  { code: 'SN', name: 'Sénégal', flag: '🇸🇳', activeUsers: 1410, shareWhatsApp: 1280, completionRate: '68%', trend: '+13%' },
-  { code: 'GA', name: 'Gabon', flag: '🇬🇦', activeUsers: 1120, shareWhatsApp: 990, completionRate: '75%', trend: '+8%' },
-  { code: 'MG', name: 'Madagascar', flag: '🇲🇬', activeUsers: 980, shareWhatsApp: 810, completionRate: '70%', trend: '+12%' },
-  { code: 'CG', name: 'Congo', flag: '🇨🇬', activeUsers: 860, shareWhatsApp: 740, completionRate: '69%', trend: '+7%' },
-  { code: 'GN', name: 'Guinée', flag: '🇬🇳', activeUsers: 720, shareWhatsApp: 610, completionRate: '65%', trend: '+15%' },
-  { code: 'ML', name: 'Mali', flag: '🇲🇱', activeUsers: 590, shareWhatsApp: 490, completionRate: '64%', trend: '+6%' },
-  { code: 'TD', name: 'Tchad', flag: '🇹🇩', activeUsers: 480, shareWhatsApp: 390, completionRate: '67%', trend: '+10%' },
-  { code: 'NE', name: 'Niger', flag: '🇳🇪', activeUsers: 360, shareWhatsApp: 310, completionRate: '63%', trend: '+5%' },
+const nf = new Intl.NumberFormat('fr-FR')
+const pct = (a: number, b: number) => Math.round((a / Math.max(1, b)) * 100)
+const STEPS = [
+  { label: 'Fais une pause', color: '#0AA7AB', tint: 'var(--tint-teal)' },
+  { label: 'Lis ta Bible', color: '#0168FF', tint: 'var(--tint-blue)' },
+  { label: 'Médite', color: '#4F5BD5', tint: 'var(--tint-indigo)' },
+  { label: 'Vis-le', color: '#12C981', tint: 'var(--tint-green)' },
 ]
-
-const TOP_MEDITATIONS = [
-  { title: 'Choix radical', date: '31 août', passage: 'Jean 15:1-17', readers: '9 840', shares: '2 140', rate: '88%' },
-  { title: 'Rien ne nous séparera', date: '30 août', passage: 'Romains 8:31-39', readers: '8 920', shares: '1 890', rate: '85%' },
-  { title: 'Vaincre l’inquiétude', date: '28 août', passage: 'Matthieu 6:25-34', readers: '8 110', shares: '1 620', rate: '82%' },
-  { title: 'L’Éternel est mon berger', date: '29 août', passage: 'Psaumes 23:1-6', readers: '7 650', shares: '1 480', rate: '89%' },
-  { title: 'La source cachée', date: '24 août', passage: 'Jean 4:10-14', readers: '7 230', shares: '1 250', rate: '81%' },
-]
+const PERIODS = [
+  { id: 7, label: '7 jours' },
+  { id: 30, label: '30 jours' },
+  { id: 0, label: 'Depuis le lancement' },
+] as const
 
 export default function StatistiquesPage() {
-  const [period, setPeriod] = useState<TimePeriod>('30days')
-  const [selectedCountryCode, setSelectedCountryCode] = useState<string>('ALL')
-  const [toastMessage, setToastMessage] = useState<string | null>(null)
-  const [showExportModal, setShowExportModal] = useState(false)
-
-  function showToast(msg: string) {
-    setToastMessage(msg)
-    setTimeout(() => {
-      setToastMessage((curr) => (curr === msg ? null : curr))
-    }, 3500)
-  }
-
-  function handleExportReport() {
-    setShowExportModal(false)
-    showToast('📊 Rapport d’impact officiel 2026 généré et téléchargé avec succès.')
-  }
-
-  // Active country stats
-  const activeCountry = useMemo(() => {
-    if (selectedCountryCode === 'ALL') return null
-    return COUNTRIES_DATA.find((c) => c.code === selectedCountryCode) || null
-  }, [selectedCountryCode])
+  const { day } = usePlatformDays()
+  const [period, setPeriod] = useState<(typeof PERIODS)[number]['id']>(7)
+  const [selected, setSelected] = useState(DEMO_TODAY)
+  const rows = useMemo(() => (period ? DAILY.slice(-period) : DAILY), [period])
+  const totals = useMemo(() => {
+    const started = rows.reduce((s, d) => s + d.started, 0)
+    const finished = rows.reduce((s, d) => s + d.finished, 0)
+    const challenges = rows.reduce((s, d) => s + d.challenges, 0)
+    return { avg: Math.round(started / rows.length), finished, rate: pct(finished, started), challenges: pct(challenges, finished) }
+  }, [rows])
+  const ranked = useMemo(() => [...rows].sort((a, b) => b.finished / b.started - a.finished / a.started), [rows])
+  const current = DAILY.find((d) => d.date === selected) ?? DAILY[DAILY.length - 1]
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#ECF1FE] text-[#082253] lg:flex-row selection:bg-[#ECF1FE] selection:text-[#3C76F1]">
-      {/* Sidebar */}
-      <DashboardSidebar />
-
-      {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        {/* TOP BAR */}
-        <header className="sticky top-0 z-30 border-b border-[#CED3DD] bg-[#ECF1FE]/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            {/* Left Header */}
-            <div>
-              <div className="flex items-center gap-2.5">
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#082253]">
-                  Statistiques &amp; Impact Panafricain
-                </h1>
-                <span className="rounded-full bg-[#ECF1FE] border border-[#10CFC9]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#3C76F1]">
-                  14 pays actifs
-                </span>
-              </div>
-              <p className="text-xs text-[#6B7A98] font-medium mt-0.5">
-                Mesure de l&apos;impact spirituel, de la régularité et de la diffusion auprès de la jeunesse
-              </p>
-            </div>
-
-            {/* Right Controls */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              {/* Period Selector Tabs */}
-              <div className="flex items-center rounded-2xl border border-[#CED3DD] bg-white p-1 shadow-2xs">
-                {[
-                  { key: 'today', label: 'Aujourd’hui' },
-                  { key: '7days', label: '7 jours' },
-                  { key: '30days', label: '30 jours' },
-                  { key: 'year', label: 'Année 2026' },
-                ].map((tab) => (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    onClick={() => {
-                      setPeriod(tab.key as TimePeriod)
-                      showToast(`Période filtrée : ${tab.label}`)
-                    }}
-                    className={cn(
-                      'rounded-xl px-3 py-1 text-xs font-bold transition-all',
-                      period === tab.key
-                        ? 'bg-[#3C76F1] text-[#ECF1FE] shadow-2xs'
-                        : 'text-[#6B7A98] hover:text-[#082253]',
-                    )}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Export Report Button */}
+    <PlatformShell>
+      <Band
+        title="Statistiques"
+        sub="Comment les jeunes vivent les méditations. Des comptages anonymes, jamais le contenu de leurs journaux."
+        actions={
+          <div role="radiogroup" aria-label="Période" className="flex rounded-full bg-white/10 p-[4px]">
+            {PERIODS.map((p) => (
               <button
+                key={p.id}
                 type="button"
-                onClick={() => setShowExportModal(true)}
-                className="inline-flex items-center gap-1.5 rounded-2xl border border-[#10CFC9]/40 bg-[#ECF1FE] px-4 py-2 text-xs font-bold text-[#3C76F1] hover:bg-[#ECF1FE]/80 shadow-2xs transition-all"
+                role="radio"
+                aria-checked={period === p.id}
+                onClick={() => setPeriod(p.id)}
+                className={cn('h-[34px] rounded-full px-[14px] text-[13px] font-semibold transition-colors', period === p.id ? 'bg-white text-[#001530]' : 'text-white/75 hover:text-white')}
               >
-                <Download className="size-3.5" />
-                <span>Exporter le rapport officiel</span>
+                {p.label}
               </button>
-            </div>
+            ))}
           </div>
-        </header>
-
-        {/* SUB-HEADER: COUNTRY FILTER BAR */}
-        <div className="border-b border-[#CED3DD] bg-white px-4 py-2.5 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-              <button
-                type="button"
-                onClick={() => setSelectedCountryCode('ALL')}
-                className={cn(
-                  'inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-1.5 text-xs font-bold transition-all',
-                  selectedCountryCode === 'ALL'
-                    ? 'bg-[#3C76F1] text-[#ECF1FE] shadow-xs'
-                    : 'bg-[#ECF1FE] text-[#082253] hover:bg-[#ECF1FE] border border-[#CED3DD]',
-                )}
-              >
-                <span>🌍 Tous les 14 pays (Consolidé)</span>
-              </button>
-
-              {COUNTRIES_DATA.slice(0, 8).map((c) => (
-                <button
-                  key={c.code}
-                  type="button"
-                  onClick={() => setSelectedCountryCode(c.code)}
-                  className={cn(
-                    'inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3 py-1.5 text-xs font-bold transition-all',
-                    selectedCountryCode === c.code
-                      ? 'bg-[#3C76F1] text-[#ECF1FE] shadow-xs'
-                      : 'bg-[#ECF1FE] text-[#082253] hover:bg-[#ECF1FE] border border-[#CED3DD]',
-                  )}
-                >
-                  <span>{c.flag}</span>
-                  <span>{c.name}</span>
-                </button>
-              ))}
-            </div>
-
-            <span className="text-xs font-bold text-[#3C76F1] shrink-0 hidden md:inline">
-              Données mises à jour en direct
-            </span>
-          </div>
+        }
+      >
+        <div className="mt-[20px] grid gap-[12px] sm:grid-cols-2 xl:grid-cols-4">
+          <Tile tint="#DCE9FF" label="Jeunes par jour" value={nf.format(totals.avg)} note="en moyenne sur la période" />
+          <Tile tint="#D6F5E6" label="Méditations terminées" value={nf.format(totals.finished)} note={`sur ${rows.length} jours`} />
+          <Tile tint="#E8DEFF" label="Vont jusqu’au bout" value={`${totals.rate} %`} note="des jeunes qui commencent" />
+          <Tile tint="#FFE7C7" label="Relèvent le défi" value={`${totals.challenges} %`} note="de ceux qui terminent" />
         </div>
+      </Band>
 
-        {/* MAIN BODY */}
-        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 sm:py-8 space-y-8">
-          {/* TOP 4 KEY IMPACT CARDS */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {/* Card 1: Jeunes actifs quotidiens */}
-            <div className="rounded-3xl border border-[#CED3DD] bg-white p-5 sm:p-6 shadow-2xs space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#6B7A98]">
-                  {activeCountry ? `Jeunes Actifs (${activeCountry.name})` : 'Jeunes Actifs / Jour'}
-                </span>
-                <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF1FE] text-[#3C76F1] shadow-2xs">
-                  <Users className="size-4.5" />
-                </span>
-              </div>
-              <p className="text-2xl sm:text-3xl font-black text-[#082253]">
-                {activeCountry ? activeCountry.activeUsers.toLocaleString('fr-FR') : '14 850'}
-              </p>
-              <div className="flex items-center gap-1.5 text-xs text-[#3C76F1] font-bold">
-                <TrendingUp className="size-3.5 text-[#10CFC9]" />
-                <span>+18.4% de croissance ce mois</span>
-              </div>
-              <p className="text-[11px] text-[#6B7A98]">
-                Méditent chaque matin sur mobile (pic entre 6h et 8h)
-              </p>
-            </div>
+      <main className="grid w-full grid-cols-1 gap-[16px] px-[20px] pb-[48px] pt-[20px] sm:px-[28px] lg:grid-cols-3 xl:px-[40px] [&>*]:min-w-0">
+        <Chart rows={rows} selected={selected} onSelect={setSelected} className="lg:col-span-2" />
+        <DayDetail d={current} title={day(current.date).title} />
+        <Ranking best={ranked.slice(0, 3)} worst={ranked.slice(-3).reverse()} titleOf={(date) => day(date).title} onSelect={setSelected} className="lg:col-span-2" />
+        <Verses />
+        <Countries className="lg:col-span-2" />
+        <Hymns />
+        <p className="text-[12px] text-[var(--ink-3)] lg:col-span-3">Données de démonstration. Dans la vraie app, ces chiffres arrivent des téléphones, sans jamais identifier un jeune.</p>
+      </main>
+    </PlatformShell>
+  )
+}
 
-            {/* Card 2: Régularité & Séries (Streaks) */}
-            <div className="rounded-3xl border border-[#CED3DD] bg-white p-5 sm:p-6 shadow-2xs space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#6B7A98]">
-                  Régularité Spirituelle
-                </span>
-                <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF1FE] text-[#3C76F1] shadow-2xs">
-                  <Flame className="size-4.5" />
-                </span>
-              </div>
-              <p className="text-2xl sm:text-3xl font-black text-[#082253]">
-                {activeCountry ? activeCountry.completionRate : '68.2%'}
-              </p>
-              <div className="flex items-center gap-1.5 text-xs text-[#3C76F1] font-bold">
-                <CheckCircle2 className="size-3.5 text-[#10CFC9]" />
-                <span>Moyenne : 8 jours d&apos;affilée</span>
-              </div>
-              <p className="text-[11px] text-[#6B7A98]">
-                Fidélité au rendez-vous quotidien avec la Parole
-              </p>
-            </div>
+function Tile({ tint, label, value, note }: { tint: string; label: string; value: string; note: string }) {
+  return (
+    <div className="rounded-[20px] p-[14px] text-[#0B1630]" style={{ background: tint }}>
+      <p className="text-[12.5px] font-semibold text-[#4A5672]">{label}</p>
+      <p className="mt-[2px] text-[28px] font-bold tabular-nums tracking-[-0.03em]">{value}</p>
+      <p className="text-[12px] text-[#4A5672]">{note}</p>
+    </div>
+  )
+}
 
-            {/* Card 3: Partages WhatsApp */}
-            <div className="rounded-3xl border border-[#CED3DD] bg-white p-5 sm:p-6 shadow-2xs space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#6B7A98]">
-                  Diffusion WhatsApp
-                </span>
-                <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF1FE] text-[#3C76F1] shadow-2xs">
-                  <Share2 className="size-4.5" />
-                </span>
-              </div>
-              <p className="text-2xl sm:text-3xl font-black text-[#082253]">
-                {activeCountry ? activeCountry.shareWhatsApp.toLocaleString('fr-FR') : '23 490'}
-              </p>
-              <div className="flex items-center gap-1.5 text-xs text-[#3C76F1] font-bold">
-                <TrendingUp className="size-3.5 text-[#10CFC9]" />
-                <span>+32% de partages viraux</span>
-              </div>
-              <p className="text-[11px] text-[#6B7A98]">
-                Versets et pensées transmis à des groupes de jeunes
-              </p>
-            </div>
+function Title({ children, sub }: { children: React.ReactNode; sub?: string }) {
+  return (
+    <header>
+      <h2 className="text-[17px] font-bold tracking-[-0.02em]">{children}</h2>
+      {sub && <p className="text-[13px] text-[var(--ink-2)]">{sub}</p>}
+    </header>
+  )
+}
 
-            {/* Card 4: Passerelle Livre Papier / Application */}
-            <div className="rounded-3xl border border-[#CED3DD] bg-white p-5 sm:p-6 shadow-2xs space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#6B7A98]">
-                  Livre Papier → App
-                </span>
-                <span className="grid size-9 place-items-center rounded-2xl bg-[#ECF1FE] text-[#3C76F1] shadow-2xs">
-                  <BookOpen className="size-4.5" />
-                </span>
-              </div>
-              <p className="text-2xl sm:text-3xl font-black text-[#082253]">
-                34.6%
-              </p>
-              <div className="flex items-center gap-1.5 text-xs text-[#3C76F1] font-bold">
-                <Sparkles className="size-3.5 text-[#10CFC9]" />
-                <span>24 200 sur ~70 000 acheteurs</span>
-              </div>
-              <p className="text-[11px] text-[#6B7A98]">
-                Taux de conversion vers le compagnon digital
-              </p>
-            </div>
-          </div>
+/* ---------------- Courbe jour après jour ---------------- */
 
-          {/* SECTION 2: CHARTS ROW (Fréquentation & 4 Étapes Pédagogiques) */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Chart 1: Fréquentation quotidienne (30 jours) */}
-            <div className="lg:col-span-7 rounded-3xl border border-[#CED3DD] bg-white p-6 sm:p-7 shadow-2xs flex flex-col justify-between">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                  <h2 className="text-base font-black text-[#082253]">
-                    Fréquentation quotidienne des méditations (Août 2026)
-                  </h2>
-                  <span className="text-xs font-bold text-[#3C76F1] bg-[#ECF1FE] px-3 py-1 rounded-full border border-[#10CFC9]/30">
-                    Pic matinal (6h00 - 8h00)
-                  </span>
-                </div>
-                <p className="text-xs text-[#6B7A98] mb-6">
-                  Nombre de jeunes connectés chaque matin pour vivre leur culte personnel.
-                </p>
+function Chart({ rows, selected, onSelect, className }: { rows: DayStats[]; selected: string; onSelect: (d: string) => void; className?: string }) {
+  const W = 760
+  const Hh = 220
+  const pad = { l: 8, r: 8, t: 16, b: 26 }
+  const max = Math.max(...rows.map((r) => r.started)) * 1.08
+  const x = (i: number) => pad.l + (rows.length === 1 ? 0 : (i / (rows.length - 1)) * (W - pad.l - pad.r))
+  const y = (v: number) => pad.t + (1 - v / max) * (Hh - pad.t - pad.b)
+  const line = (key: 'started' | 'finished') => rows.map((r, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(r[key]).toFixed(1)}`).join(' ')
+  const area = `${line('started')} L${x(rows.length - 1)},${Hh - pad.b} L${x(0)},${Hh - pad.b} Z`
+  const sel = rows.findIndex((r) => r.date === selected)
+  const every = Math.ceil(rows.length / 8)
 
-                {/* Visual Bars chart */}
-                <div className="h-44 flex items-end justify-between gap-1 pt-4 pb-2 border-b border-[#CED3DD]">
-                  {[
-                    { day: '1', h: 65 },
-                    { day: '2', h: 70 },
-                    { day: '3', h: 68 },
-                    { day: '4', h: 74 },
-                    { day: '5', h: 80 },
-                    { day: '6', h: 85 },
-                    { day: '7', h: 92 },
-                    { day: '8', h: 78 },
-                    { day: '9', h: 82 },
-                    { day: '10', h: 86 },
-                    { day: '11', h: 89 },
-                    { day: '12', h: 91 },
-                    { day: '13', h: 94 },
-                    { day: '14', h: 98 },
-                    { day: '15', h: 88 },
-                    { day: '16', h: 90 },
-                    { day: '17', h: 95 },
-                    { day: '18', h: 92 },
-                    { day: '19', h: 96 },
-                    { day: '20', h: 100 },
-                    { day: '21', h: 93 },
-                    { day: '22', h: 95 },
-                    { day: '23', h: 97 },
-                    { day: '24', h: 99 },
-                    { day: '25', h: 96 },
-                    { day: '26', h: 98 },
-                    { day: '27', h: 102 },
-                    { day: '28', h: 105 },
-                    { day: '29', h: 108 },
-                    { day: '30', h: 114 },
-                  ].map((bar, i) => (
-                    <div key={i} className="flex-1 flex flex-col items-center gap-1 group">
-                      <div
-                        className="w-full bg-[#3C76F1] group-hover:bg-[#082253] rounded-t-md transition-all duration-200"
-                        style={{ height: `${Math.min(100, bar.h)}%` }}
-                        title={`Jour ${bar.day} : ${bar.h * 130} méditations`}
-                      />
-                    </div>
-                  ))}
-                </div>
-                <div className="flex items-center justify-between pt-2.5 text-[11px] text-[#6B7A98] font-bold">
-                  <span>1er août</span>
-                  <span>15 août</span>
-                  <span className="text-[#3C76F1]">31 août (Aujourd&apos;hui : 14 850)</span>
-                </div>
-              </div>
+  return (
+    <Card as="section" className={cn('p-[20px]', className)}>
+      <Title sub="Méditations commencées et terminées. Touchez un jour pour voir son détail.">Jour après jour</Title>
+      <svg viewBox={`0 0 ${W} ${Hh}`} className="mt-[14px] h-auto w-full overflow-visible" role="img" aria-label="Méditations commencées et terminées par jour">
+        {[0.25, 0.5, 0.75].map((f) => (
+          <line key={f} x1={pad.l} x2={W - pad.r} y1={pad.t + f * (Hh - pad.t - pad.b)} y2={pad.t + f * (Hh - pad.t - pad.b)} stroke="var(--line)" strokeDasharray="3 5" />
+        ))}
+        <path d={area} fill="var(--tint-blue)" />
+        <path d={line('started')} fill="none" stroke="#0168FF" strokeOpacity="0.35" strokeWidth="2" />
+        <path d={line('finished')} fill="none" stroke="#0168FF" strokeWidth="3" strokeLinejoin="round" />
+        {sel >= 0 && (
+          <g>
+            <line x1={x(sel)} x2={x(sel)} y1={pad.t} y2={Hh - pad.b} stroke="#0168FF" strokeOpacity="0.4" />
+            <circle cx={x(sel)} cy={y(rows[sel].finished)} r="5.5" fill="#0168FF" stroke="var(--surface)" strokeWidth="2.5" />
+          </g>
+        )}
+        {rows.map((r, i) =>
+          // Une date sur « every », sans coller la dernière à la précédente.
+          (i % every === 0 && rows.length - 1 - i >= every / 2) || i === rows.length - 1 ? (
+            <text key={r.date} x={x(i)} y={Hh - 6} textAnchor={i === 0 ? 'start' : i === rows.length - 1 ? 'end' : 'middle'} fontSize="11" fill="var(--ink-3)">
+              {shortDate(r.date).replace(/^\S+ /, '')}
+            </text>
+          ) : null,
+        )}
+        {rows.map((r, i) => {
+          const w = (W - pad.l - pad.r) / Math.max(1, rows.length - 1)
+          return (
+            <rect key={`hit-${r.date}`} x={x(i) - w / 2} y={0} width={w} height={Hh} fill="transparent" className="cursor-pointer" onClick={() => onSelect(r.date)}>
+              <title>{`${shortDate(r.date)} : ${nf.format(r.started)} commencées, ${nf.format(r.finished)} terminées`}</title>
+            </rect>
+          )
+        })}
+      </svg>
+      <p className="mt-[6px] flex gap-[16px] text-[12px] text-[var(--ink-2)]">
+        <span className="flex items-center gap-[6px]">
+          <span className="h-[3px] w-[16px] rounded-full bg-[#0168FF]/40" /> Commencées
+        </span>
+        <span className="flex items-center gap-[6px]">
+          <span className="h-[3px] w-[16px] rounded-full bg-[#0168FF]" /> Terminées
+        </span>
+      </p>
+    </Card>
+  )
+}
 
-              <div className="mt-4 pt-4 border-t border-[#CED3DD] flex items-center justify-between text-xs">
-                <span className="text-[#6B7A98]">Moyenne quotidienne :</span>
-                <span className="font-black text-[#3C76F1]">12 420 méditations / jour</span>
-              </div>
-            </div>
+/* ---------------- Détail d'une méditation ---------------- */
 
-            {/* Chart 2: Taux de complétion des 4 Étapes Pédagogiques */}
-            <div className="lg:col-span-5 rounded-3xl border border-[#CED3DD] bg-white p-6 sm:p-7 shadow-2xs flex flex-col justify-between">
-              <div>
-                <h2 className="text-base font-black text-[#082253] mb-1">
-                  Complétion du parcours des 4 Étapes
-                </h2>
-                <p className="text-xs text-[#6B7A98] mb-5">
-                  Preuve de l&apos;engagement spirituel profond (pas seulement un survol rapide).
-                </p>
-
-                <div className="space-y-4">
-                  {/* Step 1: Pause */}
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-bold mb-1">
-                      <span className="text-[#082253]">1. Fais une pause (Silence &amp; Prière)</span>
-                      <span className="text-[#3C76F1] font-black">94%</span>
-                    </div>
-                    <div className="h-2.5 w-full bg-[#ECF1FE] border border-[#CED3DD] rounded-full overflow-hidden">
-                      <div className="h-full bg-[#8F93FF] rounded-full" style={{ width: '94%' }} />
-                    </div>
-                  </div>
-
-                  {/* Step 2: Lis la Bible */}
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-bold mb-1">
-                      <span className="text-[#082253]">2. Lis la Bible (Passage complet)</span>
-                      <span className="text-[#3C76F1] font-black">89%</span>
-                    </div>
-                    <div className="h-2.5 w-full bg-[#ECF1FE] border border-[#CED3DD] rounded-full overflow-hidden">
-                      <div className="h-full bg-[#3C76F1] rounded-full" style={{ width: '89%' }} />
-                    </div>
-                  </div>
-
-                  {/* Step 3: Médite */}
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-bold mb-1">
-                      <span className="text-[#082253]">3. Médite (Journal personnel &amp; Réflexion)</span>
-                      <span className="text-[#3C76F1] font-black">76%</span>
-                    </div>
-                    <div className="h-2.5 w-full bg-[#ECF1FE] border border-[#CED3DD] rounded-full overflow-hidden">
-                      <div className="h-full bg-[#10CFC9] rounded-full" style={{ width: '76%' }} />
-                    </div>
-                  </div>
-
-                  {/* Step 4: Vis-le */}
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-bold mb-1">
-                      <span className="text-[#082253]">4. Vis-le (Défi pratique &amp; Intercession)</span>
-                      <span className="text-[#3C76F1] font-black">71%</span>
-                    </div>
-                    <div className="h-2.5 w-full bg-[#ECF1FE] border border-[#CED3DD] rounded-full overflow-hidden">
-                      <div className="h-full bg-[#00705a] rounded-full" style={{ width: '71%' }} />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-5 rounded-2xl bg-[#ECF1FE] border border-[#10CFC9]/40 p-3.5 text-xs text-[#3C76F1]">
-                <strong>Constat clé :</strong> Plus de 7 jeunes sur 10 écrivent dans leur journal et relèvent le défi pratique jusqu&apos;à la fin !
-              </div>
-            </div>
-          </div>
-
-          {/* SECTION 3: LES 14 PAYS DE LA LIGUE AFRIQUE FRANCOPHONE */}
-          <div className="rounded-3xl border border-[#CED3DD] bg-white p-6 sm:p-7 shadow-2xs space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#CED3DD] pb-4">
-              <div>
-                <h2 className="text-base sm:text-lg font-black text-[#082253]">
-                  Présence dans les 14 pays de la Ligue Afrique francophone
-                </h2>
-                <p className="text-xs text-[#6B7A98]">
-                  Données consolidées d&apos;utilisation, de régularité et d&apos;impact par territoire national.
-                </p>
-              </div>
-              <span className="text-xs font-bold text-[#3C76F1] bg-[#ECF1FE] px-3.5 py-1 rounded-full border border-[#10CFC9]/30">
-                Couverture 100% opérationnelle
+function DayDetail({ d, title }: { d: DayStats; title: string }) {
+  const drops = d.steps.slice(1).map((v, i) => ({ step: STEPS[i + 1].label, lost: d.steps[i] - v }))
+  const worst = drops.reduce((a, b) => (b.lost > a.lost ? b : a))
+  return (
+    <Card as="section" className="p-[20px]">
+      <p className="text-[12.5px] font-semibold text-[var(--ink-2)]">{longDate(d.date)}</p>
+      <h2 className="break-words text-[19px] font-bold tracking-[-0.02em]">{title || 'Méditation'}</h2>
+      <ol className="mt-[14px] space-y-[9px]">
+        {STEPS.map((s, i) => (
+          <li key={s.label}>
+            <div className="flex items-baseline justify-between text-[13px]">
+              <span className="font-semibold" style={{ color: s.color }}>
+                {i + 1}. {s.label}
+              </span>
+              <span className="tabular-nums text-[var(--ink-2)]">
+                {nf.format(d.steps[i])} · {pct(d.steps[i], d.steps[0])} %
               </span>
             </div>
-
-            {/* Table of Countries */}
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="border-b border-[#CED3DD] text-[#6B7A98] font-black uppercase tracking-wider text-[10.5px]">
-                    <th className="pb-3 pr-4">Pays</th>
-                    <th className="pb-3 px-4">Jeunes Actifs</th>
-                    <th className="pb-3 px-4">Partages WhatsApp</th>
-                    <th className="pb-3 px-4">Taux de Régularité</th>
-                    <th className="pb-3 px-4">Croissance</th>
-                    <th className="pb-3 pl-4 text-right">Statut</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#CED3DD]/60 font-sans">
-                  {COUNTRIES_DATA.map((c) => (
-                    <tr
-                      key={c.code}
-                      onClick={() => {
-                        setSelectedCountryCode(c.code)
-                        showToast(`Filtre activé : ${c.name} ${c.flag}`)
-                      }}
-                      className={cn(
-                        'cursor-pointer transition-colors hover:bg-[#ECF1FE]/50',
-                        selectedCountryCode === c.code && 'bg-[#ECF1FE]/80 font-bold',
-                      )}
-                    >
-                      <td className="py-3.5 pr-4 font-black text-[#082253] flex items-center gap-2.5">
-                        <span className="text-lg">{c.flag}</span>
-                        <span>{c.name}</span>
-                      </td>
-                      <td className="py-3.5 px-4 font-black text-[#082253]">
-                        {c.activeUsers.toLocaleString('fr-FR')}
-                      </td>
-                      <td className="py-3.5 px-4 text-[#6B7A98]">
-                        {c.shareWhatsApp.toLocaleString('fr-FR')} partages
-                      </td>
-                      <td className="py-3.5 px-4 font-bold text-[#3C76F1]">
-                        {c.completionRate}
-                      </td>
-                      <td className="py-3.5 px-4 font-bold text-[#00705a]">
-                        {c.trend}
-                      </td>
-                      <td className="py-3.5 pl-4 text-right">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#ECF1FE] border border-[#10CFC9]/40 px-2.5 py-0.5 text-[10.5px] font-bold text-[#3C76F1]">
-                          <span className="size-1.5 rounded-full bg-[#10CFC9] animate-pulse" />
-                          Actif
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="mt-[4px] h-[8px] overflow-hidden rounded-full" style={{ background: s.tint }}>
+              <div className="h-full rounded-full" style={{ width: `${pct(d.steps[i], d.steps[0])}%`, background: s.color }} />
             </div>
-          </div>
-
-          {/* SECTION 4: TOP MÉDITATIONS & TÉMOIGNAGES */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Top Meditations */}
-            <div className="lg:col-span-7 rounded-3xl border border-[#CED3DD] bg-white p-6 sm:p-7 shadow-2xs space-y-4">
-              <div>
-                <h2 className="text-base font-black text-[#082253] mb-1">
-                  Méditations les plus lues et partagées
-                </h2>
-                <p className="text-xs text-[#6B7A98]">
-                  Les thèmes qui résonnent le plus fortement auprès des jeunes ce mois-ci.
-                </p>
-              </div>
-
-              <div className="space-y-2.5">
-                {TOP_MEDITATIONS.map((m, idx) => (
-                  <div
-                    key={idx}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#CED3DD] bg-[#ECF1FE] p-3.5 hover:border-[#3C76F1] transition-colors"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="grid size-6 place-items-center rounded-xl bg-[#3C76F1] text-white text-[11px] font-black">
-                          {idx + 1}
-                        </span>
-                        <span className="text-xs font-black text-[#082253]">{m.title}</span>
-                        <span className="text-[11px] text-[#6B7A98]">({m.date})</span>
-                      </div>
-                      <p className="text-[11px] text-[#3C76F1] font-bold mt-0.5 ml-8">
-                        {m.passage}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-4 text-xs font-semibold">
-                      <div>
-                        <span className="text-[#6B7A98] text-[11px]">Lectures : </span>
-                        <span className="font-black text-[#082253]">{m.readers}</span>
-                      </div>
-                      <div>
-                        <span className="text-[#6B7A98] text-[11px]">WhatsApp : </span>
-                        <span className="font-black text-[#3C76F1]">{m.shares}</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Spiritual Impact Quotes */}
-            <div className="lg:col-span-5 rounded-3xl border border-[#CED3DD] bg-white p-6 sm:p-7 shadow-2xs flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <Heart className="size-4 text-[#3C76F1]" />
-                  <h2 className="text-base font-black text-[#082253]">
-                    Échos &amp; Retours Spirituels
-                  </h2>
-                </div>
-                <p className="text-xs text-[#6B7A98] mb-4">
-                  Extraits anonymisés issus du journal personnel des jeunes lecteurs.
-                </p>
-
-                <div className="space-y-3">
-                  <div className="rounded-2xl bg-[#ECF1FE] border border-[#CED3DD] p-4 text-xs text-[#082253] leading-relaxed shadow-2xs">
-                    « L&apos;étape Fais une pause m&apos;aide à calmer mes pensées avant d&apos;aller en cours à Cotonou. Je ne lis plus la Bible à la va-vite. »
-                    <p className="font-bold text-[#3C76F1] text-[11px] mt-2">
-                      — Jeune lectrice (19 ans, Bénin 🇧🇯)
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl bg-[#ECF1FE] border border-[#CED3DD] p-4 text-xs text-[#082253] leading-relaxed shadow-2xs">
-                    « J&apos;ai partagé le défi du jour sur WhatsApp avec mon groupe de jeunes à Abidjan. On s&apos;est encouragés à pardonner. »
-                    <p className="font-bold text-[#3C76F1] text-[11px] mt-2">
-                      — Marc (22 ans, Côte d’Ivoire 🇨🇮)
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-4 pt-3 border-t border-[#CED3DD] text-center">
-                <span className="text-[11px] font-bold text-[#6B7A98]">
-                  « La communauté vivante est la vraie mission. »
-                </span>
-              </div>
-            </div>
-          </div>
-        </main>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-[12px] rounded-[12px] bg-[var(--field)] px-[11px] py-[8px] text-[12.5px] leading-[17px] text-[var(--ink-2)]">
+        On perd le plus de jeunes à l’étape « {worst.step} » ({nf.format(worst.lost)}).
+      </p>
+      <div className="mt-[12px] grid grid-cols-2 gap-[8px]">
+        <Mini label="Défis relevés" value={d.challenges} />
+        <Mini label="Réponses au livre" value={d.bookAnswers} />
+        <Mini label="Images partagées" value={d.shares} />
+        <Mini label="Rattrapages" value={d.catchUps} />
       </div>
+      <Link href={`/editeur?date=${d.date}`} className="mt-[12px] inline-flex items-center gap-[6px] text-[13px] font-semibold text-[#0168FF] hover:underline">
+        <PenLine className="size-[14px]" /> Ouvrir la méditation
+      </Link>
+    </Card>
+  )
+}
 
-      {/* TOAST NOTIFICATION */}
-      {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-[#10CFC9]/40 bg-white px-5 py-3.5 text-xs font-bold text-[#082253] shadow-2xl animate-in fade-in slide-in-from-bottom-3">
-          <CheckCircle2 className="size-4.5 text-[#3C76F1]" />
-          <span>{toastMessage}</span>
-        </div>
-      )}
-
-      {/* MODAL EXPORT RAPPORT OFFICIEL A4 / PDF */}
-      <PrintStatisticsReportModal
-        isOpen={showExportModal}
-        onClose={() => setShowExportModal(false)}
-        countries={COUNTRIES_DATA}
-        periodLabel={
-          period === 'today'
-            ? 'Aujourd’hui (En direct)'
-            : period === '7days'
-            ? '7 derniers jours'
-            : period === '30days'
-            ? '30 derniers jours'
-            : 'Année 2026 (Consolidé 14 Pays)'
-        }
-      />
+function Mini({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="rounded-[14px] bg-[var(--field)] px-[11px] py-[8px]">
+      <p className="text-[18px] font-bold tabular-nums">{nf.format(value)}</p>
+      <p className="text-[11.5px] text-[var(--ink-2)]">{label}</p>
     </div>
+  )
+}
+
+/* ---------------- Ce qui a marché ---------------- */
+
+function Ranking({
+  best,
+  worst,
+  titleOf,
+  onSelect,
+  className,
+}: {
+  best: DayStats[]
+  worst: DayStats[]
+  titleOf: (date: string) => string
+  onSelect: (d: string) => void
+  className?: string
+}) {
+  const List = ({ rows, tone }: { rows: DayStats[]; tone: 'up' | 'down' }) => (
+    <ol className="mt-[10px] space-y-[8px]">
+      {rows.map((r) => (
+        <li key={r.date}>
+          <button type="button" onClick={() => onSelect(r.date)} className="flex w-full items-center gap-[10px] rounded-[14px] bg-[var(--field)] px-[12px] py-[9px] text-left hover:bg-[var(--tint-blue)]">
+            <span
+              className={cn('grid size-[30px] shrink-0 place-items-center rounded-full text-white', tone === 'up' ? 'bg-[#12C981]' : 'bg-[#FF9F0A]')}
+              aria-hidden
+            >
+              {tone === 'up' ? <ArrowUpRight className="size-[16px]" /> : <ArrowDownRight className="size-[16px]" />}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[14px] font-semibold">{titleOf(r.date) || 'Méditation'}</span>
+              <span className="block text-[12px] text-[var(--ink-2)]">{shortDate(r.date)}</span>
+            </span>
+            <span className="text-[15px] font-bold tabular-nums">{pct(r.finished, r.started)} %</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  )
+  return (
+    <Card as="section" className={cn('p-[20px]', className)}>
+      <Title sub="Part des jeunes qui vont jusqu’au bout, sur la période.">Ce qui a le mieux et le moins bien marché</Title>
+      <div className="mt-[6px] grid gap-[16px] md:grid-cols-2">
+        <div>
+          <p className="text-[13px] font-semibold text-[var(--green-text)]">Les plus suivies</p>
+          <List rows={best} tone="up" />
+        </div>
+        <div>
+          <p className="text-[13px] font-semibold text-[var(--orange-text)]">Où l’on décroche</p>
+          <List rows={worst} tone="down" />
+        </div>
+      </div>
+    </Card>
+  )
+}
+
+/* ---------------- Versets, pays, cantiques ---------------- */
+
+function Verses() {
+  const max = TOP_VERSES[0].count
+  return (
+    <Card as="section" className="p-[20px]">
+      <Title sub="Surlignés par les jeunes à l’étape « Lis ta Bible ».">Versets les plus surlignés</Title>
+      <ol className="mt-[12px] space-y-[10px]">
+        {TOP_VERSES.map((v) => (
+          <li key={v.ref}>
+            <p className="flex items-baseline justify-between gap-[8px] text-[13px]">
+              <b>{v.ref}</b>
+              <span className="tabular-nums text-[var(--ink-2)]">{nf.format(v.count)}</span>
+            </p>
+            <p className="truncate text-[12.5px] italic text-[var(--ink-2)]" style={{ fontFamily: 'Georgia, serif' }}>
+              « {v.text} »
+            </p>
+            <div className="mt-[4px] h-[5px] overflow-hidden rounded-full bg-[#FFF1BF]">
+              <div className="h-full rounded-full bg-[#F5B000]" style={{ width: `${(v.count / max) * 100}%` }} />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Card>
+  )
+}
+
+function Countries({ className }: { className?: string }) {
+  const rows = [...COUNTRY_STATS].sort((a, b) => b.youth - a.youth)
+  return (
+    <Card as="section" className={cn('p-[20px]', className)}>
+      <Title sub="Jeunes actifs et part de ceux qui terminent la méditation.">Par pays</Title>
+      <div className="mt-[12px] overflow-x-auto">
+        <table className="w-full min-w-[520px] text-[13.5px]">
+          <thead>
+            <tr className="text-left text-[12px] text-[var(--ink-3)]">
+              <th className="pb-[8px] font-semibold">Pays</th>
+              <th className="pb-[8px] text-right font-semibold">Jeunes actifs</th>
+              <th className="pb-[8px] pl-[24px] font-semibold">Vont jusqu’au bout</th>
+              <th className="pb-[8px] text-right font-semibold">Sur 30 jours</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => {
+              const c = COUNTRIES.find((x) => x.id === r.id)!
+              return (
+                <tr key={r.id} className="border-t border-[var(--line)]">
+                  <td className="py-[9px]">
+                    <span className="flex items-center gap-[8px] font-semibold">
+                      <Flag id={r.id} className="h-[14px] w-[20px] rounded-[3px]" />
+                      {c.name}
+                    </span>
+                  </td>
+                  <td className="py-[9px] text-right tabular-nums">{nf.format(r.youth)}</td>
+                  <td className="py-[9px] pl-[24px]">
+                    <span className="flex items-center gap-[8px]">
+                      <span className="h-[6px] w-[120px] overflow-hidden rounded-full bg-[var(--tint-green)]">
+                        <span className="block h-full rounded-full bg-[#12C981]" style={{ width: `${r.completion}%` }} />
+                      </span>
+                      <span className="tabular-nums">{r.completion} %</span>
+                    </span>
+                  </td>
+                  <td className={cn('py-[9px] text-right font-semibold tabular-nums', r.trend >= 0 ? 'text-[var(--green-text)]' : 'text-[var(--orange-text)]')}>
+                    {r.trend >= 0 ? '+' : ''}
+                    {r.trend} %
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+      <Link href="/ligues" className="mt-[10px] inline-flex items-center gap-[6px] text-[13px] font-semibold text-[#0168FF] hover:underline">
+        Voir les fiches des Ligues <ArrowRight className="size-[14px]" />
+      </Link>
+    </Card>
+  )
+}
+
+function Hymns() {
+  const max = HYMN_PLAYS[0].plays
+  return (
+    <Card as="section" className="p-[20px]">
+      <Title sub="Écoutes pendant « Fais une pause ».">Cantiques les plus écoutés</Title>
+      <ol className="mt-[12px] space-y-[10px]">
+        {HYMN_PLAYS.map((h) => (
+          <li key={h.title}>
+            <p className="flex items-baseline justify-between gap-[8px] text-[13px]">
+              <b className="truncate">{h.title}</b>
+              <span className="tabular-nums text-[var(--ink-2)]">{nf.format(h.plays)}</span>
+            </p>
+            <p className="text-[12px] text-[var(--ink-2)]">{h.subtitle}</p>
+            <div className="mt-[4px] h-[5px] overflow-hidden rounded-full bg-[var(--tint-teal)]">
+              <div className="h-full rounded-full bg-[#0AA7AB]" style={{ width: `${(h.plays / max) * 100}%` }} />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Card>
   )
 }

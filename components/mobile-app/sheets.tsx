@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { ChevronLeft, Mic, Pause, Play, Square, Trash2, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { TESTIMONIES } from '@/lib/mobile-app-data'
+import { readVideo, useTestimonies } from '@/lib/community-store'
 import { Sheet } from './chrome'
 import { AudioChip, durationLabel, useVoiceRecorder } from './voice-note'
 
@@ -172,7 +172,7 @@ export function PostSheet({
         className={field(dark)}
       />
       <p className={cn('mt-[8px] text-[11.5px] leading-[16px]', dark ? 'text-[#AAB4C8]' : 'text-[#616778]')}>
-        Visible par les jeunes des 14 pays, avec ton prénom et ton pays. Les messages sont relus par l’équipe RDV.
+        Publié tout de suite, visible par les jeunes des 14 pays avec ton prénom et ton pays. Un message signalé est vérifié par l’équipe RDV.
       </p>
       <PrimaryButton disabled={!text.trim()} onClick={() => onPublish(text.trim())}>
         Publier sur le mur
@@ -191,6 +191,7 @@ export function TestimonyList({
   onPlay: (id: string) => void
   onClose: () => void
 }) {
+  const testimonies = useTestimonies().filter((t) => t.published)
   return (
     <div className={cn('absolute inset-0 z-40 overflow-y-auto px-[14px] pb-[40px] pt-[56px] [scrollbar-width:none] animate-in slide-in-from-right-6 fade-in duration-200', dark ? 'bg-[#0A1120]' : 'bg-[#F2F5FA]')}>
       <button
@@ -206,7 +207,7 @@ export function TestimonyList({
         Ce que Dieu fait dans la vie de jeunes comme toi.
       </p>
       <ul className="mt-[16px] space-y-[10px]">
-        {TESTIMONIES.map((t) => (
+        {testimonies.map((t) => (
           <li key={t.id}>
             <button
               type="button"
@@ -225,9 +226,9 @@ export function TestimonyList({
                 </span>
               </span>
               <span className="min-w-0 flex-1">
-                <span className={cn('block text-[14px] font-semibold leading-[19px]', dark ? 'text-white' : 'text-[#02173D]')}>{t.quote}</span>
+                <span className={cn('block text-[14px] font-semibold leading-[19px]', dark ? 'text-white' : 'text-[#02173D]')}>“{t.quote}”</span>
                 <span className={cn('mt-[5px] block text-[12px]', dark ? 'text-[#AAB4C8]' : 'text-[#616778]')}>
-                  {t.author} · {t.duration}
+                  {t.author} · {t.country} · {t.duration}
                 </span>
               </span>
             </button>
@@ -240,19 +241,54 @@ export function TestimonyList({
 
 /* Lecteur de témoignage (vidéo simulée). */
 export function TestimonyPlayer({ id, onClose }: { id: string; onClose: () => void }) {
-  const t = TESTIMONIES.find((x) => x.id === id) ?? TESTIMONIES[0]
+  const all = useTestimonies()
+  const t = all.find((x) => x.id === id) ?? all[0]
   const [playing, setPlaying] = useState(true)
   const [progress, setProgress] = useState(0)
+  const [src, setSrc] = useState<string | null>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  // Vidéo importée par l'équipe : lue pour de vrai. Sinon, lecture simulée sur l'image.
+  useEffect(() => {
+    if (!t?.hasVideo) return
+    let url: string | null = null
+    void readVideo(t.id).then((blob) => {
+      if (!blob) return
+      url = URL.createObjectURL(blob)
+      setSrc(url)
+    })
+    return () => {
+      if (url) URL.revokeObjectURL(url)
+    }
+  }, [t?.id, t?.hasVideo])
 
   useEffect(() => {
+    if (src) {
+      const v = videoRef.current
+      if (v) void (playing ? v.play().catch(() => setPlaying(false)) : v.pause())
+      return
+    }
     if (!playing) return
     const tick = setInterval(() => setProgress((p) => (p >= 100 ? 100 : p + 1)), 120)
     return () => clearInterval(tick)
-  }, [playing])
+  }, [playing, src])
 
   return (
     <div className="absolute inset-0 z-[60] flex flex-col bg-black text-white animate-in fade-in duration-200">
-      <Image src={t.image} alt="" fill sizes="390px" className="object-cover opacity-80" />
+      {src ? (
+        <video
+          ref={videoRef}
+          src={src}
+          poster={t.image}
+          playsInline
+          autoPlay
+          onTimeUpdate={(e) => setProgress((e.currentTarget.currentTime / (e.currentTarget.duration || 1)) * 100)}
+          onEnded={() => setPlaying(false)}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : (
+        <Image src={t.image} alt="" fill sizes="390px" className="object-cover opacity-80" />
+      )}
       <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/90" />
       <button
         type="button"
@@ -271,8 +307,10 @@ export function TestimonyPlayer({ id, onClose }: { id: string; onClose: () => vo
         {playing ? <Pause className="size-[24px] fill-current" /> : <Play className="size-[24px] translate-x-[2px] fill-current" />}
       </button>
       <div className="absolute inset-x-[20px] bottom-[48px]">
-        <p className="text-[20px] font-semibold leading-[26px]">{t.quote}</p>
-        <p className="mt-[6px] text-[13px] text-white/75">{t.author}</p>
+        <p className="text-[20px] font-semibold leading-[26px]">“{t.quote}”</p>
+        <p className="mt-[6px] text-[13px] text-white/75">
+          {t.author} · {t.country}
+        </p>
         <div className="mt-[16px] h-[4px] overflow-hidden rounded-full bg-white/25">
           <div className="h-full rounded-full bg-white transition-[width] duration-150" style={{ width: `${progress}%` }} />
         </div>
