@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, Check, Music, Pause, Play, Plus, Trash2, Type, UploadCloud, X } from 'lucide-react'
-import { PlatformShell, Toolbar, ToolbarTitle } from '@/components/platform/shell'
+import { Band, PlatformShell } from '@/components/platform/shell'
 import { LyricsEditor, lyricsStatus } from '@/components/lyrics-editor'
 import { cn } from '@/lib/utils'
 import {
@@ -93,9 +93,7 @@ export default function CantiquesPage() {
   return (
     <PlatformShell>
       <div className="flex min-w-0 flex-1 flex-col">
-        <Toolbar>
-          <ToolbarTitle sub="Les jeunes en choisissent un pendant l’étape « Fais une pause ».">Cantiques de la pause</ToolbarTitle>
-        </Toolbar>
+        <Band title="Cantiques de la pause" sub="Les jeunes en choisissent un pendant l’étape « Fais une pause ». Leurs paroles défilent pendant le chant." />
 
         <main className="mx-auto grid w-full max-w-[1200px] flex-1 gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           {/* Sélection affichée dans l'app */}
@@ -127,7 +125,7 @@ export default function CantiquesPage() {
                   )
                 }
                 return (
-                  <li key={c.id} className="flex h-[68px] items-center gap-3 rounded-2xl border border-[var(--hairline)] bg-white px-3 shadow-2xs">
+                  <li key={c.id} className="flex h-[68px] items-center gap-3 rounded-[22px] bg-[var(--surface)] shadow-[var(--shadow)] px-3 shadow-2xs">
                     <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#EAF2FF] text-[12px] font-semibold text-[#0168FF]">
                       {i + 1}
                     </span>
@@ -154,8 +152,8 @@ export default function CantiquesPage() {
               })}
             </ol>
 
-            <div className="mt-5 rounded-2xl border border-[#FAEBC1] bg-[#FDF8EC] p-4 text-[12.5px] leading-[18px] text-[#6B5A2E]">
-              <p className="font-semibold text-[#4D3F17]">Droits de diffusion</p>
+            <div className="mt-5 rounded-2xl border border-transparent bg-[var(--tint-orange)] p-4 text-[12.5px] leading-[18px] text-[var(--orange-text)]">
+              <p className="font-semibold">Droits de diffusion</p>
               <p className="mt-1">
                 N’ajoutez que des enregistrements que la Ligue possède ou qu’elle a le droit de diffuser. Les 4 chants fournis servent à
                 la démonstration : l’accord de leurs interprètes est à obtenir avant la publication de l’app. Il en va de même pour les
@@ -171,7 +169,7 @@ export default function CantiquesPage() {
             </h2>
             <p className="mt-1 text-[13px] text-[var(--ink-3)]">Écoutez un cantique avant de l’ajouter à la pause.</p>
 
-            <ul className="mt-4 divide-y divide-[var(--hairline)] overflow-hidden rounded-2xl border border-[var(--hairline)] bg-white">
+            <ul className="mt-4 divide-y divide-[var(--hairline)] overflow-hidden rounded-[22px] bg-[var(--surface)] shadow-[var(--shadow)]">
               {library.map((c) => {
                 const inPause = ids.includes(c.id)
                 return (
@@ -305,13 +303,13 @@ function AddCantiqueForm({ onAdded }: { onAdded: (id: string, title: string) => 
   }
 
   return (
-    <form onSubmit={submit} className="mt-6 rounded-2xl border border-[var(--hairline)] bg-white p-5">
+    <form onSubmit={submit} className="mt-6 rounded-[22px] bg-[var(--surface)] shadow-[var(--shadow)] p-5">
       <h3 className="text-[15px] font-semibold">Ajouter un cantique</h3>
 
       <label
         className={cn(
           'mt-3 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed px-4 py-4 text-[13px]',
-          file ? 'border-[#9CC0FF] bg-[#EEF4FF]' : 'border-[var(--hairline)] hover:bg-[var(--paper)]',
+          file ? 'border-[#9CC0FF] bg-[var(--tint-blue)]' : 'border-[var(--hairline)] hover:bg-[var(--paper)]',
         )}
       >
         {file ? <Music className="size-5 text-[#0168FF]" /> : <UploadCloud className="size-5 text-[var(--ink-3)]" />}
@@ -382,7 +380,7 @@ function PlayButton({ playing, title, onClick }: { playing: boolean; title: stri
       aria-label={`${playing ? 'Arrêter' : 'Écouter'} « ${title} »`}
       className={cn(
         'grid size-9 shrink-0 place-items-center rounded-full transition-colors',
-        playing ? 'bg-[#0168FF] text-white' : 'bg-[#EAF2FF] text-[#0168FF] hover:bg-[#DCE9FF]',
+        playing ? 'bg-[#0168FF] text-white' : 'bg-[var(--tint-blue)] text-[#0168FF] hover:bg-[#DCE9FF]',
       )}
     >
       {playing ? <Pause className="size-4" fill="currentColor" strokeWidth={0} /> : <Play className="ml-0.5 size-4" fill="currentColor" strokeWidth={0} />}

@@ -11,12 +11,12 @@ export const DEMO_TODAY = '2026-09-04'
 
 export type DayStatus = 'published' | 'scheduled' | 'review' | 'draft' | 'todo'
 
-export const STATUS: Record<DayStatus, { label: string; dot: string; text: string }> = {
-  published: { label: 'Publiée', dot: '#34C759', text: '#1F7A3A' },
-  scheduled: { label: 'Programmée', dot: '#0168FF', text: '#0057D9' },
-  review: { label: 'À relire', dot: '#AF52DE', text: '#8A3DB3' },
-  draft: { label: 'Brouillon', dot: '#FF9F0A', text: '#A35A00' },
-  todo: { label: 'À rédiger', dot: '#C7C7CC', text: '#86868B' },
+export const STATUS: Record<DayStatus, { label: string; dot: string; text: string; tint: string }> = {
+  published: { label: 'Publiée', dot: '#12C981', text: 'var(--green-text)', tint: 'var(--tint-green)' },
+  scheduled: { label: 'Programmée', dot: '#0168FF', text: 'var(--blue-text)', tint: 'var(--tint-blue)' },
+  review: { label: 'À relire', dot: '#8B5CF6', text: 'var(--purple-text)', tint: 'var(--tint-purple)' },
+  draft: { label: 'Brouillon', dot: '#FF9F0A', text: 'var(--orange-text)', tint: 'var(--tint-orange)' },
+  todo: { label: 'À rédiger', dot: '#A0AABB', text: 'var(--grey-text)', tint: 'var(--tint-grey)' },
 }
 
 export type DayDraft = {
@@ -280,12 +280,12 @@ function seed(): Record<string, DayDraft> {
 
 export type SectionId = 'card' | 'pause' | 'bible' | 'medite' | 'vis'
 
-export const SECTIONS: { id: SectionId; label: string; step?: number; color: string }[] = [
-  { id: 'card', label: 'Carte du jour', color: '#1D1D1F' },
-  { id: 'pause', label: 'Fais une pause', step: 1, color: '#0AA7AB' },
-  { id: 'bible', label: 'Lis ta Bible', step: 2, color: '#0168FF' },
-  { id: 'medite', label: 'Médite', step: 3, color: '#3D4FB8' },
-  { id: 'vis', label: 'Vis-le', step: 4, color: '#12A15E' },
+export const SECTIONS: { id: SectionId; label: string; step?: number; color: string; tint: string }[] = [
+  { id: 'card', label: 'Carte du jour', color: '#FF9F0A', tint: 'var(--tint-orange)' },
+  { id: 'pause', label: 'Fais une pause', step: 1, color: '#0AA7AB', tint: 'var(--tint-teal)' },
+  { id: 'bible', label: 'Lis ta Bible', step: 2, color: '#0168FF', tint: 'var(--tint-blue)' },
+  { id: 'medite', label: 'Médite', step: 3, color: '#4F5BD5', tint: 'var(--tint-indigo)' },
+  { id: 'vis', label: 'Vis-le', step: 4, color: '#12C981', tint: 'var(--tint-green)' },
 ]
 
 export function missingFields(d: DayDraft): Record<SectionId, string[]> {
@@ -407,3 +407,26 @@ export function usePlatformDays() {
   const day = useCallback((date: string) => getDay(date, edits), [edits])
   return { day, ready }
 }
+
+/* Part des champs requis déjà remplis (0 → 1). */
+export function completion(d: DayDraft) {
+  const total = 11
+  const left = Object.values(missingFields(d)).flat().length
+  return (total - left) / total
+}
+
+/* ---------------- Chiffres de démonstration ----------------
+   Dans la vraie app, ce sont des comptages anonymes envoyés par les téléphones. */
+
+export const WEEK_ACTIVITY: { date: string; started: number; finished: number }[] = [
+  { date: '2026-08-29', started: 13120, finished: 10240 },
+  { date: '2026-08-30', started: 11480, finished: 8610 },
+  { date: '2026-08-31', started: 14310, finished: 11530 },
+  { date: '2026-09-01', started: 14880, finished: 12020 },
+  { date: '2026-09-02', started: 15120, finished: 12460 },
+  { date: '2026-09-03', started: 14650, finished: 11990 },
+  { date: '2026-09-04', started: 14850, finished: 12420 },
+]
+
+/* Ce qui attend l'équipe hors calendrier (pages Communauté à venir). */
+export const COMMUNITY_TODO = { wall: 5, reported: 1, testimonies: 1 }

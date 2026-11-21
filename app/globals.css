@@ -531,12 +531,65 @@
 }
 
 /* =========================================================
-   PLATEFORME — palette Mac (gris système, un seul bleu d'action)
+   PLATEFORME — identité de l'app des jeunes (bleu RDV, bleu nuit,
+   couleurs des 4 étapes en teintes douces), en clair et en sombre
    ========================================================= */
 .platform {
-  --ink: #1D1D1F;
-  --ink-2: #424245;
-  --ink-3: #86868B;
-  --paper: #F5F5F7;
-  --hairline: rgba(0, 0, 0, 0.08);
+  --bg: #EEF2F7;
+  --surface: #FFFFFF;
+  --field: #F1F5F9;
+  --ink: #0B1630;
+  --ink-2: #5E7088;
+  --ink-3: #8C97AD;
+  --line: #E4EAF0;
+  --hairline: #E4EAF0;
+  --paper: #F1F5F9;
+  --band: #001530;
+  --band-2: #0B2347;
+  --blue: #0168FF;
+  --tint-teal: #E3F8F5;
+  --tint-blue: #EAF2FF;
+  --tint-indigo: #ECEDFD;
+  --tint-green: #DDF5E7;
+  --tint-orange: #FFF1DC;
+  --tint-purple: #F1EBFE;
+  --tint-grey: #F1F4F8;
+  --shadow: 0 2px 10px -6px rgba(15, 30, 60, 0.18), 0 0 0 1px rgba(15, 30, 60, 0.04);
+  color-scheme: light;
+}
+.platform.dark {
+  --bg: #0A1120;
+  --surface: #121B2E;
+  --field: #1C2639;
+  --ink: #FFFFFF;
+  --ink-2: #AAB4C8;
+  --ink-3: #7D889E;
+  --line: #1E2940;
+  --hairline: #1E2940;
+  --paper: #1C2639;
+  --band: #050B17;
+  --band-2: #0E1A33;
+  --tint-teal: #0F2A2C;
+  --tint-blue: #13294A;
+  --tint-indigo: #1D2148;
+  --tint-green: #0F3324;
+  --tint-orange: #3A2C10;
+  --tint-purple: #2A1F45;
+  --tint-grey: #18223A;
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+  color-scheme: dark;
+}
+.platform {
+  --green-text: #047857;
+  --blue-text: #0057D9;
+  --purple-text: #6D3FD1;
+  --orange-text: #A35400;
+  --grey-text: #6B778C;
+}
+.platform.dark {
+  --green-text: #3DD68C;
+  --blue-text: #7DB0FF;
+  --purple-text: #C4A8FF;
+  --orange-text: #FFB547;
+  --grey-text: #AAB4C8;
 }

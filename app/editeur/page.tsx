@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Check, ChevronLeft, ChevronRight, ImagePlus, Info } from 'lucide-react'
-import { Button, PlatformShell, StatusDot, Toolbar } from '@/components/platform/shell'
+import { Band, Button, PlatformShell, SERIF, StatusBadge } from '@/components/platform/shell'
 import { PhonePreview } from '@/components/platform/phone-preview'
 import { cn } from '@/lib/utils'
 import {
@@ -113,85 +113,76 @@ function Editor() {
   const past = date < DEMO_TODAY
   const go = (delta: number) => router.push(`/editeur?date=${addDays(date, delta)}`)
 
+  const index = SECTIONS.findIndex((s) => s.id === section)
+
   return (
     <PlatformShell>
-      <Toolbar>
-        <Button variant="plain" href="/calendrier" className="-ml-[8px] px-[8px]">
-          <ChevronLeft className="size-[16px]" />
-          Calendrier
-        </Button>
-        <div className="flex items-center">
-          <button type="button" onClick={() => go(-1)} aria-label="Jour précédent" className="grid size-[28px] place-items-center rounded-[7px] hover:bg-black/[0.05]">
-            <ChevronLeft className="size-[16px] text-[#6E6E73]" />
-          </button>
-          <button type="button" onClick={() => go(1)} aria-label="Jour suivant" className="grid size-[28px] place-items-center rounded-[7px] hover:bg-black/[0.05]">
-            <ChevronRight className="size-[16px] text-[#6E6E73]" />
-          </button>
-        </div>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate text-[15px] font-semibold tracking-[-0.01em]">{longDate(date)} 2026</h1>
-          <p className="flex items-center gap-[8px] truncate text-[12px] text-[#86868B]">
-            <StatusDot color={STATUS[draft.status].dot} label={STATUS[draft.status].label} className="text-[#424245]" />
-            {draft.author && <span>· {draft.author}</span>}
+      <Band
+        title={
+          <span className="flex items-center gap-[8px]">
+            <button type="button" onClick={() => go(-1)} aria-label="Jour précédent" className="grid size-[34px] place-items-center rounded-full bg-white/10 hover:bg-white/15">
+              <ChevronLeft className="size-[18px]" />
+            </button>
+            <span className="min-w-0 truncate">{longDate(date)}</span>
+            <button type="button" onClick={() => go(1)} aria-label="Jour suivant" className="grid size-[34px] place-items-center rounded-full bg-white/10 hover:bg-white/15">
+              <ChevronRight className="size-[18px]" />
+            </button>
+          </span>
+        }
+        sub={
+          <span className="flex flex-wrap items-center gap-x-[8px] gap-y-[4px]">
+            <Link href="/calendrier" className="font-medium text-white/80 hover:text-white">
+              ← Calendrier
+            </Link>
+            <StatusBadge color={STATUS[draft.status].dot} label={STATUS[draft.status].label} onBand />
+            {draft.author && <span>{draft.author}</span>}
             {savedAt && <span>· Enregistré à {savedAt}</span>}
-          </p>
-        </div>
-        <StatusActions status={draft.status} complete={complete} missingCount={missingCount} past={past} onStatus={setStatus} />
-      </Toolbar>
-
-      <div className="mx-auto flex max-w-[1320px] gap-[28px] px-[20px] pb-[48px] pt-[20px] sm:px-[28px]">
-        {/* Plan de la méditation */}
-        <nav aria-label="Parties de la méditation" className="hidden w-[196px] shrink-0 xl:block">
-          <ol className="sticky top-[72px] space-y-[2px]">
-            {SECTIONS.map((s) => {
-              const left = missing[s.id].length
-              return (
-                <li key={s.id}>
-                  <button
-                    type="button"
-                    onClick={() => setSection(s.id)}
-                    aria-current={section === s.id ? 'step' : undefined}
-                    className={cn(
-                      'flex h-[36px] w-full items-center gap-[10px] rounded-[8px] px-[10px] text-left text-[13.5px] transition-colors',
-                      section === s.id ? 'bg-black/[0.07] font-medium' : 'hover:bg-black/[0.04]',
-                    )}
-                  >
-                    <span className="grid size-[20px] shrink-0 place-items-center rounded-full text-[11px] font-semibold text-white" style={{ background: s.color }}>
+          </span>
+        }
+        actions={<StatusActions status={draft.status} complete={complete} missingCount={missingCount} past={past} onStatus={setStatus} />}
+      >
+        {/* Les 5 parties, aux couleurs des étapes de l'app */}
+        <ol aria-label="Parties de la méditation" className="-mx-[20px] mt-[20px] flex gap-[10px] overflow-x-auto px-[20px] [scrollbar-width:none] sm:-mx-[28px] sm:px-[28px]">
+          {SECTIONS.map((s) => {
+            const left = missing[s.id].length
+            const on = section === s.id
+            return (
+              <li key={s.id} className="min-w-[170px] flex-1">
+                <button
+                  type="button"
+                  onClick={() => setSection(s.id)}
+                  aria-current={on ? 'step' : undefined}
+                  className={cn(
+                    'flex h-[84px] w-full flex-col rounded-[18px] p-[12px] text-left transition-[background-color,transform] active:scale-[0.98]',
+                    on ? 'bg-white text-[#0B1630]' : 'bg-white/[0.07] text-white ring-1 ring-white/10 hover:bg-white/[0.11]',
+                  )}
+                >
+                  <span className="flex items-center justify-between">
+                    <span className="grid size-[24px] place-items-center rounded-full text-[11.5px] font-bold text-white" style={{ background: s.color }}>
                       {s.step ?? '★'}
                     </span>
-                    <span className="flex-1 truncate">{s.label}</span>
                     {left ? (
-                      <span className="text-[12px] tabular-nums text-[#AEAEB2]" title={`À compléter : ${missing[s.id].join(', ')}`}>
-                        {left}
+                      <span className={cn('text-[11.5px] font-semibold', on ? 'text-[#8C97AD]' : 'text-white/55')} title={`À compléter : ${missing[s.id].join(', ')}`}>
+                        {left} à remplir
                       </span>
                     ) : (
-                      <Check className="size-[15px] text-[#34C759]" strokeWidth={2.6} aria-label="Complet" />
+                      <span className="grid size-[20px] place-items-center rounded-full bg-[#12C981] text-white" aria-label="Complet">
+                        <Check className="size-[12px]" strokeWidth={3.2} />
+                      </span>
                     )}
-                  </button>
-                </li>
-              )
-            })}
-          </ol>
-        </nav>
+                  </span>
+                  <span className="mt-auto text-[14.5px] font-bold tracking-[-0.015em]">{s.label}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+      </Band>
 
-        {/* Saisie */}
+      <div className="mx-auto flex max-w-[1320px] gap-[28px] px-[20px] pb-[48px] pt-[22px] sm:px-[28px]">
         <main className="min-w-0 flex-1">
-          {/* Sélecteur compact (petits écrans) */}
-          <div className="mb-[16px] flex gap-[4px] overflow-x-auto [scrollbar-width:none] xl:hidden">
-            {SECTIONS.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setSection(s.id)}
-                className={cn('h-[30px] shrink-0 rounded-[8px] px-[10px] text-[13px]', section === s.id ? 'bg-black/[0.08] font-medium' : 'text-[#424245]')}
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
-
           {past && draft.status === 'published' && (
-            <p className="mb-[16px] flex items-start gap-[8px] rounded-[10px] bg-[#EEF4FF] px-[12px] py-[10px] text-[13px] leading-[18px] text-[#1D3F7A]">
+            <p className="mb-[16px] flex items-start gap-[8px] rounded-[16px] bg-[var(--tint-blue)] px-[14px] py-[11px] text-[13px] leading-[18px] text-[var(--blue-text)]">
               <Info className="mt-[1px] size-[15px] shrink-0" />
               Publiée le {longDate(date).toLowerCase()} à 05:00. Une correction est envoyée aux téléphones à la prochaine ouverture de l’app.
             </p>
@@ -200,17 +191,17 @@ function Editor() {
           <SectionForm section={section} draft={draft} update={update} />
 
           <div className="mt-[20px] flex justify-between">
-            {SECTIONS.findIndex((s) => s.id === section) > 0 ? (
-              <Button variant="plain" onClick={() => setSection(SECTIONS[SECTIONS.findIndex((s) => s.id === section) - 1].id)}>
+            {index > 0 ? (
+              <Button onClick={() => setSection(SECTIONS[index - 1].id)}>
                 <ChevronLeft className="size-[15px]" />
-                {SECTIONS[SECTIONS.findIndex((s) => s.id === section) - 1].label}
+                {SECTIONS[index - 1].label}
               </Button>
             ) : (
               <span />
             )}
-            {SECTIONS.findIndex((s) => s.id === section) < SECTIONS.length - 1 && (
-              <Button variant="plain" onClick={() => setSection(SECTIONS[SECTIONS.findIndex((s) => s.id === section) + 1].id)}>
-                {SECTIONS[SECTIONS.findIndex((s) => s.id === section) + 1].label}
+            {index < SECTIONS.length - 1 && (
+              <Button onClick={() => setSection(SECTIONS[index + 1].id)}>
+                {SECTIONS[index + 1].label}
                 <ChevronRight className="size-[15px]" />
               </Button>
             )}
@@ -218,10 +209,13 @@ function Editor() {
         </main>
 
         {/* Aperçu de l'app */}
-        <aside aria-label="Aperçu dans l’app" className="hidden w-[272px] shrink-0 lg:block">
-          <div className="sticky top-[72px] flex flex-col items-center">
+        <aside aria-label="Aperçu dans l’app" className="hidden w-[300px] shrink-0 lg:block">
+          <div className="sticky top-[20px] flex flex-col items-center rounded-[26px] bg-[var(--surface)] p-[14px] shadow-[var(--shadow)]">
+            <p className="mb-[10px] flex items-center gap-[6px] self-start text-[13px] font-bold">
+              <span className="size-[7px] animate-pulse rounded-full bg-[#12C981]" /> Aperçu en direct
+            </p>
             <PhonePreview med={preview} screen={SCREEN[section]} scale={0.66} />
-            <p className="mt-[10px] text-center text-[12px] text-[#86868B]">Ce que verront les jeunes · se met à jour pendant la saisie</p>
+            <p className="mt-[10px] text-center text-[12px] text-[var(--ink-2)]">Ce que verront les jeunes, mis à jour pendant la saisie.</p>
           </div>
         </aside>
       </div>
@@ -244,19 +238,19 @@ function StatusActions({
   onStatus: (s: DayStatus) => void
 }) {
   const incomplete = `Encore ${missingCount} champ${missingCount > 1 ? 's' : ''} à compléter`
-  if (status === 'published') return <span className="text-[12.5px] text-[#6E6E73]">Publiée dans les 14 pays</span>
+  if (status === 'published') return <span className="text-[13px] text-white/70">Publiée dans les 14 pays</span>
   if (status === 'scheduled') {
     return (
       <div className="flex items-center gap-[8px]">
-        <span className="hidden text-[12.5px] text-[#6E6E73] sm:inline">Publication automatique à 05:00</span>
-        <Button onClick={() => onStatus('draft')}>Repasser en brouillon</Button>
+        <span className="hidden text-[13px] text-white/70 sm:inline">Publication automatique à 05:00</span>
+        <Button onBand onClick={() => onStatus('draft')}>Repasser en brouillon</Button>
       </div>
     )
   }
   if (status === 'review') {
     return (
       <div className="flex items-center gap-[8px]">
-        <Button onClick={() => onStatus('draft')}>Renvoyer en brouillon</Button>
+        <Button onBand onClick={() => onStatus('draft')}>Renvoyer en brouillon</Button>
         <Button variant="primary" disabled={!complete || past} title={!complete ? incomplete : undefined} onClick={() => onStatus('scheduled')}>
           Valider et programmer
         </Button>
@@ -265,7 +259,7 @@ function StatusActions({
   }
   return (
     <div className="flex items-center gap-[10px]">
-      {!complete && <span className="hidden text-[12.5px] text-[#6E6E73] sm:inline">{incomplete}</span>}
+      {!complete && <span className="hidden text-[13px] text-white/70 sm:inline">{incomplete}</span>}
       <Button variant="primary" disabled={!complete} title={!complete ? incomplete : undefined} onClick={() => onStatus('review')}>
         Envoyer en relecture
       </Button>
@@ -312,7 +306,7 @@ function SectionForm({ section, draft, update }: { section: SectionId; draft: Da
             onChange={(prayer) => update({ prayer })}
           />
         </Group>
-        <p className="mt-[10px] px-[4px] text-[12.5px] text-[#6E6E73]">
+        <p className="mt-[10px] px-[4px] text-[12.5px] text-[var(--ink-2)]">
           Les 4 cantiques de la pause sont les mêmes chaque jour.{' '}
           <Link href="/cantiques" className="text-[#0168FF] hover:underline">
             Les choisir dans Cantiques
@@ -345,7 +339,7 @@ function SectionForm({ section, draft, update }: { section: SectionId; draft: Da
         {draft.passage.trim() && (
           <Group title="Verset clé" note="Il est mis en avant dans le journal et dans les archives du jeune.">
             {verses ? (
-              <ul role="radiogroup" aria-label="Verset clé" className="divide-y divide-black/[0.06]">
+              <ul role="radiogroup" aria-label="Verset clé" className="divide-y divide-[var(--line)]">
                 {verses.map((v) => {
                   const on = draft.keyVerse === v.n
                   return (
@@ -355,9 +349,9 @@ function SectionForm({ section, draft, update }: { section: SectionId; draft: Da
                         role="radio"
                         aria-checked={on}
                         onClick={() => update({ keyVerse: v.n })}
-                        className={cn('flex w-full gap-[12px] px-[14px] py-[11px] text-left text-[14px] leading-[20px] transition-colors', on ? 'bg-[#F0F6FF]' : 'hover:bg-[#FAFAFB]')}
+                        className={cn('flex w-full gap-[12px] px-[14px] py-[11px] text-left text-[14px] leading-[20px] transition-colors', on ? 'bg-[var(--tint-blue)]' : 'hover:bg-[var(--field)]')}
                       >
-                        <span className={cn('mt-[2px] grid size-[18px] shrink-0 place-items-center rounded-full border', on ? 'border-[#0168FF] bg-[#0168FF] text-white' : 'border-black/20')}>
+                        <span className={cn('mt-[2px] grid size-[18px] shrink-0 place-items-center rounded-full border', on ? 'border-[#0168FF] bg-[#0168FF] text-white' : 'border-[var(--ink-3)]')}>
                           {on && <Check className="size-[11px]" strokeWidth={3.2} />}
                         </span>
                         <span>
@@ -370,16 +364,16 @@ function SectionForm({ section, draft, update }: { section: SectionId; draft: Da
                 })}
               </ul>
             ) : (
-              <div className="px-[14px] py-[12px] text-[13px] leading-[19px] text-[#6E6E73]">
+              <div className="px-[14px] py-[12px] text-[13px] leading-[19px] text-[var(--ink-2)]">
                 Ce passage n’est pas dans la démonstration. Sur la vraie plateforme, son texte se remplit depuis les 3 Bibles importées.
-                <label className="mt-[10px] flex items-center gap-[10px] text-[13px] text-[#1D1D1F]">
+                <label className="mt-[10px] flex items-center gap-[10px] text-[13px] text-[var(--ink)]">
                   Numéro du verset clé
                   <input
                     type="number"
                     min={1}
                     value={draft.keyVerse ?? ''}
                     onChange={(e) => update({ keyVerse: e.target.value ? Number(e.target.value) : null })}
-                    className="h-[30px] w-[70px] rounded-[7px] border border-black/[0.12] px-[8px] outline-none focus:border-[#0168FF] focus:ring-[3px] focus:ring-[#0168FF]/20"
+                    className="h-[30px] w-[70px] rounded-[7px] border border-[var(--line)] bg-[var(--field)] px-[8px] outline-none focus:border-[#0168FF] focus:ring-[3px] focus:ring-[#0168FF]/20"
                   />
                 </label>
               </div>
@@ -453,8 +447,8 @@ function SectionForm({ section, draft, update }: { section: SectionId; draft: Da
 function Pane({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="text-[24px] font-bold tracking-[-0.025em]">{title}</h2>
-      <p className="mt-[4px] max-w-[560px] text-[14px] leading-[20px] text-[#6E6E73]">{intro}</p>
+      <h2 className="text-[24px] font-bold tracking-[-0.03em]">{title}</h2>
+      <p className="mt-[4px] max-w-[560px] text-[14px] leading-[20px] text-[var(--ink-2)]">{intro}</p>
       <div className="mt-[18px] space-y-[22px]">{children}</div>
     </section>
   )
@@ -464,11 +458,11 @@ function Pane({ title, intro, children }: { title: string; intro: string; childr
 function Group({ title, note, children }: { title?: string; note?: string; children: React.ReactNode }) {
   return (
     <div>
-      {title && <h3 className="mb-[6px] px-[4px] text-[13px] font-semibold text-[#424245]">{title}</h3>}
-      <div className="overflow-hidden rounded-[12px] bg-white shadow-[0_0_0_0.5px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.04)] [&>*+*]:border-t [&>*+*]:border-black/[0.06]">
+      {title && <h3 className="mb-[6px] px-[4px] text-[13px] font-semibold text-[var(--ink-2)]">{title}</h3>}
+      <div className="overflow-hidden rounded-[22px] bg-[var(--surface)] shadow-[var(--shadow)] [&>*+*]:border-t [&>*+*]:border-[var(--line)]">
         {children}
       </div>
-      {note && <p className="mt-[6px] px-[4px] text-[12px] leading-[17px] text-[#86868B]">{note}</p>}
+      {note && <p className="mt-[6px] px-[4px] text-[12px] leading-[17px] text-[var(--ink-3)]">{note}</p>}
     </div>
   )
 }
@@ -502,8 +496,8 @@ function Field({
 }) {
   const over = max !== undefined && value.length > max
   const cls = cn(
-    'mt-[6px] block w-full resize-none rounded-[8px] border border-transparent bg-[#F5F5F7] px-[10px] py-[8px] text-[14.5px] leading-[21px] text-[#1D1D1F] outline-none transition-[background-color,border-color,box-shadow] placeholder:text-[#AEAEB2] focus:border-[#0168FF] focus:bg-white focus:ring-[3px] focus:ring-[#0168FF]/20',
-    serif && 'font-serif italic',
+    'mt-[6px] block w-full resize-none rounded-[14px] border border-transparent bg-[var(--field)] px-[14px] py-[10px] text-[14.5px] leading-[21px] text-[var(--ink)] outline-none transition-[background-color,border-color,box-shadow] placeholder:text-[var(--ink-3)] focus:border-[#0168FF] focus:bg-[var(--surface)] focus:ring-[4px] focus:ring-[#0168FF]/20',
+    serif && 'italic',
     width,
   )
   return (
@@ -511,16 +505,16 @@ function Field({
       <span className="flex items-baseline justify-between gap-[10px] text-[13px] font-medium">
         <span>
           {label}
-          {optional && <span className="ml-[6px] font-normal text-[#AEAEB2]">facultatif</span>}
+          {optional && <span className="ml-[6px] font-normal text-[var(--ink-3)]">facultatif</span>}
         </span>
         {max !== undefined && (
-          <span className={cn('text-[11.5px] font-normal tabular-nums', over ? 'font-medium text-[#C93400]' : 'text-[#AEAEB2]')}>
+          <span className={cn('text-[11.5px] font-normal tabular-nums', over ? 'font-medium text-[#C2410C]' : 'text-[var(--ink-3)]')}>
             {value.length}/{max}
           </span>
         )}
       </span>
       {rows ? (
-        <textarea value={value} rows={rows} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={cls} style={serif ? { fontFamily: 'Georgia, serif' } : undefined} />
+        <textarea value={value} rows={rows} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={cls} style={serif ? SERIF : undefined} />
       ) : (
         <input
           value={value}
@@ -528,12 +522,12 @@ function Field({
           list={list}
           inputMode={inputMode}
           onChange={(e) => onChange(e.target.value)}
-          className={cn(cls, 'h-[36px] py-0')}
-          style={serif ? { fontFamily: 'Georgia, serif' } : undefined}
+          className={cn(cls, 'h-[44px] py-0')}
+          style={serif ? SERIF : undefined}
         />
       )}
       {(hint || over) && (
-        <span className={cn('mt-[6px] block text-[12px] leading-[17px]', over ? 'text-[#C93400]' : 'text-[#86868B]')}>
+        <span className={cn('mt-[6px] block text-[12px] leading-[17px]', over ? 'text-[#C2410C]' : 'text-[var(--ink-3)]')}>
           {over ? `Trop long pour l’écran du téléphone : ${value.length - (max ?? 0)} caractère${value.length - (max ?? 0) > 1 ? 's' : ''} en trop.` : hint}
         </span>
       )}
@@ -582,8 +576,8 @@ function ImagePicker({ value, onChange }: { value: string; onChange: (v: string)
               aria-label={src.startsWith('data:') ? 'Image importée' : src.split('/').pop()}
               onClick={() => onChange(src)}
               className={cn(
-                'relative aspect-[4/3] overflow-hidden rounded-[8px] bg-[#F5F5F7] outline-none transition-shadow focus-visible:ring-[3px] focus-visible:ring-[#0168FF]/40',
-                on ? 'ring-[2.5px] ring-[#0168FF] ring-offset-2' : 'hover:opacity-90',
+                'relative aspect-[4/3] overflow-hidden rounded-[14px] bg-[var(--field)] outline-none transition-shadow focus-visible:ring-[3px] focus-visible:ring-[#0168FF]/40',
+                on ? 'ring-[2.5px] ring-[#0168FF] ring-offset-2 ring-offset-[var(--surface)]' : 'hover:opacity-90',
               )}
             >
               <Image src={src} alt="" fill sizes="140px" className="object-cover" />
@@ -595,13 +589,13 @@ function ImagePicker({ value, onChange }: { value: string; onChange: (v: string)
             </button>
           )
         })}
-        <label className="flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-[4px] rounded-[8px] border border-dashed border-black/20 text-[12px] font-medium text-[#0168FF] hover:bg-[#F5F8FF]">
+        <label className="flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-[4px] rounded-[14px] border border-dashed border-[var(--ink-3)]/50 text-[12px] font-semibold text-[#0168FF] hover:bg-[var(--tint-blue)]">
           <ImagePlus className="size-[18px]" />
           Importer
           <input type="file" accept="image/*" className="sr-only" onChange={(e) => importFile(e.target.files?.[0])} />
         </label>
       </div>
-      {error && <p className="mt-[8px] text-[12.5px] text-[#C93400]">{error}</p>}
+      {error && <p className="mt-[8px] text-[12.5px] text-[#C2410C]">{error}</p>}
     </div>
   )
 }

@@ -149,7 +149,7 @@ export function LyricsEditor({
         aria-modal="true"
         aria-labelledby="lyrics-title"
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[92dvh] w-full max-w-[920px] flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl"
+        className="flex max-h-[92dvh] w-full max-w-[920px] flex-col overflow-hidden rounded-t-3xl bg-[var(--surface)] shadow-2xl sm:rounded-3xl"
       >
         <header className="flex items-start justify-between gap-4 border-b border-[var(--hairline)] px-6 py-4">
           <div className="min-w-0">
@@ -196,7 +196,7 @@ export function LyricsEditor({
                 type="button"
                 onClick={play}
                 aria-label={playing ? 'Pause' : 'Écouter'}
-                className="grid size-9 place-items-center rounded-full bg-[#EAF2FF] text-[#0168FF] hover:bg-[#DCE9FF]"
+                className="grid size-9 place-items-center rounded-full bg-[var(--tint-blue)] text-[#0168FF] hover:bg-[#DCE9FF]"
               >
                 {playing ? <Pause className="size-4" fill="currentColor" strokeWidth={0} /> : <Play className="ml-0.5 size-4" fill="currentColor" strokeWidth={0} />}
               </button>
@@ -233,7 +233,7 @@ export function LyricsEditor({
                     data-line={i}
                     className={cn(
                       'flex items-baseline gap-3 rounded-lg px-2.5 py-1.5',
-                      syncing ? i === syncAt && 'bg-[#0168FF] text-white' : i === current && playing && 'bg-white font-semibold shadow-2xs',
+                      syncing ? i === syncAt && 'bg-[#0168FF] text-white' : i === current && playing && 'bg-[var(--surface)] font-semibold shadow-2xs',
                     )}
                   >
                     <span className={cn('w-10 shrink-0 text-[11.5px] tabular-nums', syncing && i === syncAt ? 'text-white/80' : 'text-[var(--ink-3)]')}>
