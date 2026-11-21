@@ -198,11 +198,11 @@ export function TodayScreen({
           <span className="inline-flex h-[23px] items-center rounded-full bg-[#3464BD] px-[10px] text-[11px] font-medium text-white">
             {med.id === 'today' ? 'Jean 15.1-8 (Segond 21 / BDS)' : med.passage}
           </span>
-          <h2 className="mt-[6px] text-[35px] font-bold leading-[41px] tracking-[-0.035em] text-white">
+          <h2 className="mt-[6px] line-clamp-2 break-words text-[35px] font-bold leading-[41px] tracking-[-0.035em] text-white">
             {med.title}
           </h2>
           <p
-            className="mt-[7px] max-w-[275px] text-[14px] italic leading-[21px] text-white"
+            className="mt-[7px] line-clamp-3 max-w-[275px] break-words text-[14px] italic leading-[21px] text-white"
             style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
           >
             {med.hook}

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { LogOut, Moon, Smartphone, Sun } from 'lucide-react'
+import { ArrowLeftRight, LogOut, Moon, Smartphone, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Leaves } from '@/components/mobile-app/meditation-flow'
 import { COMMUNITY_TODO, DEMO_TODAY, addDays, usePlatformDays } from '@/lib/platform-store'
@@ -20,6 +20,7 @@ type NavItem = { label: string; href: string; soon?: boolean; badge?: number }
 const NAV: NavItem[] = [
   { label: 'Accueil', href: '/accueil' },
   { label: 'Calendrier', href: '/calendrier' },
+  { label: 'Relecture', href: '/relecture' },
   { label: 'Cantiques', href: '/cantiques' },
   { label: 'Communauté', href: '/communaute', soon: true },
   { label: 'Ligues', href: '/ligues', soon: true },
@@ -31,16 +32,29 @@ const NAV: NavItem[] = [
 const THEME_KEY = 'rdv-plateforme-theme'
 const SESSION_KEY = 'rdv-plateforme-session'
 
-export type Session = { name: string; email: string }
+/* Deux rôles : le rédacteur écrit et envoie en relecture ; le relecteur relit, renvoie, ou valide et programme. */
+export type Role = 'redaction' | 'relecture'
+export const ROLE_LABEL: Record<Role, string> = { redaction: 'Rédaction', relecture: 'Relecture' }
+export type Session = { name: string; email: string; role: Role }
+
+/* Comptes de démonstration, pour passer d'un rôle à l'autre. */
+export const DEMO_ACCOUNTS: Record<Role, Session> = {
+  redaction: { name: 'Esther N.', email: 'esther.n@llb.org', role: 'redaction' },
+  relecture: { name: 'Ruth B.', email: 'ruth.b@llb.org', role: 'relecture' },
+}
+const SESSION_EVENT = 'rdv-plateforme-session'
 
 export function readSession(): Session {
   try {
     const raw = localStorage.getItem(SESSION_KEY)
-    if (raw) return JSON.parse(raw) as Session
+    if (raw) {
+      const s = JSON.parse(raw) as Partial<Session>
+      if (s.name && s.email) return { name: s.name, email: s.email, role: s.role === 'relecture' ? 'relecture' : 'redaction' }
+    }
   } catch {
     // navigation privée
   }
-  return { name: 'Esther N.', email: 'esther@llb.example' }
+  return DEMO_ACCOUNTS.redaction
 }
 
 export function saveSession(s: Session | null) {
@@ -50,6 +64,19 @@ export function saveSession(s: Session | null) {
   } catch {
     // navigation privée
   }
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(SESSION_EVENT))
+}
+
+/* Personne connectée, mise à jour quand on change de rôle. */
+export function useSession() {
+  const [session, setSession] = useState<Session | null>(null)
+  useEffect(() => {
+    const refresh = () => setSession(readSession())
+    refresh()
+    window.addEventListener(SESSION_EVENT, refresh)
+    return () => window.removeEventListener(SESSION_EVENT, refresh)
+  }, [])
+  return session
 }
 
 export function usePlatformTheme() {
@@ -78,16 +105,24 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const router = useRouter()
   const { dark, setDark } = usePlatformTheme()
-  const [session, setSession] = useState<Session | null>(null)
-  useEffect(() => setSession(readSession()), [])
+  const session = useSession()
+  const [menu, setMenu] = useState(false)
   // Compteurs du menu : méditations à relire, messages qui attendent l'équipe.
   const { day } = usePlatformDays()
   const badges = useMemo(() => {
     let review = 0
-    for (let i = -7; i <= 90; i += 1) if (day(addDays(DEMO_TODAY, i)).status === 'review') review += 1
-    return { '/calendrier': review, '/communaute': COMMUNITY_TODO.wall + COMMUNITY_TODO.reported } as Record<string, number>
+    let changes = 0
+    for (let i = -7; i <= 90; i += 1) {
+      const st = day(addDays(DEMO_TODAY, i)).status
+      if (st === 'review') review += 1
+      if (st === 'changes') changes += 1
+    }
+    return { '/relecture': review, '/calendrier': changes, '/communaute': COMMUNITY_TODO.wall + COMMUNITY_TODO.reported } as Record<string, number>
   }, [day])
   const active = (href: string) => pathname === href || (href === '/calendrier' && pathname.startsWith('/editeur'))
+  // Rouge : méditations à corriger (calendrier). Violet : à relire.
+  const badgeColor = (href: string) => (href === '/calendrier' ? 'bg-[#E5484D]' : 'bg-[#8B5CF6]')
+  const badgeTitle = (href: string) => (href === '/calendrier' ? 'à corriger' : href === '/relecture' ? 'à relire' : 'à traiter')
   const initials = (session?.name ?? 'EN')
     .split(/\s+/)
     .map((w) => w[0])
@@ -133,7 +168,7 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
                 >
                   {item.label}
                   {!!badges[item.href] && (
-                    <span className={cn('grid h-[18px] min-w-[18px] place-items-center rounded-full px-[5px] text-[10.5px] font-bold', active(item.href) ? 'bg-[#0168FF] text-white' : 'bg-[#8B5CF6] text-white')}>
+                    <span title={`${badges[item.href]} ${badgeTitle(item.href)}`} className={cn('grid h-[18px] min-w-[18px] place-items-center rounded-full px-[5px] text-[10.5px] font-bold text-white', badgeColor(item.href))}>
                       {badges[item.href]}
                     </span>
                   )}
@@ -171,18 +206,56 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
                 )
               })}
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                saveSession(null)
-                router.push('/connexion')
-              }}
-              title={`${session?.name ?? ''} · Se déconnecter`}
-              className="group flex h-[36px] items-center gap-[8px] rounded-full bg-white/10 pl-[3px] pr-[10px] hover:bg-white/15"
-            >
-              <span className="grid size-[30px] place-items-center rounded-full bg-[#12C981] text-[11.5px] font-bold text-white">{initials}</span>
-              <LogOut className="size-[15px] text-white/60 group-hover:text-white" />
-            </button>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setMenu((m) => !m)}
+                aria-expanded={menu}
+                aria-label="Mon compte"
+                className="flex h-[36px] items-center gap-[8px] rounded-full bg-white/10 pl-[3px] pr-[12px] hover:bg-white/15"
+              >
+                <span className={cn('grid size-[30px] place-items-center rounded-full text-[11.5px] font-bold text-white', session?.role === 'relecture' ? 'bg-[#8B5CF6]' : 'bg-[#12C981]')}>{initials}</span>
+                <span className="text-left leading-[14px] max-lg:hidden">
+                  <span className="block text-[12.5px] font-semibold">{session?.name}</span>
+                  <span className="block text-[11px] text-white/55">{session ? ROLE_LABEL[session.role] : ''}</span>
+                </span>
+              </button>
+              {menu && session && (
+                <>
+                  <button type="button" aria-label="Fermer le menu" className="fixed inset-0 z-40 cursor-default" onClick={() => setMenu(false)} />
+                  <div className="absolute right-0 top-[44px] z-50 w-[260px] rounded-[18px] bg-[var(--surface)] p-[8px] text-[var(--ink)] shadow-[0_20px_40px_-16px_rgba(0,0,0,0.45)] ring-1 ring-[var(--line)]">
+                    <p className="px-[10px] pb-[8px] pt-[6px] text-[13px]">
+                      <span className="block font-semibold">{session.name}</span>
+                      <span className="block text-[12px] text-[var(--ink-2)]">
+                        {session.email} · {ROLE_LABEL[session.role]}
+                      </span>
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        saveSession(DEMO_ACCOUNTS[session.role === 'relecture' ? 'redaction' : 'relecture'])
+                        setMenu(false)
+                      }}
+                      className="flex w-full items-center gap-[9px] rounded-[12px] px-[10px] py-[9px] text-left text-[13px] font-medium hover:bg-[var(--field)]"
+                    >
+                      <ArrowLeftRight className="size-[15px] shrink-0 text-[#0168FF]" />
+                      Démo : voir comme {session.role === 'relecture' ? 'Esther (rédaction)' : 'Ruth (relecture)'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        saveSession(null)
+                        router.push('/connexion')
+                      }}
+                      className="flex w-full items-center gap-[9px] rounded-[12px] px-[10px] py-[9px] text-left text-[13px] font-medium hover:bg-[var(--field)]"
+                    >
+                      <LogOut className="size-[15px] shrink-0 text-[var(--ink-2)]" />
+                      Se déconnecter
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </header>

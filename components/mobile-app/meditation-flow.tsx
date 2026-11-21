@@ -996,7 +996,7 @@ function MediteStep({
                 <span className={cn('grid size-[24px] shrink-0 place-items-center rounded-full text-[12px] font-bold', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#C3DDFE] text-[#0A3E9E]')}>
                   {i + 1}
                 </span>
-                <span className={cn('text-[13px] leading-[18px] tracking-[-0.01em]', ink)}>{q}</span>
+                <span className={cn('min-w-0 break-words text-[13px] leading-[18px] tracking-[-0.01em]', ink)}>{q}</span>
               </li>
             ))}
           </ol>
@@ -1181,7 +1181,7 @@ function VisStep({
         <p className={cn('mt-[10px] text-[14px] font-semibold', accepted ? 'text-white/90' : 'text-[#04A98D]')}>
           {accepted ? 'Défi accepté' : 'Ton défi du jour'}
         </p>
-        <p className={cn('mt-[6px] text-[21px] font-extrabold leading-[27px] tracking-[-0.02em]', accepted ? 'text-white' : ink)}>{med.challenge}</p>
+        <p className={cn('mt-[6px] w-full break-words text-[21px] font-extrabold leading-[27px] tracking-[-0.02em]', accepted ? 'text-white' : ink)}>{med.challenge}</p>
       </section>
 
       {/* Rappel */}
@@ -1223,11 +1223,11 @@ function VisStep({
           RDV <Leaves className="size-[15px]" />
           <span className="ml-[2px] font-medium text-white/75">The App</span>
         </div>
-        <p className="relative mt-[8px] text-[22px] italic leading-[28px]" style={SERIF}>
+        <p className="relative mt-[8px] line-clamp-4 break-words text-[22px] italic leading-[28px]" style={SERIF}>
           {extra.storyVerse.text}
         </p>
         <div className="relative mt-[10px] flex items-center justify-between gap-[10px]">
-          <span className="text-[13.5px] text-white/80">{extra.storyVerse.ref}</span>
+          <span className="min-w-0 truncate text-[13.5px] text-white/80">{extra.storyVerse.ref}</span>
           <button
             type="button"
             onClick={() => void prepareStory()}
@@ -1379,7 +1379,7 @@ function EndStep({
           <p className={cn('text-[12px] font-semibold', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
             {accepted ? 'Ton défi à vivre aujourd’hui' : 'Ton défi reste possible aujourd’hui'}
           </p>
-          <p className={cn('mt-[2px] text-[14.5px] font-bold leading-[20px] tracking-[-0.01em]', ink)}>{med.challenge}</p>
+          <p className={cn('mt-[2px] break-words text-[14.5px] font-bold leading-[20px] tracking-[-0.01em]', ink)}>{med.challenge}</p>
           {challengeReminder.on && (
             <p className={cn('mt-[5px] flex items-center gap-[5px] text-[12px]', soft)}>
               <Bell className="size-[12px]" strokeWidth={2.2} /> Rappel à {challengeReminder.time}

@@ -593,3 +593,11 @@
   --orange-text: #FFB547;
   --grey-text: #AAB4C8;
 }
+.platform {
+  --tint-red: #FDE7E8;
+  --red-text: #C62A2F;
+}
+.platform.dark {
+  --tint-red: #3A1418;
+  --red-text: #FF8A8E;
+}

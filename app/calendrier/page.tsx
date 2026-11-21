@@ -11,7 +11,7 @@ import { DEMO_TODAY, MONTHS, STATUS, addDays, completion, iso, parseIso, shortDa
 /* Plateforme · Calendrier : les 365 matins, l'état de chacun, et un clic pour écrire. */
 
 const WEEK = ['Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.', 'Dim.']
-const LEGEND: DayStatus[] = ['published', 'scheduled', 'review', 'draft', 'todo']
+const LEGEND: DayStatus[] = ['published', 'scheduled', 'review', 'changes', 'draft', 'todo']
 
 export default function CalendrierPage() {
   const { day, ready } = usePlatformDays()
@@ -217,7 +217,7 @@ function DayCell({ d, inMonth, ready }: { d: DayDraft; inMonth: boolean; ready: 
             </span>
           ) : (
             <>
-              <span className="mt-[6px] line-clamp-2 text-[13px] font-bold leading-[16px] tracking-[-0.01em]">{d.title || 'Sans titre'}</span>
+              <span className="mt-[6px] line-clamp-2 break-words text-[13px] font-bold leading-[16px] tracking-[-0.01em]">{d.title || 'Sans titre'}</span>
               <span className="mt-[1px] truncate text-[11.5px] text-[var(--ink-2)]">{d.passage}</span>
               <span className="mt-auto flex items-center gap-[6px]">
                 <span className="h-[4px] flex-1 overflow-hidden rounded-full bg-[var(--surface)]">

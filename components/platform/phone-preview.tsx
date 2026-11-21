@@ -24,7 +24,7 @@ export function PhonePreview({ med, screen = 'today', scale = 0.68 }: { med: Med
       >
         <div
           className="relative overflow-hidden rounded-[47px] bg-[linear-gradient(180deg,#F6F9FC_0%,#F8FAFE_55%,#EEF2F8_100%)]"
-          style={{ width: W, height: H, fontFamily: 'var(--font-inter), system-ui, sans-serif' }}
+          style={{ width: W, height: H, fontFamily: 'var(--font-inter), system-ui, sans-serif', overflowWrap: 'break-word' }}
           // L'aperçu se regarde : on ne le pilote pas depuis la plateforme.
           inert
         >

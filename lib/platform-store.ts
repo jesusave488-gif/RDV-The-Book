@@ -9,15 +9,32 @@ import { ALL_MEDITATIONS, type Meditation, type Verse } from '@/lib/mobile-app-d
 
 export const DEMO_TODAY = '2026-09-04'
 
-export type DayStatus = 'published' | 'scheduled' | 'review' | 'draft' | 'todo'
+/* Circuit : à rédiger → brouillon → à relire → (à corriger → à relire) → programmée → publiée. */
+export type DayStatus = 'published' | 'scheduled' | 'review' | 'changes' | 'draft' | 'todo'
 
 export const STATUS: Record<DayStatus, { label: string; dot: string; text: string; tint: string }> = {
   published: { label: 'Publiée', dot: '#12C981', text: 'var(--green-text)', tint: 'var(--tint-green)' },
   scheduled: { label: 'Programmée', dot: '#0168FF', text: 'var(--blue-text)', tint: 'var(--tint-blue)' },
   review: { label: 'À relire', dot: '#8B5CF6', text: 'var(--purple-text)', tint: 'var(--tint-purple)' },
+  changes: { label: 'À corriger', dot: '#E5484D', text: 'var(--red-text)', tint: 'var(--tint-red)' },
   draft: { label: 'Brouillon', dot: '#FF9F0A', text: 'var(--orange-text)', tint: 'var(--tint-orange)' },
   todo: { label: 'À rédiger', dot: '#A0AABB', text: 'var(--grey-text)', tint: 'var(--tint-grey)' },
 }
+
+/* Ce que le relecteur relit, partie par partie : chaque élément se coche, et peut recevoir une remarque. */
+export type ReviewField = 'title' | 'hook' | 'image' | 'prayer' | 'passage' | 'commentary' | 'authorVerse' | 'bookPage' | 'questions' | 'challenge' | 'story'
+
+export type ReviewNote = { id: string; field: ReviewField; text: string; by: string; at: number; done?: boolean }
+
+export type Review = {
+  sentBy?: string
+  sentAt?: number
+  /* Éléments déjà relus par le relecteur. */
+  checked: ReviewField[]
+  notes: ReviewNote[]
+}
+
+export type HistoryItem = { at: number; by: string; text: string }
 
 export type DayDraft = {
   date: string
@@ -42,6 +59,9 @@ export type DayDraft = {
   storyVerse: string
   storyRef: string
   updatedAt?: number
+  /* Relecture en cours ou passée, et ce qui est arrivé à la méditation. */
+  review?: Review
+  history?: HistoryItem[]
 }
 
 /* ---------------- Dates ---------------- */
@@ -256,7 +276,7 @@ function seed(): Record<string, DayDraft> {
     [5, 'scheduled', 'Porter du fruit', 'Galates 5.22-23', 'Pasteur Daniel K.'],
     [6, 'scheduled', 'Le repos qui restaure', 'Matthieu 11.28-30', 'Esther N.'],
     [7, 'review', 'Une parole pour la semaine', 'Josué 1.8', 'Esther N.'],
-    [8, 'review', 'Courage dans l’épreuve', 'Jacques 1.2-5', 'Samuel A.'],
+    [8, 'changes', 'Courage dans l’épreuve', 'Jacques 1.2-5', 'Esther N.'],
     [9, 'draft', 'La prière qui change', 'Philippiens 4.6-7', 'Samuel A.'],
   ]
   next.forEach(([d, status, title, passage, author], i) => {
@@ -271,9 +291,110 @@ function seed(): Record<string, DayDraft> {
       passage,
       keyVerse: verses?.[0]?.n ?? null,
       image: IMAGES[(i + 2) % IMAGES.length],
+      ...REVIEW_DEMO[d],
     }
   })
   return days
+}
+
+/* Démo de relecture : le 7 attend le relecteur, le 8 lui a été renvoyé avec deux remarques. */
+const T = (day: number, h: number, m: number) => Date.UTC(2026, 8, day, h - 1, m) // heure de Cotonou (UTC+1)
+const REVIEW_DEMO: Record<number, Partial<DayDraft>> = {
+  7: {
+    review: { sentBy: 'Esther N.', sentAt: T(3, 18, 42), checked: [], notes: [] },
+    history: [
+      { at: T(2, 9, 15), by: 'Esther N.', text: 'a commencé la rédaction' },
+      { at: T(3, 18, 42), by: 'Esther N.', text: 'a envoyé la méditation en relecture' },
+    ],
+  },
+  8: {
+    review: {
+      sentBy: 'Esther N.',
+      sentAt: T(3, 11, 5),
+      checked: ['title', 'hook', 'image', 'prayer', 'passage', 'authorVerse', 'bookPage', 'questions', 'story'],
+      notes: [
+        { id: 'n1', field: 'commentary', text: 'Le commentaire est un peu long pour le téléphone : peux-tu le raccourcir à 3 phrases ?', by: 'Ruth B.', at: T(4, 8, 20) },
+        { id: 'n2', field: 'challenge', text: 'Le défi gagnerait à être plus concret : quelle décision précise ?', by: 'Ruth B.', at: T(4, 8, 24) },
+      ],
+    },
+    history: [
+      { at: T(1, 16, 0), by: 'Esther N.', text: 'a commencé la rédaction' },
+      { at: T(3, 11, 5), by: 'Esther N.', text: 'a envoyé la méditation en relecture' },
+      { at: T(4, 8, 25), by: 'Ruth B.', text: 'a renvoyé la méditation avec 2 remarques' },
+    ],
+  },
+}
+
+export const REVIEW_FIELDS: { id: ReviewField; section: SectionId; label: string }[] = [
+  { id: 'title', section: 'card', label: 'Titre' },
+  { id: 'hook', section: 'card', label: 'Accroche' },
+  { id: 'image', section: 'card', label: 'Image' },
+  { id: 'prayer', section: 'pause', label: 'Prière du jour' },
+  { id: 'passage', section: 'bible', label: 'Passage et verset clé' },
+  { id: 'commentary', section: 'medite', label: 'Commentaire du jour' },
+  { id: 'authorVerse', section: 'medite', label: 'Verset de l’auteur' },
+  { id: 'bookPage', section: 'medite', label: 'Page de RDV The Book' },
+  { id: 'questions', section: 'medite', label: 'Questions du livre' },
+  { id: 'challenge', section: 'vis', label: 'Défi du jour' },
+  { id: 'story', section: 'vis', label: 'Verset à partager' },
+]
+
+export const openNotes = (d: DayDraft) => (d.review?.notes ?? []).filter((n) => !n.done)
+
+/* ---------------- Actions du circuit ---------------- */
+
+const log = (d: DayDraft, by: string, text: string): HistoryItem[] => [...(d.history ?? []), { at: Date.now(), by, text }]
+
+export function sendToReview(d: DayDraft, by: string): DayDraft {
+  const again = d.status === 'changes'
+  return {
+    ...d,
+    status: 'review',
+    // Une nouvelle relecture repart de zéro ; les remarques corrigées restent dans l'historique.
+    review: { sentBy: by, sentAt: Date.now(), checked: [], notes: (d.review?.notes ?? []).map((n) => ({ ...n, done: true })) },
+    history: log(d, by, again ? 'a corrigé et renvoyé la méditation en relecture' : 'a envoyé la méditation en relecture'),
+  }
+}
+
+export function takeBack(d: DayDraft, by: string): DayDraft {
+  return { ...d, status: 'draft', history: log(d, by, 'a repris la méditation en brouillon') }
+}
+
+export function returnToWriter(d: DayDraft, by: string): DayDraft {
+  const n = openNotes(d).length
+  return { ...d, status: 'changes', history: log(d, by, `a renvoyé la méditation avec ${n} remarque${n > 1 ? 's' : ''}`) }
+}
+
+export function validate(d: DayDraft, by: string): DayDraft {
+  return { ...d, status: 'scheduled', history: log(d, by, 'a validé et programmé la méditation') }
+}
+
+export function toggleChecked(d: DayDraft, field: ReviewField): DayDraft {
+  const r: Review = d.review ?? { checked: [], notes: [] }
+  const checked = r.checked.includes(field) ? r.checked.filter((f) => f !== field) : [...r.checked, field]
+  return { ...d, review: { ...r, checked } }
+}
+
+export function addNote(d: DayDraft, field: ReviewField, text: string, by: string): DayDraft {
+  const r: Review = d.review ?? { checked: [], notes: [] }
+  const note: ReviewNote = { id: `n${Date.now()}`, field, text, by, at: Date.now() }
+  // Une remarque retire la coche : l'élément n'est plus « bon ».
+  return { ...d, review: { ...r, checked: r.checked.filter((f) => f !== field), notes: [...r.notes, note] } }
+}
+
+export function setNoteDone(d: DayDraft, id: string, done: boolean): DayDraft {
+  const r: Review = d.review ?? { checked: [], notes: [] }
+  return { ...d, review: { ...r, notes: r.notes.map((n) => (n.id === id ? { ...n, done } : n)) } }
+}
+
+export function removeNote(d: DayDraft, id: string): DayDraft {
+  const r: Review = d.review ?? { checked: [], notes: [] }
+  return { ...d, review: { ...r, notes: r.notes.filter((n) => n.id !== id) } }
+}
+
+export function timeLabel(at: number) {
+  const date = new Date(at)
+  return `${date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Africa/Porto-Novo' })} à ${date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Porto-Novo' })}`
 }
 
 /* ---------------- Champs requis ---------------- */
