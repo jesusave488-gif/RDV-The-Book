@@ -177,7 +177,7 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => {
                 saveSession(null)
-                router.push('/connexion')
+                router.push('/')
               }}
               title={`${session?.name ?? ''} · Se déconnecter`}
               className="group flex h-[36px] items-center gap-[8px] rounded-full bg-white/10 pl-[3px] pr-[10px] hover:bg-white/15"
