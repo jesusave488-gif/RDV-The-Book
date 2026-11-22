@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { ArrowDownRight, ArrowRight, ArrowUpRight, PenLine } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, FileDown, PenLine } from 'lucide-react'
 import { Band, Card, PlatformShell } from '@/components/platform/shell'
 import { Flag } from '@/components/mobile-app/flags'
 import { cn } from '@/lib/utils'
@@ -46,6 +46,7 @@ export default function StatistiquesPage() {
         title="Statistiques"
         sub="Comment les jeunes vivent les méditations. Des comptages anonymes, jamais le contenu de leurs journaux."
         actions={
+          <>
           <div role="radiogroup" aria-label="Période" className="flex rounded-full bg-white/10 p-[4px]">
             {PERIODS.map((p) => (
               <button
@@ -60,6 +61,14 @@ export default function StatistiquesPage() {
               </button>
             ))}
           </div>
+          <Link
+            href={`/statistiques/rapport?periode=${period}`}
+            className="flex h-[42px] items-center gap-[7px] rounded-full bg-[#0168FF] px-[18px] text-[13.5px] font-semibold text-white shadow-[0_8px_20px_-10px_#0168FF] hover:bg-[#005CE6]"
+          >
+            <FileDown className="size-[16px]" />
+            Rapport PDF
+          </Link>
+          </>
         }
       >
         <div className="mt-[20px] grid gap-[12px] sm:grid-cols-2 xl:grid-cols-4">

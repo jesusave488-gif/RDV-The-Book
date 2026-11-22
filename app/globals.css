@@ -601,3 +601,28 @@
   --tint-red: #3A1418;
   --red-text: #FF8A8E;
 }
+
+/* =========================================================
+   RAPPORT PDF — pages A4, couleurs gardées à l'impression
+   ========================================================= */
+.report * {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .report-page {
+    break-after: page;
+    page-break-after: always;
+  }
+  .report-page:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
