@@ -205,9 +205,14 @@ function DayDetail({ d, title }: { d: DayStats; title: string }) {
         <Mini label="Images partagées" value={d.shares} />
         <Mini label="Rattrapages" value={d.catchUps} />
       </div>
-      <Link href={`/editeur?date=${d.date}`} className="mt-[12px] inline-flex items-center gap-[6px] text-[13px] font-semibold text-[#0168FF] hover:underline">
-        <PenLine className="size-[14px]" /> Ouvrir la méditation
-      </Link>
+      <div className="mt-[12px] flex flex-wrap gap-x-[16px] gap-y-[6px]">
+        <Link href={`/editeur?date=${d.date}`} className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-[#0168FF] hover:underline">
+          <PenLine className="size-[14px]" /> Ouvrir la méditation
+        </Link>
+        <Link href={`/statistiques/rapport?jour=${d.date}`} className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-[#0168FF] hover:underline">
+          <FileDown className="size-[14px]" /> Rapport PDF de ce jour
+        </Link>
+      </div>
     </Card>
   )
 }

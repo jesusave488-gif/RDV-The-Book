@@ -71,3 +71,20 @@ export const HYMN_PLAYS: { title: string; subtitle: string; plays: number }[] = 
   subtitle: c.subtitle,
   plays: [21430, 17860, 15210, 9940][i] ?? 5000,
 }))
+
+/* À quelle heure les jeunes ouvrent leur méditation (part des ouvertures, heure de leur pays). */
+const HOUR_WEIGHTS: Record<number, number> = {
+  4: 2, 5: 11, 6: 19, 7: 15, 8: 7, 9: 4, 10: 3, 11: 2.5, 12: 4, 13: 3, 14: 2.5, 15: 2, 16: 2, 17: 2.5, 18: 3, 19: 3.5, 20: 4.5, 21: 5.5, 22: 3.5, 23: 1.5,
+}
+const HOUR_TOTAL = Object.values(HOUR_WEIGHTS).reduce((s, v) => s + v, 0)
+export const HOURS: { hour: number; share: number }[] = Object.entries(HOUR_WEIGHTS).map(([h, w]) => ({ hour: Number(h), share: w / HOUR_TOTAL }))
+
+/* Les jours d'une période (bornes comprises). */
+export const rangeRows = (from: string, to: string) => DAILY.filter((d) => d.date >= from && d.date <= to)
+
+/* La période de même longueur juste avant, si les données existent. */
+export function previousRows(from: string, length: number): DayStats[] | null {
+  const i = DAILY.findIndex((d) => d.date === from)
+  if (i < length) return null
+  return DAILY.slice(i - length, i)
+}
