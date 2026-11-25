@@ -49,7 +49,7 @@ export function ArchivesScreen({
   ]
 
   return (
-    <div className="px-[14px] pb-[120px] pt-[58px]">
+    <div className="px-[14px] pb-[120px] pt-[calc(var(--status,47px)+11px)]">
       <div className="pl-[1px]">
         <ScreenTitle title="Archives" subtitle="Les méditations des jours passés." dark={dark} />
       </div>

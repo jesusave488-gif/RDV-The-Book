@@ -63,7 +63,7 @@ export function CommunityScreen({
   const visible = activeFilter === 'mine' || showAll ? filtered : filtered.slice(0, 2)
 
   return (
-    <div className="pb-[120px] pt-[58px]">
+    <div className="pb-[120px] pt-[calc(var(--status,47px)+11px)]">
       <div className="px-[14px]">
         <ScreenTitle title="Communauté" subtitle="14 pays unis pour la même mission 🌍" dark={dark} />
       </div>
@@ -106,7 +106,7 @@ export function CommunityScreen({
             href={ligueHref}
             target="_blank"
             rel="noreferrer"
-            className="absolute left-[11.5px] top-[58px] flex h-[30.5px] items-center gap-[8px] rounded-full bg-[#22C35D] pl-[4px] pr-[12px] text-[11px] font-semibold text-white shadow-[0_4px_12px_-4px_rgba(34,195,93,0.6)] active:scale-[0.98]"
+            className="absolute left-[11.5px] top-[calc(var(--status,47px)+11px)] flex h-[30.5px] items-center gap-[8px] rounded-full bg-[#22C35D] pl-[4px] pr-[12px] text-[11px] font-semibold text-white shadow-[0_4px_12px_-4px_rgba(34,195,93,0.6)] active:scale-[0.98]"
           >
             <WhatsAppGlyph />
             Contacter sur WhatsApp

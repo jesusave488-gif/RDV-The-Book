@@ -69,7 +69,7 @@ export function JournalScreen({
   const visiblePrayers = prayers.filter((p) => match(p.title, p.detail))
 
   return (
-    <div className="px-[14px] pb-[190px] pt-[58px]">
+    <div className="px-[14px] pb-[190px] pt-[calc(var(--status,47px)+11px)]">
       <div className="pl-[1px]">
         <ScreenTitle title="Journal" subtitle="Ta marche avec Dieu, jour après jour." dark={dark} />
       </div>

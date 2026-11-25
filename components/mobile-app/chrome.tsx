@@ -147,7 +147,7 @@ export function Toast({ message }: { message: string | null }) {
   return (
     <div
       role="status"
-      className="pointer-events-none absolute inset-x-[16px] top-[52px] z-[70] rounded-[16px] bg-[#0B1630]/95 px-[14px] py-[11px] text-center text-[13px] font-medium text-white shadow-xl animate-in fade-in slide-in-from-top-2 duration-200"
+      className="pointer-events-none absolute inset-x-[16px] top-[calc(var(--status,47px)+5px)] z-[70] rounded-[16px] bg-[#0B1630]/95 px-[14px] py-[11px] text-center text-[13px] font-medium text-white shadow-xl animate-in fade-in slide-in-from-top-2 duration-200"
     >
       {message}
     </div>
@@ -171,7 +171,7 @@ export function NotificationBanner({
       type="button"
       onClick={onOpen}
       className={cn(
-        'absolute inset-x-[10px] top-[50px] z-[72] flex items-center gap-[11px] rounded-[20px] p-[11px] text-left shadow-[0_14px_34px_-14px_rgba(10,20,50,0.5)] backdrop-blur-xl animate-in slide-in-from-top-6 fade-in duration-300',
+        'absolute inset-x-[10px] top-[calc(var(--status,47px)+3px)] z-[72] flex items-center gap-[11px] rounded-[20px] p-[11px] text-left shadow-[0_14px_34px_-14px_rgba(10,20,50,0.5)] backdrop-blur-xl animate-in slide-in-from-top-6 fade-in duration-300',
         dark ? 'bg-[#1C2639]/95' : 'bg-white/95',
       )}
     >

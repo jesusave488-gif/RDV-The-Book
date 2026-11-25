@@ -26,7 +26,7 @@ import { useLigues, whatsappDigits, whatsappLink } from '@/lib/community-store'
    RDV The Book, ou il n'a pas encore le livre. Chaque choix est compté (anonymement) dans Statistiques. */
 export type BookReading = 'read' | 'noBook'
 import { Sheet } from './chrome'
-import { StorySheet, createStoryImage, type StoryImage } from './story-share'
+import { StorySheet } from './story-share'
 import { StreakRing, nextStreakGoal } from './today-live'
 import { ThoughtComposer } from './voice-note'
 import { Flag } from './flags'
@@ -182,7 +182,7 @@ export function MeditationFlow({
       )}
 
       {toast && (
-        <div className="pointer-events-none absolute inset-x-[16px] top-[124px] z-[70] rounded-[16px] bg-[#0B1630]/95 px-[14px] py-[11px] text-center text-[13px] font-medium text-white shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="pointer-events-none absolute inset-x-[16px] top-[calc(var(--status,47px)+77px)] z-[70] rounded-[16px] bg-[#0B1630]/95 px-[14px] py-[11px] text-center text-[13px] font-medium text-white shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
           {toast}
         </div>
       )}
@@ -206,13 +206,13 @@ function Stepper({
   onClose: () => void
 }) {
   return (
-    <div className="absolute inset-x-0 top-0 z-10 h-[118px]">
+    <div className="absolute inset-x-0 top-0 z-10 h-[calc(var(--status,47px)+71px)]">
       <button
         type="button"
         onClick={onClose}
         aria-label="Quitter la méditation"
         className={cn(
-          'absolute left-[16px] top-[52px] grid size-[42px] place-items-center rounded-full active:scale-95',
+          'absolute left-[16px] top-[calc(var(--status,47px)+5px)] grid size-[42px] place-items-center rounded-full active:scale-95',
           dark ? 'bg-[#1C2639] text-white' : 'bg-white text-[#030522] shadow-[0_2px_10px_-4px_rgba(15,30,60,0.25)]',
         )}
       >
@@ -220,7 +220,7 @@ function Stepper({
       </button>
 
       {/* Les 4 pastilles, chacune à la couleur de son étape ; seul le nom de l'étape en cours est écrit. */}
-      <ol className="absolute left-1/2 top-[57px] flex -translate-x-1/2 items-center">
+      <ol className="absolute left-1/2 top-[calc(var(--status,47px)+10px)] flex -translate-x-1/2 items-center">
         {STEP_LABELS.map((label, i) => {
           const done = i < step
           const current = i === step
@@ -256,7 +256,7 @@ function Stepper({
           )
         })}
       </ol>
-      <p className={cn('absolute inset-x-0 top-[95px] text-center text-[15px] font-bold tracking-[-0.01em]', dark ? 'text-white' : 'text-[#03031B]')}>
+      <p className={cn('absolute inset-x-0 top-[calc(var(--status,47px)+48px)] text-center text-[15px] font-bold tracking-[-0.01em]', dark ? 'text-white' : 'text-[#03031B]')}>
         {STEP_LABELS[Math.min(step, 3)]}
       </p>
     </div>
@@ -279,7 +279,7 @@ function StepBody({
   if (capture) {
     return (
       <>
-        <div className="flex-1 px-[15px]" style={{ paddingTop: top }}>
+        <div className="flex-1 px-[15px]" style={{ paddingTop: `calc(var(--status, 47px) + ${top - 47}px)` }}>
           <div className="pb-[16px] pt-[12px]">{children}</div>
         </div>
         {footer && (
@@ -294,7 +294,7 @@ function StepBody({
     <>
       <div
         className="absolute inset-x-0 overflow-y-auto px-[15px] [scrollbar-width:none]"
-        style={{ top, bottom: footerHeight, maskImage: SCROLL_MASK, WebkitMaskImage: SCROLL_MASK }}
+        style={{ top: `calc(var(--status, 47px) + ${top - 47}px)`, bottom: footerHeight, maskImage: SCROLL_MASK, WebkitMaskImage: SCROLL_MASK }}
       >
         <div className="pb-[16px] pt-[12px]">{children}</div>
       </div>
@@ -1219,24 +1219,20 @@ function BookChoice({
             </span>
             <div className="min-w-0">
               <p className="text-[15px] font-bold leading-[20px]">Ta méditation compte quand même</p>
-              <p className="mt-[2px] text-[13.5px] leading-[19px] text-white/70">
-                {hasNumber
-                  ? `La Ligue ${country.ligue} peut t’aider à te procurer le livre.`
-                  : `La Ligue ${country.ligue} peut t’aider à te procurer le livre. Parles-en aussi dans ton église ou ton groupe de jeunes.`}
-              </p>
+              <p className="mt-[2px] text-[13.5px] leading-[19px] text-white/70">La Ligue {country.ligue} peut t’aider à te procurer le livre.</p>
             </div>
           </div>
-          {hasNumber && (
-            <a
-              href={whatsappLink(ligue, message)}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-[12px] flex h-[46px] w-full items-center justify-center gap-[8px] rounded-[14px] bg-[#1DA851] px-[12px] text-[15px] font-semibold text-white active:scale-[0.98]"
-            >
-              <WhatsAppGlyph className="size-[19px] shrink-0" />
-              <span className="truncate">Écrire à la Ligue {country.ligue}</span>
-            </a>
-          )}
+          {/* Toujours visible. Sans numéro enregistré pour la Ligue, WhatsApp s'ouvre avec le message
+              déjà écrit et le jeune choisit à qui l'envoyer. */}
+          <a
+            href={whatsappLink(hasNumber ? ligue : undefined, message)}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-[12px] flex h-[46px] w-full items-center justify-center gap-[8px] rounded-[14px] bg-[#1DA851] px-[12px] text-[15px] font-semibold text-white active:scale-[0.98]"
+          >
+            <WhatsAppGlyph className="size-[19px] shrink-0" />
+            <span className="truncate">Écrire à la Ligue {country.ligue}</span>
+          </a>
         </div>
       )}
     </div>
@@ -1269,27 +1265,8 @@ function VisStep({
   onToast: (m: string) => void
 }) {
   const ink = dark ? 'text-white' : 'text-[#00000D]'
-  const [story, setStory] = useState<StoryImage | null>(null)
-  const [preparing, setPreparing] = useState(false)
-
-  // Libère l'image en mémoire quand l'aperçu se ferme ou que l'étape change.
-  const storyUrl = story?.url
-  useEffect(() => {
-    if (!storyUrl) return
-    return () => URL.revokeObjectURL(storyUrl)
-  }, [storyUrl])
-
-  async function prepareStory() {
-    if (preparing) return
-    setPreparing(true)
-    try {
-      setStory(await createStoryImage(extra.storyVerse))
-    } catch {
-      onToast('L’image n’a pas pu être créée')
-    } finally {
-      setPreparing(false)
-    }
-  }
+  // La feuille de partage fabrique elle-même l'image, dans le format choisi.
+  const [sharing, setSharing] = useState(false)
 
   return (
     <>
@@ -1362,7 +1339,7 @@ function VisStep({
       </section>
 
       {/* Le verset à partager : un aperçu de l'image, assez grand pour donner envie de la partager. */}
-      <section className="relative mt-[12px] flex min-h-[330px] flex-col overflow-hidden rounded-[24px] bg-[linear-gradient(165deg,#0B2A5C_0%,#001530_78%)] px-[20px] pb-[18px] pt-[18px] text-white">
+      <section className="relative mt-[12px] flex min-h-[clamp(200px,calc(100dvh-560px),330px)] flex-col overflow-hidden rounded-[24px] bg-[linear-gradient(165deg,#0B2A5C_0%,#001530_78%)] px-[20px] pb-[18px] pt-[18px] text-white">
         <span aria-hidden className="absolute -bottom-[70px] -left-[50px] size-[220px] rounded-full bg-[#0168FF]/25 blur-3xl" />
         <Leaves className="absolute -right-[20px] -top-[16px] size-[120px] text-white/[0.06]" />
         <div className="relative flex items-center justify-between gap-[10px]">
@@ -1380,29 +1357,16 @@ function VisStep({
             {extra.storyVerse.ref}
           </p>
         </div>
-        <div className="relative flex items-center gap-[8px]">
-          <button
-            type="button"
-            onClick={() => void prepareStory()}
-            disabled={preparing}
-            className="flex h-[48px] flex-1 items-center justify-center gap-[8px] rounded-full bg-white px-[16px] text-[15px] font-semibold text-[#001530] active:scale-[0.97] disabled:opacity-70"
-          >
-            <Share className="size-[17px]" strokeWidth={2.3} /> {preparing ? 'Préparation…' : 'Partager en story'}
-          </button>
-          <a
-            href={`https://wa.me/?text=${encodeURIComponent(`${extra.storyVerse.text} — ${extra.storyVerse.ref}\n\nMon rendez-vous avec Dieu ce matin, sur RDV The App.`)}`}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Envoyer le verset sur WhatsApp"
-            className="grid size-[48px] shrink-0 place-items-center rounded-full bg-[#25D366] text-white active:scale-[0.97]"
-          >
-            <WhatsAppGlyph className="size-[22px]" />
-          </a>
-        </div>
-        <p className="relative mt-[10px] text-center text-[12.5px] leading-[17px] text-white/55">Une image aux couleurs de RDV, pour ta story ou ton statut.</p>
+        <button
+          type="button"
+          onClick={() => setSharing(true)}
+          className="relative flex h-[48px] w-full items-center justify-center gap-[8px] rounded-full bg-white px-[16px] text-[15px] font-semibold text-[#001530] active:scale-[0.97]"
+        >
+          <Share className="size-[17px]" strokeWidth={2.3} /> Partager le verset
+        </button>
       </section>
     </StepBody>
-    {story && <StorySheet image={story} dark={dark} onClose={() => setStory(null)} onToast={onToast} />}
+    {sharing && <StorySheet verse={extra.storyVerse} dark={dark} onClose={() => setSharing(false)} onToast={onToast} />}
     </>
   )
 }
@@ -1466,9 +1430,10 @@ function EndStep({
       footer={<PrimaryButton onClick={onDone}>Retour à l’accueil</PrimaryButton>}
     >
       {/* Célébration et série réunies dans une seule carte */}
-      <section className="relative overflow-hidden rounded-[26px] bg-[linear-gradient(165deg,#0F3A7A_0%,#001530_72%)] px-[16px] pb-[14px] pt-[20px] text-center text-white">
+      <section className="relative overflow-hidden rounded-[26px] bg-[linear-gradient(165deg,#0F3A7A_0%,#001530_72%)] px-[16px] pb-[14px] pt-[20px] [@media(max-height:760px)]:pt-[14px] text-center text-white">
         <span aria-hidden className="absolute left-1/2 top-[-70px] size-[240px] -translate-x-1/2 rounded-full bg-[#FF9F0A]/20 blur-3xl" />
-        <div className="relative mx-auto w-fit">
+        {/* Sur un écran peu haut, l'anneau de la série se fait plus petit pour que tout tienne. */}
+        <div className="relative mx-auto w-fit origin-top [@media(max-height:760px)]:-mb-[18px] [@media(max-height:760px)]:scale-[0.8]">
           {SPARKS.map(([x, y, color], i) => (
             <span
               key={i}

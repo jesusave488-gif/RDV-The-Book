@@ -193,7 +193,7 @@ export function TestimonyList({
 }) {
   const testimonies = useTestimonies().filter((t) => t.published)
   return (
-    <div className={cn('absolute inset-0 z-40 overflow-y-auto px-[14px] pb-[40px] pt-[56px] [scrollbar-width:none] animate-in slide-in-from-right-6 fade-in duration-200', dark ? 'bg-[#0A1120]' : 'bg-[#F2F5FA]')}>
+    <div className={cn('absolute inset-0 z-40 overflow-y-auto px-[14px] pb-[40px] pt-[calc(var(--status,47px)+9px)] [scrollbar-width:none] animate-in slide-in-from-right-6 fade-in duration-200', dark ? 'bg-[#0A1120]' : 'bg-[#F2F5FA]')}>
       <button
         type="button"
         onClick={onClose}
@@ -294,7 +294,7 @@ export function TestimonyPlayer({ id, onClose }: { id: string; onClose: () => vo
         type="button"
         onClick={onClose}
         aria-label="Fermer"
-        className="absolute right-[16px] top-[52px] grid size-[36px] place-items-center rounded-full bg-white/20 backdrop-blur"
+        className="absolute right-[16px] top-[calc(var(--status,47px)+5px)] grid size-[36px] place-items-center rounded-full bg-white/20 backdrop-blur"
       >
         <X className="size-[18px]" />
       </button>

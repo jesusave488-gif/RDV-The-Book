@@ -52,7 +52,7 @@ export function ArchiveDetail({
             className="absolute inset-0"
             style={{ background: 'linear-gradient(180deg, rgba(0,21,48,0.35) 0%, rgba(0,21,48,0) 30%, rgba(0,21,48,0.85) 78%, #001530 100%)' }}
           />
-          <div className="absolute inset-x-[14px] top-[52px] flex justify-between">
+          <div className="absolute inset-x-[14px] top-[calc(var(--status,47px)+5px)] flex justify-between">
             <button type="button" onClick={onBack} aria-label="Retour aux archives" className="grid size-[38px] place-items-center rounded-full bg-white/90 text-[#02173D] shadow-sm">
               <ChevronLeft className="size-[20px]" strokeWidth={2.4} />
             </button>

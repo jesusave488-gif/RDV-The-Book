@@ -128,7 +128,9 @@ const PRAYER_FRIENDS = ['Esther', 'Kevin', 'Aïcha', 'Fidèle']
 /* Le contenu s'efface sous l'heure (haut) et juste avant la barre d'onglets (bas),
    pour qu'on ne le voie pas défiler derrière ni autour de la barre. */
 const SCROLL_MASK =
-  'linear-gradient(to bottom, transparent 0, transparent 30px, #000 54px, #000 calc(100% - 104px), transparent calc(100% - 86px))'
+  // Le fondu du haut suit la barre d'état (--status) : il cache le contenu qui passe dessous dans le
+  // cadre de démonstration, et disparaît presque sur un vrai téléphone.
+  'linear-gradient(to bottom, transparent 0, transparent calc(var(--status, 47px) - 17px), #000 calc(var(--status, 47px) + 7px), #000 calc(100% - 104px), transparent calc(100% - 86px))'
 
 const TAB_PARAM: Record<string, AppTab> = { journal: 'journal', archives: 'archives', communaute: 'community' }
 
@@ -517,7 +519,11 @@ export default function MobileAppPrototype() {
     <div
       id={capture ? 'capture-root' : undefined}
       className={cn(
-        capture ? 'relative min-h-[844px] w-[390px] overflow-hidden' : 'relative h-full w-full overflow-hidden',
+        // --status : hauteur de la barre d'état. 47 px dans le cadre de démonstration (fausse barre « 09:41 »),
+        // presque rien sur un vrai téléphone, où le navigateur affiche déjà la sienne.
+        capture
+          ? 'relative min-h-[844px] w-[390px] overflow-hidden [--status:47px]'
+          : 'relative h-full w-full overflow-hidden [--status:calc(env(safe-area-inset-top,0px)+6px)] lg:[--status:47px]',
         dark ? 'bg-[#0A1120]' : 'bg-[linear-gradient(180deg,#F6F9FC_0%,#F8FAFE_55%,#EEF2F8_100%)]',
       )}
       style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif' }}

@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { ArrowRight, Check, Moon, Sun } from 'lucide-react'
+import { ArrowRight, BookOpen, Check, Moon, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { TODAY, daysLabel, type CountryId, type Meditation } from '@/lib/mobile-app-data'
 import { useCapture } from './capture'
@@ -50,7 +50,7 @@ export function TodayScreen({
   // L'export Figma garde les pastilles fixes de la maquette.
   const capture = useCapture()
   return (
-    <div className="px-[12.5px] pb-[120px] pt-[55px]">
+    <div className="px-[12.5px] pb-[120px] pt-[calc(var(--status,47px)+8px)]">
       {/* En-tête : avatar, salutation, date, bascule jour/nuit */}
       <header className="flex h-[53px] items-center">
         <button
@@ -176,37 +176,37 @@ export function TodayScreen({
         type="button"
         onClick={onStart}
         aria-label={`Ouvrir la méditation du jour : ${med.title}`}
-        className="relative mt-[11px] block h-[371px] w-full overflow-hidden rounded-[21px] bg-[#001530] text-left transition-transform active:scale-[0.99]"
+        className="relative mt-[11px] block h-[clamp(300px,46dvh,371px)] w-full overflow-hidden rounded-[22px] bg-[#001530] text-left transition-transform active:scale-[0.99]"
       >
+        {/* La photo occupe toute la carte ; un dégradé sombre, pris dans l'image, porte le texte
+            (plus de bloc bleu uni qui coupe la photo en deux). */}
         <Image
           src={med.image || '/app/today-hero.jpg'}
           alt=""
-          width={509}
-          height={300}
+          width={800}
+          height={600}
           preload
-          className="absolute inset-x-0 top-0 h-[216px] w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
         />
         <div
           aria-hidden
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(0,21,48,0) 42%, rgba(0,21,48,0.55) 52%, rgba(0,21,48,0.92) 58%, #001530 62%)',
+              'linear-gradient(180deg, rgba(0,10,26,0.05) 0%, rgba(0,10,26,0) 28%, rgba(0,10,26,0.5) 52%, rgba(0,10,26,0.88) 78%, rgba(0,10,26,0.94) 100%)',
           }}
         />
-        <div className="absolute inset-x-[15.5px] bottom-[14px]">
-          <span className="inline-flex h-[23px] items-center rounded-full bg-[#3464BD] px-[10px] text-[11px] font-medium text-white">
-            {med.id === 'today' ? 'Jean 15.1-8 (Segond 21 / BDS)' : med.passage}
+        <div className="absolute inset-x-[18px] bottom-[18px] [text-shadow:0_1px_14px_rgba(0,0,0,0.35)]">
+          <span className="inline-flex h-[26px] items-center gap-[6px] rounded-full bg-white/18 px-[11px] text-[12px] font-semibold text-white ring-1 ring-inset ring-white/25 backdrop-blur-md [text-shadow:none]">
+            <BookOpen className="size-[13px]" strokeWidth={2.4} />
+            {med.passage}
           </span>
-          <h2 className="mt-[6px] line-clamp-2 break-words text-[35px] font-bold leading-[41px] tracking-[-0.035em] text-white">
+          <h2 className="mt-[9px] line-clamp-2 break-words text-[34px] font-extrabold leading-[38px] tracking-[-0.035em] text-white">
             {med.title}
           </h2>
-          <p
-            className="mt-[7px] line-clamp-3 max-w-[275px] break-words text-[14px] italic leading-[21px] text-white"
-            style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
-          >
-            {med.hook}
-          </p>
+          {/* L'accroche est un texte de l'équipe, pas un texte biblique : police de l'interface,
+              plus lisible sur petit écran que l'italique serif. */}
+          <p className="mt-[7px] line-clamp-3 break-words text-[15px] leading-[21px] text-white/88">{med.hook}</p>
         </div>
       </button>
 
