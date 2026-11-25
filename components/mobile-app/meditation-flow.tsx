@@ -60,6 +60,7 @@ export function MeditationFlow({
   onChallengeReminder,
   bookAnswers = [],
   onSaveBookAnswers,
+  onVerses,
   countryId = 'ci',
   bookReading = null,
   onBookReading,
@@ -81,6 +82,8 @@ export function MeditationFlow({
   onChallengeReminder?: (on: boolean) => void
   bookAnswers?: string[]
   onSaveBookAnswers?: (answers: string[]) => void
+  /* Versets surlignés ou gardés pendant « Lis ta Bible », pour la réflexion du jour. */
+  onVerses?: (verses: { ref: string; text: string }[]) => void
   countryId?: CountryId
   bookReading?: BookReading | null
   onBookReading?: (value: BookReading | null) => void
@@ -128,7 +131,7 @@ export function MeditationFlow({
       {step !== 4 && <Stepper step={step} dark={dark} onGo={setStep} onClose={onClose} />}
 
       {step === 0 && <PauseStep med={med} dark={dark} onNext={next} />}
-      {step === 1 && <BibleStep med={med} dark={dark} defaultVersion={defaultVersion} onNext={next} onToast={setToast} />}
+      {step === 1 && <BibleStep med={med} dark={dark} defaultVersion={defaultVersion} onNext={next} onToast={setToast} onVerses={onVerses} />}
       {step === 2 && (
         <MediteStep
           med={med}
@@ -734,12 +737,14 @@ function BibleStep({
   defaultVersion,
   onNext,
   onToast,
+  onVerses,
 }: {
   med: Meditation
   dark: boolean
   defaultVersion: 'S21' | 'BDS' | 'PDV'
   onNext: () => void
   onToast: (m: string) => void
+  onVerses?: (verses: { ref: string; text: string }[]) => void
 }) {
   const [version, setVersion] = useState<(typeof VERSIONS)[number]['id']>(defaultVersion)
   const [color, setColor] = useState(COLORS[0])
@@ -747,6 +752,22 @@ function BibleStep({
     med.id === 'today' ? { 2: { color: COLORS[0], range: [63, 109] as [number, number] } } : ({} as Record<number, Highlight>),
   )
   const [saved, setSaved] = useState(false)
+
+  // Les versets surlignés (et le verset clé, si le jeune touche « Garder ») rejoignent la réflexion
+  // du jour dans le journal. On n'envoie rien tant que le jeune n'a rien touché.
+  const initial = useRef({ highlights, saved })
+  useEffect(() => {
+    if (highlights === initial.current.highlights && saved === initial.current.saved) return
+    const base = med.passage.replace(/[.:]\d.*$/, '') // « Jean 15.1-8 » → « Jean 15 »
+    const list = med.verses
+      .filter((v) => highlights[v.n])
+      .map((v) => {
+        const [a, b] = highlights[v.n].range ?? [0, v.t.length]
+        return { ref: `${base}.${v.n}`, text: v.t.slice(a, b).trim() }
+      })
+    if (saved && !list.some((v) => v.ref === med.keyVerse.ref)) list.push({ ref: med.keyVerse.ref, text: med.keyVerse.text })
+    onVerses?.(list)
+  }, [highlights, saved]) // eslint-disable-line react-hooks/exhaustive-deps
   const [speed, setSpeed] = useState<1 | 1.2>(1)
   const reader = useVerseReader(med.verses, speed)
   const verseRefs = useRef<(HTMLParagraphElement | null)[]>([])
@@ -960,7 +981,7 @@ function BibleStep({
             aria-pressed={saved}
             onClick={() => {
               setSaved((v) => !v)
-              onToast(saved ? 'Retiré de tes versets' : 'Gardé dans ton journal › Versets')
+              onToast(saved ? 'Retiré de ta réflexion du jour' : 'Gardé dans ta réflexion du jour')
             }}
             className={cn('ml-[8px] grid size-[36px] place-items-center', dark ? 'text-white' : 'text-[#0C172D]')}
           >

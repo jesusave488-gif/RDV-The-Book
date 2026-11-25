@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
-import { ArrowRight, ChevronRight, EyeOff, Flag as FlagIcon, MoreHorizontal, PenLine, Play, Trash2 } from 'lucide-react'
+import { ArrowRight, ChevronRight, EyeOff, Flag as FlagIcon, MoreHorizontal, PenLine, Play, SmilePlus, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { COUNTRIES, type CountryId, type PrayerPost } from '@/lib/mobile-app-data'
 import { useLigues, useTestimonies, whatsappLink } from '@/lib/community-store'
@@ -13,10 +13,14 @@ import { Flag } from './flags'
 
 export type WallFilter = 'all' | 'country' | 'mine'
 
+/* Réactions possibles sur un sujet de prière, comme sur WhatsApp (appui long sur le message). */
+const REACTIONS = ['🙏', '❤️', '🙌', '💪', '🤗', '😢'] as const
+
 export function CommunityScreen({
   dark,
   posts,
   onTogglePray,
+  onReact,
   onCompose,
   onPlay,
   onToast,
@@ -38,6 +42,7 @@ export function CommunityScreen({
   onRemovePost: (id: string) => void
   posts: PrayerPost[]
   onTogglePray: (id: string) => void
+  onReact: (id: string, emoji: string) => void
   onCompose: () => void
   onPlay: (testimonyId: string) => void
   onToast: (msg: string) => void
@@ -46,6 +51,24 @@ export function CommunityScreen({
   const [showAll, setShowAll] = useState(false)
   const [wallFilter, setWallFilter] = useState<WallFilter>(initialWallFilter)
   const [menuFor, setMenuFor] = useState<string | null>(null)
+  // Barre de réactions ouverte sur ce message (appui long ou bouton 😊+).
+  const [pickerFor, setPickerFor] = useState<string | null>(null)
+  const press = useRef<{ timer: number; x: number; y: number } | null>(null)
+  const startPress = (id: string, e: React.PointerEvent) => {
+    const timer = window.setTimeout(() => {
+      press.current = null
+      setPickerFor(id)
+      navigator.vibrate?.(12)
+    }, 420)
+    press.current = { timer, x: e.clientX, y: e.clientY }
+  }
+  const cancelPress = (e?: React.PointerEvent) => {
+    if (!press.current) return
+    // Un petit glissement (le doigt qui défile) annule l'appui long ; un tremblement non.
+    if (e && Math.hypot(e.clientX - press.current.x, e.clientY - press.current.y) < 10) return
+    window.clearTimeout(press.current.timer)
+    press.current = null
+  }
   const country = COUNTRIES.find((c) => c.id === countryId)!
   // Ville, numéro WhatsApp et photo réglés par l'équipe sur la plateforme (page Ligues).
   const ligue = useLigues()[countryId]
@@ -106,7 +129,7 @@ export function CommunityScreen({
             href={ligueHref}
             target="_blank"
             rel="noreferrer"
-            className="absolute left-[11.5px] top-[calc(var(--status,47px)+11px)] flex h-[30.5px] items-center gap-[8px] rounded-full bg-[#22C35D] pl-[4px] pr-[12px] text-[11px] font-semibold text-white shadow-[0_4px_12px_-4px_rgba(34,195,93,0.6)] active:scale-[0.98]"
+            className="absolute left-[11.5px] top-[58px] flex h-[30.5px] items-center gap-[8px] rounded-full bg-[#22C35D] pl-[4px] pr-[12px] text-[11px] font-semibold text-white shadow-[0_4px_12px_-4px_rgba(34,195,93,0.6)] active:scale-[0.98]"
           >
             <WhatsAppGlyph />
             Contacter sur WhatsApp
@@ -209,7 +232,26 @@ export function CommunityScreen({
 
         <ul className="mt-[13px]">
           {visible.map((p, i) => (
-            <li key={p.id} className={cn('flex gap-[13px]', i > 0 && cn('mt-[13px] border-t pt-[10px]', dark ? 'border-[#1E2940]' : 'border-[#F1F3F8]'))}>
+            <li
+              key={p.id}
+              className={cn('relative flex select-none gap-[13px] [-webkit-touch-callout:none]', i > 0 && cn('mt-[13px] border-t pt-[10px]', dark ? 'border-[#1E2940]' : 'border-[#F1F3F8]'))}
+              onPointerDown={p.mine ? undefined : (e) => startPress(p.id, e)}
+              onPointerUp={() => cancelPress()}
+              onPointerLeave={() => cancelPress()}
+              onPointerMove={(e) => cancelPress(e)}
+              onContextMenu={(e) => !p.mine && e.preventDefault()}
+            >
+              {pickerFor === p.id && (
+                <ReactionPicker
+                  dark={dark}
+                  mine={p.myReaction}
+                  onPick={(emoji) => {
+                    setPickerFor(null)
+                    onReact(p.id, emoji)
+                  }}
+                  onClose={() => setPickerFor(null)}
+                />
+              )}
               {p.avatar ? (
                 <Image src={p.avatar} alt="" width={49} height={49} className="size-[49px] shrink-0 rounded-full object-cover" />
               ) : (
@@ -275,6 +317,7 @@ export function CommunityScreen({
                   </div>
                 </div>
                 <p className={cn('mt-[5px] text-[10.5px] leading-[15px]', dark ? 'text-[#E6EAF2]' : 'text-[#01000F]')}>{p.text}</p>
+                <ReactionSummary dark={dark} post={p} onOpen={p.mine ? undefined : () => setPickerFor(p.id)} />
                 {p.mine ? (
                   <p
                     className={cn(
@@ -303,6 +346,16 @@ export function CommunityScreen({
                     🙏 Je prie avec toi 🙏
                     <span className={cn('mx-[10px] h-[14px] w-px', dark ? 'bg-white/15' : 'bg-black/10')} />
                     <span className={cn('text-[11px] font-bold tabular-nums', dark ? 'text-white' : 'text-black')}>{p.count}</span>
+                  </button>
+                )}
+                {!p.mine && (
+                  <button
+                    type="button"
+                    aria-label="Réagir à ce message"
+                    onClick={() => setPickerFor(p.id)}
+                    className={cn('ml-[6px] mt-[8px] inline-grid size-[26.5px] place-items-center rounded-full align-top active:scale-95', dark ? 'bg-[#1C2639] text-[#AAB4C8]' : 'bg-[#F0F3F8] text-[#5E6B88]')}
+                  >
+                    <SmilePlus className="size-[14px]" strokeWidth={2.2} />
                   </button>
                 )}
               </div>
@@ -340,6 +393,66 @@ export function CommunityScreen({
         </div>
       </section>
     </div>
+  )
+}
+
+/* Barre de réactions, au-dessus du message, comme sur WhatsApp. */
+function ReactionPicker({ dark, mine, onPick, onClose }: { dark: boolean; mine?: string; onPick: (emoji: string) => void; onClose: () => void }) {
+  return (
+    <>
+      <button type="button" aria-label="Fermer les réactions" onClick={onClose} className="fixed inset-0 z-[30] cursor-default" />
+      <div
+        role="menu"
+        aria-label="Réagir à ce message"
+        className={cn(
+          'absolute -top-[44px] left-[40px] z-[31] flex origin-bottom-left items-center gap-[2px] rounded-full p-[5px] shadow-[0_12px_30px_-10px_rgba(10,20,50,0.45)] animate-in fade-in zoom-in-90 slide-in-from-bottom-1 duration-150',
+          dark ? 'bg-[#1C2639] ring-1 ring-white/10' : 'bg-white ring-1 ring-black/5',
+        )}
+      >
+        {REACTIONS.map((emoji) => (
+          <button
+            key={emoji}
+            type="button"
+            role="menuitemradio"
+            aria-checked={mine === emoji}
+            aria-label={'Réagir ' + emoji}
+            onClick={() => onPick(emoji)}
+            className={cn(
+              'grid size-[38px] place-items-center rounded-full text-[23px] transition-transform active:scale-90',
+              mine === emoji ? (dark ? 'bg-[#13294A]' : 'bg-[#E6F0FE]') : 'hover:scale-110',
+            )}
+          >
+            {emoji}
+          </button>
+        ))}
+      </div>
+    </>
+  )
+}
+
+/* Pastille sous le message : les trois réactions les plus données et leur total. */
+function ReactionSummary({ dark, post, onOpen }: { dark: boolean; post: PrayerPost; onOpen?: () => void }) {
+  const entries = Object.entries(post.reactions ?? {}).filter(([, n]) => n > 0)
+  const total = entries.reduce((sum, [, n]) => sum + n, 0)
+  if (!total) return null
+  const top = entries.sort((a, b) => b[1] - a[1]).slice(0, 3)
+  const label = total + ' réaction' + (total > 1 ? 's' : '') + (post.myReaction ? ', dont la tienne ' + post.myReaction : '')
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      disabled={!onOpen}
+      aria-label={label}
+      className={cn(
+        'mt-[6px] flex h-[24px] w-fit items-center gap-[4px] rounded-full border px-[7px] text-[11px] font-semibold tabular-nums',
+        post.myReaction
+          ? dark ? 'border-[#3D8BFF]/60 bg-[#13294A] text-[#9CC3FF]' : 'border-[#9CC3FF] bg-[#EEF4FF] text-[#1B5FD9]'
+          : dark ? 'border-[#2A354B] bg-[#121B2E] text-[#AAB4C8]' : 'border-[#E4E9F0] bg-white text-[#46526C]',
+      )}
+    >
+      <span className="text-[13px] tracking-[-2px]">{top.map(([e]) => e).join('')}</span>
+      <span className="ml-[2px]">{total}</span>
+    </button>
   )
 }
 

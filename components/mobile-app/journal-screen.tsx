@@ -1,16 +1,19 @@
 'use client'
 
 import { useState } from 'react'
-import { BookOpen, Bookmark, Check, ChevronRight, CloudOff, Mic, Plus, Search, Share2, Sparkles } from 'lucide-react'
+import { BookOpen, Bookmark, Check, ChevronRight, CloudOff, Highlighter, Mic, Plus, Search, Share2, Sparkles, Undo2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { JournalEntry, Prayer } from '@/lib/mobile-app-data'
-import { SAVED_VERSES } from '@/lib/mobile-app-data'
 import { ScreenTitle } from './chrome'
 import { AudioChip } from './voice-note'
 
-/* Écran « Journal » : reproduction de la maquette (390 × 846). */
+/* Écran « Journal » : deux espaces seulement.
+   - Réflexions : ce que le jeune garde de chaque rendez-vous, y compris les versets qu'il a
+     surlignés pendant « Lis ta Bible ».
+   - Prières : ses sujets de prière, qu'il peut partager sur le mur de la communauté, et marquer
+     « Exaucée · Amen » quand Dieu a répondu. */
 
-export type JournalSegment = 'reflections' | 'prayers' | 'verses'
+export type JournalSegment = 'reflections' | 'prayers'
 const SERIF = { fontFamily: 'Georgia, "Times New Roman", serif' }
 
 export function JournalScreen({
@@ -26,7 +29,10 @@ export function JournalScreen({
   onCreateAccount,
   onSharePrayer,
   onOpenWall,
+  prayingCount = {},
 }: {
+  /* Nombre de jeunes qui prient avec toi sur le mur, pour chaque prière partagée (clé : message du mur). */
+  prayingCount?: Record<string, number>
   onSharePrayer: (id: string) => void
   onOpenWall: () => void
   dark: boolean
@@ -63,9 +69,14 @@ export function JournalScreen({
 
   const months = ['Septembre 2026', 'Août 2026'] as const
   const visibleEntries = entries.filter((e) =>
-    match(e.ref, e.quote, e.body, ...(e.answers ?? []).flatMap((a) => [a.question, a.answer])),
+    match(
+      e.ref,
+      e.quote,
+      e.body,
+      ...(e.answers ?? []).flatMap((a) => [a.question, a.answer]),
+      ...(e.verses ?? []).flatMap((v) => [v.ref, v.text]),
+    ),
   )
-  const verses = history ? SAVED_VERSES.filter((v) => match(v.ref, v.text)) : []
   const visiblePrayers = prayers.filter((p) => match(p.title, p.detail))
 
   return (
@@ -118,13 +129,12 @@ export function JournalScreen({
       {/* Segments */}
       <div
         role="tablist"
-        className={cn('mt-[15.5px] grid h-[28px] grid-cols-3 rounded-full p-0', dark ? 'bg-[#1C2639]' : 'bg-[#E9EDF3]')}
+        className={cn('mt-[15.5px] grid h-[34px] grid-cols-2 rounded-full p-[3px]', dark ? 'bg-[#1C2639]' : 'bg-[#E9EDF3]')}
       >
         {(
           [
             ['reflections', 'Réflexions'],
             ['prayers', 'Prières'],
-            ['verses', 'Versets'],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -134,7 +144,7 @@ export function JournalScreen({
             aria-selected={segment === id}
             onClick={() => setSegment(id)}
             className={cn(
-              'rounded-full text-[11.5px] font-semibold transition-colors',
+              'rounded-full text-[13px] font-semibold transition-colors',
               segment === id ? 'bg-[#1272FF] text-white shadow-[0_2px_8px_-2px_rgba(18,114,255,0.5)]' : dark ? 'text-[#AAB4C8]' : 'text-[#565E6D]',
             )}
           >
@@ -237,6 +247,21 @@ export function JournalScreen({
                           {e.body && (
                             <p className={cn('mt-[4px] line-clamp-2 text-[10px] leading-[14px]', soft)}>{e.body}</p>
                           )}
+                          {!!e.verses?.length && (
+                            <div className="mt-[6px]">
+                              <p className="flex items-center gap-[4px] text-[10px] font-semibold text-[#B7791F]">
+                                <Highlighter className="size-[11px]" strokeWidth={2.4} /> {e.verses.length > 1 ? 'Versets surlignés' : 'Verset surligné'}
+                              </p>
+                              <ul className="mt-[3px] space-y-[4px]">
+                                {e.verses.map((v) => (
+                                  <li key={v.ref} className={cn('text-[12px] italic leading-[17px]', ink)} style={SERIF}>
+                                    <mark className="rounded-[4px] bg-[#FCE7A2] px-[2px] text-[#00000E] [box-decoration-break:clone]">{v.text}</mark>{' '}
+                                    <span className="whitespace-nowrap font-sans text-[10.5px] font-semibold not-italic text-[#4086F2]">{v.ref}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
                           {e.answers && (
                             <div className="mt-[5px]">
                               <p className="flex items-center gap-[4px] text-[10px] font-semibold text-[#4086F2]">
@@ -292,53 +317,89 @@ export function JournalScreen({
             if (!list.length) return null
             return (
               <section key={String(isAnswered)}>
-                <h2 className={cn('text-[15.5px] font-bold', ink)}>{isAnswered ? 'Exaucées 🙌' : 'En cours'}</h2>
-                <ul className="mt-[10px] space-y-[9px]">
-                  {list.map((p) => (
-                    <li key={p.id} className={cn('rounded-[15px] border p-[13px]', card)}>
-                      <div className="flex items-start justify-between gap-[10px]">
-                        <div>
-                          <p className={cn('text-[13.5px] font-bold', ink)}>{p.title}</p>
-                          {p.detail && <p className={cn('mt-[3px] text-[11.5px] leading-[16px]', soft)}>{p.detail}</p>}
-                          <p className={cn('mt-[6px] text-[10.5px] font-medium', isAnswered ? 'text-[#0DAD64]' : 'text-[#4086F2]')}>
-                            {p.since}
-                          </p>
-                          <button
-                            type="button"
-                            onClick={() => (p.postId ? onOpenWall() : onSharePrayer(p.id))}
+                <h2 className={cn('flex items-baseline gap-[8px] text-[15.5px] font-bold', ink)}>
+                  {isAnswered ? 'Exaucées' : 'En cours'}
+                  <span className={cn('text-[12.5px] font-medium', soft)}>{list.length}</span>
+                </h2>
+                <ul className="mt-[10px] space-y-[10px]">
+                  {list.map((p) => {
+                    const praying = p.postId ? prayingCount[p.postId] ?? 0 : 0
+                    return (
+                      <li
+                        key={p.id}
+                        className={cn(
+                          'rounded-[18px] border p-[14px] transition-colors duration-300',
+                          isAnswered ? (dark ? 'border-[#1C4A3B] bg-[#0F2A1E]' : 'border-[#CDEEDB] bg-[#F1FBF5]') : card,
+                        )}
+                      >
+                        <div className="flex items-start gap-[12px]">
+                          <span
+                            aria-hidden
                             className={cn(
-                              'mt-[7px] flex h-[30px] items-center gap-[5px] rounded-full px-[10px] text-[11px] font-semibold active:scale-[0.97]',
-                              p.postId
-                                ? dark ? 'bg-[#0F3324] text-[#3DD68C]' : 'bg-[#E2FCED] text-[#069831]'
-                                : dark ? 'bg-[#1C2639] text-[#AAB4C8]' : 'bg-[#F0F3F8] text-[#46526C]',
+                              'grid size-[40px] shrink-0 place-items-center rounded-full text-[19px]',
+                              isAnswered ? 'bg-[#12C981]/15 animate-in zoom-in-50 duration-300' : dark ? 'bg-[#13294A]' : 'bg-[#EEF4FF]',
                             )}
                           >
-                            {p.postId ? (
-                              <>
-                                <Check className="size-[12px]" strokeWidth={3} /> Sur le mur · Voir
-                              </>
-                            ) : (
-                              <>
-                                <Share2 className="size-[12px]" strokeWidth={2.4} /> Partager sur le mur
-                              </>
-                            )}
-                          </button>
+                            {isAnswered ? '🙌' : '🙏'}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className={cn('text-[14.5px] font-bold leading-[19px]', ink)}>{p.title}</p>
+                            {p.detail && <p className={cn('mt-[3px] text-[12.5px] leading-[17px]', soft)}>{p.detail}</p>}
+                            <p className={cn('mt-[5px] text-[11.5px] font-semibold', isAnswered ? 'text-[#0B9A68]' : 'text-[#4086F2]')}>{p.since}</p>
+                          </div>
                         </div>
+
+                        {/* Lien avec la communauté */}
                         <button
                           type="button"
-                          onClick={() => onToggleAnswered(p.id)}
+                          onClick={() => (p.postId ? onOpenWall() : onSharePrayer(p.id))}
                           className={cn(
-                            'shrink-0 rounded-full px-[10px] py-[6px] text-[10.5px] font-semibold',
-                            isAnswered
-                              ? dark ? 'bg-[#0F3324] text-[#3DD68C]' : 'bg-[#D7F7E9] text-[#0DAD64]'
-                              : dark ? 'bg-[#13294A] text-[#7DB0FF]' : 'bg-[#E6F0FE] text-[#1272FF]',
+                            'mt-[11px] flex min-h-[36px] w-full items-center gap-[7px] rounded-[12px] px-[11px] py-[7px] text-left text-[12.5px] font-semibold active:scale-[0.99]',
+                            p.postId
+                              ? dark ? 'bg-[#13294A] text-[#9CC3FF]' : 'bg-[#EEF4FF] text-[#1B5FD9]'
+                              : dark ? 'bg-[#1C2639] text-[#AAB4C8]' : 'bg-[#F2F5FA] text-[#46526C]',
                           )}
                         >
-                          {isAnswered ? '✓ Exaucée' : 'Exaucée ?'}
+                          {p.postId ? (
+                            <>
+                              <span aria-hidden>🙏</span>
+                              <span className="min-w-0 flex-1">
+                                {praying > 0 ? `${praying} ${praying > 1 ? 'jeunes prient' : 'jeune prie'} avec toi sur le mur` : 'Partagée sur le mur'}
+                              </span>
+                              <span className="shrink-0 text-[12px]">Voir</span>
+                            </>
+                          ) : (
+                            <>
+                              <Share2 className="size-[14px]" strokeWidth={2.4} />
+                              <span className="flex-1">Demander à la communauté de prier</span>
+                            </>
+                          )}
                         </button>
-                      </div>
-                    </li>
-                  ))}
+
+                        {/* Exaucée · Amen : un vrai moment, pas une petite case à cocher */}
+                        {isAnswered ? (
+                          <div className="mt-[10px] flex items-center justify-between gap-[10px]">
+                            <p className={cn('text-[13.5px] font-bold', dark ? 'text-[#3DD68C]' : 'text-[#0B8F4A]')}>Amen ! Gloire à Dieu 🙌</p>
+                            <button
+                              type="button"
+                              onClick={() => onToggleAnswered(p.id)}
+                              className={cn('flex shrink-0 items-center gap-[4px] text-[12px] font-medium', soft)}
+                            >
+                              <Undo2 className="size-[13px]" strokeWidth={2.2} /> Annuler
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => onToggleAnswered(p.id)}
+                            className="mt-[10px] flex h-[44px] w-full items-center justify-center gap-[8px] rounded-full bg-[#12B76F] text-[14px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(18,183,111,0.9)] active:scale-[0.98]"
+                          >
+                            <span aria-hidden>🙌</span> Dieu a répondu · Amen
+                          </button>
+                        )}
+                      </li>
+                    )
+                  })}
                 </ul>
               </section>
             )
@@ -348,37 +409,6 @@ export function JournalScreen({
           )}
         </div>
       )}
-
-      {segment === 'verses' && !verses.length && (
-        <Empty dark={dark} text={q ? 'Aucun verset ne correspond à ta recherche.' : 'Tes versets gardés apparaîtront ici.'} />
-      )}
-
-      {segment === 'verses' && verses.length > 0 && (
-        <ul className="mt-[14px] space-y-[9px]">
-          {verses.map((v) => (
-            <li key={v.ref} className={cn('rounded-[15px] border p-[14px]', card)}>
-              <p className={cn('text-[15px] italic leading-[21px]', ink)} style={SERIF}>
-                « {v.text} »
-              </p>
-              <div className="mt-[10px] flex items-center justify-between">
-                <p className="text-[11.5px] font-semibold text-[#1272FF]">
-                  {v.ref} <span className={cn('font-normal', soft)}>· surligné le {v.date}</span>
-                </p>
-                <a
-                  href={`https://wa.me/?text=${encodeURIComponent(`« ${v.text} » ${v.ref}`)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Partager ${v.ref}`}
-                  className={cn('grid size-[30px] place-items-center rounded-full', dark ? 'bg-[#1C2639]' : 'bg-[#F0F3F8]')}
-                >
-                  <Share2 className={cn('size-[14px]', soft)} />
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-
     </div>
   )
 }

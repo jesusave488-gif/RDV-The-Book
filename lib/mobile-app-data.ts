@@ -317,11 +317,14 @@ export type JournalEntry = {
   /* Réponses aux questions de RDV The Book (étape Médite). */
   answers?: { question: string; answer: string }[]
   bookPage?: number
+  /* Versets surlignés ou gardés pendant « Lis ta Bible » : ils rejoignent la réflexion du jour. */
+  verses?: { ref: string; text: string }[]
 }
 
 export const JOURNAL_ENTRIES: JournalEntry[] = [
   {
     id: 'j1',
+    verses: [{ ref: 'Jean 15.5', text: 'Je suis le cep, vous êtes les sarments… sans moi vous ne pouvez rien faire.' }],
     medId: 'd03',
     weekday: 'Jeu.',
     day: 3,
@@ -333,6 +336,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
   },
   {
     id: 'j2',
+    verses: [{ ref: 'Psaume 23.2', text: 'Il me dirige près des eaux paisibles.' }],
     medId: 'd02',
     weekday: 'Mer.',
     day: 2,
@@ -344,6 +348,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
   },
   {
     id: 'j3',
+    verses: [{ ref: 'Matthieu 6.33', text: 'Cherchez premièrement le royaume et la justice de Dieu.' }],
     medId: 'd31',
     weekday: 'Lun.',
     day: 31,
@@ -354,6 +359,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
   },
   {
     id: 'j4',
+    verses: [{ ref: 'Philippiens 4.6', text: 'Ne vous inquiétez de rien.' }],
     medId: 'd29',
     weekday: 'Sam.',
     day: 29,
@@ -365,6 +371,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
   },
   {
     id: 'j5',
+    verses: [{ ref: 'Josué 1.9', text: 'L’Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras.' }],
     medId: 'd28',
     weekday: 'Ven.',
     day: 28,
@@ -441,11 +448,14 @@ export type PrayerPost = {
   mine?: boolean
   prayerId?: string
   answered?: boolean
+  /* Réactions des jeunes (appui long sur le message), et celle de la personne connectée. */
+  reactions?: Record<string, number>
+  myReaction?: string
 }
 
 export const POSTS: PrayerPost[] = [
-  { id: 'e1', author: 'Esther', country: 'Cameroun', time: 'il y a 2 h', avatar: '/app/avatar-esther.jpg', text: 'Priez pour mes examens de lundi, j’ai peur. 🙏', count: 48, prayed: false },
-  { id: 'e2', author: 'Kevin', country: 'RDC', time: 'il y a 5 h', avatar: '/app/avatar-kevin.jpg', text: 'Merci pour vos prières, mon père va mieux !', count: 112, prayed: true },
+  { id: 'e1', author: 'Esther', country: 'Cameroun', time: 'il y a 2 h', avatar: '/app/avatar-esther.jpg', text: 'Priez pour mes examens de lundi, j’ai peur. 🙏', count: 48, prayed: false, reactions: { '💪': 9, '❤️': 6, '🤗': 3 } },
+  { id: 'e2', author: 'Kevin', country: 'RDC', time: 'il y a 5 h', avatar: '/app/avatar-kevin.jpg', text: 'Merci pour vos prières, mon père va mieux !', count: 112, prayed: true, reactions: { '🙌': 31, '❤️': 18 } },
   { id: 'e3', author: 'Aïcha', country: 'Sénégal', time: 'il y a 7 h', text: 'Je commence un nouveau travail demain. Priez pour que je sois une lumière là-bas.', count: 36, prayed: false },
   { id: 'e4', author: 'Fidèle', country: 'Burkina Faso', time: 'hier', text: 'Pour ma petite sœur malade, merci de prier avec nous.', count: 74, prayed: false },
   { id: 'e5', author: 'Prisca', country: 'Bénin', time: 'il y a 1 h', text: 'Je passe mon concours d’entrée à l’université samedi. Merci de prier pour moi.', count: 22, prayed: false },

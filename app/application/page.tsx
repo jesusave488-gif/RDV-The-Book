@@ -435,6 +435,24 @@ export default function MobileAppPrototype() {
     setAccount({ mode: 'signup', reason })
   }
 
+  /* Réaction à un sujet de prière du mur (comme sur WhatsApp) : une seule par personne ;
+     toucher la même réaction la retire, en toucher une autre la remplace. */
+  function reactTo(id: string, emoji: string) {
+    setPosts((list) =>
+      list.map((p) => {
+        if (p.id !== id) return p
+        const reactions = { ...(p.reactions ?? {}) }
+        if (p.myReaction) {
+          reactions[p.myReaction] = (reactions[p.myReaction] ?? 1) - 1
+          if (reactions[p.myReaction] <= 0) delete reactions[p.myReaction]
+        }
+        const next = p.myReaction === emoji ? undefined : emoji
+        if (next) reactions[next] = (reactions[next] ?? 0) + 1
+        return { ...p, reactions, myReaction: next }
+      }),
+    )
+  }
+
   function togglePray(id: string) {
     const p = posts.find((x) => x.id === id)!
     setPosts((list) => list.map((x) => (x.id === id ? { ...x, prayed: !x.prayed, count: x.count + (x.prayed ? -1 : 1) } : x)))
@@ -486,6 +504,18 @@ export default function MobileAppPrototype() {
   }
 
   /* Les réponses de RDV The Book forment une seule entrée du journal, mise à jour à chaque enregistrement. */
+  /* Versets surlignés ou gardés pendant « Lis ta Bible » : ils rejoignent la réflexion du jour. */
+  function saveVerses(id: string, verses: { ref: string; text: string }[]) {
+    const m = findMeditation(id)
+    const entryId = `verses-${id}`
+    setEntries((list) => {
+      const others = list.filter((e) => e.id !== entryId)
+      if (!verses.length) return others
+      const entry: JournalEntry = { ...entryFor(m, ''), id: entryId, verses }
+      return [entry, ...others].sort((a, b) => order(b) - order(a))
+    })
+  }
+
   function saveBookAnswers(id: string, answers: string[]) {
     const m = findMeditation(id)
     const content = stepContent(m)
@@ -571,6 +601,7 @@ export default function MobileAppPrototype() {
               withAccount('community', () => publishPrayer(prayer))
             }}
             onOpenWall={openMyPrayers}
+            prayingCount={Object.fromEntries(posts.map((p) => [p.id, p.count]))}
             onToggleAnswered={(id) => {
               const prayer = prayers.find((p) => p.id === id)!
               const answered = !prayer.answered
@@ -579,7 +610,7 @@ export default function MobileAppPrototype() {
               )
               // Le mur suit le journal : la communauté voit la prière exaucée.
               setPosts((list) => list.map((p) => (p.prayerId === id ? { ...p, answered } : p)))
-              if (answered && prayer.postId) setToast('Exaucée ! La communauté le voit sur le mur 🙌')
+              if (answered) setToast(prayer.postId ? 'Amen ! La communauté le voit sur le mur 🙌' : 'Amen ! Gloire à Dieu 🙌')
             }}
             onOpenDay={setDetailId}
             onToast={setToast}
@@ -607,6 +638,7 @@ export default function MobileAppPrototype() {
             onOpenTestimonies={() => setTestimoniesOpen(true)}
             posts={posts.filter((p) => !wall.removed[p.id])}
             onTogglePray={(id) => withAccount('community', () => togglePray(id))}
+            onReact={(id, emoji) => withAccount('community', () => reactTo(id, emoji))}
             onCompose={() => withAccount('community', () => setSheet('post'))}
             onPlay={setVideoId}
             onToast={setToast}
@@ -653,6 +685,7 @@ export default function MobileAppPrototype() {
           }}
           bookAnswers={bookAnswers[flowId]}
           onSaveBookAnswers={(answers) => saveBookAnswers(flowId, answers)}
+          onVerses={(verses) => saveVerses(flowId, verses)}
           countryId={user.countryId}
           bookReading={bookReading[flowId] ?? null}
           onBookReading={(value) =>
