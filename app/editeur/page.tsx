@@ -407,38 +407,30 @@ function SectionForm({
 
   if (section === 'medite') {
     return (
-      <Pane title="3 · Médite" intro="Le commentaire du jour, tiré de RDV The Book, puis les questions du livre auxquelles le jeune répond dans son journal.">
-        <Group>
-          <Field
-            label="Commentaire du jour"
-            value={draft.commentary}
-            max={600}
-            rows={6}
-            placeholder="Le commentaire de RDV The Book pour ce jour."
-            hint="Affiché sous « Le mot de l’auteur »."
-            onChange={(commentary) => update({ commentary })}
-          />
-          <Field
-            label="Verset de l’auteur"
-            optional
-            value={draft.authorVerse}
-            max={120}
-            serif
-            placeholder="Ex. : « Demeurez en moi, et je demeurerai en vous. »"
-            onChange={(authorVerse) => update({ authorVerse })}
-          />
+      <Pane title="3 · Médite" intro="« Observe le texte » : deux questions auxquelles le jeune répond dans son journal. Puis il termine sa méditation en lisant le commentaire du jour dans RDV The Book.">
+        <Group title="Observe le texte">
+          <Field label="Question 1" value={draft.questions[0]} max={140} placeholder="Ex. : Quelle habitude Dieu veut-il tailler dans ta vie ?" onChange={(q) => update({ questions: [q, draft.questions[1]] })} />
+          <Field label="Question 2" optional value={draft.questions[1]} max={140} placeholder="Une seconde question, si le livre en propose une." onChange={(q) => update({ questions: [draft.questions[0], q] })} />
+        </Group>
+        <Group title="RDV The Book">
           <Field
             label="Page de RDV The Book"
             value={draft.bookPage}
             placeholder="Ex. : 24"
             inputMode="numeric"
             width="w-[120px]"
+            hint="Le jeune y lit le commentaire du jour pour terminer sa méditation."
             onChange={(bookPage) => update({ bookPage: bookPage.replace(/\D/g, '').slice(0, 4) })}
           />
-        </Group>
-        <Group title="Questions du livre">
-          <Field label="Question 1" value={draft.questions[0]} max={140} placeholder="Ex. : Quelle habitude Dieu veut-il tailler dans ta vie ?" onChange={(q) => update({ questions: [q, draft.questions[1]] })} />
-          <Field label="Question 2" optional value={draft.questions[1]} max={140} placeholder="Une seconde question, si le livre en propose une." onChange={(q) => update({ questions: [draft.questions[0], q] })} />
+          <Field
+            label="Commentaire du jour"
+            value={draft.commentary}
+            max={600}
+            rows={6}
+            placeholder="Le commentaire de RDV The Book pour ce jour."
+            hint="Repris dans les archives de l’app, quand le jeune revoit une méditation passée."
+            onChange={(commentary) => update({ commentary })}
+          />
         </Group>
       </Pane>
     )

@@ -18,7 +18,7 @@ import {
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { daysLabel, stepContent, writerInitials, writerPhoto, type JournalEntry, type Meditation } from '@/lib/mobile-app-data'
+import { daysLabel, stepContent, type JournalEntry, type Meditation } from '@/lib/mobile-app-data'
 import { Sheet } from './chrome'
 import { StorySheet, createStoryImage, type StoryImage } from './story-share'
 import { StreakRing, nextStreakGoal } from './today-live'
@@ -960,35 +960,44 @@ function MediteStep({
           </>
         }
       >
-        {/* Mot du rédacteur */}
-        <section className={cn('rounded-[20px] border p-[14px]', card)}>
-          <div className="flex items-center gap-[12px]">
-            {writerPhoto(extra.writer) ? (
-              <Image
-                src={writerPhoto(extra.writer)!}
-                alt=""
-                width={52}
-                height={52}
-                className="size-[52px] shrink-0 rounded-full object-cover object-center ring-2 ring-[#0168FF]/15"
-              />
-            ) : (
-              <span className="grid size-[52px] shrink-0 place-items-center rounded-full bg-[#4F5BD5] text-[17px] font-bold text-white">
-                {writerInitials(extra.writer)}
-              </span>
+        {/* 1. Observe le texte : les deux questions */}
+        <section className={cn('rounded-[20px] border p-[15px]', card)}>
+          <h2 className={cn('text-[19px] font-extrabold leading-[23px] tracking-[-0.025em]', ink)}>Observe le texte</h2>
+          <p className={cn('mt-[3px] text-[13px] leading-[18px]', dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]')}>
+            Relis le passage ({med.passage}) et réfléchis à ces questions.
+          </p>
+          <ol className="mt-[13px] space-y-[11px]">
+            {extra.bookQuestions.map((q, i) => (
+              <li key={q} className="flex gap-[10px]">
+                <span className={cn('grid size-[24px] shrink-0 place-items-center rounded-full text-[12px] font-bold', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#C3DDFE] text-[#0A3E9E]')}>
+                  {i + 1}
+                </span>
+                {/* Espace insécable avant « ? » : le point d'interrogation ne part pas seul à la ligne. */}
+                <span className={cn('min-w-0 break-words pt-[2px] text-[14px] leading-[19px] tracking-[-0.01em]', ink)}>{q.replace(/ ([?!:;»])/g, ' $1')}</span>
+              </li>
+            ))}
+          </ol>
+          {answered && (
+            <p className={cn('mt-[12px] flex items-center gap-[6px] text-[12px] font-medium', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
+              <Check className="size-[13px]" strokeWidth={3} /> Réponses gardées dans ton journal
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={() => setBookOpen(true)}
+            className={cn(
+              'flex h-[44px] w-full items-center justify-center gap-[7px] rounded-full bg-[#0E76FA] text-[15px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(14,118,250,0.8)] active:scale-[0.98]',
+              answered ? 'mt-[10px]' : 'mt-[16px]',
             )}
-            <div className="min-w-0">
-              <h2 className={cn('truncate text-[15px] font-bold leading-[20px]', ink)}>{extra.writer}</h2>
-              <p className={cn('text-[12.5px] leading-[17px]', dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]')}>Rédacteur de la méditation</p>
-            </div>
-          </div>
-          <p className={cn('mt-[11px] break-words text-[13.5px] leading-[19px] tracking-[-0.01em]', ink)}>{extra.authorWord}</p>
-          <p className={cn('mt-[6px] break-words text-[12px] italic leading-[16px]', dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]')}>{extra.authorVerse}</p>
+          >
+            <PenLine className="size-[16px]" strokeWidth={2.4} /> {answered ? 'Modifier mes réponses' : 'Répondre aux questions'}
+          </button>
         </section>
 
-        {/* Renvoi au livre */}
+        {/* 2. Renvoi au livre : on y lit le commentaire du jour */}
         <section
           className={cn(
-            'relative mt-[14px] overflow-hidden rounded-[20px] px-[16px] pb-[16px] pt-[18px]',
+            'relative mt-[14px] min-h-[150px] overflow-hidden rounded-[20px] px-[16px] pb-[16px] pt-[18px] max-[379px]:min-h-[150px]',
             dark ? 'bg-[#13213B]' : 'bg-[linear-gradient(160deg,#E4F1FD_0%,#EDF4FD_100%)]',
           )}
         >
@@ -997,39 +1006,14 @@ function MediteStep({
             alt="Couverture de RDV The Book 2026"
             width={289}
             height={420}
-            className="absolute right-[12px] top-[18px] h-[180px] w-[124px] object-contain drop-shadow-[0_10px_14px_rgba(15,40,90,0.28)] max-[379px]:right-[10px] max-[379px]:h-[120px] max-[379px]:w-[84px]"
+            className="absolute right-[12px] top-[12px] h-[126px] w-[88px] object-contain drop-shadow-[0_10px_14px_rgba(15,40,90,0.28)] max-[379px]:right-[10px] max-[379px]:h-[118px] max-[379px]:w-[82px]"
           />
-          <h2 className={cn('relative max-w-[215px] text-[19px] font-extrabold leading-[23px] tracking-[-0.025em] max-[379px]:max-w-[172px]', dark ? 'text-white' : 'text-[#03031B]')}>
+          <h2 className={cn('relative max-w-[215px] text-[19px] font-extrabold leading-[23px] tracking-[-0.025em] max-[379px]:max-w-[180px]', dark ? 'text-white' : 'text-[#03031B]')}>
             Termine ta méditation dans RDV The Book
           </h2>
           <span className={cn('relative mt-[9px] inline-flex rounded-full px-[10px] py-[3px] text-[12px] font-medium', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#C7E0FE]/70 text-[#1262CA]')}>
             Commentaire du jour · p. {extra.bookPage}
           </span>
-          <ol className="relative mt-[12px] max-w-[205px] space-y-[10px] max-[379px]:mt-[20px] max-[379px]:max-w-none">
-            {extra.bookQuestions.map((q, i) => (
-              <li key={q} className="flex gap-[10px]">
-                <span className={cn('grid size-[24px] shrink-0 place-items-center rounded-full text-[12px] font-bold', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#C3DDFE] text-[#0A3E9E]')}>
-                  {i + 1}
-                </span>
-                <span className={cn('min-w-0 break-words text-[13px] leading-[18px] tracking-[-0.01em]', ink)}>{q}</span>
-              </li>
-            ))}
-          </ol>
-          {answered && (
-            <p className={cn('relative mt-[12px] flex items-center gap-[6px] text-[12px] font-medium', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
-              <Check className="size-[13px]" strokeWidth={3} /> Réponses gardées dans ton journal
-            </p>
-          )}
-          <button
-            type="button"
-            onClick={() => setBookOpen(true)}
-            className={cn(
-              'relative flex h-[44px] w-full items-center justify-center gap-[7px] rounded-full bg-[#0E76FA] text-[15px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(14,118,250,0.8)] active:scale-[0.98]',
-              answered ? 'mt-[10px]' : 'mt-[18px]',
-            )}
-          >
-            <PenLine className="size-[16px]" strokeWidth={2.4} /> {answered ? 'Modifier mes réponses' : 'Répondre aux questions'}
-          </button>
         </section>
 
         {/* Pensée pour le journal */}

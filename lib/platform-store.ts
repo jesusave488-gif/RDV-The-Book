@@ -133,7 +133,7 @@ function fromMeditation(date: string, m: Meditation, status: DayStatus, author: 
   return {
     date,
     status,
-    author: m.writer ?? author,
+    author,
     title: m.title,
     hook: m.hook,
     image: m.image,
@@ -331,7 +331,6 @@ export function toMeditation(d: DayDraft): Meditation {
     challenge: d.challenge || 'Le défi du jour apparaîtra ici.',
     prayerEnd: '',
     status: 'missed',
-    writer: d.author || undefined,
     authorWord: d.commentary || 'Le commentaire du jour apparaîtra ici.',
     authorVerse: d.authorVerse,
     bookPage: Number(d.bookPage) || undefined,
