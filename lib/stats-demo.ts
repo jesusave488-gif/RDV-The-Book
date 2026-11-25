@@ -16,6 +16,11 @@ export type DayStats = {
   bookAnswers: number
   shares: number
   catchUps: number
+  /* RDV The Book, à l'étape « Médite » : « J'ai lu le commentaire », « Je n'ai pas encore le livre »,
+     et les jeunes sans livre qui ont écrit à leur Ligue sur WhatsApp pour se le procurer. */
+  bookRead: number
+  noBook: number
+  bookRequests: number
 }
 
 // Hasard reproductible : les mêmes chiffres à chaque visite.
@@ -35,7 +40,11 @@ function build(): DayStats[] {
     const finished = known?.finished ?? Math.round(started * (0.72 + noise(i, 2) * 0.12))
     const bible = Math.round(started * (0.95 + noise(i, 3) * 0.03))
     const medite = Math.round(finished + (bible - finished) * (0.35 + noise(i, 4) * 0.3))
+    const noBook = Math.round(medite * (0.17 + noise(i, 11) * 0.05))
     out.push({
+      bookRead: Math.round(medite * (0.58 + i * 0.002 + noise(i, 12) * 0.06)),
+      noBook,
+      bookRequests: Math.round(noBook * (0.11 + noise(i, 13) * 0.06)),
       date,
       started,
       steps: [started, bible, medite, finished],
@@ -51,12 +60,17 @@ function build(): DayStats[] {
 
 export const DAILY: DayStats[] = build()
 
-export const COUNTRY_STATS: { id: CountryId; youth: number; completion: number; trend: number }[] = COUNTRIES.map((c, i) => ({
-  id: c.id,
-  youth: Number(c.youth.replace(/\s/g, '')),
-  completion: Math.round(74 + noise(i, 9) * 17),
-  trend: Math.round((noise(i, 10) - 0.35) * 14),
-}))
+export const COUNTRY_STATS: { id: CountryId; youth: number; completion: number; trend: number; noBook: number }[] = COUNTRIES.map((c, i) => {
+  const youth = Number(c.youth.replace(/\s/g, ''))
+  return {
+    id: c.id,
+    youth,
+    completion: Math.round(74 + noise(i, 9) * 17),
+    trend: Math.round((noise(i, 10) - 0.35) * 14),
+    /* Jeunes de ce pays qui ont indiqué ne pas encore avoir RDV The Book (30 derniers jours). */
+    noBook: Math.round(youth * (0.08 + noise(i, 14) * 0.3)),
+  }
+})
 
 export const TOP_VERSES: { ref: string; text: string; count: number }[] = [
   { ref: 'Jean 15.5', text: 'Je suis le cep, vous êtes les sarments… sans moi vous ne pouvez rien faire.', count: 4812 },

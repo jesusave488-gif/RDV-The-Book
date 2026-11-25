@@ -52,7 +52,7 @@ function dayVerses(d: DayDraft, started: number) {
     .slice(0, 5)
 }
 
-const sum = (rows: DayStats[], k: 'started' | 'finished' | 'challenges' | 'bookAnswers' | 'shares' | 'catchUps') => rows.reduce((s, r) => s + r[k], 0)
+const sum = (rows: DayStats[], k: 'started' | 'finished' | 'challenges' | 'bookAnswers' | 'shares' | 'catchUps' | 'bookRead' | 'noBook' | 'bookRequests') => rows.reduce((s, r) => s + r[k], 0)
 
 /* Écart avec la période précédente, en points (pour un taux) ou en % (pour un nombre). */
 function delta(now: number, before: number | null, kind: 'count' | 'rate') {
@@ -133,6 +133,10 @@ function Rapport() {
       bookAnswers: sum(rows, 'bookAnswers'),
       shares: sum(rows, 'shares'),
       catchUps: sum(rows, 'catchUps'),
+      reachedMedite: rows.reduce((t, r) => t + r.steps[2], 0),
+      bookRead: sum(rows, 'bookRead'),
+      noBook: sum(rows, 'noBook'),
+      bookRequests: sum(rows, 'bookRequests'),
       steps,
       drops,
       worst: drops.reduce((a, b) => (b.lost > a.lost ? b : a)),
@@ -271,14 +275,26 @@ function Rapport() {
       <H2>Ce que les jeunes font de la méditation</H2>
       <div className="grid grid-cols-4 gap-[3mm]">
         <Tile tint="#DDF5E7" label="Défis relevés" value={nf.format(s.challenges)} note={`${s.challengeRate} % de ceux qui terminent`} />
-        <Tile tint="#ECEDFD" label="Réponses au livre" value={nf.format(s.bookAnswers)} note={`${pct(s.bookAnswers, s.started)} % des jeunes`} />
+        <Tile tint="#ECEDFD" label="Réponses aux questions" value={nf.format(s.bookAnswers)} note={`${pct(s.bookAnswers, s.started)} % des jeunes`} />
         <Tile tint="#EAF2FF" label="Images partagées" value={nf.format(s.shares)} note={`${pct(s.shares, s.finished)} % de ceux qui terminent`} />
         <Tile tint="#F1F4F8" label="Rattrapages" value={nf.format(s.catchUps)} note="méditations faites en retard" />
       </div>
       <Explain>
-        Un <b>défi relevé</b> : le jeune a touché « Je relève ce défi » à l’étape Vis-le. Une <b>réponse au livre</b> : il a répondu aux questions de RDV The Book dans son journal.
+        Un <b>défi relevé</b> : le jeune a touché « Je relève ce défi » à l’étape Vis-le. Une <b>réponse aux questions</b> : il a répondu aux questions « Observe le texte » dans son journal.
         Une <b>image partagée</b> : il a envoyé l’image du verset en story ou sur WhatsApp. Un <b>rattrapage</b> : une méditation d’un jour passé, faite plus tard depuis les
         Archives.
+      </Explain>
+
+      <H2>De l’app au livre</H2>
+      <div className="grid grid-cols-3 gap-[3mm]">
+        <Tile tint="#DDF5E7" label="Commentaire lu dans le livre" value={nf.format(s.bookRead)} note={`${pct(s.bookRead, s.reachedMedite)} % des jeunes arrivés à « Médite »`} />
+        <Tile tint="#E3EAF8" label="Pas encore le livre" value={nf.format(s.noBook)} note={`${pct(s.noBook, s.reachedMedite)} % des jeunes arrivés à « Médite »`} />
+        <Tile tint="#DDF7E6" label="Ont écrit à leur Ligue" value={nf.format(s.bookRequests)} note={`${pct(s.bookRequests, s.noBook)} % des jeunes sans livre`} />
+      </div>
+      <Explain>
+        À l’étape « Médite », le jeune est invité à terminer sa méditation en lisant le commentaire du jour dans RDV The Book. Il peut toucher <b>« J’ai lu le
+        commentaire »</b>, ou <b>« Je n’ai pas encore le livre »</b> : l’app lui propose alors d’écrire à sa Ligue sur WhatsApp pour se le procurer. Ces chiffres
+        montrent si le lien entre l’app et le livre fonctionne.
       </Explain>
     </>,
   )
@@ -858,7 +874,7 @@ function buildTips({
   withNumber,
   single,
 }: {
-  s: { worst: { step: string; share: number }; byWeekday: (number | null)[]; avg: number; challengeRate: number; shares: number; finished: number }
+  s: { worst: { step: string; share: number }; byWeekday: (number | null)[]; avg: number; challengeRate: number; shares: number; finished: number; noBook: number; reachedMedite: number }
   countries: { id: string; completion: number }[]
   withNumber: number
   single: boolean
@@ -868,6 +884,11 @@ function buildTips({
   const weak = countries.filter((c) => c.completion < 80).map((c) => COUNTRIES.find((x) => x.id === c.id)?.name)
   if (weak.length) tips.push({ title: 'Accompagner certains pays.', text: `${weak.join(', ')} : moins de 80 % des jeunes vont jusqu’au bout. Un échange avec ces Ligues peut aider à comprendre pourquoi.` })
   if (withNumber < 14) tips.push({ title: 'Compléter les numéros WhatsApp des Ligues.', text: `${14 - withNumber} Ligue${14 - withNumber > 1 ? 's' : ''} n’${14 - withNumber > 1 ? 'ont' : 'a'} pas encore de numéro : les jeunes de ces pays ne peuvent pas joindre leur Ligue depuis l’app.` })
+  if (pct(s.noBook, s.reachedMedite) >= 10)
+    tips.push({
+      title: 'Aider les jeunes qui n’ont pas le livre.',
+      text: `${pct(s.noBook, s.reachedMedite)} % des jeunes arrivés à « Médite » n’ont pas encore RDV The Book. Les Ligues peuvent prévoir des livres partagés dans les groupes de jeunes, ou des livres offerts par des parrains.`,
+    })
   const sunday = s.byWeekday[0]
   if (!single && sunday !== null && sunday < s.avg * 0.9)
     tips.push({ title: 'Penser au dimanche.', text: 'Moins de jeunes ouvrent l’app le dimanche. Une méditation plus courte ce jour-là, ou un rappel à une autre heure, peut aider.' })

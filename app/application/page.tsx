@@ -26,7 +26,7 @@ import { JournalFab, JournalScreen, type JournalSegment } from '@/components/mob
 import { ArchivesScreen } from '@/components/mobile-app/archives-screen'
 import { ArchiveDetail } from '@/components/mobile-app/archive-detail'
 import { CommunityScreen, type WallFilter } from '@/components/mobile-app/community-screen'
-import { MeditationFlow } from '@/components/mobile-app/meditation-flow'
+import { MeditationFlow, type BookReading } from '@/components/mobile-app/meditation-flow'
 import { NoteSheet, PostSheet, PrayerSheet, TestimonyList, TestimonyPlayer } from '@/components/mobile-app/sheets'
 import { CAPTURE_SCREENS, CaptureContext, type CaptureScreen } from '@/components/mobile-app/capture'
 import { DEFAULT_REMINDERS, ProfileSheet, hourLabel, type Appearance, type BibleVersion, type ReminderKind, type Reminders } from '@/components/mobile-app/profile-sheet'
@@ -86,6 +86,7 @@ type SavedSession = {
   appearance: Appearance
   version: BibleVersion
   bookAnswers?: Record<string, string[]>
+  bookReading?: Record<string, BookReading>
 }
 
 function readSession(): SavedSession | null {
@@ -161,6 +162,8 @@ export default function MobileAppPrototype() {
   const [wallFilter, setWallFilter] = useState<WallFilter>('all')
   const [testimoniesOpen, setTestimoniesOpen] = useState(false)
   const [bookAnswers, setBookAnswers] = useState<Record<string, string[]>>({})
+  // Pour chaque méditation : commentaire lu dans RDV The Book, ou « pas encore le livre ».
+  const [bookReading, setBookReading] = useState<Record<string, BookReading>>({})
   const [stage, setStage] = useState<Stage>('boot')
   const [user, setUser] = useState<AppUser>(SARAH)
   const [account, setAccount] = useState<{ mode: AccountMode; reason?: AccountReason } | null>(null)
@@ -206,6 +209,7 @@ export default function MobileAppPrototype() {
       setAppearance(saved.appearance)
       setVersion(saved.version)
       setBookAnswers(saved.bookAnswers ?? {})
+      setBookReading(saved.bookReading ?? {})
     }
     setPersist(!pristine)
     setStage(pristine || t || saved ? 'app' : 'welcome')
@@ -239,10 +243,10 @@ export default function MobileAppPrototype() {
     if (!persist || stage === 'boot') return
     writeSession(
       stage === 'app'
-        ? { user, streak, done: [...done], reflections, entries, prayers, posts, reminders, appearance, version, bookAnswers }
+        ? { user, streak, done: [...done], reflections, entries, prayers, posts, reminders, appearance, version, bookAnswers, bookReading }
         : null,
     )
-  }, [persist, stage, user, streak, done, reflections, entries, prayers, posts, reminders, appearance, version, bookAnswers])
+  }, [persist, stage, user, streak, done, reflections, entries, prayers, posts, reminders, appearance, version, bookAnswers, bookReading])
 
   useEffect(() => {
     if (!notification) return
@@ -643,6 +647,14 @@ export default function MobileAppPrototype() {
           }}
           bookAnswers={bookAnswers[flowId]}
           onSaveBookAnswers={(answers) => saveBookAnswers(flowId, answers)}
+          countryId={user.countryId}
+          bookReading={bookReading[flowId] ?? null}
+          onBookReading={(value) =>
+            setBookReading((all) => {
+              const { [flowId]: _old, ...rest } = all
+              return value ? { ...rest, [flowId]: value } : rest
+            })
+          }
           thoughts={entries.filter((e) => e.medId === flowId && !e.answers && e.id.startsWith('t'))}
           onSendThought={(thought) => sendThought(flowId, thought)}
           onComplete={() => completeFlow(flowId)}

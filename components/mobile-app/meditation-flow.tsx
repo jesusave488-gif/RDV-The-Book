@@ -18,12 +18,18 @@ import {
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { daysLabel, stepContent, type JournalEntry, type Meditation } from '@/lib/mobile-app-data'
+import { COUNTRIES, daysLabel, stepContent, type CountryId, type JournalEntry, type Meditation } from '@/lib/mobile-app-data'
+import { useLigues, whatsappDigits, whatsappLink } from '@/lib/community-store'
+
+/* Le passage de l'app au livre, à l'étape « Médite » : le jeune a lu le commentaire dans
+   RDV The Book, ou il n'a pas encore le livre. Chaque choix est compté (anonymement) dans Statistiques. */
+export type BookReading = 'read' | 'noBook'
 import { Sheet } from './chrome'
 import { StorySheet, createStoryImage, type StoryImage } from './story-share'
 import { StreakRing, nextStreakGoal } from './today-live'
 import { ThoughtComposer } from './voice-note'
 import { Flag } from './flags'
+import { WhatsAppGlyph } from './onboarding'
 import { useCapture } from './capture'
 import { currentLyric, durationLabel, lyricTimes, saveLastCantique, useCantiques, type Cantique } from '@/lib/cantiques'
 
@@ -52,6 +58,9 @@ export function MeditationFlow({
   onChallengeReminder,
   bookAnswers = [],
   onSaveBookAnswers,
+  countryId = 'ci',
+  bookReading = null,
+  onBookReading,
   thoughts = [],
   onSendThought,
   defaultVersion = 'S21',
@@ -70,6 +79,9 @@ export function MeditationFlow({
   onChallengeReminder?: (on: boolean) => void
   bookAnswers?: string[]
   onSaveBookAnswers?: (answers: string[]) => void
+  countryId?: CountryId
+  bookReading?: BookReading | null
+  onBookReading?: (value: BookReading | null) => void
   thoughts?: JournalEntry[]
   onSendThought?: (thought: { text: string } | { audio: string; duration: string }) => void
   defaultVersion?: 'S21' | 'BDS' | 'PDV'
@@ -83,6 +95,9 @@ export function MeditationFlow({
   const [reflection, setReflection] = useState('')
   const [toast, setToast] = useState<string | null>(null)
   const [accepted, setAccepted] = useState(initialStep === 4)
+  // Sans parent qui le garde (aperçu de la plateforme), le choix vit ici.
+  const [localReading, setLocalReading] = useState<BookReading | null>(bookReading)
+  const reading = onBookReading ? bookReading : localReading
 
   useEffect(() => onEndReached(step === 4), [step, onEndReached])
   useEffect(() => {
@@ -119,6 +134,14 @@ export function MeditationFlow({
           dark={dark}
           reflection={reflection}
           onReflection={setReflection}
+          firstName={firstName}
+          countryId={countryId}
+          reading={reading}
+          onReading={(value) => {
+            setLocalReading(value)
+            onBookReading?.(value)
+            if (value === 'read') setToast('Bravo, tu as lu le commentaire ✓')
+          }}
           bookAnswers={bookAnswers}
           onSaveBookAnswers={(answers) => {
             onSaveBookAnswers?.(answers)
@@ -919,6 +942,10 @@ function MediteStep({
   dark,
   reflection,
   onReflection,
+  firstName,
+  countryId,
+  reading,
+  onReading,
   bookAnswers,
   onSaveBookAnswers,
   thoughts,
@@ -931,6 +958,10 @@ function MediteStep({
   dark: boolean
   reflection: string
   onReflection: (v: string) => void
+  firstName: string
+  countryId: CountryId
+  reading: BookReading | null
+  onReading: (value: BookReading | null) => void
   bookAnswers: string[]
   onSaveBookAnswers: (answers: string[]) => void
   thoughts: JournalEntry[]
@@ -1015,6 +1046,14 @@ function MediteStep({
             Le commentaire du jour se trouve à la{' '}
             <span className={cn('whitespace-nowrap font-semibold', dark ? 'text-[#7DB0FF]' : 'text-[#1262CA]')}>page {extra.bookPage}</span>.
           </p>
+          <BookChoice
+            dark={dark}
+            ink={ink}
+            firstName={firstName}
+            countryId={countryId}
+            reading={reading}
+            onReading={onReading}
+          />
         </section>
 
         {/* Pensée pour le journal */}
@@ -1076,6 +1115,78 @@ function MediteStep({
         </Sheet>
       )}
     </>
+  )
+}
+
+/* Les deux réponses possibles sous « Termine ta méditation dans RDV The Book ». Toucher à
+   nouveau un choix l'annule. « Je n'ai pas encore le livre » invite à écrire à la Ligue. */
+function BookChoice({
+  dark,
+  ink,
+  firstName,
+  countryId,
+  reading,
+  onReading,
+}: {
+  dark: boolean
+  ink: string
+  firstName: string
+  countryId: CountryId
+  reading: BookReading | null
+  onReading: (value: BookReading | null) => void
+}) {
+  const country = COUNTRIES.find((c) => c.id === countryId) ?? COUNTRIES[0]
+  const ligue = useLigues()[country.id]
+  const hasNumber = !!ligue && whatsappDigits(ligue.whatsapp).length >= 8
+  const message = `Bonjour, je suis ${firstName}. J’utilise RDV The App et je n’ai pas encore RDV The Book. Comment puis-je me le procurer ?`
+  const muted = dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]'
+  const choice = (value: BookReading, selected: string) =>
+    cn(
+      'flex min-h-[44px] w-full items-center justify-center gap-[7px] rounded-full px-[14px] text-[14.5px] font-semibold transition-colors active:scale-[0.98]',
+      reading === value ? selected : dark ? 'bg-[#1A2A4A] text-white' : 'bg-white text-[#0A3E9E] shadow-[0_2px_8px_-4px_rgba(15,40,90,0.25)]',
+    )
+
+  return (
+    <div className="relative mt-[28px] space-y-[8px] max-[379px]:mt-[22px]">
+      <button
+        type="button"
+        aria-pressed={reading === 'read'}
+        onClick={() => onReading(reading === 'read' ? null : 'read')}
+        className={choice('read', 'bg-[#12C981] text-white shadow-[0_8px_18px_-10px_rgba(18,201,129,0.9)]')}
+      >
+        <Check className="size-[17px]" strokeWidth={2.8} />
+        {reading === 'read' ? 'Commentaire lu' : 'J’ai lu le commentaire'}
+      </button>
+      <button
+        type="button"
+        aria-pressed={reading === 'noBook'}
+        aria-expanded={reading === 'noBook'}
+        onClick={() => onReading(reading === 'noBook' ? null : 'noBook')}
+        className={choice('noBook', dark ? 'bg-[#2A3A5C] text-white ring-1 ring-[#7DB0FF]/50' : 'bg-[#0A3E9E] text-white')}
+      >
+        Je n’ai pas encore le livre
+      </button>
+
+      {reading === 'noBook' && (
+        <div className={cn('rounded-[16px] p-[13px] animate-in fade-in slide-in-from-top-1 duration-200', dark ? 'bg-[#0F1A30]' : 'bg-white')}>
+          <p className={cn('text-[13.5px] font-semibold leading-[19px]', ink)}>Ta méditation compte quand même.</p>
+          <p className={cn('mt-[3px] text-[13px] leading-[18px]', muted)}>
+            La Ligue {country.ligue} peut t’aider à te procurer RDV The Book{hasNumber ? ' : écris-lui sur WhatsApp.' : '. Parles-en aussi dans ton église ou ton groupe de jeunes.'}
+          </p>
+          {hasNumber && (
+            <a
+              href={whatsappLink(ligue, message)}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-[10px] flex h-[42px] w-full items-center justify-center gap-[8px] rounded-full bg-[#25D366] text-[14.5px] font-semibold text-white active:scale-[0.98]"
+            >
+              <WhatsAppGlyph className="size-[18px]" />
+              Écrire à la Ligue {country.ligue}
+            </a>
+          )}
+        </div>
+      )}
+    </div>
   )
 }
 

@@ -82,6 +82,7 @@ export default function StatistiquesPage() {
       <main className="grid w-full grid-cols-1 gap-[16px] px-[20px] pb-[48px] pt-[20px] sm:px-[28px] lg:grid-cols-3 xl:px-[40px] [&>*]:min-w-0">
         <Chart rows={rows} selected={selected} onSelect={setSelected} className="lg:col-span-2" />
         <DayDetail d={current} title={day(current.date).title} />
+        <BookCard rows={rows} className="lg:col-span-3" />
         <Ranking best={ranked.slice(0, 3)} worst={ranked.slice(-3).reverse()} titleOf={(date) => day(date).title} onSelect={setSelected} className="lg:col-span-2" />
         <Verses />
         <Countries className="lg:col-span-2" />
@@ -201,7 +202,9 @@ function DayDetail({ d, title }: { d: DayStats; title: string }) {
       </p>
       <div className="mt-[12px] grid grid-cols-2 gap-[8px]">
         <Mini label="Défis relevés" value={d.challenges} />
-        <Mini label="Réponses au livre" value={d.bookAnswers} />
+        <Mini label="Réponses aux questions" value={d.bookAnswers} />
+        <Mini label="Commentaire lu (livre)" value={d.bookRead} />
+        <Mini label="Pas encore le livre" value={d.noBook} />
         <Mini label="Images partagées" value={d.shares} />
         <Mini label="Rattrapages" value={d.catchUps} />
       </div>
@@ -223,6 +226,84 @@ function Mini({ label, value }: { label: string; value: number }) {
       <p className="text-[18px] font-bold tabular-nums">{nf.format(value)}</p>
       <p className="text-[11.5px] text-[var(--ink-2)]">{label}</p>
     </div>
+  )
+}
+
+/* ---------------- De l'app au livre ---------------- */
+
+/* À l'étape « Médite », le jeune dit s'il a lu le commentaire dans RDV The Book, ou s'il n'a
+   pas encore le livre (il peut alors écrire à sa Ligue sur WhatsApp). */
+function BookCard({ rows, className }: { rows: DayStats[]; className?: string }) {
+  const total = (k: 'bookRead' | 'noBook' | 'bookRequests') => rows.reduce((s, r) => s + r[k], 0)
+  const reached = rows.reduce((s, r) => s + r.steps[2], 0)
+  const read = total('bookRead')
+  const noBook = total('noBook')
+  const requests = total('bookRequests')
+  const silent = Math.max(0, reached - read - noBook)
+  const parts = [
+    { label: 'Ont lu le commentaire', value: read, color: '#12C981' },
+    { label: 'N’ont pas encore le livre', value: noBook, color: '#0A3E9E' },
+    { label: 'N’ont rien indiqué', value: silent, color: 'var(--line)' },
+  ]
+  const countries = [...COUNTRY_STATS].sort((a, b) => b.noBook / b.youth - a.noBook / a.youth).slice(0, 5)
+  const maxShare = countries[0] ? countries[0].noBook / countries[0].youth : 1
+
+  return (
+    <Card as="section" className={cn('p-[20px]', className)}>
+      <Title sub="Le passage de l’app au livre, à l’étape « Médite ». Sur la période choisie.">RDV The Book</Title>
+      <div className="mt-[14px] grid gap-[20px] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        <div>
+          <p className="text-[34px] font-bold tabular-nums tracking-[-0.03em]">{pct(read, reached)} %</p>
+          <p className="text-[13px] text-[var(--ink-2)]">des jeunes arrivés à « Médite » ont lu le commentaire dans le livre.</p>
+          <div className="mt-[12px] flex h-[10px] overflow-hidden rounded-full bg-[var(--field)]" aria-hidden>
+            {parts.map((p) => (
+              <span key={p.label} style={{ width: `${pct(p.value, reached)}%`, background: p.color }} />
+            ))}
+          </div>
+          <ul className="mt-[10px] space-y-[5px] text-[12.5px]">
+            {parts.map((p) => (
+              <li key={p.label} className="flex items-center gap-[8px]">
+                <span className="size-[9px] shrink-0 rounded-full" style={{ background: p.color }} />
+                <span className="flex-1 text-[var(--ink-2)]">{p.label}</span>
+                <span className="tabular-nums font-semibold">{nf.format(p.value)}</span>
+                <span className="w-[40px] text-right tabular-nums text-[var(--ink-3)]">{pct(p.value, reached)} %</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="grid content-start gap-[8px]">
+          <Mini label="ont indiqué ne pas encore avoir le livre" value={noBook} />
+          <Mini label="ont écrit à leur Ligue pour se le procurer" value={requests} />
+          <p className="text-[12.5px] leading-[17px] text-[var(--ink-2)]">
+            Soit {pct(requests, noBook)} % des jeunes sans livre. Les autres n’ont pas encore fait la démarche, ou leur Ligue n’a pas de numéro WhatsApp.
+          </p>
+        </div>
+        <div>
+          <p className="text-[13px] font-semibold">Où les jeunes n’ont pas le livre</p>
+          <p className="text-[12px] text-[var(--ink-3)]">Part des jeunes actifs, 30 derniers jours</p>
+          <ol className="mt-[10px] space-y-[8px]">
+            {countries.map((r) => {
+              const c = COUNTRIES.find((x) => x.id === r.id)!
+              const share = r.noBook / r.youth
+              return (
+                <li key={r.id}>
+                  <p className="flex items-center gap-[8px] text-[13px]">
+                    <Flag id={r.id} className="h-[12px] w-[17px] shrink-0 rounded-[2px]" />
+                    <span className="flex-1 truncate font-semibold">{c.name}</span>
+                    <span className="tabular-nums text-[var(--ink-2)]">
+                      {nf.format(r.noBook)} · {Math.round(share * 100)} %
+                    </span>
+                  </p>
+                  <div className="mt-[3px] h-[5px] overflow-hidden rounded-full bg-[var(--tint-blue)]">
+                    <div className="h-full rounded-full bg-[#0A3E9E]" style={{ width: `${(share / maxShare) * 100}%` }} />
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
+      </div>
+    </Card>
   )
 }
 
