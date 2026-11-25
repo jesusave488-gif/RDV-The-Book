@@ -1011,9 +1011,10 @@ function MediteStep({
           <h2 className={cn('relative max-w-[215px] text-[19px] font-extrabold leading-[23px] tracking-[-0.025em] max-[379px]:max-w-[180px]', dark ? 'text-white' : 'text-[#03031B]')}>
             Termine ta méditation dans RDV The Book
           </h2>
-          <span className={cn('relative mt-[9px] inline-flex rounded-full px-[10px] py-[3px] text-[12px] font-medium', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#C7E0FE]/70 text-[#1262CA]')}>
-            Commentaire du jour · p. {extra.bookPage}
-          </span>
+          <p className={cn('relative mt-[9px] max-w-[205px] text-[13.5px] leading-[19px] max-[379px]:max-w-[180px]', dark ? 'text-[#C9D3E6]' : 'text-[#33435F]')}>
+            Le commentaire du jour se trouve à la{' '}
+            <span className={cn('whitespace-nowrap font-semibold', dark ? 'text-[#7DB0FF]' : 'text-[#1262CA]')}>page {extra.bookPage}</span>.
+          </p>
         </section>
 
         {/* Pensée pour le journal */}
