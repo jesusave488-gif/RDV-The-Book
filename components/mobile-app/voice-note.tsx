@@ -173,6 +173,7 @@ export function ThoughtComposer({
   thoughts,
   onSend,
   onError,
+  heading,
 }: {
   dark: boolean
   ink: string
@@ -182,6 +183,7 @@ export function ThoughtComposer({
   thoughts: JournalEntry[]
   onSend: (thought: { text: string } | { audio: string; duration: string }) => void
   onError: (message: string) => void
+  heading?: React.ReactNode
 }) {
   const voice = useVoiceRecorder(onError)
   const hasText = Boolean(value.trim())
@@ -214,7 +216,7 @@ export function ThoughtComposer({
 
   return (
     <section className={cn('mt-[14px] rounded-[20px] border px-[14px] pb-[14px] pt-[13px]', card)}>
-      <h2 className={cn('text-[14px] font-bold', ink)}>Garder une pensée dans mon journal</h2>
+      {heading ?? <h2 className={cn('text-[14px] font-bold', ink)}>Garder une pensée dans mon journal</h2>}
 
       {voice.state === 'idle' && (
         <div className="mt-[10px] flex items-center gap-[10px]">
@@ -225,7 +227,7 @@ export function ThoughtComposer({
               if (e.key === 'Enter') sendText()
             }}
             enterKeyHint="send"
-            placeholder="Qu’est-ce que Dieu te dit aujourd’hui ?"
+            placeholder="Ce que Dieu te dit aujourd’hui…"
             className={cn(
               'h-[52px] min-w-0 flex-1 rounded-[18px] px-[14px] text-[13.5px] outline-none focus:ring-2 focus:ring-[#0E75F9]/40',
               dark ? 'bg-[#1C2639] text-white placeholder:text-[#7E8AA3]' : 'bg-[#EEF1F5] text-[#03031B] placeholder:text-[#6B7A90]',

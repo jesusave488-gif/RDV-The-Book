@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Bell,
   BookHeart,
+  BookOpen,
   Bookmark,
   Check,
   Copy,
@@ -153,6 +154,7 @@ export function MeditationFlow({
             setToast('Envoyé dans ton journal ✓')
           }}
           onToast={setToast}
+          onReread={() => setStep(1)}
           onNext={() => {
             // Un texte écrit mais pas envoyé n'est pas perdu en passant à la suite.
             if (reflection.trim()) {
@@ -951,6 +953,7 @@ function MediteStep({
   thoughts,
   onSendThought,
   onToast,
+  onReread,
   onNext,
 }: {
   med: Meditation
@@ -958,6 +961,7 @@ function MediteStep({
   dark: boolean
   reflection: string
   onReflection: (v: string) => void
+  onReread: () => void
   firstName: string
   countryId: CountryId
   reading: BookReading | null
@@ -974,28 +978,33 @@ function MediteStep({
   const answered = bookAnswers.some((a) => a.trim())
   const canSave = answered || drafts.some((d) => d.trim())
   const ink = dark ? 'text-white' : 'text-[#03031B]'
+  const muted = dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]'
   const card = dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.10)]'
+  const didSomething = answered || reading !== null || thoughts.length > 0 || !!reflection.trim()
 
   return (
     <>
       <StepBody
-        footerHeight={118}
+        footerHeight={90}
         footer={
-          <>
-            <PrimaryButton onClick={onNext} color="#0E75F9">
-              J’ai terminé ma réflexion <ArrowRight className="size-[19px]" strokeWidth={2.4} />
-            </PrimaryButton>
-            <button type="button" onClick={onNext} className="mx-auto mt-[10px] block h-[30px] text-[14px] font-semibold text-[#006BFE]">
-              Passer cette étape
-            </button>
-          </>
+          // Un seul bouton : il dit « J'ai terminé » seulement si le jeune a fait quelque chose.
+          <PrimaryButton onClick={onNext} color="#0E75F9">
+            {didSomething ? 'J’ai terminé ma réflexion' : 'Continuer vers Vis-le'} <ArrowRight className="size-[19px]" strokeWidth={2.4} />
+          </PrimaryButton>
         }
       >
+        {/* Les trois temps de « Médite », cochés au fur et à mesure. */}
         {/* 1. Observe le texte : les deux questions */}
         <section className={cn('rounded-[20px] border p-[15px]', card)}>
-          <h2 className={cn('text-[19px] font-extrabold leading-[23px] tracking-[-0.025em]', ink)}>Observe le texte</h2>
-          <p className={cn('mt-[3px] text-[13px] leading-[18px]', dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]')}>
-            Après ta lecture, réfléchis à ces questions.
+          <PartTitle done={answered} dark={dark} ink={ink}>
+            Observe le texte
+          </PartTitle>
+          <p className={cn('mt-[4px] text-[13px] leading-[18px]', muted)}>
+            Après ta lecture, réfléchis à ces questions.{' '}
+            <button type="button" onClick={onReread} className={cn('inline-flex items-center gap-[4px] font-semibold', dark ? 'text-[#7DB0FF]' : 'text-[#0E6CF0]')}>
+              <BookOpen className="size-[13px]" strokeWidth={2.4} />
+              Relire {med.passage}
+            </button>
           </p>
           <ol className="mt-[13px] space-y-[11px]">
             {extra.bookQuestions.map((q, i) => (
@@ -1013,11 +1022,13 @@ function MediteStep({
               <Check className="size-[13px]" strokeWidth={3} /> Réponses gardées dans ton journal
             </p>
           )}
+          {/* Bouton secondaire : le seul bouton plein de l'écran reste celui du bas. */}
           <button
             type="button"
             onClick={() => setBookOpen(true)}
             className={cn(
-              'flex h-[44px] w-full items-center justify-center gap-[7px] rounded-full bg-[#0E76FA] text-[15px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(14,118,250,0.8)] active:scale-[0.98]',
+              'flex h-[44px] w-full items-center justify-center gap-[7px] rounded-full text-[15px] font-semibold active:scale-[0.98]',
+              dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#E8F1FF] text-[#0E6CF0]',
               answered ? 'mt-[10px]' : 'mt-[16px]',
             )}
           >
@@ -1039,9 +1050,9 @@ function MediteStep({
             height={420}
             className="absolute right-[14px] top-[16px] h-[112px] w-[78px] object-contain drop-shadow-[0_10px_14px_rgba(15,40,90,0.28)] max-[379px]:right-[10px] max-[379px]:h-[100px] max-[379px]:w-[70px]"
           />
-          <h2 className={cn('relative max-w-[215px] text-[19px] font-extrabold leading-[23px] tracking-[-0.025em] max-[379px]:max-w-[180px]', dark ? 'text-white' : 'text-[#03031B]')}>
+          <PartTitle done={reading === 'read'} dark={dark} ink={ink} className="relative max-w-[225px] max-[379px]:max-w-[190px]">
             Termine ta méditation dans RDV The Book
-          </h2>
+          </PartTitle>
           <p className={cn('relative mt-[9px] max-w-[205px] text-[13.5px] leading-[19px] max-[379px]:max-w-[180px]', dark ? 'text-[#C9D3E6]' : 'text-[#33435F]')}>
             Le commentaire du jour se trouve à la{' '}
             <span className={cn('whitespace-nowrap font-semibold', dark ? 'text-[#7DB0FF]' : 'text-[#1262CA]')}>page {extra.bookPage}</span>.
@@ -1066,6 +1077,11 @@ function MediteStep({
           thoughts={thoughts}
           onSend={onSendThought}
           onError={onToast}
+          heading={
+            <PartTitle done={thoughts.length > 0} dark={dark} ink={ink} note="si tu veux">
+              Garde une pensée dans ton journal
+            </PartTitle>
+          }
         />
       </StepBody>
 
@@ -1110,11 +1126,47 @@ function MediteStep({
             Enregistrer dans mon journal
           </button>
           <p className={cn('mt-[9px] text-center text-[12px] leading-[17px]', dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]')}>
-            Lis le commentaire du jour dans RDV The Book, page {extra.bookPage}.
+            Tes réponses restent privées : elles vont seulement dans ton journal.
           </p>
         </Sheet>
       )}
     </>
+  )
+}
+
+/* Titre d'un des trois temps de « Médite » : un rond vide à faire, coché en vert une fois fait. */
+function PartTitle({
+  done,
+  dark,
+  ink,
+  note,
+  className,
+  children,
+}: {
+  done: boolean
+  dark: boolean
+  ink: string
+  note?: string
+  className?: string
+  children: React.ReactNode
+}) {
+  return (
+    <h2 className={cn('flex items-start gap-[9px]', className)}>
+      <span
+        aria-hidden
+        className={cn(
+          'mt-[1px] grid size-[22px] shrink-0 place-items-center rounded-full transition-colors',
+          done ? 'bg-[#12C981] text-white' : dark ? 'border-2 border-[#33476B]' : 'border-2 border-[#BCD2F3]',
+        )}
+      >
+        {done && <Check className="size-[13px]" strokeWidth={3.2} />}
+      </span>
+      <span className={cn('min-w-0 text-[17px] font-bold leading-[22px] tracking-[-0.02em]', ink)}>
+        {children}
+        {note && <span className={cn('ml-[6px] whitespace-nowrap text-[12.5px] font-medium tracking-normal', dark ? 'text-[#7E8AA3]' : 'text-[#6B7A90]')}>· {note}</span>}
+        <span className="sr-only">{done ? ' (fait)' : ''}</span>
+      </span>
+    </h2>
   )
 }
 
