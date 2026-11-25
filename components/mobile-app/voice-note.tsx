@@ -171,25 +171,31 @@ function GrowingTextarea({
   placeholder,
   className,
   maxHeight = 147,
+  rows = 1,
+  label,
 }: {
   value: string
   onChange: (value: string) => void
   placeholder: string
   className?: string
   maxHeight?: number
+  rows?: number
+  label?: string
 }) {
   const ref = useRef<HTMLTextAreaElement>(null)
   useEffect(() => {
     const el = ref.current
     if (!el) return
     el.style.height = 'auto'
-    el.style.height = `${Math.min(el.scrollHeight, maxHeight)}px`
+    const border = el.offsetHeight - el.clientHeight // la bordure n'est pas comptée dans scrollHeight
+    el.style.height = `${Math.min(el.scrollHeight + border, maxHeight)}px`
     el.style.overflowY = el.scrollHeight > maxHeight ? 'auto' : 'hidden'
   }, [value, maxHeight])
   return (
     <textarea
       ref={ref}
-      rows={1}
+      rows={rows}
+      aria-label={label}
       maxLength={1000}
       value={value}
       onChange={(e) => onChange(e.target.value)}
@@ -250,40 +256,63 @@ export function ThoughtComposer({
   const trash = cn('grid size-[44px] shrink-0 place-items-center rounded-full active:scale-95', dark ? 'bg-[#1C2639] text-[#AAB4C8]' : 'bg-[#EEF1F5] text-[#5E6B88]')
 
   return (
-    <section className={cn('mt-[14px] rounded-[20px] border', compact ? 'px-[14px] py-[10px]' : 'px-[14px] pb-[14px] pt-[13px]', card)}>
+    <section className={cn('mt-[14px] rounded-[22px] border', compact ? 'px-[16px] pb-[16px] pt-[15px]' : 'px-[14px] pb-[14px] pt-[13px]', card)}>
       {!compact && <h2 className={cn('text-[14px] font-bold', ink)}>Garder une pensée dans mon journal</h2>}
 
-      {/* Version compacte : le titre, puis une zone de texte qui revient à la ligne et grandit avec
-          ce qu'on écrit (jusqu'à 7 lignes, ensuite elle défile). Le micro, ou « envoyer », reste en bas à droite. */}
-      {compact && voice.state === 'idle' && (
-        <div className="flex items-end gap-[12px]">
-          <label className="flex min-w-0 flex-1 items-start gap-[12px]">
-            <Pencil className={cn('mt-[2px] size-[19px] shrink-0', dark ? 'text-[#8C97AD]' : 'text-[#5E6B88]')} strokeWidth={2} />
-            <span className="min-w-0 flex-1">
-              <span className={cn('block text-[14.5px] font-semibold leading-[19px]', ink)}>
-                Garder une pensée <span className={cn('font-normal', dark ? 'text-[#8C97AD]' : 'text-[#6B7A90]')}>· si tu veux</span>
-              </span>
-              <GrowingTextarea
-                value={value}
-                onChange={onChange}
-                placeholder="Ce que Dieu te dit aujourd’hui…"
-                className={cn(
-                  'mt-[3px] block w-full resize-none bg-transparent text-[15px] leading-[21px] outline-none',
-                  dark ? 'text-white placeholder:text-[#7E8AA3]' : 'text-[#03031B] placeholder:text-[#7D8AA0]',
-                )}
-              />
-            </span>
-          </label>
-          {hasText ? (
-            <button type="button" onClick={sendText} aria-label="Envoyer dans mon journal" className={cn(roundButton, 'size-[46px] bg-[#1273F8]')}>
-              <SendHorizontal className="size-[20px]" strokeWidth={2.2} />
-            </button>
-          ) : (
-            <button type="button" onClick={() => void voice.start()} aria-label="Enregistrer une note vocale" className={cn(roundButton, 'size-[46px] bg-[#1273F8]')}>
-              <Mic className="size-[21px]" strokeWidth={2.2} />
-            </button>
-          )}
+      {/* Version développée (Médite) : un vrai espace d'écriture. Titre, invitation, une grande zone de
+          texte de 3 lignes qui grandit avec ce qu'on écrit, puis « Note vocale » et « Garder ». */}
+      {compact && (
+        <div className="flex items-start gap-[11px]">
+          <span className={cn('grid size-[36px] shrink-0 place-items-center rounded-full', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#E8F1FF] text-[#1273F8]')}>
+            <Pencil className="size-[17px]" strokeWidth={2.2} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className={cn('flex items-baseline justify-between gap-[8px] text-[17px] font-bold leading-[22px] tracking-[-0.02em]', ink)}>
+              Garder une pensée
+              <span className={cn('shrink-0 text-[12.5px] font-medium tracking-normal', dark ? 'text-[#8C97AD]' : 'text-[#6B7A90]')}>si tu veux</span>
+            </h2>
+            <p className={cn('mt-[2px] text-[13.5px] leading-[19px]', dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]')}>
+              Ce que Dieu te dit aujourd’hui, en quelques mots ou à voix haute.
+            </p>
+          </div>
         </div>
+      )}
+
+      {compact && voice.state === 'idle' && (
+        <>
+          <GrowingTextarea
+            value={value}
+            onChange={onChange}
+            rows={3}
+            maxHeight={220}
+            label="Ta pensée du jour"
+            placeholder="Écris ici… Tu peux revenir à la ligne."
+            className={cn(
+              'mt-[12px] block w-full resize-none rounded-[16px] border px-[14px] py-[11px] text-[15.5px] leading-[23px] outline-none transition-colors',
+              dark
+                ? 'border-[#2A354B] bg-[#0F1A2C] text-white placeholder:text-[#7E8AA3] focus:border-[#4F8CFF]'
+                : 'border-[#E3E8EF] bg-[#F6F8FB] text-[#03031B] placeholder:text-[#8A96AA] focus:border-[#1273F8] focus:bg-white',
+            )}
+          />
+          <div className="mt-[10px] flex items-center justify-between gap-[10px]">
+            <button
+              type="button"
+              onClick={() => void voice.start()}
+              className={cn('flex h-[42px] items-center gap-[7px] rounded-full px-[14px] text-[14px] font-semibold active:scale-[0.97]', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#E8F1FF] text-[#1273F8]')}
+            >
+              <Mic className="size-[17px]" strokeWidth={2.3} /> Note vocale
+            </button>
+            <button
+              type="button"
+              onClick={sendText}
+              disabled={!hasText}
+              aria-label="Envoyer dans mon journal"
+              className="flex h-[42px] items-center gap-[7px] rounded-full bg-[#1273F8] px-[18px] text-[14px] font-semibold text-white transition-opacity active:scale-[0.97] disabled:opacity-35"
+            >
+              Garder <SendHorizontal className="size-[16px]" strokeWidth={2.3} />
+            </button>
+          </div>
+        </>
       )}
 
       {!compact && voice.state === 'idle' && (

@@ -15,7 +15,6 @@ import {
   RotateCcw,
   Share,
   Square,
-  Share2,
   VolumeX,
   X,
 } from 'lucide-react'
@@ -1362,24 +1361,45 @@ function VisStep({
         </div>
       </section>
 
-      {/* Le verset à partager, sur le bleu nuit de RDV */}
-      <section className="relative mt-[12px] overflow-hidden rounded-[24px] bg-[linear-gradient(165deg,#0B2A5C_0%,#001530_80%)] px-[18px] pb-[18px] pt-[16px] text-white">
-        <Leaves className="absolute -right-[14px] -top-[10px] size-[84px] text-white/[0.06]" />
-        <p className="relative text-[12.5px] font-bold uppercase tracking-[0.08em] text-white/55">Le verset à partager</p>
-        <p className="relative mt-[8px] line-clamp-4 break-words text-[24px] leading-[31px]" style={SERIF}>
-          {extra.storyVerse.text}
-        </p>
-        <div className="relative mt-[12px] flex items-center justify-between gap-[10px]">
-          <span className="min-w-0 truncate text-[14px] text-white/65">{extra.storyVerse.ref}</span>
+      {/* Le verset à partager : un aperçu de l'image, assez grand pour donner envie de la partager. */}
+      <section className="relative mt-[12px] flex min-h-[330px] flex-col overflow-hidden rounded-[24px] bg-[linear-gradient(165deg,#0B2A5C_0%,#001530_78%)] px-[20px] pb-[18px] pt-[18px] text-white">
+        <span aria-hidden className="absolute -bottom-[70px] -left-[50px] size-[220px] rounded-full bg-[#0168FF]/25 blur-3xl" />
+        <Leaves className="absolute -right-[20px] -top-[16px] size-[120px] text-white/[0.06]" />
+        <div className="relative flex items-center justify-between gap-[10px]">
+          <p className="text-[12.5px] font-bold uppercase tracking-[0.08em] text-white/60">Le verset à partager</p>
+          <span className="flex shrink-0 items-center gap-[3px] text-[14px] font-extrabold tracking-[-0.01em]">
+            RDV <Leaves className="size-[14px]" />
+          </span>
+        </div>
+        <div className="relative flex flex-1 flex-col justify-center py-[18px]">
+          <p className="line-clamp-5 break-words text-[29px] leading-[37px]" style={SERIF}>
+            {extra.storyVerse.text}
+          </p>
+          <p className="mt-[10px] flex items-center gap-[8px] text-[15px] font-semibold text-white/75">
+            <span aria-hidden className="h-[2px] w-[18px] rounded-full bg-[#0AA7AB]" />
+            {extra.storyVerse.ref}
+          </p>
+        </div>
+        <div className="relative flex items-center gap-[8px]">
           <button
             type="button"
             onClick={() => void prepareStory()}
             disabled={preparing}
-            className="flex h-[44px] shrink-0 items-center gap-[8px] rounded-full bg-white px-[16px] text-[14.5px] font-semibold text-[#001530] active:scale-[0.97] disabled:opacity-70"
+            className="flex h-[48px] flex-1 items-center justify-center gap-[8px] rounded-full bg-white px-[16px] text-[15px] font-semibold text-[#001530] active:scale-[0.97] disabled:opacity-70"
           >
-            <Share className="size-[17px]" strokeWidth={2.3} /> Partager en story
+            <Share className="size-[17px]" strokeWidth={2.3} /> {preparing ? 'Préparation…' : 'Partager en story'}
           </button>
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(`${extra.storyVerse.text} — ${extra.storyVerse.ref}\n\nMon rendez-vous avec Dieu ce matin, sur RDV The App.`)}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Envoyer le verset sur WhatsApp"
+            className="grid size-[48px] shrink-0 place-items-center rounded-full bg-[#25D366] text-white active:scale-[0.97]"
+          >
+            <WhatsAppGlyph className="size-[22px]" />
+          </a>
         </div>
+        <p className="relative mt-[10px] text-center text-[12.5px] leading-[17px] text-white/55">Une image aux couleurs de RDV, pour ta story ou ton statut.</p>
       </section>
     </StepBody>
     {story && <StorySheet image={story} dark={dark} onClose={() => setStory(null)} onToast={onToast} />}
@@ -1442,27 +1462,8 @@ function EndStep({
   return (
     <StepBody
       top={50}
-      footerHeight={160}
-      footer={
-        <>
-          <PrimaryButton onClick={onDone}>Retour à l’accueil</PrimaryButton>
-          <a
-            href={`https://wa.me/?text=${invite}`}
-            target="_blank"
-            rel="noreferrer"
-            className={cn(
-              'mt-[8px] flex h-[46px] w-full items-center justify-center gap-[9px] rounded-full border text-[14.5px] font-semibold active:scale-[0.98]',
-              dark ? 'border-[#22C35D]/40 bg-[#0F3324] text-[#3DD68C]' : 'border-[#BDEBCD] bg-white text-[#0B8F4A]',
-            )}
-          >
-            <Share2 className="size-[17px]" strokeWidth={2.2} /> Inviter un ami sur WhatsApp
-          </a>
-          <p className={cn('mt-[8px] flex items-center justify-center gap-[6px] text-[12px]', soft)}>
-            <Bell className="size-[13px]" strokeWidth={2.2} />
-            {dailyReminder.on ? `Prochain rendez-vous demain à ${dailyReminder.time}` : 'Rappel quotidien désactivé'}
-          </p>
-        </>
-      }
+      footerHeight={90}
+      footer={<PrimaryButton onClick={onDone}>Retour à l’accueil</PrimaryButton>}
     >
       {/* Célébration et série réunies dans une seule carte */}
       <section className="relative overflow-hidden rounded-[26px] bg-[linear-gradient(165deg,#0F3A7A_0%,#001530_72%)] px-[16px] pb-[14px] pt-[20px] text-center text-white">
@@ -1513,43 +1514,72 @@ function EndStep({
         </div>
       </section>
 
-      {/* Ce qu'il reste à vivre aujourd'hui */}
-      <section className={cn('mt-[12px] flex gap-[12px] rounded-[20px] border p-[14px]', dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.12)]')}>
-        <span className={cn('grid size-[42px] shrink-0 place-items-center rounded-full', dark ? 'bg-[#0E2A22]' : 'bg-[#DDF7EE]')}>
-          <Leaves className="size-[24px] text-[#12C48F]" />
-        </span>
-        <div className="min-w-0">
-          <p className={cn('text-[12px] font-semibold', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
-            {accepted ? 'Ton défi à vivre aujourd’hui' : 'Ton défi reste possible aujourd’hui'}
-          </p>
-          <p className={cn('mt-[2px] break-words text-[14.5px] font-bold leading-[20px] tracking-[-0.01em]', ink)}>{med.challenge}</p>
-          {challengeReminder.on && (
-            <p className={cn('mt-[5px] flex items-center gap-[5px] text-[12px]', soft)}>
-              <Bell className="size-[12px]" strokeWidth={2.2} /> Rappel à {challengeReminder.time}
-            </p>
+      {/* Ta journée : ce qui reste à vivre aujourd'hui, réuni dans une seule carte */}
+      <section className={cn('mt-[12px] overflow-hidden rounded-[22px] border', dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.12)]')}>
+        <p className={cn('px-[16px] pt-[14px] text-[12.5px] font-bold uppercase tracking-[0.08em]', soft)}>Ta journée</p>
+        <ul className={cn('divide-y', dark ? 'divide-[#1E2940]' : 'divide-[#EEF2F6]')}>
+          <li className="flex gap-[12px] px-[16px] py-[10px]">
+            <span className={cn('grid size-[38px] shrink-0 place-items-center rounded-full', dark ? 'bg-[#0E2A22] text-[#3DD68C]' : 'bg-[#DDF7EE] text-[#0B9A68]')}>
+              <Target className="size-[19px]" strokeWidth={2.3} />
+            </span>
+            <div className="min-w-0">
+              <p className={cn('text-[12.5px] font-semibold', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
+                {accepted ? 'Ton défi à vivre aujourd’hui' : 'Ton défi reste possible aujourd’hui'}
+              </p>
+              <p className={cn('mt-[2px] break-words text-[15px] font-bold leading-[21px] tracking-[-0.01em]', ink)}>{med.challenge}</p>
+              {challengeReminder.on && (
+                <p className={cn('mt-[4px] flex items-center gap-[5px] text-[12.5px]', soft)}>
+                  <Bell className="size-[12px]" strokeWidth={2.2} /> Rappel à {challengeReminder.time}
+                </p>
+              )}
+            </div>
+          </li>
+          {reflected && (
+            <li className="flex items-center gap-[12px] px-[16px] py-[10px]">
+              <span className={cn('grid size-[38px] shrink-0 place-items-center rounded-full', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#E8F1FF] text-[#1273F8]')}>
+                <PenLine className="size-[18px]" strokeWidth={2.2} />
+              </span>
+              <p className={cn('min-w-0 text-[14.5px] font-semibold leading-[20px]', ink)}>Ta réflexion est gardée dans ton journal</p>
+            </li>
           )}
-        </div>
+          <li className="flex items-center gap-[12px] px-[16px] py-[10px]">
+            <span className={cn('grid size-[38px] shrink-0 place-items-center rounded-full', dark ? 'bg-[#2A2116] text-[#FFC266]' : 'bg-[#FFF1DC] text-[#C76A00]')}>
+              <Bell className="size-[18px]" strokeWidth={2.2} />
+            </span>
+            <p className={cn('min-w-0 text-[14.5px] font-semibold leading-[20px]', ink)}>
+              {dailyReminder.on ? `Prochain rendez-vous demain à ${dailyReminder.time}` : 'Rappel quotidien désactivé'}
+            </p>
+          </li>
+        </ul>
       </section>
 
-      {reflected && (
-        <p className={cn('mt-[12px] flex items-center justify-center gap-[6px] text-[12.5px]', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
-          <Check className="size-[14px]" strokeWidth={3} /> Ta réflexion est gardée dans ton journal
-        </p>
-      )}
-
-      <div className={cn('mt-[10px] flex items-center justify-center gap-[9px] text-[12.5px]', soft)}>
-        <span className="flex">
-          {(['ci', 'cameroun', 'rdc', 'madagascar'] as const).map((id, i) => (
-            <span
-              key={id}
-              className={cn('grid size-[20px] place-items-center overflow-hidden rounded-full ring-2', dark ? 'ring-[#0A1120]' : 'ring-[#F1F5F8]', i > 0 && '-ml-[6px]')}
-            >
-              <Flag id={id} cover className="size-[20px] rounded-none ring-0" />
-            </span>
-          ))}
-        </span>
-        Avec 14 850 jeunes dans 14 pays ce matin
-      </div>
+      {/* Ensemble : les jeunes qui ont médité ce matin, et l'invitation à un ami juste là */}
+      <section className={cn('mt-[12px] rounded-[22px] py-[12px] pl-[14px] pr-[12px]', dark ? 'bg-[#0F2A1E]' : 'bg-[linear-gradient(180deg,#E9F9F0_0%,#F2FBF6_100%)]')}>
+        <div className="flex items-center gap-[11px]">
+          <span className="flex shrink-0">
+            {(['ci', 'cameroun', 'rdc'] as const).map((id, i) => (
+              <span
+                key={id}
+                className={cn('grid size-[26px] place-items-center overflow-hidden rounded-full ring-2', dark ? 'ring-[#0F2A1E]' : 'ring-[#EEF9F3]', i > 0 && '-ml-[8px]')}
+              >
+                <Flag id={id} cover className="size-[26px] rounded-none ring-0" />
+              </span>
+            ))}
+          </span>
+          <p className={cn('min-w-0 flex-1 text-[13.5px] leading-[18px]', ink)}>
+            Avec <b className="whitespace-nowrap">14 850 jeunes</b> de 14 pays ce matin
+          </p>
+          <a
+            href={`https://wa.me/?text=${invite}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Inviter un ami sur WhatsApp"
+            className="flex h-[40px] shrink-0 items-center gap-[6px] rounded-full bg-[#1DA851] px-[12px] text-[13.5px] font-semibold text-white active:scale-[0.97]"
+          >
+            <WhatsAppGlyph className="size-[17px]" /> Inviter
+          </a>
+        </div>
+      </section>
     </StepBody>
   )
 }
