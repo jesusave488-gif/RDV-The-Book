@@ -964,7 +964,7 @@ function MediteStep({
         <section className={cn('rounded-[20px] border p-[15px]', card)}>
           <h2 className={cn('text-[19px] font-extrabold leading-[23px] tracking-[-0.025em]', ink)}>Observe le texte</h2>
           <p className={cn('mt-[3px] text-[13px] leading-[18px]', dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]')}>
-            Relis le passage ({med.passage}) et réfléchis à ces questions.
+            Après ta lecture, réfléchis à ces questions.
           </p>
           <ol className="mt-[13px] space-y-[11px]">
             {extra.bookQuestions.map((q, i) => (
