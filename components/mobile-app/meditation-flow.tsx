@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Bell,
   BookHeart,
-  BookOpen,
   Bookmark,
   Check,
   Copy,
@@ -154,7 +153,6 @@ export function MeditationFlow({
             setToast('Envoyé dans ton journal ✓')
           }}
           onToast={setToast}
-          onReread={() => setStep(1)}
           onNext={() => {
             // Un texte écrit mais pas envoyé n'est pas perdu en passant à la suite.
             if (reflection.trim()) {
@@ -953,7 +951,6 @@ function MediteStep({
   thoughts,
   onSendThought,
   onToast,
-  onReread,
   onNext,
 }: {
   med: Meditation
@@ -961,7 +958,6 @@ function MediteStep({
   dark: boolean
   reflection: string
   onReflection: (v: string) => void
-  onReread: () => void
   firstName: string
   countryId: CountryId
   reading: BookReading | null
@@ -993,19 +989,10 @@ function MediteStep({
           </PrimaryButton>
         }
       >
-        {/* Les trois temps de « Médite », cochés au fur et à mesure. */}
         {/* 1. Observe le texte : les deux questions */}
         <section className={cn('rounded-[20px] border p-[15px]', card)}>
-          <PartTitle done={answered} dark={dark} ink={ink}>
-            Observe le texte
-          </PartTitle>
-          <p className={cn('mt-[4px] text-[13px] leading-[18px]', muted)}>
-            Après ta lecture, réfléchis à ces questions.{' '}
-            <button type="button" onClick={onReread} className={cn('inline-flex items-center gap-[4px] font-semibold', dark ? 'text-[#7DB0FF]' : 'text-[#0E6CF0]')}>
-              <BookOpen className="size-[13px]" strokeWidth={2.4} />
-              Relire {med.passage}
-            </button>
-          </p>
+          <h2 className={cn('text-[17px] font-bold leading-[22px] tracking-[-0.02em]', ink)}>Observe le texte</h2>
+          <p className={cn('mt-[3px] text-[13px] leading-[18px]', muted)}>Après ta lecture, réfléchis à ces questions.</p>
           <ol className="mt-[13px] space-y-[11px]">
             {extra.bookQuestions.map((q, i) => (
               <li key={q} className="flex gap-[10px]">
@@ -1036,27 +1023,29 @@ function MediteStep({
           </button>
         </section>
 
-        {/* 2. Renvoi au livre : on y lit le commentaire du jour */}
+        {/* 2. Renvoi au livre : le livre à gauche, comme un objet qu'on prend en main, la consigne à droite. */}
         <section
           className={cn(
-            'relative mt-[14px] min-h-[150px] overflow-hidden rounded-[20px] px-[16px] pb-[16px] pt-[18px] max-[379px]:min-h-[150px]',
+            'mt-[14px] overflow-hidden rounded-[20px] p-[15px]',
             dark ? 'bg-[#13213B]' : 'bg-[linear-gradient(160deg,#E4F1FD_0%,#EDF4FD_100%)]',
           )}
         >
-          <Image
-            src="/app/rdv-the-book.png"
-            alt="Couverture de RDV The Book 2026"
-            width={289}
-            height={420}
-            className="absolute right-[14px] top-[16px] h-[112px] w-[78px] object-contain drop-shadow-[0_10px_14px_rgba(15,40,90,0.28)] max-[379px]:right-[10px] max-[379px]:h-[100px] max-[379px]:w-[70px]"
-          />
-          <PartTitle done={reading === 'read'} dark={dark} ink={ink} className="relative max-w-[225px] max-[379px]:max-w-[190px]">
-            Termine ta méditation dans RDV The Book
-          </PartTitle>
-          <p className={cn('relative mt-[9px] max-w-[205px] text-[13.5px] leading-[19px] max-[379px]:max-w-[180px]', dark ? 'text-[#C9D3E6]' : 'text-[#33435F]')}>
-            Le commentaire du jour se trouve à la{' '}
-            <span className={cn('whitespace-nowrap font-semibold', dark ? 'text-[#7DB0FF]' : 'text-[#1262CA]')}>page {extra.bookPage}</span>.
-          </p>
+          <div className="flex items-center gap-[14px]">
+            <Image
+              src="/app/rdv-the-book.png"
+              alt="Couverture de RDV The Book 2026"
+              width={289}
+              height={420}
+              className="h-[104px] w-[72px] shrink-0 -rotate-[4deg] object-contain drop-shadow-[0_10px_12px_rgba(15,40,90,0.30)]"
+            />
+            <div className="min-w-0">
+              <h2 className={cn('text-[17px] font-bold leading-[22px] tracking-[-0.02em]', ink)}>Termine ta méditation dans RDV The Book</h2>
+              <p className={cn('mt-[5px] text-[13.5px] leading-[19px]', dark ? 'text-[#C9D3E6]' : 'text-[#33435F]')}>
+                Le commentaire du jour se trouve à la{' '}
+                <span className={cn('whitespace-nowrap font-semibold', dark ? 'text-[#7DB0FF]' : 'text-[#1262CA]')}>page {extra.bookPage}</span>.
+              </p>
+            </div>
+          </div>
           <BookChoice
             dark={dark}
             ink={ink}
@@ -1077,11 +1066,6 @@ function MediteStep({
           thoughts={thoughts}
           onSend={onSendThought}
           onError={onToast}
-          heading={
-            <PartTitle done={thoughts.length > 0} dark={dark} ink={ink} note="si tu veux">
-              Garde une pensée dans ton journal
-            </PartTitle>
-          }
         />
       </StepBody>
 
@@ -1134,44 +1118,9 @@ function MediteStep({
   )
 }
 
-/* Titre d'un des trois temps de « Médite » : un rond vide à faire, coché en vert une fois fait. */
-function PartTitle({
-  done,
-  dark,
-  ink,
-  note,
-  className,
-  children,
-}: {
-  done: boolean
-  dark: boolean
-  ink: string
-  note?: string
-  className?: string
-  children: React.ReactNode
-}) {
-  return (
-    <h2 className={cn('flex items-start gap-[9px]', className)}>
-      <span
-        aria-hidden
-        className={cn(
-          'mt-[1px] grid size-[22px] shrink-0 place-items-center rounded-full transition-colors',
-          done ? 'bg-[#12C981] text-white' : dark ? 'border-2 border-[#33476B]' : 'border-2 border-[#BCD2F3]',
-        )}
-      >
-        {done && <Check className="size-[13px]" strokeWidth={3.2} />}
-      </span>
-      <span className={cn('min-w-0 text-[17px] font-bold leading-[22px] tracking-[-0.02em]', ink)}>
-        {children}
-        {note && <span className={cn('ml-[6px] whitespace-nowrap text-[12.5px] font-medium tracking-normal', dark ? 'text-[#7E8AA3]' : 'text-[#6B7A90]')}>· {note}</span>}
-        <span className="sr-only">{done ? ' (fait)' : ''}</span>
-      </span>
-    </h2>
-  )
-}
-
-/* Les deux réponses possibles sous « Termine ta méditation dans RDV The Book ». Toucher à
-   nouveau un choix l'annule. « Je n'ai pas encore le livre » invite à écrire à la Ligue. */
+/* « As-tu lu le commentaire ? » sous le bloc RDV The Book. Une fois la réponse donnée, la
+   question se replie et laisse place au résultat (bravo, ou aide pour avoir le livre), avec
+   « Modifier » pour revenir en arrière. */
 function BookChoice({
   dark,
   ink,
@@ -1192,73 +1141,93 @@ function BookChoice({
   const hasNumber = !!ligue && whatsappDigits(ligue.whatsapp).length >= 8
   const message = `Bonjour, je suis ${firstName}. J’utilise RDV The App et je n’ai pas encore RDV The Book. Comment puis-je me le procurer ?`
   const muted = dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]'
-  const option = (value: BookReading, selected: string) =>
-    cn(
-      'flex h-[40px] min-w-0 items-center justify-center gap-[6px] rounded-[12px] px-[8px] text-[13.5px] font-semibold transition-colors active:scale-[0.98]',
-      reading === value ? selected : dark ? 'text-[#C9D3E6]' : 'text-[#0A3E9E]',
-    )
+  const edit = (
+    <button
+      type="button"
+      onClick={() => onReading(null)}
+      className={cn('shrink-0 rounded-full px-[10px] py-[5px] text-[13px] font-semibold active:opacity-70', dark ? 'text-[#7DB0FF]' : 'text-[#0E6CF0]')}
+    >
+      Modifier
+    </button>
+  )
 
-  return (
-    <div className="relative mt-[22px]">
-      <p className={cn('text-[13px] font-semibold', ink)}>As-tu lu le commentaire&nbsp;?</p>
-      <div
-        role="group"
-        aria-label="As-tu lu le commentaire ?"
-        className={cn('mt-[8px] grid grid-cols-2 gap-[4px] rounded-[16px] p-[4px]', dark ? 'bg-[#0F1A30]' : 'bg-white/80 shadow-[0_2px_10px_-6px_rgba(15,40,90,0.3)]')}
-      >
-        <button
-          type="button"
-          aria-pressed={reading === 'read'}
-          onClick={() => onReading(reading === 'read' ? null : 'read')}
-          className={option('read', 'bg-[#12C981] text-white shadow-[0_6px_14px_-8px_rgba(18,201,129,0.9)]')}
+  // 1. Pas encore de réponse : la question et ses deux réponses, côte à côte.
+  if (reading === null) {
+    const option = 'flex h-[44px] min-w-0 items-center justify-center gap-[6px] rounded-[13px] px-[8px] text-[14px] font-semibold transition-colors active:scale-[0.98]'
+    return (
+      <div className="mt-[14px]">
+        <p className={cn('text-[13.5px] font-semibold', ink)}>As-tu lu le commentaire&nbsp;?</p>
+        <div
+          role="group"
+          aria-label="As-tu lu le commentaire ?"
+          className={cn('mt-[8px] grid grid-cols-2 gap-[8px]')}
         >
-          <Check className="size-[16px] shrink-0" strokeWidth={2.8} />
-          <span className="truncate">Oui, je l’ai lu</span>
-        </button>
-        <button
-          type="button"
-          aria-pressed={reading === 'noBook'}
-          aria-expanded={reading === 'noBook'}
-          onClick={() => onReading(reading === 'noBook' ? null : 'noBook')}
-          className={option('noBook', 'bg-[#0A3E9E] text-white shadow-[0_6px_14px_-8px_rgba(10,62,158,0.9)]')}
-        >
-          <span className="truncate">Pas encore le livre</span>
-        </button>
-      </div>
-
-      {reading === 'read' && (
-        <p className={cn('mt-[10px] flex items-center gap-[6px] text-[12.5px] font-medium animate-in fade-in duration-200', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
-          <Check className="size-[13px]" strokeWidth={3} /> Bravo, ta lecture du jour est faite.
-        </p>
-      )}
-
-      {reading === 'noBook' && (
-        <div className="mt-[14px] animate-in fade-in slide-in-from-top-1 duration-200">
-          <div className="flex items-start gap-[11px]">
-            <span className={cn('grid size-[36px] shrink-0 place-items-center rounded-full', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-white text-[#0A3E9E]')}>
-              <BookHeart className="size-[18px]" strokeWidth={2.2} />
-            </span>
-            <div className="min-w-0">
-              <p className={cn('text-[13.5px] font-semibold leading-[19px]', ink)}>Ta méditation compte quand même.</p>
-              <p className={cn('mt-[2px] text-[13px] leading-[18px]', muted)}>
-                {hasNumber
-                  ? `La Ligue ${country.ligue} peut t’aider à te procurer le livre.`
-                  : `La Ligue ${country.ligue} peut t’aider à te procurer le livre. Parles-en aussi dans ton église ou ton groupe de jeunes.`}
-              </p>
-            </div>
-          </div>
-          {hasNumber && (
-            <a
-              href={whatsappLink(ligue, message)}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-[12px] flex h-[42px] w-full items-center justify-center gap-[8px] rounded-full bg-[#25D366] px-[12px] text-[14.5px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(37,211,102,0.9)] active:scale-[0.98]"
-            >
-              <WhatsAppGlyph className="size-[18px] shrink-0" />
-              <span className="truncate">Écrire à la Ligue {country.ligue}</span>
-            </a>
-          )}
+          <button
+            type="button"
+            onClick={() => onReading('read')}
+            className={cn(option, dark ? 'bg-[#12C981]/15 text-[#3DD68C]' : 'bg-white text-[#047857] shadow-[0_2px_10px_-6px_rgba(15,40,90,0.35)]')}
+          >
+            <Check className="size-[16px] shrink-0" strokeWidth={2.8} />
+            <span className="truncate">Oui, je l’ai lu</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onReading('noBook')}
+            className={cn(option, dark ? 'bg-[#1A2A4A] text-[#C9D3E6]' : 'bg-white text-[#0A3E9E] shadow-[0_2px_10px_-6px_rgba(15,40,90,0.35)]')}
+          >
+            <span className="truncate">Pas encore le livre</span>
+          </button>
         </div>
+      </div>
+    )
+  }
+
+  // 2. Lu : la méditation est complète.
+  if (reading === 'read') {
+    return (
+      <div
+        role="status"
+        className={cn('mt-[14px] flex items-center gap-[11px] rounded-[16px] py-[10px] pl-[12px] pr-[4px] animate-in fade-in zoom-in-95 duration-200', dark ? 'bg-[#12C981]/15' : 'bg-white')}
+      >
+        <span className="grid size-[32px] shrink-0 place-items-center rounded-full bg-[#12C981] text-white">
+          <Check className="size-[18px]" strokeWidth={3} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className={cn('text-[14px] font-semibold leading-[19px]', ink)}>Commentaire lu</p>
+          <p className={cn('text-[12.5px] leading-[17px]', muted)}>Bravo, ta lecture du jour est faite.</p>
+        </div>
+        {edit}
+      </div>
+    )
+  }
+
+  // 3. Pas encore le livre : rassurer, puis proposer d'écrire à la Ligue.
+  return (
+    <div className={cn('mt-[14px] rounded-[16px] p-[12px] animate-in fade-in zoom-in-95 duration-200', dark ? 'bg-[#0F1A30]' : 'bg-white')}>
+      <div className="flex items-start gap-[11px]">
+        <span className={cn('grid size-[32px] shrink-0 place-items-center rounded-full', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#E8F1FF] text-[#0A3E9E]')}>
+          <BookHeart className="size-[17px]" strokeWidth={2.2} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className={cn('text-[14px] font-semibold leading-[19px]', ink)}>Ta méditation compte quand même</p>
+          <p className={cn('mt-[1px] text-[12.5px] leading-[17px]', muted)}>
+            {hasNumber
+              ? `La Ligue ${country.ligue} peut t’aider à te procurer le livre.`
+              : `La Ligue ${country.ligue} peut t’aider à te procurer le livre. Parles-en aussi dans ton église ou ton groupe de jeunes.`}
+          </p>
+        </div>
+        {edit}
+      </div>
+      {hasNumber && (
+        <a
+          href={whatsappLink(ligue, message)}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-[11px] flex h-[42px] w-full items-center justify-center gap-[8px] rounded-full bg-[#25D366] px-[12px] text-[14.5px] font-semibold text-white active:scale-[0.98]"
+        >
+          <WhatsAppGlyph className="size-[18px] shrink-0" />
+          <span className="truncate">Écrire à la Ligue {country.ligue}</span>
+        </a>
       )}
     </div>
   )
