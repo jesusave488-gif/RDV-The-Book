@@ -164,6 +164,41 @@ export function AudioChip({
 }
 
 /* « Garder une pensée » : on écrit ou on enregistre, on envoie, et ça part au journal. */
+/* Zone de texte qui s'agrandit avec son contenu : on voit tout ce qu'on écrit, ligne après ligne. */
+function GrowingTextarea({
+  value,
+  onChange,
+  placeholder,
+  className,
+  maxHeight = 147,
+}: {
+  value: string
+  onChange: (value: string) => void
+  placeholder: string
+  className?: string
+  maxHeight?: number
+}) {
+  const ref = useRef<HTMLTextAreaElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${Math.min(el.scrollHeight, maxHeight)}px`
+    el.style.overflowY = el.scrollHeight > maxHeight ? 'auto' : 'hidden'
+  }, [value, maxHeight])
+  return (
+    <textarea
+      ref={ref}
+      rows={1}
+      maxLength={1000}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+      className={className}
+    />
+  )
+}
+
 export function ThoughtComposer({
   dark,
   ink,
@@ -218,27 +253,26 @@ export function ThoughtComposer({
     <section className={cn('mt-[14px] rounded-[20px] border', compact ? 'px-[14px] py-[10px]' : 'px-[14px] pb-[14px] pt-[13px]', card)}>
       {!compact && <h2 className={cn('text-[14px] font-bold', ink)}>Garder une pensée dans mon journal</h2>}
 
-      {/* Version compacte : une seule ligne, le titre au-dessus du champ, le micro à droite. */}
+      {/* Version compacte : le titre, puis une zone de texte qui revient à la ligne et grandit avec
+          ce qu'on écrit (jusqu'à 7 lignes, ensuite elle défile). Le micro, ou « envoyer », reste en bas à droite. */}
       {compact && voice.state === 'idle' && (
-        <div className="flex items-center gap-[12px]">
-          <Pencil className={cn('size-[20px] shrink-0', dark ? 'text-[#8C97AD]' : 'text-[#5E6B88]')} strokeWidth={2} />
-          <label className="min-w-0 flex-1">
-            <span className={cn('block text-[14.5px] font-semibold leading-[19px]', ink)}>
-              Garder une pensée <span className={cn('font-normal', dark ? 'text-[#8C97AD]' : 'text-[#6B7A90]')}>· si tu veux</span>
+        <div className="flex items-end gap-[12px]">
+          <label className="flex min-w-0 flex-1 items-start gap-[12px]">
+            <Pencil className={cn('mt-[2px] size-[19px] shrink-0', dark ? 'text-[#8C97AD]' : 'text-[#5E6B88]')} strokeWidth={2} />
+            <span className="min-w-0 flex-1">
+              <span className={cn('block text-[14.5px] font-semibold leading-[19px]', ink)}>
+                Garder une pensée <span className={cn('font-normal', dark ? 'text-[#8C97AD]' : 'text-[#6B7A90]')}>· si tu veux</span>
+              </span>
+              <GrowingTextarea
+                value={value}
+                onChange={onChange}
+                placeholder="Ce que Dieu te dit aujourd’hui…"
+                className={cn(
+                  'mt-[3px] block w-full resize-none bg-transparent text-[15px] leading-[21px] outline-none',
+                  dark ? 'text-white placeholder:text-[#7E8AA3]' : 'text-[#03031B] placeholder:text-[#7D8AA0]',
+                )}
+              />
             </span>
-            <input
-              value={value}
-              onChange={(e) => onChange(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') sendText()
-              }}
-              enterKeyHint="send"
-              placeholder="Ce que Dieu te dit aujourd’hui…"
-              className={cn(
-                'mt-[1px] block h-[24px] w-full bg-transparent text-[14px] outline-none',
-                dark ? 'text-white placeholder:text-[#7E8AA3]' : 'text-[#03031B] placeholder:text-[#7D8AA0]',
-              )}
-            />
           </label>
           {hasText ? (
             <button type="button" onClick={sendText} aria-label="Envoyer dans mon journal" className={cn(roundButton, 'size-[46px] bg-[#1273F8]')}>

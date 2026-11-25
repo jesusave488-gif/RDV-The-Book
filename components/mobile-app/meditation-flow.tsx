@@ -14,6 +14,7 @@ import {
   Play,
   RotateCcw,
   Share,
+  Square,
   Share2,
   VolumeX,
   X,
@@ -32,6 +33,7 @@ import { ThoughtComposer } from './voice-note'
 import { Flag } from './flags'
 import { WhatsAppGlyph } from './onboarding'
 import { useCapture } from './capture'
+import { readingMinutes, useVerseReader } from '@/lib/use-verse-reader'
 import { currentLyric, durationLabel, lyricTimes, saveLastCantique, useCantiques, type Cantique } from '@/lib/cantiques'
 
 /* Parcours en 4 étapes, reproduit d'après les maquettes (390 × 846) :
@@ -447,7 +449,7 @@ function PauseStep({ med, dark, onNext }: { med: Meditation; dark: boolean; onNe
   )
 
   const continueButton = (
-    <PrimaryButton onClick={onNext} color="#2C81F6">
+    <PrimaryButton onClick={onNext}>
       Continuer vers la Bible <ArrowRight className="size-[19px]" strokeWidth={2.4} />
     </PrimaryButton>
   )
@@ -746,44 +748,67 @@ function BibleStep({
     med.id === 'today' ? { 2: { color: COLORS[0], range: [63, 109] as [number, number] } } : ({} as Record<number, Highlight>),
   )
   const [saved, setSaved] = useState(false)
-  const [playing, setPlaying] = useState(false)
-  const [progress, setProgress] = useState(0)
-  const [speed, setSpeed] = useState<'1x' | '1.2x'>('1x')
+  const [speed, setSpeed] = useState<1 | 1.2>(1)
+  const reader = useVerseReader(med.verses, speed)
+  const verseRefs = useRef<(HTMLParagraphElement | null)[]>([])
 
+  // Si le téléphone refuse de lire, on le dit au lieu de s'arrêter sans un mot.
   useEffect(() => {
-    if (!playing) return
-    const id = setInterval(() => setProgress((p) => (p >= 100 ? (setPlaying(false), 100) : p + (speed === '1x' ? 0.6 : 0.75))), 1000 / 4)
-    return () => clearInterval(id)
-  }, [playing, speed])
+    if (reader.failures) onToast('La lecture n’a pas pu démarrer. Vérifie le volume, puis touche ▶ à nouveau.')
+  }, [reader.failures, onToast])
+
+  // L'écran suit la voix : le verset lu reste visible.
+  useEffect(() => {
+    if (reader.current === null) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    verseRefs.current[reader.current]?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' })
+  }, [reader.current])
 
   const versionName = VERSIONS.find((v) => v.id === version)!.name
   const ink = dark ? 'text-white' : 'text-[#00000E]'
+  const muted = dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]'
   const card = dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-[#EFF0F4] bg-white'
-  const BARS = 46
+  const canListen = reader.supported && version === 'S21'
+  const active = reader.state !== 'idle'
+  const listenNote = !reader.supported
+    ? 'Pas disponible sur ce téléphone'
+    : version !== 'S21'
+      ? 'Disponible en Segond 21'
+      : active && reader.current !== null
+        ? `Verset ${med.verses[reader.current].n} sur ${med.verses[med.verses.length - 1].n}${reader.state === 'paused' ? ' · en pause' : ''}`
+        : `Lecture à voix haute · ${readingMinutes(med.verses, speed)} min`
 
   return (
     <StepBody
       footerHeight={90}
       footer={
-        <PrimaryButton onClick={onNext} color="#3077F2">
-          Étape suivante <ArrowRight className="size-[19px]" strokeWidth={2.4} />
+        <PrimaryButton
+          onClick={() => {
+            reader.stop()
+            onNext()
+          }}
+        >
+          Continuer vers Médite <ArrowRight className="size-[19px]" strokeWidth={2.4} />
         </PrimaryButton>
       }
     >
       {/* Versions */}
-      <div role="tablist" className={cn('mt-[23px] grid h-[37px] grid-cols-3 rounded-full p-[4px]', dark ? 'bg-[#1C2639]' : 'bg-[#EFF1F3]')}>
+      <div role="tablist" aria-label="Version de la Bible" className={cn('mt-[16px] grid h-[40px] grid-cols-3 rounded-full p-[4px]', dark ? 'bg-[#1C2639]' : 'bg-[#EAEEF3]')}>
         {VERSIONS.map((v) => (
           <button
             key={v.id}
             type="button"
             role="tab"
             aria-selected={version === v.id}
-            onClick={() => setVersion(v.id)}
+            onClick={() => {
+              reader.stop()
+              setVersion(v.id)
+            }}
             className={cn(
-              'rounded-full text-[13.5px] font-semibold',
+              'rounded-full text-[14px] font-semibold transition-colors',
               version === v.id
                 ? dark ? 'bg-[#121B2E] text-white' : 'bg-white text-[#111827] shadow-[0_1px_6px_-2px_rgba(15,30,60,0.2)]'
-                : dark ? 'text-[#AAB4C8]' : 'text-[#374151]',
+                : dark ? 'text-[#AAB4C8]' : 'text-[#4B5563]',
             )}
           >
             {v.id}
@@ -791,16 +816,70 @@ function BibleStep({
         ))}
       </div>
 
+      {/* Écouter : en haut, pour lire en écoutant */}
+      <div className={cn('mt-[12px] overflow-hidden rounded-[18px] border', card)}>
+        <div className="flex items-center gap-[12px] px-[12px] py-[11px]">
+          <button
+            type="button"
+            disabled={!canListen}
+            onClick={() => (reader.state === 'playing' ? reader.pause() : reader.play())}
+            aria-label={reader.state === 'playing' ? 'Mettre la lecture en pause' : reader.state === 'paused' ? 'Reprendre la lecture' : 'Écouter le passage'}
+            className="grid size-[44px] shrink-0 place-items-center rounded-full bg-[#0168FF] text-white shadow-[0_6px_14px_-8px_#0168FF] transition-transform active:scale-95 disabled:bg-[#9DB4D6] disabled:shadow-none"
+          >
+            {reader.state === 'playing' ? <Pause className="size-[18px] fill-current" strokeWidth={0} /> : <Play className="ml-[2px] size-[18px] fill-current" strokeWidth={0} />}
+          </button>
+          <div className="min-w-0 flex-1">
+            <p className={cn('truncate text-[15px] font-semibold leading-[20px]', ink)}>{active ? 'En écoute' : 'Écouter le passage'}</p>
+            <p className={cn('truncate text-[12.5px] leading-[17px] tabular-nums', muted)} aria-live="polite">
+              {listenNote}
+            </p>
+          </div>
+          {active && (
+            <button
+              type="button"
+              onClick={reader.stop}
+              aria-label="Arrêter la lecture"
+              className={cn('grid size-[34px] shrink-0 place-items-center rounded-full', dark ? 'bg-[#1C2639] text-[#AAB4C8]' : 'bg-[#F1F4F8] text-[#5E6B88]')}
+            >
+              <Square className="size-[12px] fill-current" strokeWidth={0} />
+            </button>
+          )}
+          <div role="radiogroup" aria-label="Vitesse de lecture" className={cn('flex h-[32px] shrink-0 rounded-full p-[3px]', dark ? 'bg-[#1C2639]' : 'bg-[#F1F4F8]')}>
+            {([1, 1.2] as const).map((s) => (
+              <button
+                key={s}
+                type="button"
+                role="radio"
+                aria-checked={speed === s}
+                onClick={() => setSpeed(s)}
+                className={cn(
+                  'rounded-full px-[9px] text-[12.5px] font-semibold tabular-nums',
+                  speed === s ? (dark ? 'bg-[#121B2E] text-[#7DB0FF]' : 'bg-white text-[#0168FF] shadow-[0_1px_4px_rgba(15,30,60,0.12)]') : muted,
+                )}
+              >
+                {s === 1 ? '1×' : '1,2×'}
+              </button>
+            ))}
+          </div>
+        </div>
+        {active && reader.current !== null && (
+          <div className={cn('h-[3px]', dark ? 'bg-[#1C2639]' : 'bg-[#EEF2F7]')} aria-hidden>
+            <div className="h-full bg-[#0168FF] transition-[width] duration-500" style={{ width: `${((reader.current + 1) / med.verses.length) * 100}%` }} />
+          </div>
+        )}
+      </div>
+
       {/* Texte biblique */}
-      <article className={cn('mt-[17px] rounded-[18px] border px-[16px] pb-[14px] pt-[16px]', card)}>
+      <article className={cn('mt-[12px] rounded-[18px] border px-[16px] pb-[14px] pt-[16px]', card)}>
         <h2 className={cn('text-[19px] font-bold leading-[24px]', ink)} style={SERIF}>
           {med.passage} — {versionName}
         </h2>
 
         {version === 'S21' ? (
-          <div className="mt-[12px] space-y-[9px]">
-            {med.verses.map((v) => {
+          <div className="mt-[10px] space-y-[4px]">
+            {med.verses.map((v, i) => {
               const h = highlights[v.n]
+              const reading = reader.current === i
               const toggle = () =>
                 setHighlights((all) => {
                   const nextAll = { ...all }
@@ -812,14 +891,22 @@ function BibleStep({
               return (
                 <p
                   key={v.n}
+                  ref={(el) => {
+                    verseRefs.current[i] = el
+                  }}
                   role="button"
                   tabIndex={0}
+                  aria-current={reading ? 'true' : undefined}
                   onClick={toggle}
                   onKeyDown={(e) => e.key === 'Enter' && toggle()}
-                  className={cn('cursor-pointer text-[16.5px] italic leading-[22px]', ink)}
+                  className={cn(
+                    '-mx-[8px] cursor-pointer rounded-[10px] px-[8px] py-[3px] text-[16.5px] italic leading-[23px] transition-colors duration-300',
+                    ink,
+                    reading && (dark ? 'bg-[#0168FF]/20' : 'bg-[#0168FF]/[0.08]'),
+                  )}
                   style={SERIF}
                 >
-                  <sup className="mr-[3px] text-[10px] not-italic">{v.n}</sup>
+                  <sup className={cn('mr-[3px] text-[10px] not-italic', reading && 'font-bold text-[#0168FF]')}>{v.n}</sup>
                   {h ? (
                     <>
                       {v.t.slice(0, a)}
@@ -836,14 +923,14 @@ function BibleStep({
             })}
           </div>
         ) : (
-          <p className={cn('mt-[12px] rounded-[12px] px-[12px] py-[14px] text-[13px] leading-[19px]', dark ? 'bg-[#1C2639] text-[#AAB4C8]' : 'bg-[#F5F7FA] text-[#5E7088]')}>
+          <p className={cn('mt-[12px] rounded-[12px] px-[12px] py-[14px] text-[13.5px] leading-[19px]', dark ? 'bg-[#1C2639] text-[#AAB4C8]' : 'bg-[#F5F7FA] text-[#5E7088]')}>
             Le texte de la {versionName} s’affichera ici. Il sera intégré avec l’accord de l’éditeur.
           </p>
         )}
 
         {/* Outils de surlignage */}
-        <div className={cn('mt-[16px] flex items-center border-t pt-[12px]', dark ? 'border-[#1E2940]' : 'border-[#F1F2F5]')}>
-          <div className="flex gap-[22px] pl-[3px]">
+        <div className={cn('mt-[14px] flex items-center border-t pt-[12px]', dark ? 'border-[#1E2940]' : 'border-[#F1F2F5]')}>
+          <div className="flex gap-[18px] pl-[3px]">
             {COLORS.map((c) => (
               <button
                 key={c}
@@ -851,12 +938,12 @@ function BibleStep({
                 aria-label="Couleur de surlignage"
                 aria-pressed={color === c}
                 onClick={() => setColor(c)}
-                className={cn('size-[18px] rounded-full transition-transform', color === c && 'scale-110 ring-[2.5px] ring-offset-[2px]')}
+                className={cn('size-[22px] rounded-full transition-transform', color === c && 'scale-110 ring-[2.5px] ring-offset-[2px]')}
                 style={{ background: c, ['--tw-ring-color' as string]: c, ['--tw-ring-offset-color' as string]: dark ? '#121B2E' : '#fff' }}
               />
             ))}
           </div>
-          <span className={cn('mx-[16px] h-[24px] w-px', dark ? 'bg-[#2A354B]' : 'bg-[#E5E7EB]')} />
+          <span className={cn('mx-[14px] h-[24px] w-px', dark ? 'bg-[#2A354B]' : 'bg-[#E5E7EB]')} />
           <button
             type="button"
             aria-label="Copier le passage"
@@ -864,7 +951,7 @@ function BibleStep({
               void navigator.clipboard?.writeText(`${med.verses.map((v) => v.t).join(' ')} (${med.passage})`)
               onToast('Passage copié')
             }}
-            className={cn('grid size-[34px] place-items-center', dark ? 'text-white' : 'text-[#0C172D]')}
+            className={cn('grid size-[36px] place-items-center', dark ? 'text-white' : 'text-[#0C172D]')}
           >
             <Copy className="size-[19px]" strokeWidth={1.9} />
           </button>
@@ -876,57 +963,13 @@ function BibleStep({
               setSaved((v) => !v)
               onToast(saved ? 'Retiré de tes versets' : 'Gardé dans ton journal › Versets')
             }}
-            className={cn('ml-[12px] grid size-[34px] place-items-center', dark ? 'text-white' : 'text-[#0C172D]')}
+            className={cn('ml-[8px] grid size-[36px] place-items-center', dark ? 'text-white' : 'text-[#0C172D]')}
           >
             <Bookmark className={cn('size-[19px]', saved && 'fill-current')} strokeWidth={1.9} />
           </button>
         </div>
+        <p className={cn('mt-[8px] text-[12px] leading-[16px]', muted)}>Touche un verset pour le surligner.</p>
       </article>
-
-      {/* Audio */}
-      <div className={cn('mt-[15px] flex h-[67px] items-center gap-[12px] rounded-[18px] border px-[12px]', card)}>
-        <button
-          type="button"
-          onClick={() => setPlaying((p) => !p)}
-          aria-label={playing ? 'Pause' : 'Écouter le passage'}
-          className="grid size-[40px] shrink-0 place-items-center rounded-full bg-[#1BB0B7] text-white"
-        >
-          {playing ? <Pause className="size-[17px] fill-current" /> : <Play className="size-[17px] translate-x-[1px] fill-current" />}
-        </button>
-        <div className="min-w-0 flex-1">
-          <p className={cn('text-[12.5px] font-bold leading-[16px]', ink)}>
-            Écouter le passage <span className={cn('font-normal', dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]')}>· 2:45 min</span>
-          </p>
-          <div className="mt-[5px] flex h-[18px] items-center gap-[2px]" aria-hidden>
-            {Array.from({ length: BARS }, (_, i) => {
-              const hgt = 4 + Math.round(12 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)))
-              return (
-                <span
-                  key={i}
-                  className="w-[2px] rounded-full"
-                  style={{ height: hgt, background: (i / BARS) * 100 <= progress ? '#09B9C0' : dark ? '#2A4B57' : '#9DE3E6' }}
-                />
-              )
-            })}
-          </div>
-        </div>
-        <div className={cn('flex h-[30px] shrink-0 rounded-full p-[3px]', dark ? 'bg-[#1C2639]' : 'bg-[#F3F4F5]')}>
-          {(['1x', '1.2x'] as const).map((s) => (
-            <button
-              key={s}
-              type="button"
-              aria-pressed={speed === s}
-              onClick={() => setSpeed(s)}
-              className={cn(
-                'rounded-full px-[10px] text-[12px] font-medium',
-                speed === s ? (dark ? 'bg-[#121B2E] text-[#3FD3C8]' : 'bg-white text-[#0AA7AB] shadow-[0_1px_4px_rgba(15,30,60,0.12)]') : dark ? 'text-[#AAB4C8]' : 'text-[#4B5563]',
-              )}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-      </div>
     </StepBody>
   )
 }
@@ -983,7 +1026,7 @@ function MediteStep({
         footerHeight={90}
         footer={
           // Un seul bouton : il dit « J'ai terminé » seulement si le jeune a fait quelque chose.
-          <PrimaryButton onClick={onNext} color="#0E75F9">
+          <PrimaryButton onClick={onNext}>
             {didSomething ? 'J’ai terminé ma réflexion' : 'Continuer vers Vis-le'} <ArrowRight className="size-[19px]" strokeWidth={2.4} />
           </PrimaryButton>
         }
@@ -1255,7 +1298,7 @@ function VisStep({
       footerHeight={accepted ? 96 : 128}
       footer={
         accepted ? (
-          <PrimaryButton onClick={onFinish} color="#1273F8">
+          <PrimaryButton onClick={onFinish}>
             Terminer mon rendez-vous <ArrowRight className="size-[19px]" strokeWidth={2.4} />
           </PrimaryButton>
         ) : (
