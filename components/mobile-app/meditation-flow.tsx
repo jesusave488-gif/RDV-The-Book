@@ -5,6 +5,7 @@ import Image from 'next/image'
 import {
   ArrowRight,
   Bell,
+  BookHeart,
   Bookmark,
   Check,
   Copy,
@@ -140,7 +141,6 @@ export function MeditationFlow({
           onReading={(value) => {
             setLocalReading(value)
             onBookReading?.(value)
-            if (value === 'read') setToast('Bravo, tu as lu le commentaire ✓')
           }}
           bookAnswers={bookAnswers}
           onSaveBookAnswers={(answers) => {
@@ -1037,7 +1037,7 @@ function MediteStep({
             alt="Couverture de RDV The Book 2026"
             width={289}
             height={420}
-            className="absolute right-[12px] top-[12px] h-[126px] w-[88px] object-contain drop-shadow-[0_10px_14px_rgba(15,40,90,0.28)] max-[379px]:right-[10px] max-[379px]:h-[118px] max-[379px]:w-[82px]"
+            className="absolute right-[14px] top-[16px] h-[112px] w-[78px] object-contain drop-shadow-[0_10px_14px_rgba(15,40,90,0.28)] max-[379px]:right-[10px] max-[379px]:h-[100px] max-[379px]:w-[70px]"
           />
           <h2 className={cn('relative max-w-[215px] text-[19px] font-extrabold leading-[23px] tracking-[-0.025em] max-[379px]:max-w-[180px]', dark ? 'text-white' : 'text-[#03031B]')}>
             Termine ta méditation dans RDV The Book
@@ -1140,48 +1140,70 @@ function BookChoice({
   const hasNumber = !!ligue && whatsappDigits(ligue.whatsapp).length >= 8
   const message = `Bonjour, je suis ${firstName}. J’utilise RDV The App et je n’ai pas encore RDV The Book. Comment puis-je me le procurer ?`
   const muted = dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]'
-  const choice = (value: BookReading, selected: string) =>
+  const option = (value: BookReading, selected: string) =>
     cn(
-      'flex min-h-[44px] w-full items-center justify-center gap-[7px] rounded-full px-[14px] text-[14.5px] font-semibold transition-colors active:scale-[0.98]',
-      reading === value ? selected : dark ? 'bg-[#1A2A4A] text-white' : 'bg-white text-[#0A3E9E] shadow-[0_2px_8px_-4px_rgba(15,40,90,0.25)]',
+      'flex h-[40px] min-w-0 items-center justify-center gap-[6px] rounded-[12px] px-[8px] text-[13.5px] font-semibold transition-colors active:scale-[0.98]',
+      reading === value ? selected : dark ? 'text-[#C9D3E6]' : 'text-[#0A3E9E]',
     )
 
   return (
-    <div className="relative mt-[28px] space-y-[8px] max-[379px]:mt-[22px]">
-      <button
-        type="button"
-        aria-pressed={reading === 'read'}
-        onClick={() => onReading(reading === 'read' ? null : 'read')}
-        className={choice('read', 'bg-[#12C981] text-white shadow-[0_8px_18px_-10px_rgba(18,201,129,0.9)]')}
+    <div className="relative mt-[22px]">
+      <p className={cn('text-[13px] font-semibold', ink)}>As-tu lu le commentaire&nbsp;?</p>
+      <div
+        role="group"
+        aria-label="As-tu lu le commentaire ?"
+        className={cn('mt-[8px] grid grid-cols-2 gap-[4px] rounded-[16px] p-[4px]', dark ? 'bg-[#0F1A30]' : 'bg-white/80 shadow-[0_2px_10px_-6px_rgba(15,40,90,0.3)]')}
       >
-        <Check className="size-[17px]" strokeWidth={2.8} />
-        {reading === 'read' ? 'Commentaire lu' : 'J’ai lu le commentaire'}
-      </button>
-      <button
-        type="button"
-        aria-pressed={reading === 'noBook'}
-        aria-expanded={reading === 'noBook'}
-        onClick={() => onReading(reading === 'noBook' ? null : 'noBook')}
-        className={choice('noBook', dark ? 'bg-[#2A3A5C] text-white ring-1 ring-[#7DB0FF]/50' : 'bg-[#0A3E9E] text-white')}
-      >
-        Je n’ai pas encore le livre
-      </button>
+        <button
+          type="button"
+          aria-pressed={reading === 'read'}
+          onClick={() => onReading(reading === 'read' ? null : 'read')}
+          className={option('read', 'bg-[#12C981] text-white shadow-[0_6px_14px_-8px_rgba(18,201,129,0.9)]')}
+        >
+          <Check className="size-[16px] shrink-0" strokeWidth={2.8} />
+          <span className="truncate">Oui, je l’ai lu</span>
+        </button>
+        <button
+          type="button"
+          aria-pressed={reading === 'noBook'}
+          aria-expanded={reading === 'noBook'}
+          onClick={() => onReading(reading === 'noBook' ? null : 'noBook')}
+          className={option('noBook', 'bg-[#0A3E9E] text-white shadow-[0_6px_14px_-8px_rgba(10,62,158,0.9)]')}
+        >
+          <span className="truncate">Pas encore le livre</span>
+        </button>
+      </div>
+
+      {reading === 'read' && (
+        <p className={cn('mt-[10px] flex items-center gap-[6px] text-[12.5px] font-medium animate-in fade-in duration-200', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
+          <Check className="size-[13px]" strokeWidth={3} /> Bravo, ta lecture du jour est faite.
+        </p>
+      )}
 
       {reading === 'noBook' && (
-        <div className={cn('rounded-[16px] p-[13px] animate-in fade-in slide-in-from-top-1 duration-200', dark ? 'bg-[#0F1A30]' : 'bg-white')}>
-          <p className={cn('text-[13.5px] font-semibold leading-[19px]', ink)}>Ta méditation compte quand même.</p>
-          <p className={cn('mt-[3px] text-[13px] leading-[18px]', muted)}>
-            La Ligue {country.ligue} peut t’aider à te procurer RDV The Book{hasNumber ? ' : écris-lui sur WhatsApp.' : '. Parles-en aussi dans ton église ou ton groupe de jeunes.'}
-          </p>
+        <div className="mt-[14px] animate-in fade-in slide-in-from-top-1 duration-200">
+          <div className="flex items-start gap-[11px]">
+            <span className={cn('grid size-[36px] shrink-0 place-items-center rounded-full', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-white text-[#0A3E9E]')}>
+              <BookHeart className="size-[18px]" strokeWidth={2.2} />
+            </span>
+            <div className="min-w-0">
+              <p className={cn('text-[13.5px] font-semibold leading-[19px]', ink)}>Ta méditation compte quand même.</p>
+              <p className={cn('mt-[2px] text-[13px] leading-[18px]', muted)}>
+                {hasNumber
+                  ? `La Ligue ${country.ligue} peut t’aider à te procurer le livre.`
+                  : `La Ligue ${country.ligue} peut t’aider à te procurer le livre. Parles-en aussi dans ton église ou ton groupe de jeunes.`}
+              </p>
+            </div>
+          </div>
           {hasNumber && (
             <a
               href={whatsappLink(ligue, message)}
               target="_blank"
               rel="noreferrer"
-              className="mt-[10px] flex h-[42px] w-full items-center justify-center gap-[8px] rounded-full bg-[#25D366] text-[14.5px] font-semibold text-white active:scale-[0.98]"
+              className="mt-[12px] flex h-[42px] w-full items-center justify-center gap-[8px] rounded-full bg-[#25D366] px-[12px] text-[14.5px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(37,211,102,0.9)] active:scale-[0.98]"
             >
-              <WhatsAppGlyph className="size-[18px]" />
-              Écrire à la Ligue {country.ligue}
+              <WhatsAppGlyph className="size-[18px] shrink-0" />
+              <span className="truncate">Écrire à la Ligue {country.ligue}</span>
             </a>
           )}
         </div>
