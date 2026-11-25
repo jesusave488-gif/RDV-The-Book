@@ -1,7 +1,8 @@
 /* Contenu du prototype de l'app mobile (front uniquement, aucune donnée réelle).
    La démo se passe le vendredi 4 septembre 2026. */
 
-export type Verse = { n: number; t: string }
+/* c : chapitre, quand le passage en couvre deux (Colossiens 1.24 – 2.5). */
+export type Verse = { n: number; t: string; c?: number }
 
 export type Meditation = {
   id: string
@@ -32,10 +33,20 @@ export type Meditation = {
   bookQuestions?: string[]
   /* Étape « Vis-le » : verset court pour l'image à partager. */
   storyVerse?: { text: string; ref: string }
+  /* « Fais une pause » : titre de l'encadré (par défaut « Prière du jour »). */
+  pauseLabel?: string
+  /* « Lis ta Bible » : titre du passage et quelques lignes pour le situer. */
+  passageTitle?: string
+  passageIntro?: string
+  /* « Médite » : titres des commentaires à lire dans RDV The Book (à la place du numéro de page),
+     et questions d'introspection « Et toi ? ». */
+  bookTitles?: string[]
+  introspection?: string[]
 }
 
-export const TODAY: Meditation = {
-  id: 'today',
+/* « Choix radical » (vendredi 4 septembre) : l'ancienne méditation du jour, désormais dans les archives. */
+const CHOIX_RADICAL: Meditation = {
+  id: 'd04',
   weekday: 'Ven.',
   day: 4,
   monthShort: 'sept.',
@@ -65,7 +76,7 @@ export const TODAY: Meditation = {
     'Un sarment ne fait aucun effort pour produire du raisin : il reste simplement attaché au cep. Suivre Jésus, c’est parfois tout réorienter pour rester branché à lui.',
   challenge: 'Identifie une habitude qui t’éloigne de Jésus et décide aujourd’hui de la tailler.',
   prayerEnd: 'Père, donne-moi le courage des choix radicaux. Aide-moi à demeurer en toi aujourd’hui. Amen.',
-  status: 'missed',
+  status: 'done',
   authorWord: 'Dieu est le vigneron : il taille pour que tu portes plus de fruit.',
   authorVerse: '« Demeurez en moi, et je demeurerai en vous. »',
   bookPage: 24,
@@ -73,10 +84,60 @@ export const TODAY: Meditation = {
   storyVerse: { text: '« Je suis le vrai cep… »', ref: 'Jean 15.1' },
 }
 
+/* Méditation du jour : « L'appel avant tout », vendredi 1er janvier (texte de l'équipe de rédaction).
+   Texte biblique : Louis Segond 1910 (domaine public), en attendant l'accord pour la Segond 21. */
+export const TODAY: Meditation = {
+  id: 'today',
+  weekday: 'Ven.',
+  day: 1,
+  monthShort: 'janv.',
+  longDate: 'Vendredi 1er janvier',
+  image: '/hero-warm-dawn.jpg',
+  passage: 'Colossiens 1.24 – 2.5',
+  version: 'Segond 21',
+  title: 'L’appel avant tout',
+  hook: 'Enfermé en prison, Paul écrit une lettre… et il y parle de joie. Comment peut-on se réjouir quand tout semble aller mal ?',
+  pauseLabel: 'Pour commencer',
+  prayerStart:
+    'Bonjour, bonne et heureuse année ! Que la présence du Seigneur Jésus-Christ soit avec toi en ce vendredi 1er janvier. Prends un moment pour dire à Dieu comment tu commences cette année : avec joie, avec des projets ou peut-être avec des inquiétudes. Il t’écoute.',
+  passageTitle: 'Mission en faveur de l’Église',
+  passageIntro:
+    'Paul est en prison. Il écrit aux chrétiens de Colosses, une ville qu’il n’a jamais visitée. Pourtant, il leur parle de ses souffrances et du combat qu’il mène pour eux.',
+  verses: [
+    { c: 1, n: 24, t: 'Je me réjouis maintenant dans mes souffrances pour vous ; et ce qui manque aux souffrances de Christ, je l’achève en ma chair, pour son corps, qui est l’Église.' },
+    { c: 1, n: 25, t: 'C’est d’elle que j’ai été fait ministre, selon la charge que Dieu m’a donnée auprès de vous, afin que j’annonçasse pleinement la parole de Dieu,' },
+    { c: 1, n: 26, t: 'le mystère caché de tout temps et dans tous les âges, mais révélé maintenant à ses saints,' },
+    { c: 1, n: 27, t: 'à qui Dieu a voulu faire connaître quelle est la glorieuse richesse de ce mystère parmi les païens, savoir : Christ en vous, l’espérance de la gloire.' },
+    { c: 1, n: 28, t: 'C’est lui que nous annonçons, exhortant tout homme, et instruisant tout homme en toute sagesse, afin de présenter à Dieu tout homme, devenu parfait en Christ.' },
+    { c: 1, n: 29, t: 'C’est à quoi je travaille, en combattant avec sa force, qui agit puissamment en moi.' },
+    { c: 2, n: 1, t: 'Je veux, en effet, que vous sachiez combien est grand le combat que je soutiens pour vous, et pour ceux qui sont à Laodicée, et pour tous ceux qui n’ont pas vu mon visage en la chair,' },
+    { c: 2, n: 2, t: 'afin qu’ils aient le cœur rempli de consolation, qu’ils soient unis dans la charité, et enrichis d’une pleine intelligence pour connaître le mystère de Dieu, savoir Christ,' },
+    { c: 2, n: 3, t: 'mystère dans lequel sont cachés tous les trésors de la sagesse et de la science.' },
+    { c: 2, n: 4, t: 'Je dis cela afin que personne ne vous trompe par des discours séduisants.' },
+    { c: 2, n: 5, t: 'Car, si je suis absent de corps, je suis avec vous en esprit, voyant avec joie le bon ordre qui règne parmi vous, et la fermeté de votre foi en Christ.' },
+  ],
+  keyVerse: { ref: 'Colossiens 1.24', text: 'Je me réjouis maintenant dans mes souffrances pour vous.' },
+  bookQuestions: ['Que ressent Paul face à ses souffrances ? (v. 24)', 'Pour qui Paul lutte-t-il, et que souhaite-t-il pour eux ? (2.1-2)'],
+  bookTitles: ['La joie dans la souffrance', 'Porter sa croix'],
+  introspection: [
+    'Qu’est-ce qui pourrait te décourager cette année ?',
+    'Écris en quelques mots ce qui t’aidera à tenir dans tes moments difficiles.',
+    'Quelle mission Dieu te confie-t-il là où tu es : à l’école, au travail, en famille ?',
+  ],
+  question: 'Qu’est-ce qui pourrait te décourager cette année ?',
+  commentary: 'À lire dans RDV The Book : « La joie dans la souffrance » et « Porter sa croix ».',
+  challenge: 'Choisis une personne qui passe par des moments difficiles et encourage-la par un message ou une parole.',
+  prayerEnd:
+    'Seigneur, je veux commencer l’année en remettant ma vie entre tes mains. Dans la joie ou dans la souffrance, aide-moi à rester proche de toi et à répondre à ton appel. Amen.',
+  storyVerse: { text: '« Je me réjouis maintenant dans mes souffrances pour vous. »', ref: 'Colossiens 1.24' },
+  status: 'missed',
+}
+
 const LSG = 'Louis Segond'
 
 /* Jours précédents, du plus récent au plus ancien. */
 export const PAST: Meditation[] = [
+  CHOIX_RADICAL,
   {
     id: 'd03',
     weekday: 'Jeu.',
@@ -295,6 +356,8 @@ export function stepContent(m: Meditation) {
     bookPage: m.bookPage ?? 24 - daysAgo,
     bookQuestions: m.bookQuestions ?? [m.question],
     storyVerse: m.storyVerse ?? { text: `« ${m.keyVerse.text} »`, ref: m.keyVerse.ref },
+    bookTitles: m.bookTitles,
+    introspection: m.introspection,
   }
 }
 
@@ -309,7 +372,7 @@ export type JournalEntry = {
   medId?: string
   weekday: string
   day: number
-  month: 'Septembre 2026' | 'Août 2026'
+  month: 'Janvier 2027' | 'Septembre 2026' | 'Août 2026'
   ref: string
   quote: string
   body: string

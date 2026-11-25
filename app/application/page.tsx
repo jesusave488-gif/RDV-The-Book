@@ -140,7 +140,7 @@ function entryFor(m: Meditation, reflection: string): JournalEntry {
     medId: m.id,
     weekday: m.weekday,
     day: m.day,
-    month: m.monthShort === 'sept.' ? 'Septembre 2026' : 'Août 2026',
+    month: m.monthShort === 'janv.' ? 'Janvier 2027' : m.monthShort === 'sept.' ? 'Septembre 2026' : 'Août 2026',
     ref: m.passage,
     quote: reflection,
     body: '',
@@ -148,7 +148,7 @@ function entryFor(m: Meditation, reflection: string): JournalEntry {
 }
 
 /* Tri du plus récent au plus ancien (septembre puis août). */
-const order = (e: JournalEntry) => (e.month === 'Septembre 2026' ? 100 : 0) + e.day
+const order = (e: JournalEntry) => (e.month === 'Janvier 2027' ? 200 : e.month === 'Septembre 2026' ? 100 : 0) + e.day
 
 export default function MobileAppPrototype() {
   const [tab, setTab] = useState<AppTab>('today')

@@ -243,7 +243,7 @@ function seed(): Record<string, DayDraft> {
   const days: Record<string, DayDraft> = {}
   // Jours connus de l'app (26 août → 4 septembre).
   ALL_MEDITATIONS.forEach((m, i) => {
-    const date = iso(2026, m.monthShort === 'août' ? 7 : 8, m.day)
+    const date = m.monthShort === 'janv.' ? iso(2027, 0, m.day) : iso(2026, m.monthShort === 'août' ? 7 : 8, m.day)
     days[date] = fromMeditation(date, m, 'published', AUTHORS[i % AUTHORS.length])
   })
   AUGUST.forEach(([title, passage], i) => {

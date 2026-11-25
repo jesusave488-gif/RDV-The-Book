@@ -67,7 +67,7 @@ export function JournalScreen({
     { n: answered, label: 'prières exaucées', icon: '🙏', bg: dark ? '#0F3324' : '#DDF5E7', go: 'prayers' as const },
   ]
 
-  const months = ['Septembre 2026', 'Août 2026'] as const
+  const months = ['Janvier 2027', 'Septembre 2026', 'Août 2026'] as const
   const visibleEntries = entries.filter((e) =>
     match(
       e.ref,

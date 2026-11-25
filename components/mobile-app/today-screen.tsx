@@ -80,7 +80,7 @@ export function TodayScreen({
             <span className="truncate">Bonjour {firstName}</span> <span className="text-[14px] leading-none">☀️</span>
           </p>
           <p className={cn('mt-[4px] text-[12.5px] leading-[16px] tracking-[-0.01em]', dark ? 'text-[#94A0B8]' : 'text-[#646E86]')}>
-            Vendredi 4 Septembre 2026
+            {med.longDate}
           </p>
         </div>
 

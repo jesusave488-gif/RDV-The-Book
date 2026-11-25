@@ -488,7 +488,7 @@ function PauseStep({ med, dark, onNext }: { med: Meditation; dark: boolean; onNe
         <Leaves className="absolute -right-[10px] -top-[8px] size-[76px] text-[#3FD9CB]/25" />
         <figcaption className="flex items-center gap-[6px] text-[12px] font-bold uppercase tracking-[0.08em] text-[#0A9A93]">
           <Leaves className="size-[15px]" />
-          Prière du jour
+          {med.pauseLabel ?? 'Prière du jour'}
         </figcaption>
         <blockquote className={cn('relative mt-[8px] text-[18px] leading-[26px]', dark ? 'text-[#E3F6F4]' : 'text-[#0B3B3A]')} style={SERIF}>
           {prayer}
@@ -758,12 +758,13 @@ function BibleStep({
   const initial = useRef({ highlights, saved })
   useEffect(() => {
     if (highlights === initial.current.highlights && saved === initial.current.saved) return
-    const base = med.passage.replace(/[.:]\d.*$/, '') // « Jean 15.1-8 » → « Jean 15 »
+    // « Jean 15.1-8 » → livre « Jean », chapitre 15 ; un verset peut donner son propre chapitre (passage sur deux chapitres).
+    const [, book = med.passage, chapter = ''] = /^(.*?)\s+(\d+)[.:]/.exec(med.passage) ?? []
     const list = med.verses
       .filter((v) => highlights[v.n])
       .map((v) => {
         const [a, b] = highlights[v.n].range ?? [0, v.t.length]
-        return { ref: `${base}.${v.n}`, text: v.t.slice(a, b).trim() }
+        return { ref: `${book} ${v.c ?? chapter}.${v.n}`, text: v.t.slice(a, b).trim() }
       })
     if (saved && !list.some((v) => v.ref === med.keyVerse.ref)) list.push({ ref: med.keyVerse.ref, text: med.keyVerse.text })
     onVerses?.(list)
@@ -795,7 +796,7 @@ function BibleStep({
     : version !== 'S21'
       ? 'Disponible en Segond 21'
       : active && reader.current !== null
-        ? `Verset ${med.verses[reader.current].n} sur ${med.verses[med.verses.length - 1].n}${reader.state === 'paused' ? ' · en pause' : ''}`
+        ? `Verset ${reader.current + 1} sur ${med.verses.length}${reader.state === 'paused' ? ' · en pause' : ''}`
         : `Lecture à voix haute · ${readingMinutes(med.verses, speed)} min`
 
   return (
@@ -894,6 +895,12 @@ function BibleStep({
         <h2 className={cn('text-[19px] font-bold leading-[24px]', ink)} style={SERIF}>
           {med.passage} — {versionName}
         </h2>
+        {med.passageTitle && <p className={cn('mt-[4px] text-[14px] font-bold leading-[19px]', ink)}>{med.passageTitle}</p>}
+        {med.passageIntro && (
+          <p className={cn('mt-[8px] rounded-[12px] px-[12px] py-[9px] text-[13px] leading-[19px]', dark ? 'bg-[#1C2639] text-[#C9D3E6]' : 'bg-[#F3F6FA] text-[#46526C]')}>
+            {med.passageIntro}
+          </p>
+        )}
 
         {version === 'S21' ? (
           <div className="mt-[10px] space-y-[4px]">
@@ -926,7 +933,10 @@ function BibleStep({
                   )}
                   style={SERIF}
                 >
-                  <sup className={cn('mr-[3px] text-[10px] not-italic', reading && 'font-bold text-[#0168FF]')}>{v.n}</sup>
+                  {/* Au changement de chapitre, le numéro devient « 2.1 ». */}
+                  <sup className={cn('mr-[3px] text-[10px] not-italic', reading && 'font-bold text-[#0168FF]')}>
+                    {v.c && i > 0 && med.verses[i - 1].c !== v.c ? `${v.c}.${v.n}` : v.n}
+                  </sup>
                   {h ? (
                     <>
                       {v.t.slice(0, a)}
@@ -1105,7 +1115,23 @@ function MediteStep({
             <div className="min-w-0">
               <h2 className="text-[19px] font-bold leading-[23px] tracking-[-0.02em]">Termine ta méditation dans RDV The Book</h2>
               <p className="mt-[6px] text-[14px] leading-[19px] text-white/75">
-                Le commentaire du jour se trouve à la <span className="whitespace-nowrap font-bold text-white">page {extra.bookPage}</span>.
+                {extra.bookTitles?.length ? (
+                  // Le livre est organisé par titres : on les cite plutôt qu'un numéro de page.
+                  <>
+                    Lis maintenant le commentaire du jour :{' '}
+                    {extra.bookTitles.map((t, i) => (
+                      <span key={t}>
+                        {i > 0 && (i === extra.bookTitles!.length - 1 ? ' et ' : ', ')}
+                        <span className="font-bold text-white">{`« ${t} »`}</span>
+                      </span>
+                    ))}
+                    .
+                  </>
+                ) : (
+                  <>
+                    Le commentaire du jour se trouve à la <span className="whitespace-nowrap font-bold text-white">page {extra.bookPage}</span>.
+                  </>
+                )}
               </p>
             </div>
           </div>
@@ -1128,6 +1154,8 @@ function MediteStep({
           onSend={onSendThought}
           onError={onToast}
           compact
+          title={extra.introspection?.length ? 'Et toi ?' : undefined}
+          prompts={extra.introspection}
         />
       </StepBody>
 
@@ -1358,6 +1386,18 @@ function VisStep({
           </button>
         </div>
       </section>
+
+      {/* La prière pour finir le rendez-vous */}
+      {med.prayerEnd && (
+        <section className={cn('mt-[12px] rounded-[22px] border px-[18px] pb-[16px] pt-[14px]', dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.10)]')}>
+          <p className="flex items-center gap-[7px] text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#0AA7AB]">
+            <Leaves className="size-[15px]" /> Prière
+          </p>
+          <p className={cn('mt-[8px] text-[16.5px] leading-[25px]', dark ? 'text-[#E3F6F4]' : 'text-[#0B3B3A]')} style={SERIF}>
+            {med.prayerEnd}
+          </p>
+        </section>
+      )}
 
       {/* Le verset à partager : un aperçu de l'image, assez grand pour donner envie de la partager. */}
       <section className="relative mt-[12px] flex min-h-[clamp(200px,calc(100dvh-560px),330px)] flex-col overflow-hidden rounded-[24px] bg-[linear-gradient(165deg,#0B2A5C_0%,#001530_78%)] px-[20px] pb-[18px] pt-[18px] text-white">
