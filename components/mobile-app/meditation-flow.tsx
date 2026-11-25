@@ -18,7 +18,7 @@ import {
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { daysLabel, stepContent, type JournalEntry, type Meditation } from '@/lib/mobile-app-data'
+import { daysLabel, stepContent, writerInitials, writerPhoto, type JournalEntry, type Meditation } from '@/lib/mobile-app-data'
 import { Sheet } from './chrome'
 import { StorySheet, createStoryImage, type StoryImage } from './story-share'
 import { StreakRing, nextStreakGoal } from './today-live'
@@ -960,14 +960,29 @@ function MediteStep({
           </>
         }
       >
-        {/* Mot de l'auteur */}
-        <section className={cn('flex gap-[14px] rounded-[20px] border p-[13px]', card)}>
-          <Image src="/app/author.jpg" alt="" width={54} height={54} className="size-[54px] shrink-0 rounded-full object-cover" />
-          <div className="min-w-0">
-            <h2 className={cn('text-[14.5px] font-bold leading-[19px]', ink)}>Le mot de l’auteur</h2>
-            <p className={cn('mt-[3px] text-[13.5px] leading-[19px] tracking-[-0.01em]', ink)}>{extra.authorWord}</p>
-            <p className={cn('mt-[6px] text-[12px] italic leading-[16px]', dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]')}>{extra.authorVerse}</p>
+        {/* Mot du rédacteur */}
+        <section className={cn('rounded-[20px] border p-[14px]', card)}>
+          <div className="flex items-center gap-[12px]">
+            {writerPhoto(extra.writer) ? (
+              <Image
+                src={writerPhoto(extra.writer)!}
+                alt=""
+                width={52}
+                height={52}
+                className="size-[52px] shrink-0 rounded-full object-cover object-center ring-2 ring-[#0168FF]/15"
+              />
+            ) : (
+              <span className="grid size-[52px] shrink-0 place-items-center rounded-full bg-[#4F5BD5] text-[17px] font-bold text-white">
+                {writerInitials(extra.writer)}
+              </span>
+            )}
+            <div className="min-w-0">
+              <h2 className={cn('truncate text-[15px] font-bold leading-[20px]', ink)}>{extra.writer}</h2>
+              <p className={cn('text-[12.5px] leading-[17px]', dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]')}>Rédacteur de la méditation</p>
+            </div>
           </div>
+          <p className={cn('mt-[11px] break-words text-[13.5px] leading-[19px] tracking-[-0.01em]', ink)}>{extra.authorWord}</p>
+          <p className={cn('mt-[6px] break-words text-[12px] italic leading-[16px]', dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]')}>{extra.authorVerse}</p>
         </section>
 
         {/* Renvoi au livre */}

@@ -25,7 +25,8 @@ export type Meditation = {
   status: 'done' | 'missed'
   reflection?: string
   challengeDone?: boolean
-  /* Étape « Médite » : mot de l'auteur et renvoi au livre. */
+  /* Étape « Médite » : mot du rédacteur et renvoi au livre. */
+  writer?: string
   authorWord?: string
   authorVerse?: string
   bookPage?: number
@@ -67,6 +68,7 @@ export const TODAY: Meditation = {
   prayerEnd: 'Père, donne-moi le courage des choix radicaux. Aide-moi à demeurer en toi aujourd’hui. Amen.',
   status: 'missed',
   authorWord: 'Dieu est le vigneron : il taille pour que tu portes plus de fruit.',
+  writer: 'KIKI Emmanuel',
   authorVerse: '« Demeurez en moi, et je demeurerai en vous. »',
   bookPage: 24,
   bookQuestions: ['Quelle habitude Dieu veut-il tailler dans ta vie ?', 'Qu’est-ce qui t’empêche de rester attaché à Jésus ?'],
@@ -287,9 +289,24 @@ export const PAST: Meditation[] = [
 export const ALL_MEDITATIONS: Meditation[] = [TODAY, ...PAST]
 
 /* Valeurs par défaut des étapes Médite / Vis-le pour les jours passés. */
+/* Rédacteurs dont on a la photo ; les autres s'affichent avec leurs initiales. */
+export const DEFAULT_WRITER = 'KIKI Emmanuel'
+const WRITER_PHOTOS: Record<string, string> = {
+  'KIKI Emmanuel': '/app/redacteur-kiki-emmanuel.jpg',
+}
+export const writerPhoto = (name: string) => WRITER_PHOTOS[name.trim()]
+export const writerInitials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join('')
+
 export function stepContent(m: Meditation) {
   const daysAgo = Math.max(0, ALL_MEDITATIONS.indexOf(m))
   return {
+    writer: m.writer?.trim() || DEFAULT_WRITER,
     authorWord: m.authorWord ?? m.commentary,
     authorVerse: m.authorVerse ?? `« ${m.keyVerse.text} »`,
     bookPage: m.bookPage ?? 24 - daysAgo,
