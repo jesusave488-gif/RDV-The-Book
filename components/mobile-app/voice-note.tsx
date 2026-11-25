@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Check, Mic, Pause, Play, SendHorizontal, Square, Trash2 } from 'lucide-react'
+import { Check, Mic, Pause, Pencil, Play, SendHorizontal, Square, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { JournalEntry } from '@/lib/mobile-app-data'
 
@@ -173,6 +173,7 @@ export function ThoughtComposer({
   thoughts,
   onSend,
   onError,
+  compact = false,
 }: {
   dark: boolean
   ink: string
@@ -182,6 +183,7 @@ export function ThoughtComposer({
   thoughts: JournalEntry[]
   onSend: (thought: { text: string } | { audio: string; duration: string }) => void
   onError: (message: string) => void
+  compact?: boolean
 }) {
   const voice = useVoiceRecorder(onError)
   const hasText = Boolean(value.trim())
@@ -213,10 +215,44 @@ export function ThoughtComposer({
   const trash = cn('grid size-[44px] shrink-0 place-items-center rounded-full active:scale-95', dark ? 'bg-[#1C2639] text-[#AAB4C8]' : 'bg-[#EEF1F5] text-[#5E6B88]')
 
   return (
-    <section className={cn('mt-[14px] rounded-[20px] border px-[14px] pb-[14px] pt-[13px]', card)}>
-      <h2 className={cn('text-[14px] font-bold', ink)}>Garder une pensée dans mon journal</h2>
+    <section className={cn('mt-[14px] rounded-[20px] border', compact ? 'px-[14px] py-[10px]' : 'px-[14px] pb-[14px] pt-[13px]', card)}>
+      {!compact && <h2 className={cn('text-[14px] font-bold', ink)}>Garder une pensée dans mon journal</h2>}
 
-      {voice.state === 'idle' && (
+      {/* Version compacte : une seule ligne, le titre au-dessus du champ, le micro à droite. */}
+      {compact && voice.state === 'idle' && (
+        <div className="flex items-center gap-[12px]">
+          <Pencil className={cn('size-[20px] shrink-0', dark ? 'text-[#8C97AD]' : 'text-[#5E6B88]')} strokeWidth={2} />
+          <label className="min-w-0 flex-1">
+            <span className={cn('block text-[14.5px] font-semibold leading-[19px]', ink)}>
+              Garder une pensée <span className={cn('font-normal', dark ? 'text-[#8C97AD]' : 'text-[#6B7A90]')}>· si tu veux</span>
+            </span>
+            <input
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') sendText()
+              }}
+              enterKeyHint="send"
+              placeholder="Ce que Dieu te dit aujourd’hui…"
+              className={cn(
+                'mt-[1px] block h-[24px] w-full bg-transparent text-[14px] outline-none',
+                dark ? 'text-white placeholder:text-[#7E8AA3]' : 'text-[#03031B] placeholder:text-[#7D8AA0]',
+              )}
+            />
+          </label>
+          {hasText ? (
+            <button type="button" onClick={sendText} aria-label="Envoyer dans mon journal" className={cn(roundButton, 'size-[46px] bg-[#1273F8]')}>
+              <SendHorizontal className="size-[20px]" strokeWidth={2.2} />
+            </button>
+          ) : (
+            <button type="button" onClick={() => void voice.start()} aria-label="Enregistrer une note vocale" className={cn(roundButton, 'size-[46px] bg-[#1273F8]')}>
+              <Mic className="size-[21px]" strokeWidth={2.2} />
+            </button>
+          )}
+        </div>
+      )}
+
+      {!compact && voice.state === 'idle' && (
         <div className="mt-[10px] flex items-center gap-[10px]">
           <input
             value={value}

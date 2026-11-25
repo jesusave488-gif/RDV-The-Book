@@ -5,8 +5,11 @@ import Image from 'next/image'
 import {
   ArrowRight,
   Bell,
-  BookHeart,
+  BookCheck,
+  BookOpen,
   Bookmark,
+  MessageCircle,
+  Target,
   Check,
   Copy,
   Pause,
@@ -990,17 +993,22 @@ function MediteStep({
         }
       >
         {/* 1. Observe le texte : les deux questions */}
-        <section className={cn('rounded-[20px] border p-[15px]', card)}>
-          <h2 className={cn('text-[17px] font-bold leading-[22px] tracking-[-0.02em]', ink)}>Observe le texte</h2>
-          <p className={cn('mt-[3px] text-[13px] leading-[18px]', muted)}>Après ta lecture, réfléchis à ces questions.</p>
-          <ol className="mt-[13px] space-y-[11px]">
+        <section className={cn('rounded-[22px] border p-[15px]', card)}>
+          <div className="flex items-start gap-[11px]">
+            <MessageCircle className={cn('mt-[2px] size-[24px] shrink-0', dark ? 'text-[#7DB0FF]' : 'text-[#1273F8]')} strokeWidth={2.2} />
+            <div className="min-w-0">
+              <h2 className={cn('text-[18px] font-bold leading-[23px] tracking-[-0.02em]', ink)}>Observe le texte</h2>
+              <p className={cn('mt-[2px] text-[13px] leading-[18px]', muted)}>Après ta lecture, réfléchis à ces questions.</p>
+            </div>
+          </div>
+          <ol className={cn('mt-[12px] divide-y', dark ? 'divide-[#1E2940]' : 'divide-[#EDF1F6]')}>
             {extra.bookQuestions.map((q, i) => (
-              <li key={q} className="flex gap-[10px]">
-                <span className={cn('grid size-[24px] shrink-0 place-items-center rounded-full text-[12px] font-bold', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#C3DDFE] text-[#0A3E9E]')}>
+              <li key={q} className="flex items-start gap-[12px] py-[10px]">
+                <span className={cn('grid size-[28px] shrink-0 place-items-center rounded-full text-[13px] font-bold', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#E8F1FF] text-[#1273F8]')}>
                   {i + 1}
                 </span>
                 {/* Espace insécable avant « ? » : le point d'interrogation ne part pas seul à la ligne. */}
-                <span className={cn('min-w-0 break-words pt-[2px] text-[14px] leading-[19px] tracking-[-0.01em]', ink)}>{q.replace(/ ([?!:;»])/g, ' $1')}</span>
+                <span className={cn('min-w-0 break-words pt-[3px] text-[15px] leading-[21px] tracking-[-0.01em]', ink)}>{q.replace(/ ([?!:;»])/g, ' $1')}</span>
               </li>
             ))}
           </ol>
@@ -1023,26 +1031,29 @@ function MediteStep({
           </button>
         </section>
 
-        {/* 2. Renvoi au livre : le livre à gauche, comme un objet qu'on prend en main, la consigne à droite. */}
+        {/* 2. Renvoi au livre : le cœur de l'étape. Teinte de « Médite » (indigo), grand livre à gauche. */}
         <section
           className={cn(
-            'mt-[14px] overflow-hidden rounded-[20px] p-[15px]',
-            dark ? 'bg-[#13213B]' : 'bg-[linear-gradient(160deg,#E4F1FD_0%,#EDF4FD_100%)]',
+            'mt-[14px] overflow-hidden rounded-[22px] p-[15px]',
+            dark ? 'bg-[#1A1D3F]' : 'bg-[linear-gradient(165deg,#ECEBFC_0%,#F3F2FE_100%)]',
           )}
         >
-          <div className="flex items-center gap-[14px]">
+          <div className="flex items-center gap-[16px]">
             <Image
               src="/app/rdv-the-book.png"
               alt="Couverture de RDV The Book 2026"
               width={289}
               height={420}
-              className="h-[104px] w-[72px] shrink-0 -rotate-[4deg] object-contain drop-shadow-[0_10px_12px_rgba(15,40,90,0.30)]"
+              className="h-[150px] w-[104px] shrink-0 -rotate-[5deg] object-contain drop-shadow-[0_14px_16px_rgba(30,30,90,0.32)] max-[379px]:h-[124px] max-[379px]:w-[86px]"
             />
             <div className="min-w-0">
-              <h2 className={cn('text-[17px] font-bold leading-[22px] tracking-[-0.02em]', ink)}>Termine ta méditation dans RDV The Book</h2>
-              <p className={cn('mt-[5px] text-[13.5px] leading-[19px]', dark ? 'text-[#C9D3E6]' : 'text-[#33435F]')}>
+              <h2 className={cn('text-[21px] font-extrabold leading-[25px] tracking-[-0.03em]', ink)}>Termine ta méditation dans RDV The Book</h2>
+              <p className={cn('mt-[7px] text-[14px] leading-[19px]', dark ? 'text-[#C9CDEB]' : 'text-[#4A4F73]')}>
                 Le commentaire du jour se trouve à la{' '}
-                <span className={cn('whitespace-nowrap font-semibold', dark ? 'text-[#7DB0FF]' : 'text-[#1262CA]')}>page {extra.bookPage}</span>.
+                <span className={cn('whitespace-nowrap font-semibold underline decoration-2 underline-offset-[3px]', dark ? 'text-[#9DA6FF]' : 'text-[#1273F8]')}>
+                  page {extra.bookPage}
+                </span>
+                .
               </p>
             </div>
           </div>
@@ -1066,6 +1077,7 @@ function MediteStep({
           thoughts={thoughts}
           onSend={onSendThought}
           onError={onToast}
+          compact
         />
       </StepBody>
 
@@ -1118,9 +1130,9 @@ function MediteStep({
   )
 }
 
-/* « As-tu lu le commentaire ? » sous le bloc RDV The Book. Une fois la réponse donnée, la
-   question se replie et laisse place au résultat (bravo, ou aide pour avoir le livre), avec
-   « Modifier » pour revenir en arrière. */
+/* « As-tu lu le commentaire ? » : deux grandes tuiles avec une icône. La tuile choisie reste
+   visible, entourée de sa couleur ; toucher à nouveau la même tuile annule le choix. En dessous :
+   le bravo, ou l'aide de la Ligue pour se procurer le livre. */
 function BookChoice({
   dark,
   ink,
@@ -1141,93 +1153,73 @@ function BookChoice({
   const hasNumber = !!ligue && whatsappDigits(ligue.whatsapp).length >= 8
   const message = `Bonjour, je suis ${firstName}. J’utilise RDV The App et je n’ai pas encore RDV The Book. Comment puis-je me le procurer ?`
   const muted = dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]'
-  const edit = (
-    <button
-      type="button"
-      onClick={() => onReading(null)}
-      className={cn('shrink-0 rounded-full px-[10px] py-[5px] text-[13px] font-semibold active:opacity-70', dark ? 'text-[#7DB0FF]' : 'text-[#0E6CF0]')}
-    >
-      Modifier
-    </button>
-  )
+  const tile =
+    'flex min-h-[96px] min-w-0 flex-col items-center justify-center gap-[8px] rounded-[18px] border-2 px-[10px] py-[12px] text-center text-[15px] font-semibold leading-[19px] transition-[transform,background-color,border-color] duration-150 active:scale-[0.97]'
 
-  // 1. Pas encore de réponse : la question et ses deux réponses, côte à côte.
-  if (reading === null) {
-    const option = 'flex h-[44px] min-w-0 items-center justify-center gap-[6px] rounded-[13px] px-[8px] text-[14px] font-semibold transition-colors active:scale-[0.98]'
-    return (
-      <div className="mt-[14px]">
-        <p className={cn('text-[13.5px] font-semibold', ink)}>As-tu lu le commentaire&nbsp;?</p>
-        <div
-          role="group"
-          aria-label="As-tu lu le commentaire ?"
-          className={cn('mt-[8px] grid grid-cols-2 gap-[8px]')}
-        >
-          <button
-            type="button"
-            onClick={() => onReading('read')}
-            className={cn(option, dark ? 'bg-[#12C981]/15 text-[#3DD68C]' : 'bg-white text-[#047857] shadow-[0_2px_10px_-6px_rgba(15,40,90,0.35)]')}
-          >
-            <Check className="size-[16px] shrink-0" strokeWidth={2.8} />
-            <span className="truncate">Oui, je l’ai lu</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onReading('noBook')}
-            className={cn(option, dark ? 'bg-[#1A2A4A] text-[#C9D3E6]' : 'bg-white text-[#0A3E9E] shadow-[0_2px_10px_-6px_rgba(15,40,90,0.35)]')}
-          >
-            <span className="truncate">Pas encore le livre</span>
-          </button>
-        </div>
-      </div>
-    )
-  }
-
-  // 2. Lu : la méditation est complète.
-  if (reading === 'read') {
-    return (
-      <div
-        role="status"
-        className={cn('mt-[14px] flex items-center gap-[11px] rounded-[16px] py-[10px] pl-[12px] pr-[4px] animate-in fade-in zoom-in-95 duration-200', dark ? 'bg-[#12C981]/15' : 'bg-white')}
-      >
-        <span className="grid size-[32px] shrink-0 place-items-center rounded-full bg-[#12C981] text-white">
-          <Check className="size-[18px]" strokeWidth={3} />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className={cn('text-[14px] font-semibold leading-[19px]', ink)}>Commentaire lu</p>
-          <p className={cn('text-[12.5px] leading-[17px]', muted)}>Bravo, ta lecture du jour est faite.</p>
-        </div>
-        {edit}
-      </div>
-    )
-  }
-
-  // 3. Pas encore le livre : rassurer, puis proposer d'écrire à la Ligue.
   return (
-    <div className={cn('mt-[14px] rounded-[16px] p-[12px] animate-in fade-in zoom-in-95 duration-200', dark ? 'bg-[#0F1A30]' : 'bg-white')}>
-      <div className="flex items-start gap-[11px]">
-        <span className={cn('grid size-[32px] shrink-0 place-items-center rounded-full', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#E8F1FF] text-[#0A3E9E]')}>
-          <BookHeart className="size-[17px]" strokeWidth={2.2} />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className={cn('text-[14px] font-semibold leading-[19px]', ink)}>Ta méditation compte quand même</p>
-          <p className={cn('mt-[1px] text-[12.5px] leading-[17px]', muted)}>
-            {hasNumber
-              ? `La Ligue ${country.ligue} peut t’aider à te procurer le livre.`
-              : `La Ligue ${country.ligue} peut t’aider à te procurer le livre. Parles-en aussi dans ton église ou ton groupe de jeunes.`}
-          </p>
-        </div>
-        {edit}
-      </div>
-      {hasNumber && (
-        <a
-          href={whatsappLink(ligue, message)}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-[11px] flex h-[42px] w-full items-center justify-center gap-[8px] rounded-full bg-[#25D366] px-[12px] text-[14.5px] font-semibold text-white active:scale-[0.98]"
+    <div className="mt-[16px]">
+      <p className={cn('text-[17px] font-bold tracking-[-0.02em]', ink)}>As-tu lu le commentaire&nbsp;?</p>
+      <div role="group" aria-label="As-tu lu le commentaire ?" className="mt-[10px] grid grid-cols-2 gap-[10px]">
+        <button
+          type="button"
+          aria-pressed={reading === 'read'}
+          onClick={() => onReading(reading === 'read' ? null : 'read')}
+          className={cn(
+            tile,
+            dark ? 'bg-[#12C981]/12 text-white' : 'bg-[#E6F8EF] text-[#03031B]',
+            reading === 'read' ? 'border-[#12C981]' : 'border-transparent',
+          )}
         >
-          <WhatsAppGlyph className="size-[18px] shrink-0" />
-          <span className="truncate">Écrire à la Ligue {country.ligue}</span>
-        </a>
+          <BookCheck className="size-[30px] text-[#12C981]" strokeWidth={2} />
+          Oui, je l’ai lu
+        </button>
+        <button
+          type="button"
+          aria-pressed={reading === 'noBook'}
+          aria-expanded={reading === 'noBook'}
+          onClick={() => onReading(reading === 'noBook' ? null : 'noBook')}
+          className={cn(
+            tile,
+            dark ? 'bg-[#1A2A4A] text-white' : 'bg-[#EAF2FF] text-[#03031B]',
+            reading === 'noBook' ? 'border-[#1273F8]' : 'border-transparent',
+          )}
+        >
+          <BookOpen className={cn('size-[30px]', dark ? 'text-[#7DB0FF]' : 'text-[#1273F8]')} strokeWidth={2} />
+          Pas encore le livre
+        </button>
+      </div>
+
+      {reading === 'read' && (
+        <p role="status" className={cn('mt-[12px] flex items-center justify-center gap-[6px] text-[13.5px] font-semibold animate-in fade-in duration-200', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
+          <Check className="size-[15px]" strokeWidth={3} /> Bravo, ta lecture du jour est faite.
+        </p>
+      )}
+
+      {reading === 'noBook' && (
+        <div className={cn('mt-[12px] rounded-[18px] p-[14px] animate-in fade-in slide-in-from-top-1 duration-200', dark ? 'bg-[#0F1A30]' : 'bg-white shadow-[0_2px_12px_-6px_rgba(30,30,90,0.18)]')}>
+          <div className="flex items-start gap-[12px]">
+            <WhatsAppGlyph className="mt-[1px] size-[34px] shrink-0 text-[#25D366]" />
+            <div className="min-w-0">
+              <p className={cn('text-[16px] font-bold leading-[21px] tracking-[-0.01em]', ink)}>Ta méditation compte quand même</p>
+              <p className={cn('mt-[2px] text-[13.5px] leading-[19px]', muted)}>
+                {hasNumber
+                  ? `La Ligue ${country.ligue} peut t’aider à te procurer le livre.`
+                  : `La Ligue ${country.ligue} peut t’aider à te procurer le livre. Parles-en aussi dans ton église ou ton groupe de jeunes.`}
+              </p>
+            </div>
+          </div>
+          {hasNumber && (
+            <a
+              href={whatsappLink(ligue, message)}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-[12px] flex h-[46px] w-full items-center justify-center gap-[8px] rounded-full bg-[#1DA851] px-[12px] text-[15px] font-semibold text-white active:scale-[0.98]"
+            >
+              <WhatsAppGlyph className="size-[19px] shrink-0" />
+              <span className="truncate">Écrire à la Ligue {country.ligue}</span>
+            </a>
+          )}
+        </div>
       )}
     </div>
   )
@@ -1284,7 +1276,7 @@ function VisStep({
   return (
     <>
     <StepBody
-      footerHeight={accepted ? 96 : 124}
+      footerHeight={accepted ? 96 : 128}
       footer={
         accepted ? (
           <PrimaryButton onClick={onFinish} color="#1273F8">
@@ -1292,75 +1284,57 @@ function VisStep({
           </PrimaryButton>
         ) : (
           <>
-            <PrimaryButton onClick={onAccept} color="#0E9F76">
-              Je relève ce défi ! <ArrowRight className="size-[19px]" strokeWidth={2.4} />
+            {/* Un seul geste : relever le défi termine aussi le rendez-vous. */}
+            <PrimaryButton
+              onClick={() => {
+                onAccept()
+                onFinish()
+              }}
+              color="#12B76F"
+            >
+              Je relève ce défi et je termine
             </PrimaryButton>
-            <button type="button" onClick={onFinish} className={cn('mx-auto mt-[6px] block h-[36px] px-[12px] text-[13.5px] font-medium', dark ? 'text-[#AAB4C8]' : 'text-[#5E6B88]')}>
-              Terminer sans relever le défi
+            <button type="button" onClick={onFinish} className={cn('mx-auto mt-[8px] block h-[36px] px-[12px] text-[15px] font-semibold', dark ? 'text-[#7DB0FF]' : 'text-[#1273F8]')}>
+              Terminer sans le défi
             </button>
           </>
         )
       }
     >
-      {/* Le défi : il change d'état dès qu'on l'accepte */}
+      {/* Le défi : une icône de cible, le titre, puis le défi lui-même */}
       <section
         className={cn(
-          'flex min-h-[218px] flex-col items-center justify-center rounded-[24px] px-[22px] py-[20px] text-center transition-colors duration-300',
-          accepted
-            ? 'bg-[linear-gradient(160deg,#14B98A_0%,#0B8F6A_100%)] text-white'
-            : dark
-              ? 'bg-[#0E2A22]'
-              : 'bg-[linear-gradient(180deg,#E4F8F6_0%,#EEFBF7_100%)]',
+          'flex items-center gap-[16px] rounded-[24px] px-[18px] py-[22px] transition-colors duration-300',
+          accepted ? 'bg-[linear-gradient(160deg,#14B98A_0%,#0B8F6A_100%)] text-white' : dark ? 'bg-[#0E2A22]' : 'bg-[linear-gradient(180deg,#E4F8F1_0%,#EEFBF6_100%)]',
         )}
       >
-        {accepted ? (
-          <span className="grid size-[56px] place-items-center rounded-full bg-white/20 motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-300">
-            <Check className="size-[30px]" strokeWidth={3} />
-          </span>
-        ) : (
-          <span className="relative grid size-[56px] place-items-center">
-            {[0, 180, 225, 270, 315].map((a) => (
-              <span
-                key={a}
-                aria-hidden
-                className="absolute left-1/2 top-1/2 h-[3px] w-[8px] rounded-full bg-[#07D99F]"
-                style={{ transform: `translate(-50%,-50%) rotate(${a}deg) translateX(-30px)` }}
-              />
-            ))}
-            <span className={cn('grid size-[42px] place-items-center rounded-full', dark ? 'bg-[#123B30]' : 'bg-[#CFF5E8]')}>
-              <Leaves className="size-[26px] text-[#12C48F]" />
-            </span>
-          </span>
-        )}
-        <p className={cn('mt-[10px] text-[14px] font-semibold', accepted ? 'text-white/90' : 'text-[#04A98D]')}>
-          {accepted ? 'Défi accepté' : 'Ton défi du jour'}
-        </p>
-        <p className={cn('mt-[6px] w-full break-words text-[21px] font-extrabold leading-[27px] tracking-[-0.02em]', accepted ? 'text-white' : ink)}>{med.challenge}</p>
+        <span className={cn('grid size-[64px] shrink-0 place-items-center rounded-[18px]', accepted ? 'bg-white/20' : dark ? 'bg-[#123B30]' : 'bg-[#CFF5E5]')}>
+          {accepted ? <Check className="size-[32px]" strokeWidth={3} /> : <Target className="size-[34px] text-[#12B76F]" strokeWidth={2.2} />}
+        </span>
+        <div className="min-w-0">
+          <h2 className={cn('text-[22px] font-extrabold leading-[26px] tracking-[-0.03em]', accepted ? 'text-white' : ink)}>
+            {accepted ? 'Défi accepté' : 'Ton défi du jour'}
+          </h2>
+          <p className={cn('mt-[5px] break-words text-[16px] leading-[22px]', accepted ? 'text-white/90' : dark ? 'text-[#C9D3E6]' : 'text-[#4E5F81]')}>{med.challenge}</p>
+        </div>
       </section>
 
       {/* Rappel */}
       <div
         className={cn(
-          'mt-[12px] flex h-[65px] items-center gap-[14px] rounded-[20px] border pl-[12px] pr-[14px]',
+          'mt-[14px] flex h-[60px] items-center gap-[12px] rounded-[20px] border pl-[16px] pr-[12px]',
           dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.10)]',
         )}
       >
-        <span className={cn('grid size-[44px] shrink-0 place-items-center rounded-full', dark ? 'bg-[#13294A]' : 'bg-[#E3EEFE]')}>
-          <Bell className="size-[20px] fill-[#0059FD] text-[#0059FD]" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className={cn('text-[14.5px] font-bold leading-[19px]', ink)}>Me le rappeler à {reminder.time}</p>
-          <p className={cn('text-[12.5px] leading-[17px]', dark ? 'text-[#AAB4C8]' : 'text-[#616F88]')}>
-            {reminder.on ? 'Notification push activée' : 'Pas de rappel'}
-          </p>
-        </div>
+        <Bell className={cn('size-[22px] shrink-0', dark ? 'text-[#7DB0FF]' : 'text-[#1273F8]')} strokeWidth={2.2} />
+        <p className={cn('min-w-0 flex-1 truncate text-[15.5px] font-semibold', ink)}>Me le rappeler à {reminder.time}</p>
         <button
           type="button"
           role="switch"
           aria-checked={reminder.on}
           aria-label={`Rappel du défi à ${reminder.time}`}
           onClick={() => onReminder?.(!reminder.on)}
-          className={cn('relative h-[31px] w-[51px] shrink-0 rounded-full transition-colors', reminder.on ? 'bg-[#19C88B]' : dark ? 'bg-[#2A354B]' : 'bg-[#D7DDE5]')}
+          className={cn('relative h-[31px] w-[51px] shrink-0 rounded-full transition-colors', reminder.on ? 'bg-[#12B76F]' : dark ? 'bg-[#2A354B]' : 'bg-[#D7DDE5]')}
         >
           <span
             className="absolute top-[2px] size-[27px] rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.2)] transition-[left]"
@@ -1369,28 +1343,21 @@ function VisStep({
         </button>
       </div>
 
-      {/* Verset à partager : plus compact, il ne concurrence plus le défi */}
-      <section className="relative mt-[12px] overflow-hidden rounded-[22px] bg-[linear-gradient(200deg,#3A82F4_0%,#2C6BE0_45%,#1E57BE_100%)] px-[18px] pb-[15px] pt-[14px] text-white">
-        <span aria-hidden className="absolute -right-[26px] -top-[14px] h-[110px] w-[84px] rotate-[35deg] rounded-[60%_0] bg-white/[0.08]" />
-        <span aria-hidden className="absolute -left-[24px] bottom-[-30px] h-[96px] w-[72px] -rotate-[30deg] rounded-[60%_0] bg-white/[0.06]" />
-        <div className="relative flex items-center gap-[5px] text-[13px] font-extrabold tracking-[-0.01em]">
-          RDV <Leaves className="size-[15px]" />
-          <span className="ml-[2px] font-medium text-white/75">The App</span>
-        </div>
-        <p className="relative mt-[8px] line-clamp-4 break-words text-[22px] italic leading-[28px]" style={SERIF}>
+      {/* Verset à partager, sur le bleu nuit de RDV */}
+      <section className="relative mt-[14px] overflow-hidden rounded-[24px] bg-[linear-gradient(165deg,#0B2A5C_0%,#001530_80%)] px-[18px] pb-[18px] pt-[20px] text-center text-white">
+        <Leaves className="absolute -right-[14px] -top-[10px] size-[84px] text-white/[0.06]" />
+        <p className="relative line-clamp-4 break-words text-[26px] font-bold leading-[33px]" style={SERIF}>
           {extra.storyVerse.text}
         </p>
-        <div className="relative mt-[10px] flex items-center justify-between gap-[10px]">
-          <span className="min-w-0 truncate text-[13.5px] text-white/80">{extra.storyVerse.ref}</span>
-          <button
-            type="button"
-            onClick={() => void prepareStory()}
-            disabled={preparing}
-            className="flex h-[40px] shrink-0 items-center gap-[7px] rounded-full bg-white px-[14px] text-[13.5px] font-semibold text-[#0055FE] active:scale-[0.97] disabled:opacity-70"
-          >
-            <Share className="size-[16px]" strokeWidth={2.3} /> Partager en story
-          </button>
-        </div>
+        <p className="relative mt-[6px] truncate text-[14px] text-white/65">{extra.storyVerse.ref}</p>
+        <button
+          type="button"
+          onClick={() => void prepareStory()}
+          disabled={preparing}
+          className="relative mx-auto mt-[14px] flex h-[46px] items-center gap-[9px] rounded-full border border-white/20 bg-white/10 px-[20px] text-[15px] font-semibold text-white active:scale-[0.97] disabled:opacity-70"
+        >
+          <Share className="size-[18px]" strokeWidth={2.2} /> Partager en story
+        </button>
       </section>
     </StepBody>
     {story && <StorySheet image={story} dark={dark} onClose={() => setStory(null)} onToast={onToast} />}
