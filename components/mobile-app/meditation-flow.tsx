@@ -5,10 +5,7 @@ import Image from 'next/image'
 import {
   ArrowRight,
   Bell,
-  BookCheck,
-  BookOpen,
   Bookmark,
-  MessageCircle,
   Target,
   Check,
   Copy,
@@ -42,8 +39,8 @@ import { currentLyric, durationLabel, lyricTimes, saveLastCantique, useCantiques
 
 const STEP_LABELS = ['Fais une pause', 'Lis ta Bible', 'Médite', 'Vis-le'] as const
 const SERIF = { fontFamily: 'Georgia, "Times New Roman", serif' }
-const STEP_X = [47, 129, 210, 291] // centres des pastilles (px, sur un écran de 390)
-const stepPercent = (px: number) => `${(px / 390) * 100}%` // s'adapte aux écrans plus étroits
+/* Couleurs des étapes (identité RDV) : pause turquoise, Bible bleu, Médite indigo, Vis-le vert. */
+const STEP_COLORS = ['#0AA7AB', '#0168FF', '#4F5BD5', '#12C981'] as const
 
 const SCROLL_MASK =
   'linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%)'
@@ -209,59 +206,58 @@ function Stepper({
 }) {
   return (
     <div className="absolute inset-x-0 top-0 z-10 h-[118px]">
-      {/* liaisons */}
-      {[0, 1, 2].map((i) => (
-        <span
-          key={i}
-          aria-hidden
-          className={cn('absolute top-[75.5px] h-[2px] rounded-full', dark ? 'bg-[#1E2940]' : 'bg-[#E3E9F0]')}
-          style={{ left: `calc(${stepPercent(STEP_X[i])} + 22px)`, width: `calc(${stepPercent(STEP_X[i + 1] - STEP_X[i])} - 44px)` }}
-        />
-      ))}
-      <ol className="contents">
-        {STEP_LABELS.map((label, i) => {
-          const done = i < step
-          const current = i === step
-          return (
-            <li key={label} className="absolute top-[60.5px] flex w-[80px] -translate-x-1/2 flex-col items-center" style={{ left: stepPercent(STEP_X[i]) }}>
-              <button
-                type="button"
-                disabled={!done}
-                onClick={() => onGo(i)}
-                aria-label={done ? `Revenir à : ${label}` : label}
-                aria-current={current ? 'step' : undefined}
-                className={cn(
-                  'grid size-[32px] place-items-center rounded-full text-[13px] font-semibold transition-colors',
-                  done && 'bg-[#12C981] text-white',
-                  current && 'bg-[#1273F8] text-white shadow-[0_4px_12px_-4px_rgba(18,115,248,0.6)]',
-                  !done && !current && (dark ? 'border-[1.5px] border-[#3A465E] bg-[#121B2E] text-[#8C97AD]' : 'border-[1.5px] border-[#B0B9CA] bg-white text-[#546A84]'),
-                )}
-              >
-                {done ? <Check className="size-[16px]" strokeWidth={3} /> : i + 1}
-              </button>
-              <span
-                className={cn(
-                  'mt-[6px] whitespace-nowrap text-[10px] leading-[13px]',
-                  current ? 'font-semibold text-[#1273F8]' : dark ? 'text-[#8C97AD]' : 'text-[#576E86]',
-                )}
-              >
-                {label}
-              </span>
-            </li>
-          )
-        })}
-      </ol>
       <button
         type="button"
         onClick={onClose}
         aria-label="Quitter la méditation"
         className={cn(
-          'absolute right-[14px] top-[55.5px] grid size-[42px] place-items-center rounded-full',
-          dark ? 'bg-[#1C2639] text-white' : 'bg-[#E8EEF3] text-[#030522]',
+          'absolute left-[16px] top-[52px] grid size-[42px] place-items-center rounded-full active:scale-95',
+          dark ? 'bg-[#1C2639] text-white' : 'bg-white text-[#030522] shadow-[0_2px_10px_-4px_rgba(15,30,60,0.25)]',
         )}
       >
         <X className="size-[20px]" strokeWidth={2.2} />
       </button>
+
+      {/* Les 4 pastilles, chacune à la couleur de son étape ; seul le nom de l'étape en cours est écrit. */}
+      <ol className="absolute left-1/2 top-[57px] flex -translate-x-1/2 items-center">
+        {STEP_LABELS.map((label, i) => {
+          const done = i < step
+          const current = i === step
+          const color = STEP_COLORS[i]
+          return (
+            <li key={label} className="flex items-center">
+              {i > 0 && (
+                <span
+                  aria-hidden
+                  className="h-[3px] w-[22px] rounded-full"
+                  style={{ background: i <= step ? STEP_COLORS[i - 1] : dark ? '#26324A' : '#DDE4EC', opacity: i <= step ? 0.55 : 1 }}
+                />
+              )}
+              <button
+                type="button"
+                disabled={!done}
+                onClick={() => onGo(i)}
+                aria-label={done ? `Revenir à : ${label}` : `${label}${current ? ' (étape en cours)' : ''}`}
+                aria-current={current ? 'step' : undefined}
+                className={cn(
+                  'grid size-[32px] place-items-center rounded-full text-[14px] font-bold text-white transition-colors',
+                  !done && !current && (dark ? 'border-2 border-[#33405A] bg-transparent text-[#8C97AD]' : 'border-2 border-[#CBD4DF] bg-white text-[#7D8AA0]'),
+                )}
+                style={
+                  done || current
+                    ? { background: color, boxShadow: current ? `0 0 0 4px ${color}33` : undefined }
+                    : undefined
+                }
+              >
+                {done ? <Check className="size-[16px]" strokeWidth={3.2} /> : i + 1}
+              </button>
+            </li>
+          )
+        })}
+      </ol>
+      <p className={cn('absolute inset-x-0 top-[95px] text-center text-[15px] font-bold tracking-[-0.01em]', dark ? 'text-white' : 'text-[#03031B]')}>
+        {STEP_LABELS[Math.min(step, 3)]}
+      </p>
     </div>
   )
 }
@@ -992,74 +988,65 @@ function MediteStep({
           </PrimaryButton>
         }
       >
-        {/* 1. Observe le texte : les deux questions */}
-        <section className={cn('rounded-[22px] border p-[15px]', card)}>
-          <div className="flex items-start gap-[11px]">
-            <MessageCircle className={cn('mt-[2px] size-[24px] shrink-0', dark ? 'text-[#7DB0FF]' : 'text-[#1273F8]')} strokeWidth={2.2} />
-            <div className="min-w-0">
-              <h2 className={cn('text-[18px] font-bold leading-[23px] tracking-[-0.02em]', ink)}>Observe le texte</h2>
-              <p className={cn('mt-[2px] text-[13px] leading-[18px]', muted)}>Après ta lecture, réfléchis à ces questions.</p>
-            </div>
-          </div>
-          <ol className={cn('mt-[12px] divide-y', dark ? 'divide-[#1E2940]' : 'divide-[#EDF1F6]')}>
+        {/* 1. Observe le texte : une carte blanche simple, les questions sont le contenu. */}
+        <section className={cn('rounded-[22px] border px-[16px] pb-[16px] pt-[15px]', card)}>
+          <h2 className={cn('text-[17px] font-bold leading-[22px] tracking-[-0.02em]', ink)}>Observe le texte</h2>
+          <p className={cn('mt-[2px] text-[13.5px] leading-[19px]', muted)}>Après ta lecture, réfléchis à ces questions.</p>
+          <ol className="mt-[12px] space-y-[10px]">
             {extra.bookQuestions.map((q, i) => (
-              <li key={q} className="flex items-start gap-[12px] py-[10px]">
-                <span className={cn('grid size-[28px] shrink-0 place-items-center rounded-full text-[13px] font-bold', dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#E8F1FF] text-[#1273F8]')}>
+              <li key={q} className="flex items-start gap-[12px]">
+                <span className="grid size-[26px] shrink-0 place-items-center rounded-full bg-[#4F5BD5]/12 text-[13px] font-bold text-[#4F5BD5]">
                   {i + 1}
                 </span>
                 {/* Espace insécable avant « ? » : le point d'interrogation ne part pas seul à la ligne. */}
-                <span className={cn('min-w-0 break-words pt-[3px] text-[15px] leading-[21px] tracking-[-0.01em]', ink)}>{q.replace(/ ([?!:;»])/g, ' $1')}</span>
+                <span className={cn('min-w-0 break-words pt-[2px] text-[15px] font-medium leading-[21px] tracking-[-0.01em]', ink)}>
+                  {q.replace(/ ([?!:;»])/g, ' $1')}
+                </span>
               </li>
             ))}
           </ol>
-          {answered && (
-            <p className={cn('mt-[12px] flex items-center gap-[6px] text-[12px] font-medium', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
-              <Check className="size-[13px]" strokeWidth={3} /> Réponses gardées dans ton journal
-            </p>
+          {answered ? (
+            <div className="mt-[14px] flex items-center justify-between gap-[10px]">
+              <p className={cn('flex items-center gap-[6px] text-[13px] font-semibold', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
+                <Check className="size-[15px]" strokeWidth={3} /> Réponses gardées dans ton journal
+              </p>
+              <button type="button" onClick={() => setBookOpen(true)} className={cn('shrink-0 text-[13.5px] font-semibold', dark ? 'text-[#9DA6FF]' : 'text-[#4F5BD5]')}>
+                Modifier
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setBookOpen(true)}
+              className={cn(
+                'mt-[14px] flex h-[46px] w-full items-center justify-center gap-[8px] rounded-[14px] border text-[15px] font-semibold active:scale-[0.98]',
+                dark ? 'border-[#33405A] text-[#C9CDEB]' : 'border-[#D9DEF5] text-[#4F5BD5]',
+              )}
+            >
+              <PenLine className="size-[17px]" strokeWidth={2.3} /> Répondre aux questions
+            </button>
           )}
-          {/* Bouton secondaire : le seul bouton plein de l'écran reste celui du bas. */}
-          <button
-            type="button"
-            onClick={() => setBookOpen(true)}
-            className={cn(
-              'flex h-[44px] w-full items-center justify-center gap-[7px] rounded-full text-[15px] font-semibold active:scale-[0.98]',
-              dark ? 'bg-[#1A2A4A] text-[#7DB0FF]' : 'bg-[#E8F1FF] text-[#0E6CF0]',
-              answered ? 'mt-[10px]' : 'mt-[16px]',
-            )}
-          >
-            <PenLine className="size-[16px]" strokeWidth={2.4} /> {answered ? 'Modifier mes réponses' : 'Répondre aux questions'}
-          </button>
         </section>
 
-        {/* 2. Renvoi au livre : le cœur de l'étape. Teinte de « Médite » (indigo), grand livre à gauche. */}
-        <section
-          className={cn(
-            'mt-[14px] overflow-hidden rounded-[22px] p-[15px]',
-            dark ? 'bg-[#1A1D3F]' : 'bg-[linear-gradient(165deg,#ECEBFC_0%,#F3F2FE_100%)]',
-          )}
-        >
-          <div className="flex items-center gap-[16px]">
+        {/* 2. RDV The Book : la seule carte forte de l'écran, sur le bleu nuit de RDV. */}
+        <section className="relative mt-[12px] overflow-hidden rounded-[24px] bg-[linear-gradient(160deg,#2A2F7A_0%,#141A4D_55%,#001530_100%)] px-[16px] pb-[16px] pt-[16px] text-white">
+          <span aria-hidden className="absolute -right-[60px] -top-[70px] size-[200px] rounded-full bg-[#4F5BD5]/35 blur-3xl" />
+          <div className="relative flex items-center gap-[14px]">
             <Image
               src="/app/rdv-the-book.png"
               alt="Couverture de RDV The Book 2026"
               width={289}
               height={420}
-              className="h-[150px] w-[104px] shrink-0 -rotate-[5deg] object-contain drop-shadow-[0_14px_16px_rgba(30,30,90,0.32)] max-[379px]:h-[124px] max-[379px]:w-[86px]"
+              className="h-[118px] w-[82px] shrink-0 object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
             />
             <div className="min-w-0">
-              <h2 className={cn('text-[21px] font-extrabold leading-[25px] tracking-[-0.03em]', ink)}>Termine ta méditation dans RDV The Book</h2>
-              <p className={cn('mt-[7px] text-[14px] leading-[19px]', dark ? 'text-[#C9CDEB]' : 'text-[#4A4F73]')}>
-                Le commentaire du jour se trouve à la{' '}
-                <span className={cn('whitespace-nowrap font-semibold underline decoration-2 underline-offset-[3px]', dark ? 'text-[#9DA6FF]' : 'text-[#1273F8]')}>
-                  page {extra.bookPage}
-                </span>
-                .
+              <h2 className="text-[19px] font-bold leading-[23px] tracking-[-0.02em]">Termine ta méditation dans RDV The Book</h2>
+              <p className="mt-[6px] text-[14px] leading-[19px] text-white/75">
+                Le commentaire du jour se trouve à la <span className="whitespace-nowrap font-bold text-white">page {extra.bookPage}</span>.
               </p>
             </div>
           </div>
           <BookChoice
-            dark={dark}
-            ink={ink}
             firstName={firstName}
             countryId={countryId}
             reading={reading}
@@ -1130,19 +1117,15 @@ function MediteStep({
   )
 }
 
-/* « As-tu lu le commentaire ? » : deux grandes tuiles avec une icône. La tuile choisie reste
-   visible, entourée de sa couleur ; toucher à nouveau la même tuile annule le choix. En dessous :
-   le bravo, ou l'aide de la Ligue pour se procurer le livre. */
+/* « As-tu lu le commentaire ? », dans la carte bleu nuit de RDV The Book. Deux boutons neutres ;
+   le bouton choisi se remplit (vert pour « Oui », blanc pour « Pas encore »), l'autre reste neutre.
+   Toucher à nouveau le même bouton annule le choix. Le résultat s'affiche juste en dessous. */
 function BookChoice({
-  dark,
-  ink,
   firstName,
   countryId,
   reading,
   onReading,
 }: {
-  dark: boolean
-  ink: string
   firstName: string
   countryId: CountryId
   reading: BookReading | null
@@ -1152,56 +1135,49 @@ function BookChoice({
   const ligue = useLigues()[country.id]
   const hasNumber = !!ligue && whatsappDigits(ligue.whatsapp).length >= 8
   const message = `Bonjour, je suis ${firstName}. J’utilise RDV The App et je n’ai pas encore RDV The Book. Comment puis-je me le procurer ?`
-  const muted = dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]'
-  const tile =
-    'flex min-h-[96px] min-w-0 flex-col items-center justify-center gap-[8px] rounded-[18px] border-2 px-[10px] py-[12px] text-center text-[15px] font-semibold leading-[19px] transition-[transform,background-color,border-color] duration-150 active:scale-[0.97]'
+  const option =
+    'flex h-[48px] min-w-0 items-center justify-center gap-[6px] rounded-[14px] px-[6px] text-[14.5px] font-semibold transition-[transform,background-color,color] duration-150 active:scale-[0.97] max-[379px]:text-[13.5px]'
+  const neutral = 'bg-white/10 text-white ring-1 ring-inset ring-white/15'
 
   return (
-    <div className="mt-[16px]">
-      <p className={cn('text-[17px] font-bold tracking-[-0.02em]', ink)}>As-tu lu le commentaire&nbsp;?</p>
-      <div role="group" aria-label="As-tu lu le commentaire ?" className="mt-[10px] grid grid-cols-2 gap-[10px]">
+    <div className="relative mt-[16px]">
+      <p className="text-[15px] font-semibold text-white">As-tu lu le commentaire&nbsp;?</p>
+      <div role="group" aria-label="As-tu lu le commentaire ?" className="mt-[10px] grid grid-cols-2 gap-[8px]">
         <button
           type="button"
           aria-pressed={reading === 'read'}
           onClick={() => onReading(reading === 'read' ? null : 'read')}
-          className={cn(
-            tile,
-            dark ? 'bg-[#12C981]/12 text-white' : 'bg-[#E6F8EF] text-[#03031B]',
-            reading === 'read' ? 'border-[#12C981]' : 'border-transparent',
-          )}
+          className={cn(option, reading === 'read' ? 'bg-[#12C981] text-white shadow-[0_8px_18px_-10px_rgba(18,201,129,0.9)]' : neutral)}
         >
-          <BookCheck className="size-[30px] text-[#12C981]" strokeWidth={2} />
-          Oui, je l’ai lu
+          <Check className="size-[17px] shrink-0" strokeWidth={2.8} />
+          <span className="truncate">Oui, je l’ai lu</span>
         </button>
         <button
           type="button"
           aria-pressed={reading === 'noBook'}
           aria-expanded={reading === 'noBook'}
           onClick={() => onReading(reading === 'noBook' ? null : 'noBook')}
-          className={cn(
-            tile,
-            dark ? 'bg-[#1A2A4A] text-white' : 'bg-[#EAF2FF] text-[#03031B]',
-            reading === 'noBook' ? 'border-[#1273F8]' : 'border-transparent',
-          )}
+          className={cn(option, reading === 'noBook' ? 'bg-white text-[#1B2160]' : neutral)}
         >
-          <BookOpen className={cn('size-[30px]', dark ? 'text-[#7DB0FF]' : 'text-[#1273F8]')} strokeWidth={2} />
-          Pas encore le livre
+          <span className="truncate">Pas encore le livre</span>
         </button>
       </div>
 
       {reading === 'read' && (
-        <p role="status" className={cn('mt-[12px] flex items-center justify-center gap-[6px] text-[13.5px] font-semibold animate-in fade-in duration-200', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
+        <p role="status" className="mt-[12px] flex items-center gap-[7px] text-[13.5px] font-semibold text-[#7CF0BF] animate-in fade-in duration-200">
           <Check className="size-[15px]" strokeWidth={3} /> Bravo, ta lecture du jour est faite.
         </p>
       )}
 
       {reading === 'noBook' && (
-        <div className={cn('mt-[12px] rounded-[18px] p-[14px] animate-in fade-in slide-in-from-top-1 duration-200', dark ? 'bg-[#0F1A30]' : 'bg-white shadow-[0_2px_12px_-6px_rgba(30,30,90,0.18)]')}>
-          <div className="flex items-start gap-[12px]">
-            <WhatsAppGlyph className="mt-[1px] size-[34px] shrink-0 text-[#25D366]" />
+        <div className="mt-[12px] rounded-[16px] bg-white/[0.08] p-[14px] ring-1 ring-inset ring-white/12 animate-in fade-in slide-in-from-top-1 duration-200">
+          <div className="flex items-start gap-[11px]">
+            <span className="grid size-[34px] shrink-0 place-items-center rounded-full bg-[#25D366] text-white">
+              <WhatsAppGlyph className="size-[19px]" />
+            </span>
             <div className="min-w-0">
-              <p className={cn('text-[16px] font-bold leading-[21px] tracking-[-0.01em]', ink)}>Ta méditation compte quand même</p>
-              <p className={cn('mt-[2px] text-[13.5px] leading-[19px]', muted)}>
+              <p className="text-[15px] font-bold leading-[20px]">Ta méditation compte quand même</p>
+              <p className="mt-[2px] text-[13.5px] leading-[19px] text-white/70">
                 {hasNumber
                   ? `La Ligue ${country.ligue} peut t’aider à te procurer le livre.`
                   : `La Ligue ${country.ligue} peut t’aider à te procurer le livre. Parles-en aussi dans ton église ou ton groupe de jeunes.`}
@@ -1213,7 +1189,7 @@ function BookChoice({
               href={whatsappLink(ligue, message)}
               target="_blank"
               rel="noreferrer"
-              className="mt-[12px] flex h-[46px] w-full items-center justify-center gap-[8px] rounded-full bg-[#1DA851] px-[12px] text-[15px] font-semibold text-white active:scale-[0.98]"
+              className="mt-[12px] flex h-[46px] w-full items-center justify-center gap-[8px] rounded-[14px] bg-[#1DA851] px-[12px] text-[15px] font-semibold text-white active:scale-[0.98]"
             >
               <WhatsAppGlyph className="size-[19px] shrink-0" />
               <span className="truncate">Écrire à la Ligue {country.ligue}</span>
@@ -1301,63 +1277,66 @@ function VisStep({
         )
       }
     >
-      {/* Le défi : une icône de cible, le titre, puis le défi lui-même */}
+      {/* Le défi : c'est le contenu principal. « Ton défi du jour » n'est qu'une étiquette ; le rappel,
+          qui concerne ce défi, vit dans la même carte. */}
       <section
         className={cn(
-          'flex items-center gap-[16px] rounded-[24px] px-[18px] py-[22px] transition-colors duration-300',
-          accepted ? 'bg-[linear-gradient(160deg,#14B98A_0%,#0B8F6A_100%)] text-white' : dark ? 'bg-[#0E2A22]' : 'bg-[linear-gradient(180deg,#E4F8F1_0%,#EEFBF6_100%)]',
+          'overflow-hidden rounded-[24px] transition-colors duration-300',
+          accepted ? 'bg-[linear-gradient(160deg,#14B98A_0%,#0B8F6A_100%)] text-white' : dark ? 'bg-[#0E2A22]' : 'bg-[linear-gradient(180deg,#E2F7EE_0%,#EDFAF4_100%)]',
         )}
       >
-        <span className={cn('grid size-[64px] shrink-0 place-items-center rounded-[18px]', accepted ? 'bg-white/20' : dark ? 'bg-[#123B30]' : 'bg-[#CFF5E5]')}>
-          {accepted ? <Check className="size-[32px]" strokeWidth={3} /> : <Target className="size-[34px] text-[#12B76F]" strokeWidth={2.2} />}
-        </span>
-        <div className="min-w-0">
-          <h2 className={cn('text-[22px] font-extrabold leading-[26px] tracking-[-0.03em]', accepted ? 'text-white' : ink)}>
+        <div className="px-[18px] pb-[18px] pt-[18px]">
+          <p className={cn('flex items-center gap-[7px] text-[12.5px] font-bold uppercase tracking-[0.08em]', accepted ? 'text-white/85' : 'text-[#0B9A68]')}>
+            {accepted ? <Check className="size-[16px]" strokeWidth={3} /> : <Target className="size-[16px]" strokeWidth={2.4} />}
             {accepted ? 'Défi accepté' : 'Ton défi du jour'}
-          </h2>
-          <p className={cn('mt-[5px] break-words text-[16px] leading-[22px]', accepted ? 'text-white/90' : dark ? 'text-[#C9D3E6]' : 'text-[#4E5F81]')}>{med.challenge}</p>
+          </p>
+          <p className={cn('mt-[10px] break-words text-[21px] font-bold leading-[28px] tracking-[-0.02em]', accepted ? 'text-white' : ink)}>{med.challenge}</p>
+        </div>
+        <div
+          className={cn(
+            'flex h-[58px] items-center gap-[12px] border-t px-[18px]',
+            accepted ? 'border-white/20' : dark ? 'border-[#1C4A3B]' : 'border-[#CDEEDF]',
+          )}
+        >
+          <Bell className={cn('size-[20px] shrink-0', accepted ? 'text-white' : 'text-[#0B9A68]')} strokeWidth={2.2} />
+          <p className={cn('min-w-0 flex-1 truncate text-[15px] font-semibold', accepted ? 'text-white' : ink)}>Me le rappeler à {reminder.time}</p>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={reminder.on}
+            aria-label={`Rappel du défi à ${reminder.time}`}
+            onClick={() => onReminder?.(!reminder.on)}
+            className={cn(
+              'relative h-[31px] w-[51px] shrink-0 rounded-full transition-colors',
+              reminder.on ? (accepted ? 'bg-white/35' : 'bg-[#12B76F]') : dark ? 'bg-[#2A354B]' : 'bg-[#C9D6CF]',
+            )}
+          >
+            <span
+              className="absolute top-[2px] size-[27px] rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.2)] transition-[left]"
+              style={{ left: reminder.on ? 22 : 2 }}
+            />
+          </button>
         </div>
       </section>
 
-      {/* Rappel */}
-      <div
-        className={cn(
-          'mt-[14px] flex h-[60px] items-center gap-[12px] rounded-[20px] border pl-[16px] pr-[12px]',
-          dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-white bg-white shadow-[0_2px_12px_-6px_rgba(15,30,60,0.10)]',
-        )}
-      >
-        <Bell className={cn('size-[22px] shrink-0', dark ? 'text-[#7DB0FF]' : 'text-[#1273F8]')} strokeWidth={2.2} />
-        <p className={cn('min-w-0 flex-1 truncate text-[15.5px] font-semibold', ink)}>Me le rappeler à {reminder.time}</p>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={reminder.on}
-          aria-label={`Rappel du défi à ${reminder.time}`}
-          onClick={() => onReminder?.(!reminder.on)}
-          className={cn('relative h-[31px] w-[51px] shrink-0 rounded-full transition-colors', reminder.on ? 'bg-[#12B76F]' : dark ? 'bg-[#2A354B]' : 'bg-[#D7DDE5]')}
-        >
-          <span
-            className="absolute top-[2px] size-[27px] rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.2)] transition-[left]"
-            style={{ left: reminder.on ? 22 : 2 }}
-          />
-        </button>
-      </div>
-
-      {/* Verset à partager, sur le bleu nuit de RDV */}
-      <section className="relative mt-[14px] overflow-hidden rounded-[24px] bg-[linear-gradient(165deg,#0B2A5C_0%,#001530_80%)] px-[18px] pb-[18px] pt-[20px] text-center text-white">
+      {/* Le verset à partager, sur le bleu nuit de RDV */}
+      <section className="relative mt-[12px] overflow-hidden rounded-[24px] bg-[linear-gradient(165deg,#0B2A5C_0%,#001530_80%)] px-[18px] pb-[18px] pt-[16px] text-white">
         <Leaves className="absolute -right-[14px] -top-[10px] size-[84px] text-white/[0.06]" />
-        <p className="relative line-clamp-4 break-words text-[26px] font-bold leading-[33px]" style={SERIF}>
+        <p className="relative text-[12.5px] font-bold uppercase tracking-[0.08em] text-white/55">Le verset à partager</p>
+        <p className="relative mt-[8px] line-clamp-4 break-words text-[24px] leading-[31px]" style={SERIF}>
           {extra.storyVerse.text}
         </p>
-        <p className="relative mt-[6px] truncate text-[14px] text-white/65">{extra.storyVerse.ref}</p>
-        <button
-          type="button"
-          onClick={() => void prepareStory()}
-          disabled={preparing}
-          className="relative mx-auto mt-[14px] flex h-[46px] items-center gap-[9px] rounded-full border border-white/20 bg-white/10 px-[20px] text-[15px] font-semibold text-white active:scale-[0.97] disabled:opacity-70"
-        >
-          <Share className="size-[18px]" strokeWidth={2.2} /> Partager en story
-        </button>
+        <div className="relative mt-[12px] flex items-center justify-between gap-[10px]">
+          <span className="min-w-0 truncate text-[14px] text-white/65">{extra.storyVerse.ref}</span>
+          <button
+            type="button"
+            onClick={() => void prepareStory()}
+            disabled={preparing}
+            className="flex h-[44px] shrink-0 items-center gap-[8px] rounded-full bg-white px-[16px] text-[14.5px] font-semibold text-[#001530] active:scale-[0.97] disabled:opacity-70"
+          >
+            <Share className="size-[17px]" strokeWidth={2.3} /> Partager en story
+          </button>
+        </div>
       </section>
     </StepBody>
     {story && <StorySheet image={story} dark={dark} onClose={() => setStory(null)} onToast={onToast} />}
