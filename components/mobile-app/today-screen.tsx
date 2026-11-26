@@ -228,7 +228,7 @@ export function TodayScreen({
           </>
         ) : (
           <>
-            Commencer mon rendez-vous (4 étapes · 3 min)
+            Commencer mon rendez-vous · 4 étapes
             <ArrowRight className="size-[15px]" strokeWidth={2.2} />
           </>
         )}

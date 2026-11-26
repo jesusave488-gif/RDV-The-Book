@@ -99,7 +99,7 @@ export function WelcomeScreen({ onStart, onLogin }: { onStart: () => void; onLog
           Ton rendez-vous quotidien avec Dieu
         </h1>
         <p className="mt-[12px] text-[16px] italic leading-[24px] text-white/85" style={SERIF}>
-          3 minutes chaque matin, avec des jeunes de 14&nbsp;pays d’Afrique.
+          Chaque matin, un temps avec Dieu pour prier, lire sa Parole et la&nbsp;vivre.
         </p>
         <PrimaryButton onClick={onStart} className="mt-[24px]">
           Commencer <ArrowRight className="size-[18px]" strokeWidth={2.4} />
