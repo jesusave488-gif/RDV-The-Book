@@ -83,7 +83,7 @@ export function WelcomeScreen({ onStart, onLogin }: { onStart: () => void; onLog
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(0,21,48,0.45) 0%, rgba(0,21,48,0) 20%, rgba(0,21,48,0) 42%, rgba(0,21,48,0.82) 62%, #001530 78%)',
+            'linear-gradient(180deg, rgba(0,21,48,0.5) 0%, rgba(0,21,48,0.28) 7%, rgba(0,21,48,0.06) 16%, rgba(0,21,48,0) 24%, rgba(0,21,48,0) 44%, rgba(0,21,48,0.08) 50%, rgba(0,21,48,0.24) 56%, rgba(0,21,48,0.48) 62%, rgba(0,21,48,0.7) 67%, rgba(0,21,48,0.85) 72%, rgba(0,21,48,0.93) 78%, rgba(0,21,48,0.97) 88%, rgba(0,21,48,0.98) 100%)',
         }}
       />
 
