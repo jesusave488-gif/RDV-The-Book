@@ -77,7 +77,7 @@ function RoundButton({
 export function WelcomeScreen({ onStart, onLogin }: { onStart: () => void; onLogin: () => void }) {
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#001530] text-white animate-in fade-in duration-300">
-      <Image src="/hero-warm-dawn.jpg" alt="" fill preload sizes="(max-width: 1024px) 100vw, 390px" className="object-cover object-[52%_50%]" />
+      <Image src="/app/welcome-jeunes.jpg" alt="" fill preload sizes="(max-width: 1024px) 100vw, 390px" className="object-cover object-center" />
       <div
         aria-hidden
         className="absolute inset-0"
