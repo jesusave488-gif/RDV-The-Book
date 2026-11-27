@@ -94,7 +94,7 @@ export const TODAY: Meditation = {
   day: 1,
   monthShort: 'janv.',
   longDate: 'Vendredi 1er janvier',
-  image: '/hero-warm-dawn.jpg',
+  image: '/app/today-appel.jpg',
   passage: 'Colossiens 1.24 – 2.5',
   version: 'Segond 21',
   title: 'L’appel avant tout',
