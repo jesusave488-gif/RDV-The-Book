@@ -773,6 +773,36 @@ function BibleStep({
   const reader = useVerseReader(med.verses, speed)
   const verseRefs = useRef<(HTMLParagraphElement | null)[]>([])
 
+  // Lecture enregistrée (fichier audio de l'équipe) : prioritaire sur la voix de synthèse.
+  // Elle est liée à une version ; on suit le texte sans synchronisation verset par verset.
+  const recording = med.audio?.S21
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const [rec, setRec] = useState<{ state: 'idle' | 'playing' | 'paused'; time: number; duration: number }>({
+    state: 'idle',
+    time: 0,
+    duration: 0,
+  })
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.playbackRate = speed
+  }, [speed])
+  useEffect(() => {
+    const el = audioRef.current
+    return () => el?.pause()
+  }, [])
+  const recPlay = () => {
+    const el = audioRef.current
+    if (!el) return
+    el.playbackRate = speed
+    el.play().catch(() => onToast('La lecture n’a pas pu démarrer. Vérifie le volume, puis touche ▶ à nouveau.'))
+  }
+  const recStop = () => {
+    const el = audioRef.current
+    if (!el) return
+    el.pause()
+    el.currentTime = 0
+    setRec((r) => ({ ...r, state: 'idle', time: 0 }))
+  }
+
   // Si le téléphone refuse de lire, on le dit au lieu de s'arrêter sans un mot.
   useEffect(() => {
     if (reader.failures) onToast('La lecture n’a pas pu démarrer. Vérifie le volume, puis touche ▶ à nouveau.')
@@ -789,15 +819,25 @@ function BibleStep({
   const ink = dark ? 'text-white' : 'text-[#00000E]'
   const muted = dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]'
   const card = dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-[#EFF0F4] bg-white'
-  const canListen = reader.supported && version === 'S21'
-  const active = reader.state !== 'idle'
-  const listenNote = !reader.supported
-    ? 'Pas disponible sur ce téléphone'
-    : version !== 'S21'
-      ? 'Disponible en Segond 21'
-      : active && reader.current !== null
-        ? `Verset ${reader.current + 1} sur ${med.verses.length}${reader.state === 'paused' ? ' · en pause' : ''}`
-        : `Lecture à voix haute · ${readingMinutes(med.verses, speed)} min`
+  const state = recording ? rec.state : reader.state
+  const canListen = recording ? true : reader.supported && version === 'S21'
+  const active = state !== 'idle'
+  const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+  const total = rec.duration || recording?.seconds || 0
+  const listenNote = recording
+    ? active
+      ? `${clock(rec.time)} / ${clock(total)}${rec.state === 'paused' ? ' · en pause' : ''}`
+      : version !== 'S21'
+        ? 'Audio disponible en Segond 21'
+        : `Lecture à voix haute · ${Math.max(1, Math.round(recording.seconds / 60))} min`
+    : !reader.supported
+      ? 'Pas disponible sur ce téléphone'
+      : version !== 'S21'
+        ? 'Disponible en Segond 21'
+        : active && reader.current !== null
+          ? `Verset ${reader.current + 1} sur ${med.verses.length}${reader.state === 'paused' ? ' · en pause' : ''}`
+          : `Lecture à voix haute · ${readingMinutes(med.verses, speed)} min`
+  const progress = recording ? (total ? rec.time / total : 0) : reader.current !== null ? (reader.current + 1) / med.verses.length : 0
 
   return (
     <StepBody
@@ -806,6 +846,7 @@ function BibleStep({
         <PrimaryButton
           onClick={() => {
             reader.stop()
+            recStop()
             onNext()
           }}
         >
@@ -843,11 +884,17 @@ function BibleStep({
           <button
             type="button"
             disabled={!canListen}
-            onClick={() => (reader.state === 'playing' ? reader.pause() : reader.play())}
-            aria-label={reader.state === 'playing' ? 'Mettre la lecture en pause' : reader.state === 'paused' ? 'Reprendre la lecture' : 'Écouter le passage'}
+            onClick={() => {
+              if (!recording) return reader.state === 'playing' ? reader.pause() : reader.play()
+              if (rec.state === 'playing') return audioRef.current?.pause()
+              // L'audio est en Segond 21 : on affiche ce texte pour que le jeune puisse suivre.
+              if (version !== 'S21') setVersion('S21')
+              recPlay()
+            }}
+            aria-label={state === 'playing' ? 'Mettre la lecture en pause' : state === 'paused' ? 'Reprendre la lecture' : 'Écouter le passage'}
             className="grid size-[44px] shrink-0 place-items-center rounded-full bg-[#0168FF] text-white shadow-[0_6px_14px_-8px_#0168FF] transition-transform active:scale-95 disabled:bg-[#9DB4D6] disabled:shadow-none"
           >
-            {reader.state === 'playing' ? <Pause className="size-[18px] fill-current" strokeWidth={0} /> : <Play className="ml-[2px] size-[18px] fill-current" strokeWidth={0} />}
+            {state === 'playing' ? <Pause className="size-[18px] fill-current" strokeWidth={0} /> : <Play className="ml-[2px] size-[18px] fill-current" strokeWidth={0} />}
           </button>
           <div className="min-w-0 flex-1">
             <p className={cn('truncate text-[15px] font-semibold leading-[20px]', ink)}>{active ? 'En écoute' : 'Écouter le passage'}</p>
@@ -858,7 +905,7 @@ function BibleStep({
           {active && (
             <button
               type="button"
-              onClick={reader.stop}
+              onClick={recording ? recStop : reader.stop}
               aria-label="Arrêter la lecture"
               className={cn('grid size-[34px] shrink-0 place-items-center rounded-full', dark ? 'bg-[#1C2639] text-[#AAB4C8]' : 'bg-[#F1F4F8] text-[#5E6B88]')}
             >
@@ -883,10 +930,34 @@ function BibleStep({
             ))}
           </div>
         </div>
-        {active && reader.current !== null && (
+        {active && (recording || reader.current !== null) && (
           <div className={cn('h-[3px]', dark ? 'bg-[#1C2639]' : 'bg-[#EEF2F7]')} aria-hidden>
-            <div className="h-full bg-[#0168FF] transition-[width] duration-500" style={{ width: `${((reader.current + 1) / med.verses.length) * 100}%` }} />
+            <div className="h-full bg-[#0168FF] transition-[width] duration-500" style={{ width: `${progress * 100}%` }} />
           </div>
+        )}
+        {recording && (
+          <audio
+            ref={audioRef}
+            src={recording.src}
+            preload="metadata"
+            onLoadedMetadata={(e) => {
+              const d = e.currentTarget.duration
+              setRec((r) => ({ ...r, duration: Number.isFinite(d) ? d : 0 }))
+            }}
+            onPlay={() => setRec((r) => ({ ...r, state: 'playing' }))}
+            onPause={(e) => {
+              const el = e.currentTarget
+              setRec((r) => ({ ...r, state: el.ended || el.currentTime === 0 ? 'idle' : 'paused' }))
+            }}
+            onTimeUpdate={(e) => {
+              const t = e.currentTarget.currentTime
+              setRec((r) => ({ ...r, time: t }))
+            }}
+            onEnded={(e) => {
+              e.currentTarget.currentTime = 0
+              setRec((r) => ({ ...r, state: 'idle', time: 0 }))
+            }}
+          />
         )}
       </div>
 

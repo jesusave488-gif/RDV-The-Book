@@ -44,6 +44,8 @@ export type Meditation = {
   /* « Lis ta Bible » : titre du passage et quelques lignes pour le situer. */
   passageTitle?: string
   passageIntro?: string
+  /* Lecture enregistrée, une par version de la Bible (absente tant qu'aucun enregistrement n'existe). */
+  audio?: Partial<Record<'S21' | 'BDS' | 'PDV', { src: string; seconds: number }>>
   /* « Médite » : titres des commentaires à lire dans RDV The Book (à la place du numéro de page). */
   bookTitles?: string[]
 }
@@ -106,6 +108,7 @@ export const TODAY: Meditation = {
   prayerStart:
     'Bonjour, bonne et heureuse année ! Heureux de te retrouver pour cette nouvelle aventure… Que la présence du Seigneur Jésus-Christ soit avec toi en ce vendredi 1er janvier et pendant toute l’année. Prends un moment pour dire à Dieu comment tu commences cette année : avec joie, avec des projets ou peut-être avec des inquiétudes. Il t’écoute.',
   passageTitle: 'La mission de Paul en faveur de l’Église',
+  audio: { S21: { src: '/app/audio/colossiens-1-24-2-5.mp3', seconds: 123 } },
   passageIntro:
     'Paul est en prison. Il écrit aux chrétiens de Colosses, une ville qu’il n’a jamais visitée. Pourtant, il leur parle de ses souffrances et du combat qu’il mène pour eux.',
   verses: [
