@@ -89,7 +89,7 @@ const CHOIX_RADICAL: Meditation = {
 }
 
 /* Méditation du jour : « L'appel avant tout », vendredi 1er janvier (texte de l'équipe de rédaction).
-   Texte biblique : Louis Segond 1910 (domaine public), en attendant l'accord pour la Segond 21. */
+   Texte biblique : Segond 21 (texte fourni par l'équipe ; © Société biblique de Genève, accord à confirmer). */
 export const TODAY: Meditation = {
   id: 'today',
   weekday: 'Ven.',
@@ -109,17 +109,17 @@ export const TODAY: Meditation = {
   passageIntro:
     'Paul est en prison. Il écrit aux chrétiens de Colosses, une ville qu’il n’a jamais visitée. Pourtant, il leur parle de ses souffrances et du combat qu’il mène pour eux.',
   verses: [
-    { c: 1, n: 24, t: 'Je me réjouis maintenant dans mes souffrances pour vous ; et ce qui manque aux souffrances de Christ, je l’achève en ma chair, pour son corps, qui est l’Église.' },
-    { c: 1, n: 25, t: 'C’est d’elle que j’ai été fait ministre, selon la charge que Dieu m’a donnée auprès de vous, afin que j’annonçasse pleinement la parole de Dieu,' },
-    { c: 1, n: 26, t: 'le mystère caché de tout temps et dans tous les âges, mais révélé maintenant à ses saints,' },
-    { c: 1, n: 27, t: 'à qui Dieu a voulu faire connaître quelle est la glorieuse richesse de ce mystère parmi les païens, savoir : Christ en vous, l’espérance de la gloire.' },
-    { c: 1, n: 28, t: 'C’est lui que nous annonçons, exhortant tout homme, et instruisant tout homme en toute sagesse, afin de présenter à Dieu tout homme, devenu parfait en Christ.' },
-    { c: 1, n: 29, t: 'C’est à quoi je travaille, en combattant avec sa force, qui agit puissamment en moi.' },
-    { c: 2, n: 1, t: 'Je veux, en effet, que vous sachiez combien est grand le combat que je soutiens pour vous, et pour ceux qui sont à Laodicée, et pour tous ceux qui n’ont pas vu mon visage en la chair,' },
-    { c: 2, n: 2, t: 'afin qu’ils aient le cœur rempli de consolation, qu’ils soient unis dans la charité, et enrichis d’une pleine intelligence pour connaître le mystère de Dieu, savoir Christ,' },
-    { c: 2, n: 3, t: 'mystère dans lequel sont cachés tous les trésors de la sagesse et de la science.' },
+    { c: 1, n: 24, t: 'Je me réjouis maintenant dans mes souffrances pour vous et je supplée dans ma vie à ce qui manque aux peines infligées à Christ pour son corps, c’est-à-dire l’Église.' },
+    { c: 1, n: 25, t: 'C’est d’elle que je suis devenu le serviteur, conformément à la charge que Dieu m’a confiée pour vous : annoncer pleinement la parole de Dieu,' },
+    { c: 1, n: 26, t: 'le mystère caché de tout temps et à toutes les générations, mais révélé maintenant à ses saints.' },
+    { c: 1, n: 27, t: 'En effet, Dieu a voulu leur faire connaître la glorieuse richesse de ce mystère parmi les non-Juifs, c’est-à-dire Christ en vous, l’espérance de la gloire.' },
+    { c: 1, n: 28, t: 'C’est lui que nous annonçons, en avertissant et en instruisant toute personne en toute sagesse, afin de présenter à Dieu toute personne devenue adulte en [Jésus-]Christ.' },
+    { c: 1, n: 29, t: 'C’est à cela que je travaille en combattant avec sa force qui agit puissamment en moi.' },
+    { c: 2, n: 1, t: 'Je veux, en effet, que vous sachiez à quel point il est grand, le combat que je soutiens pour vous, pour ceux qui sont à Laodicée et pour tous ceux qui n’ont jamais vu mon visage.' },
+    { c: 2, n: 2, t: 'Je combats ainsi afin que, unis dans l’amour, ils soient encouragés dans leur cœur et qu’ils soient enrichis d’une pleine intelligence pour connaître le mystère de Dieu, aussi bien du Père que de Christ.' },
+    { c: 2, n: 3, t: 'C’est en lui que sont cachés tous les trésors de la sagesse et de la connaissance.' },
     { c: 2, n: 4, t: 'Je dis cela afin que personne ne vous trompe par des discours séduisants.' },
-    { c: 2, n: 5, t: 'Car, si je suis absent de corps, je suis avec vous en esprit, voyant avec joie le bon ordre qui règne parmi vous, et la fermeté de votre foi en Christ.' },
+    { c: 2, n: 5, t: 'En effet, même si je suis absent de corps, je suis avec vous en esprit, et je vois avec joie le bon ordre qui règne parmi vous et la fermeté de votre foi en Christ.' },
   ],
   keyVerse: { ref: 'Colossiens 1.24', text: 'Je me réjouis maintenant dans mes souffrances pour vous.' },
   bookQuestions: ['Que ressent Paul face à ses souffrances (v. 24) ?', 'Pour qui Paul lutte-t-il, et que souhaite-t-il pour eux (2.1-2) ?'],
