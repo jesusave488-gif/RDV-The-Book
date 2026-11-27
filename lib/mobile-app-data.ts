@@ -31,6 +31,10 @@ export type Meditation = {
   authorVerse?: string
   bookPage?: number
   bookQuestions?: string[]
+  /* Prolongement personnel de chaque question (« Et toi ? »), dans le même ordre. */
+  bookFollowUps?: string[]
+  /* Plusieurs défis le même jour ; `challenge` reste le premier, pour les rappels et les archives. */
+  challenges?: { text: string; detail?: string }[]
   /* Étape « Vis-le » : verset court pour l'image à partager. */
   storyVerse?: { text: string; ref: string }
   /* « Fais une pause » : titre de l'encadré (par défaut « Prière du jour »). */
@@ -38,10 +42,8 @@ export type Meditation = {
   /* « Lis ta Bible » : titre du passage et quelques lignes pour le situer. */
   passageTitle?: string
   passageIntro?: string
-  /* « Médite » : titres des commentaires à lire dans RDV The Book (à la place du numéro de page),
-     et questions d'introspection « Et toi ? ». */
+  /* « Médite » : titres des commentaires à lire dans RDV The Book (à la place du numéro de page). */
   bookTitles?: string[]
-  introspection?: string[]
 }
 
 /* « Choix radical » (vendredi 4 septembre) : l'ancienne méditation du jour, désormais dans les archives. */
@@ -99,8 +101,8 @@ export const TODAY: Meditation = {
   hook: 'Enfermé en prison, Paul écrit une lettre… et il y parle de joie. Comment peut-on se réjouir quand tout semble aller mal ?',
   pauseLabel: 'Pour commencer',
   prayerStart:
-    'Bonjour, bonne et heureuse année ! Que la présence du Seigneur Jésus-Christ soit avec toi en ce vendredi 1er janvier. Prends un moment pour dire à Dieu comment tu commences cette année : avec joie, avec des projets ou peut-être avec des inquiétudes. Il t’écoute.',
-  passageTitle: 'Mission en faveur de l’Église',
+    'Bonjour, bonne et heureuse année ! Heureux de te retrouver pour cette nouvelle aventure… Que la présence du Seigneur Jésus-Christ soit avec toi en ce vendredi 1er janvier et pendant toute l’année. Prends un moment pour dire à Dieu comment tu commences cette année : avec joie, avec des projets ou peut-être avec des inquiétudes. Il t’écoute.',
+  passageTitle: 'La mission de Paul en faveur de l’Église',
   passageIntro:
     'Paul est en prison. Il écrit aux chrétiens de Colosses, une ville qu’il n’a jamais visitée. Pourtant, il leur parle de ses souffrances et du combat qu’il mène pour eux.',
   verses: [
@@ -117,16 +119,23 @@ export const TODAY: Meditation = {
     { c: 2, n: 5, t: 'Car, si je suis absent de corps, je suis avec vous en esprit, voyant avec joie le bon ordre qui règne parmi vous, et la fermeté de votre foi en Christ.' },
   ],
   keyVerse: { ref: 'Colossiens 1.24', text: 'Je me réjouis maintenant dans mes souffrances pour vous.' },
-  bookQuestions: ['Que ressent Paul face à ses souffrances ? (v. 24)', 'Pour qui Paul lutte-t-il, et que souhaite-t-il pour eux ? (2.1-2)'],
-  bookTitles: ['La joie dans la souffrance', 'Porter sa croix'],
-  introspection: [
-    'Qu’est-ce qui pourrait te décourager cette année ?',
-    'Écris en quelques mots ce qui t’aidera à tenir dans tes moments difficiles.',
+  bookQuestions: ['Que ressent Paul face à ses souffrances (v. 24) ?', 'Pour qui Paul lutte-t-il, et que souhaite-t-il pour eux (2.1-2) ?'],
+  bookFollowUps: [
+    'Qu’est-ce qui pourrait te rendre joyeux ou te décourager cette année ? Écris en quelques mots ce qui t’aidera à tenir dans les moments difficiles.',
     'Quelle mission Dieu te confie-t-il là où tu es : à l’école, au travail, en famille ?',
   ],
-  question: 'Qu’est-ce qui pourrait te décourager cette année ?',
-  commentary: 'À lire dans RDV The Book : « La joie dans la souffrance » et « Porter sa croix ».',
-  challenge: 'Choisis une personne qui passe par des moments difficiles et encourage-la par un message ou une parole.',
+  bookTitles: ['La joie dans la souffrance', 'Porter sa croix'],
+  question: 'Qu’est-ce qui pourrait te rendre joyeux ou te décourager cette année ?',
+  commentary: 'À lire dans RDV The Book : « La joie dans la souffrance » et comment « Porter sa croix ».',
+  challenge: 'Identifie une personne qui traverse des moments difficiles et encourage-la par un message ou une parole.',
+  challenges: [
+    { text: 'Identifie une personne qui traverse des moments difficiles et encourage-la par un message ou une parole.' },
+    {
+      text: 'Écris ta « lettre de mission » pour cette année.',
+      detail:
+        'Sur une feuille, dans ton carnet ou dans une note de ton téléphone, résume en une ou deux phrases ce que tu crois que Dieu t’appelle à vivre. Ajoute un verset qui t’encourage. Garde-la précieusement et relis-la au début de chaque mois.',
+    },
+  ],
   prayerEnd:
     'Seigneur, je veux commencer l’année en remettant ma vie entre tes mains. Dans la joie ou dans la souffrance, aide-moi à rester proche de toi et à répondre à ton appel. Amen.',
   storyVerse: { text: '« Je me réjouis maintenant dans mes souffrances pour vous. »', ref: 'Colossiens 1.24' },
@@ -357,7 +366,8 @@ export function stepContent(m: Meditation) {
     bookQuestions: m.bookQuestions ?? [m.question],
     storyVerse: m.storyVerse ?? { text: `« ${m.keyVerse.text} »`, ref: m.keyVerse.ref },
     bookTitles: m.bookTitles,
-    introspection: m.introspection,
+    bookFollowUps: m.bookFollowUps ?? [],
+    challenges: m.challenges ?? ([{ text: m.challenge }] as { text: string; detail?: string }[]),
   }
 }
 

@@ -216,6 +216,7 @@ export function ThoughtComposer({
   onError,
   compact = false,
   title,
+  hint,
   prompts,
 }: {
   dark: boolean
@@ -229,6 +230,8 @@ export function ThoughtComposer({
   compact?: boolean
   /* Titre (par défaut « Garder une pensée ») et questions d'introspection du jour. */
   title?: string
+  /* Phrase d'invitation sous le titre, à la place de la phrase par défaut. */
+  hint?: string
   prompts?: string[]
 }) {
   const voice = useVoiceRecorder(onError)
@@ -273,8 +276,8 @@ export function ThoughtComposer({
           </span>
           <div className="min-w-0 flex-1">
             <h2 className={cn('flex items-baseline justify-between gap-[8px] text-[17px] font-bold leading-[22px] tracking-[-0.02em]', ink)}>
-              {title ?? 'Garder une pensée'}
-              <span className={cn('shrink-0 text-[12.5px] font-medium tracking-normal', dark ? 'text-[#8C97AD]' : 'text-[#6B7A90]')}>si tu veux</span>
+              {(title ?? 'Garder une pensée').replace(/ ([?!:;»])/g, ' $1')}
+              {!hint && <span className={cn('shrink-0 text-[12.5px] font-medium tracking-normal', dark ? 'text-[#8C97AD]' : 'text-[#6B7A90]')}>si tu veux</span>}
             </h2>
             {prompts?.length ? (
               // Questions d'introspection écrites par l'équipe pour ce jour.
@@ -288,7 +291,7 @@ export function ThoughtComposer({
               </ul>
             ) : (
               <p className={cn('mt-[2px] text-[13.5px] leading-[19px]', dark ? 'text-[#AAB4C8]' : 'text-[#4E5F81]')}>
-                Ce que Dieu te dit aujourd’hui, en quelques mots ou à voix haute.
+                {hint ?? 'Ce que Dieu te dit aujourd’hui, en quelques mots ou à voix haute.'}
               </p>
             )}
           </div>

@@ -1065,16 +1065,25 @@ function MediteStep({
         <section className={cn('rounded-[22px] border px-[16px] pb-[16px] pt-[15px]', card)}>
           <h2 className={cn('text-[17px] font-bold leading-[22px] tracking-[-0.02em]', ink)}>Observe le texte</h2>
           <p className={cn('mt-[2px] text-[13.5px] leading-[19px]', muted)}>Après ta lecture, réfléchis à ces questions.</p>
-          <ol className="mt-[12px] space-y-[10px]">
+          <ol className="mt-[12px] space-y-[14px]">
             {extra.bookQuestions.map((q, i) => (
               <li key={q} className="flex items-start gap-[12px]">
                 <span className="grid size-[26px] shrink-0 place-items-center rounded-full bg-[#4F5BD5]/12 text-[13px] font-bold text-[#4F5BD5]">
                   {i + 1}
                 </span>
                 {/* Espace insécable avant « ? » : le point d'interrogation ne part pas seul à la ligne. */}
-                <span className={cn('min-w-0 break-words pt-[2px] text-[15px] font-medium leading-[21px] tracking-[-0.01em]', ink)}>
+                <div className="min-w-0 pt-[2px]">
+                <p className={cn('break-words text-[15px] font-medium leading-[21px] tracking-[-0.01em]', ink)}>
                   {q.replace(/ ([?!:;»])/g, ' $1')}
-                </span>
+                </p>
+                {extra.bookFollowUps[i] && (
+                  // Le prolongement personnel de la question, écrit par l'équipe.
+                  <p className={cn('mt-[5px] break-words text-[14px] leading-[20px]', muted)}>
+                    <span className={cn('font-bold', dark ? 'text-[#9DA6FF]' : 'text-[#4F5BD5]')}>Et toi&nbsp;? </span>
+                    {extra.bookFollowUps[i].replace(/ ([?!:;»])/g, ' $1')}
+                  </p>
+                )}
+                </div>
               </li>
             ))}
           </ol>
@@ -1154,8 +1163,8 @@ function MediteStep({
           onSend={onSendThought}
           onError={onToast}
           compact
-          title={extra.introspection?.length ? 'Et toi ?' : undefined}
-          prompts={extra.introspection}
+          title="Qu’as-tu compris de ta méditation ?"
+          hint="Écris quelques mots ou laisse une note vocale, si tu veux."
         />
       </StepBody>
 
@@ -1172,6 +1181,9 @@ function MediteStep({
                 <li key={q}>
                   <label className={cn('block text-[13.5px] font-semibold leading-[18px]', ink)}>
                     {i + 1}. {q}
+                    {extra.bookFollowUps[i] && (
+                      <span className={cn('mt-[3px] block font-normal', dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]')}>Et toi ? {extra.bookFollowUps[i]}</span>
+                    )}
                     <textarea
                       rows={3}
                       maxLength={600}
@@ -1316,6 +1328,7 @@ function VisStep({
   const ink = dark ? 'text-white' : 'text-[#00000D]'
   // La feuille de partage fabrique elle-même l'image, dans le format choisi.
   const [sharing, setSharing] = useState(false)
+  const several = extra.challenges.length > 1
 
   return (
     <>
@@ -1336,10 +1349,10 @@ function VisStep({
               }}
               color="#12B76F"
             >
-              Je relève ce défi et je termine
+              {several ? 'Je relève ces défis et je termine' : 'Je relève ce défi et je termine'}
             </PrimaryButton>
             <button type="button" onClick={onFinish} className={cn('mx-auto mt-[8px] block h-[36px] px-[12px] text-[15px] font-semibold', dark ? 'text-[#7DB0FF]' : 'text-[#1273F8]')}>
-              Terminer sans le défi
+              {several ? 'Terminer sans les défis' : 'Terminer sans le défi'}
             </button>
           </>
         )
@@ -1356,9 +1369,42 @@ function VisStep({
         <div className="px-[18px] pb-[18px] pt-[18px]">
           <p className={cn('flex items-center gap-[7px] text-[12.5px] font-bold uppercase tracking-[0.08em]', accepted ? 'text-white/85' : 'text-[#0B9A68]')}>
             {accepted ? <Check className="size-[16px]" strokeWidth={3} /> : <Target className="size-[16px]" strokeWidth={2.4} />}
-            {accepted ? 'Défi accepté' : 'Ton défi du jour'}
+            {several ? (accepted ? 'Défis acceptés' : `Tes ${extra.challenges.length} défis du jour`) : accepted ? 'Défi accepté' : 'Ton défi du jour'}
           </p>
-          <p className={cn('mt-[10px] break-words text-[21px] font-bold leading-[28px] tracking-[-0.02em]', accepted ? 'text-white' : ink)}>{med.challenge}</p>
+          {several ? (
+            // Plusieurs défis : une liste numérotée. La phrase courte en gras, la précision en dessous.
+            <>
+              <p className={cn('mt-[6px] text-[14px] leading-[19px]', accepted ? 'text-white/80' : dark ? 'text-[#9FD9C2]' : 'text-[#2F6B55]')}>
+                {extra.challenges.length === 2 ? 'Deux actions pour aujourd’hui' : `${extra.challenges.length} actions pour aujourd’hui`}
+              </p>
+              <ol className="mt-[12px] space-y-[14px]">
+                {extra.challenges.map((c, i) => (
+                  <li key={c.text} className="flex items-start gap-[12px]">
+                    <span
+                      className={cn(
+                        'grid size-[28px] shrink-0 place-items-center rounded-full text-[14px] font-bold',
+                        accepted ? 'bg-white/20 text-white' : 'bg-[#12B76F] text-white',
+                      )}
+                    >
+                      {i + 1}
+                    </span>
+                    <div className="min-w-0 pt-[2px]">
+                      <p className={cn('break-words text-[17px] font-bold leading-[23px] tracking-[-0.015em]', accepted ? 'text-white' : ink)}>
+                        {c.text.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ')}
+                      </p>
+                      {c.detail && (
+                        <p className={cn('mt-[4px] break-words text-[14.5px] leading-[21px]', accepted ? 'text-white/85' : dark ? 'text-[#C9D3E6]' : 'text-[#33435F]')}>
+                          {c.detail}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : (
+            <p className={cn('mt-[10px] break-words text-[21px] font-bold leading-[28px] tracking-[-0.02em]', accepted ? 'text-white' : ink)}>{med.challenge}</p>
+          )}
         </div>
         <div
           className={cn(
@@ -1550,9 +1596,21 @@ function EndStep({
             </span>
             <div className="min-w-0">
               <p className={cn('text-[12.5px] font-semibold', dark ? 'text-[#3DD68C]' : 'text-[#047857]')}>
-                {accepted ? 'Ton défi à vivre aujourd’hui' : 'Ton défi reste possible aujourd’hui'}
+                {(med.challenges?.length ?? 0) > 1
+                  ? accepted ? 'Tes défis à vivre aujourd’hui' : 'Tes défis restent possibles aujourd’hui'
+                  : accepted ? 'Ton défi à vivre aujourd’hui' : 'Ton défi reste possible aujourd’hui'}
               </p>
-              <p className={cn('mt-[2px] break-words text-[15px] font-bold leading-[21px] tracking-[-0.01em]', ink)}>{med.challenge}</p>
+              {(med.challenges?.length ?? 0) > 1 ? (
+                <ol className="mt-[2px] space-y-[3px]">
+                  {med.challenges!.map((c, i) => (
+                    <li key={c.text} className={cn('break-words text-[15px] font-bold leading-[21px] tracking-[-0.01em]', ink)}>
+                      {i + 1}. {c.text}
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className={cn('mt-[2px] break-words text-[15px] font-bold leading-[21px] tracking-[-0.01em]', ink)}>{med.challenge}</p>
+              )}
               {challengeReminder.on && (
                 <p className={cn('mt-[4px] flex items-center gap-[5px] text-[12.5px]', soft)}>
                   <Bell className="size-[12px]" strokeWidth={2.2} /> Rappel à {challengeReminder.time}
