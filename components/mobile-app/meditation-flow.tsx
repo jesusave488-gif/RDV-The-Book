@@ -1451,9 +1451,7 @@ function VisStep({
         <Leaves className="absolute -right-[20px] -top-[16px] size-[120px] text-white/[0.06]" />
         <div className="relative flex items-center justify-between gap-[10px]">
           <p className="text-[12.5px] font-bold uppercase tracking-[0.08em] text-white/60">Le verset à partager</p>
-          <span className="flex shrink-0 items-center gap-[3px] text-[14px] font-extrabold tracking-[-0.01em]">
-            RDV <Leaves className="size-[14px]" />
-          </span>
+          <Image src="/app/logo-rdv-blanc.png" alt="RDV" width={1024} height={282} className="h-[15px] w-auto shrink-0" />
         </div>
         <div className="relative flex flex-1 flex-col justify-center py-[18px]">
           <p className="line-clamp-5 break-words text-[29px] leading-[37px]" style={SERIF}>

@@ -63,6 +63,13 @@ export async function createStoryImage(verse: { text: string; ref: string }, for
   const family = getComputedStyle(document.body).getPropertyValue('--font-inter').trim() || 'system-ui, sans-serif'
   const inter = (weight: number, size: number) => `${weight} ${size}px ${family}`
   await Promise.all([document.fonts.load(inter(800, 60)), document.fonts.load(inter(700, 30))]).catch(() => [])
+  // Logo officiel RDV en blanc ; s'il ne charge pas, on écrit « RDV » comme avant.
+  const logo = await new Promise<HTMLImageElement | null>((resolve) => {
+    const img = new window.Image()
+    img.onload = () => resolve(img)
+    img.onerror = () => resolve(null)
+    img.src = '/app/logo-rdv-blanc.png'
+  })
 
   const canvas = document.createElement('canvas')
   canvas.width = W
@@ -98,11 +105,17 @@ export async function createStoryImage(verse: { text: string; ref: string }, for
   ctx.font = inter(700, 3.2 * u)
   ctx.fillText('LE VERSET DU JOUR', margin, headerY)
   ctx.globalAlpha = 1
-  ctx.font = inter(800, 4.6 * u)
-  const logoW = ctx.measureText('RDV').width
-  const leaf = 4.4 * u
-  ctx.fillText('RDV', W - margin - leaf - 1.2 * u - logoW, headerY)
-  drawLeaves(ctx, W - margin - leaf / 2, headerY - leaf * 0.42, leaf / 24, 1)
+  if (logo) {
+    const lh = 4 * u
+    const lw = (lh * logo.naturalWidth) / logo.naturalHeight
+    ctx.drawImage(logo, W - margin - lw, headerY - lh * 0.88, lw, lh)
+  } else {
+    ctx.font = inter(800, 4.6 * u)
+    const logoW = ctx.measureText('RDV').width
+    const leaf = 4.4 * u
+    ctx.fillText('RDV', W - margin - leaf - 1.2 * u - logoW, headerY)
+    drawLeaves(ctx, W - margin - leaf / 2, headerY - leaf * 0.42, leaf / 24, 1)
+  }
 
   // Pied : signature, au-dessus de la zone masquée en bas des stories.
   const footerY = format === 'story' ? H - 15 * u : H - margin

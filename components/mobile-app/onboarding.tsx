@@ -88,10 +88,9 @@ export function WelcomeScreen({ onStart, onLogin }: { onStart: () => void; onLog
       />
 
       <div className="absolute left-[24px] top-[62px]">
-        <p className="flex items-center gap-[4px] text-[26px] font-extrabold leading-[28px] tracking-[-0.02em]">
-          RDV <Leaves className="size-[26px]" />
-        </p>
-        <p className="text-[14px] leading-[18px] text-white/90">The App</p>
+        {/* Logo officiel RDV, en blanc */}
+        <Image src="/app/logo-rdv-blanc.png" alt="RDV" width={1024} height={282} className="h-[30px] w-auto drop-shadow-[0_1px_8px_rgba(0,21,48,0.35)]" />
+        <p className="mt-[5px] text-[14px] font-medium leading-[18px] tracking-[0.01em] text-white/90">The App</p>
       </div>
 
       <div className="absolute inset-x-[24px] bottom-[34px]">
