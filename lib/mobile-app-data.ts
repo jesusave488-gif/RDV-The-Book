@@ -11,6 +11,8 @@ export type Meditation = {
   monthShort: string // « sept. »
   longDate: string // « Jeudi 3 septembre »
   image: string
+  /* Point de la photo gardé visible sur la carte du jour (CSS object-position), par défaut le centre. */
+  imageFocus?: string
   passage: string
   version: string
   title: string
@@ -95,6 +97,7 @@ export const TODAY: Meditation = {
   monthShort: 'janv.',
   longDate: 'Vendredi 1er janvier',
   image: '/app/today-appel.jpg',
+  imageFocus: 'center top',
   passage: 'Colossiens 1.24 – 2.5',
   version: 'Segond 21',
   title: 'L’appel avant tout',

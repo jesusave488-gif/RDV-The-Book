@@ -187,6 +187,7 @@ export function TodayScreen({
           height={600}
           preload
           className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: med.imageFocus ?? 'center' }}
         />
         <div
           aria-hidden
