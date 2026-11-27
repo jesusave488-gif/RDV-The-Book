@@ -749,7 +749,7 @@ function BibleStep({
   const [version, setVersion] = useState<(typeof VERSIONS)[number]['id']>(defaultVersion)
   const [color, setColor] = useState(COLORS[0])
   const [highlights, setHighlights] = useState<Record<number, Highlight>>(() =>
-    med.id === 'today' ? { 2: { color: COLORS[0], range: [63, 109] as [number, number] } } : ({} as Record<number, Highlight>),
+    med.id === 'today' ? { 24: { color: COLORS[0], range: [0, 55] as [number, number] } } : ({} as Record<number, Highlight>),
   )
   const [saved, setSaved] = useState(false)
 
@@ -986,9 +986,18 @@ function BibleStep({
                   return nextAll
                 })
               const [a, b] = h?.range ?? [0, v.t.length]
-              return (
+              return [
+                // Intertitre de la Bible (ex. « Avertissements contre les fausses doctrines »), avant le verset.
+                v.h && (
+                  <h3
+                    key={`h-${v.c ?? 0}-${v.n}`}
+                    className={cn('pb-[2px] text-[13.5px] font-bold leading-[19px] tracking-[-0.005em]', i > 0 ? 'pt-[12px]' : 'pt-[2px]', dark ? 'text-[#C9D3E6]' : 'text-[#33435F]')}
+                  >
+                    {v.h}
+                  </h3>
+                ),
                 <p
-                  key={v.n}
+                  key={`v-${v.c ?? 0}-${v.n}`}
                   ref={(el) => {
                     verseRefs.current[i] = el
                   }}
@@ -1019,8 +1028,8 @@ function BibleStep({
                   ) : (
                     v.t
                   )}
-                </p>
-              )
+                </p>,
+              ]
             })}
           </div>
         ) : (
