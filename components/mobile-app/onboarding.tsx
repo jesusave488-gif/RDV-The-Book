@@ -83,7 +83,7 @@ export function WelcomeScreen({ onStart, onLogin }: { onStart: () => void; onLog
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(0,21,48,0.5) 0%, rgba(0,21,48,0.28) 7%, rgba(0,21,48,0.06) 16%, rgba(0,21,48,0) 24%, rgba(0,21,48,0) 44%, rgba(0,21,48,0.08) 50%, rgba(0,21,48,0.24) 56%, rgba(0,21,48,0.48) 62%, rgba(0,21,48,0.7) 67%, rgba(0,21,48,0.85) 72%, rgba(0,21,48,0.93) 78%, rgba(0,21,48,0.97) 88%, rgba(0,21,48,0.98) 100%)',
+            'linear-gradient(180deg, rgba(0,21,48,0.42) 0%, rgba(0,21,48,0.22) 7%, rgba(0,21,48,0.04) 16%, rgba(0,21,48,0) 24%, rgba(0,21,48,0) 46%, rgba(0,21,48,0.06) 52%, rgba(0,21,48,0.19) 58%, rgba(0,21,48,0.4) 64%, rgba(0,21,48,0.6) 69%, rgba(0,21,48,0.75) 74%, rgba(0,21,48,0.85) 80%, rgba(0,21,48,0.91) 90%, rgba(0,21,48,0.94) 100%)',
         }}
       />
 
@@ -95,7 +95,7 @@ export function WelcomeScreen({ onStart, onLogin }: { onStart: () => void; onLog
       </div>
 
       <div className="absolute inset-x-[24px] bottom-[34px]">
-        <h1 className="text-[36px] font-bold leading-[42px] tracking-[-0.035em]">
+        <h1 className="text-[36px] font-bold leading-[42px] tracking-[-0.035em] [text-shadow:0_1px_14px_rgba(0,21,48,0.45)]">
           Ton rendez-vous quotidien avec Dieu
         </h1>
         <p className="mt-[12px] text-[16px] italic leading-[24px] text-white/85" style={SERIF}>
