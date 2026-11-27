@@ -320,7 +320,7 @@ export function toMeditation(d: DayDraft): Meditation {
     longDate: longDate(d.date),
     image: d.image || '/app/today-hero.jpg',
     passage: d.passage || 'Passage',
-    version: 'Segond 21',
+    version: 'Louis Segond 1910',
     title: d.title || 'Titre de la méditation',
     hook: d.hook || 'L’accroche apparaîtra ici.',
     verses: verses.length ? verses : [{ n: 1, t: 'Indiquez le passage pour afficher le texte biblique.' }],

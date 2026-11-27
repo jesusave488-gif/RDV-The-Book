@@ -157,7 +157,7 @@ export default function MobileAppPrototype() {
   const [systemDark, setSystemDark] = useState(false)
   const dark = appearance === 'dark' || (appearance === 'auto' && systemDark)
   const setDark = (d: boolean) => setAppearance(d ? 'dark' : 'light')
-  const [version, setVersion] = useState<BibleVersion>('S21')
+  const [version, setVersion] = useState<BibleVersion>('LSG')
   const [reminders, setReminders] = useState<Reminders>(DEFAULT_REMINDERS)
   const [notification, setNotification] = useState<AppNotification | null>(null)
   const [persist, setPersist] = useState(false)
@@ -209,7 +209,8 @@ export default function MobileAppPrototype() {
       setPosts(saved.posts)
       setReminders({ ...DEFAULT_REMINDERS, ...saved.reminders })
       setAppearance(saved.appearance)
-      setVersion(saved.version)
+      // Ancienne valeur « S21 » : la version de lecture est désormais la Louis Segond 1910.
+      setVersion((saved.version as string) === 'S21' ? 'LSG' : saved.version)
       setBookAnswers(saved.bookAnswers ?? {})
       setBookReading(saved.bookReading ?? {})
     }
@@ -400,7 +401,7 @@ export default function MobileAppPrototype() {
     setPosts(POSTS)
     setSegment('reflections')
     setAppearance('light')
-    setVersion('S21')
+    setVersion('LSG')
     setReminders(DEFAULT_REMINDERS)
     setNotification(null)
     changeTab('today')

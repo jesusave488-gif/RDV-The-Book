@@ -15,7 +15,7 @@ import { BUILT_IN_CANTIQUES } from '@/lib/cantiques'
    Chaque réglage agit réellement sur l'app et reste enregistré sur l'appareil. */
 
 export type Appearance = 'auto' | 'light' | 'dark'
-export type BibleVersion = 'S21' | 'BDS' | 'PDV'
+export type BibleVersion = 'LSG' | 'BDS' | 'PDV'
 export type Reminders = {
   daily: boolean
   challenge: boolean
@@ -37,7 +37,7 @@ export const DEFAULT_REMINDERS: Reminders = {
 export const hourLabel = (time: string) => time.replace(':', 'h')
 
 const APPEARANCE_LABEL: Record<Appearance, string> = { auto: 'Auto', light: 'Clair', dark: 'Sombre' }
-const VERSION_LABEL: Record<BibleVersion, string> = { S21: 'Segond 21', BDS: 'Semeur', PDV: 'Parole de Vie' }
+const VERSION_LABEL: Record<BibleVersion, string> = { LSG: 'Louis Segond 1910', BDS: 'Semeur', PDV: 'Parole de Vie' }
 const SORTED_COUNTRIES = [...COUNTRIES].sort((a, b) => a.name.localeCompare(b.name, 'fr'))
 
 export type ProfileUser = {
@@ -327,7 +327,7 @@ export function ProfileSheet({
           dark={dark}
           value={version}
           options={[
-            { id: 'S21', label: 'Segond 21' },
+            { id: 'LSG', label: 'Louis Segond 1910' },
             { id: 'BDS', label: 'Bible du Semeur' },
             { id: 'PDV', label: 'Parole de Vie' },
           ]}

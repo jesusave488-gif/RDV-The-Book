@@ -66,7 +66,7 @@ export function MeditationFlow({
   onBookReading,
   thoughts = [],
   onSendThought,
-  defaultVersion = 'S21',
+  defaultVersion = 'LSG',
   initialStep = 0,
   onEndReached,
   onClose,
@@ -89,7 +89,7 @@ export function MeditationFlow({
   onBookReading?: (value: BookReading | null) => void
   thoughts?: JournalEntry[]
   onSendThought?: (thought: { text: string } | { audio: string; duration: string }) => void
-  defaultVersion?: 'S21' | 'BDS' | 'PDV'
+  defaultVersion?: 'LSG' | 'BDS' | 'PDV'
   initialStep?: number
   onEndReached: (ended: boolean) => void
   onClose: () => void
@@ -727,7 +727,7 @@ function SongView({
 
 const VERSIONS = [
   { id: 'BDS', name: 'Bible du Semeur' },
-  { id: 'S21', name: 'Segond 21' },
+  { id: 'LSG', name: 'Louis Segond 1910' },
   { id: 'PDV', name: 'Parole de Vie' },
 ] as const
 
@@ -741,7 +741,7 @@ function BibleStep({
 }: {
   med: Meditation
   dark: boolean
-  defaultVersion: 'S21' | 'BDS' | 'PDV'
+  defaultVersion: 'LSG' | 'BDS' | 'PDV'
   onNext: () => void
   onToast: (m: string) => void
   onVerses?: (verses: { ref: string; text: string }[]) => void
@@ -775,7 +775,7 @@ function BibleStep({
 
   // Lecture enregistrée (fichier audio de l'équipe) : prioritaire sur la voix de synthèse.
   // Elle est liée à une version ; on suit le texte sans synchronisation verset par verset.
-  const recording = med.audio?.S21
+  const recording = med.audio?.LSG
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [rec, setRec] = useState<{ state: 'idle' | 'playing' | 'paused'; time: number; duration: number }>({
     state: 'idle',
@@ -820,20 +820,20 @@ function BibleStep({
   const muted = dark ? 'text-[#AAB4C8]' : 'text-[#5E7088]'
   const card = dark ? 'border-[#1E2940] bg-[#121B2E]' : 'border-[#EFF0F4] bg-white'
   const state = recording ? rec.state : reader.state
-  const canListen = recording ? true : reader.supported && version === 'S21'
+  const canListen = recording ? true : reader.supported && version === 'LSG'
   const active = state !== 'idle'
   const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
   const total = rec.duration || recording?.seconds || 0
   const listenNote = recording
     ? active
       ? `${clock(rec.time)} / ${clock(total)}${rec.state === 'paused' ? ' · en pause' : ''}`
-      : version !== 'S21'
-        ? 'Audio disponible en Segond 21'
+      : version !== 'LSG'
+        ? 'Audio disponible en Louis Segond 1910'
         : `Lecture à voix haute · ${Math.max(1, Math.round(recording.seconds / 60))} min`
     : !reader.supported
       ? 'Pas disponible sur ce téléphone'
-      : version !== 'S21'
-        ? 'Disponible en Segond 21'
+      : version !== 'LSG'
+        ? 'Disponible en Louis Segond 1910'
         : active && reader.current !== null
           ? `Verset ${reader.current + 1} sur ${med.verses.length}${reader.state === 'paused' ? ' · en pause' : ''}`
           : `Lecture à voix haute · ${readingMinutes(med.verses, speed)} min`
@@ -887,8 +887,8 @@ function BibleStep({
             onClick={() => {
               if (!recording) return reader.state === 'playing' ? reader.pause() : reader.play()
               if (rec.state === 'playing') return audioRef.current?.pause()
-              // L'audio est en Segond 21 : on affiche ce texte pour que le jeune puisse suivre.
-              if (version !== 'S21') setVersion('S21')
+              // L'audio est en Louis Segond 1910 : on affiche ce texte pour que le jeune puisse suivre.
+              if (version !== 'LSG') setVersion('LSG')
               recPlay()
             }}
             aria-label={state === 'playing' ? 'Mettre la lecture en pause' : state === 'paused' ? 'Reprendre la lecture' : 'Écouter le passage'}
@@ -973,7 +973,7 @@ function BibleStep({
           </p>
         )}
 
-        {version === 'S21' ? (
+        {version === 'LSG' ? (
           <div className="mt-[10px] space-y-[4px]">
             {med.verses.map((v, i) => {
               const h = highlights[v.n]

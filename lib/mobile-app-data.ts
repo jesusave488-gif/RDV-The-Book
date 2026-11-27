@@ -46,7 +46,7 @@ export type Meditation = {
   passageTitle?: string
   passageIntro?: string
   /* Lecture enregistrée, une par version de la Bible (absente tant qu'aucun enregistrement n'existe). */
-  audio?: Partial<Record<'S21' | 'BDS' | 'PDV', { src: string; seconds: number }>>
+  audio?: Partial<Record<'LSG' | 'BDS' | 'PDV', { src: string; seconds: number }>>
   /* « Médite » : titres des commentaires à lire dans RDV The Book (à la place du numéro de page). */
   bookTitles?: string[]
 }
@@ -60,7 +60,7 @@ const CHOIX_RADICAL: Meditation = {
   longDate: 'Vendredi 4 septembre',
   image: '/app/today-hero.jpg',
   passage: 'Jean 15.1-8',
-  version: 'Segond 21',
+  version: 'Louis Segond 1910',
   title: 'Choix radical',
   hook: 'Quel est le choix le plus radical que tu aies fait récemment ? Suivre Jésus, c’est parfois accepter de tout réorienter.',
   verses: [
@@ -102,14 +102,14 @@ export const TODAY: Meditation = {
   image: '/app/today-paul.jpg',
   imageFocus: 'center',
   passage: 'Colossiens 1.24 – 2.5',
-  version: 'Segond 21',
+  version: 'Louis Segond 1910',
   title: 'L’appel avant tout',
   hook: 'Enfermé en prison, Paul écrit une lettre… et il y parle de joie. Comment peut-on se réjouir quand tout semble aller mal ?',
   pauseLabel: 'Pour commencer',
   prayerStart:
     'Bonjour, bonne et heureuse année ! Heureux de te retrouver pour cette nouvelle aventure… Que la présence du Seigneur Jésus-Christ soit avec toi en ce vendredi 1er janvier et pendant toute l’année. Prends un moment pour dire à Dieu comment tu commences cette année : avec joie, avec des projets ou peut-être avec des inquiétudes. Il t’écoute.',
   passageTitle: 'La mission de Paul en faveur de l’Église',
-  audio: { S21: { src: '/app/audio/colossiens-1-24-2-5.mp3', seconds: 123 } },
+  audio: { LSG: { src: '/app/audio/colossiens-1-24-2-5.mp3', seconds: 123 } },
   passageIntro:
     'Paul est en prison. Il écrit aux chrétiens de Colosses, une ville qu’il n’a jamais visitée. Pourtant, il leur parle de ses souffrances et du combat qu’il mène pour eux.',
   verses: [
@@ -149,7 +149,7 @@ export const TODAY: Meditation = {
   status: 'missed',
 }
 
-const LSG = 'Louis Segond'
+const LSG = 'Louis Segond 1910'
 
 /* Jours précédents, du plus récent au plus ancien. */
 export const PAST: Meditation[] = [
