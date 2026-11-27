@@ -6,7 +6,6 @@ import { ArrowRight, Check, ChevronDown, ChevronLeft, Loader2, X } from 'lucide-
 import { cn } from '@/lib/utils'
 import { COUNTRIES, daysLabel, type CountryId } from '@/lib/mobile-app-data'
 import { Flag } from './flags'
-import { Leaves } from './meditation-flow'
 
 /* Accueil et compte (prototype, sans back-end) :
    Bienvenue → Faisons connaissance → première méditation sans compte → Garde ta série → Connexion.
